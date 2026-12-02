@@ -307,6 +307,7 @@ version = "0.0.1"
 dependencies = [
  "mom-std",
  "proptest",
+ "ts-rs",
 ]
 
 [[package]]

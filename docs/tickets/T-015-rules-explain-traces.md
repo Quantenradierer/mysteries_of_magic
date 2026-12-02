@@ -1,5 +1,5 @@
 # T-015: mom-rules: explain mode and Explanation boundary types
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-013
 Architecture: §5 Rules engine ("Explanation traces"), §1 Layering ("Explanations")
@@ -19,9 +19,9 @@ Every stat can say why it has its value, using the same ordered modifier list as
 - UI rendering (T-107).
 
 ## Acceptance criteria
-- [ ] For every test stat, `explain(...).value == stat(...)` (property test over random modifier lists).
-- [ ] Steps appear in application order with running results.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] For every test stat, `explain(...).value == stat(...)` (property test over random modifier lists).
+- [x] Steps appear in application order with running results.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Explain is never called during simulation.

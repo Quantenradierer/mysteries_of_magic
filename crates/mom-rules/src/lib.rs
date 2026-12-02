@@ -1,14 +1,19 @@
 //! Rules engine: every number is a stat, evaluated from a base plus ordered modifiers
 //! (architecture §5, "Stats: every number is a query").
-#![cfg_attr(not(test), no_std)]
+// The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
+#![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
 
+mod explain;
 pub mod expr;
+
+pub use explain::{ExplainStep, Explanation, I18nKey, SourceRef};
 
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 
+use explain::{key, BASE, CLAMP_MAX, CLAMP_MIN, ROUND, UNLABELLED};
 use mom_std::fixed::{mul_div, Fx, Rounding};
 use mom_std::ids::{UnitId, WizardId};
 
@@ -18,10 +23,12 @@ use mom_std::ids::{UnitId, WizardId};
 pub struct StatId(pub u32);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct ContentId(pub u32);
 
 /// 0 is the base ruleset; mods take the next ranks in load order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct SourceRank(pub u32);
 
 /// A modifier group. Defined once with `Rules::define_group`; members decide how they combine.
@@ -39,6 +46,7 @@ pub enum Aggregate {
 
 /// Modifier phases, in application order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Phase {
     Base,
     Level,
@@ -65,6 +73,7 @@ impl Phase {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum Op {
     Add,
     /// The operand is a percentage: `Fx::from_int(10)` is 10%.
@@ -128,12 +137,15 @@ pub enum RulesError {
     DuplicateStat(StatId),
     InvertedClamp(StatId),
     DuplicateGroup(GroupId),
+    DuplicateLabel(ContentId),
 }
 
 #[derive(Debug, Default)]
 pub struct Rules {
     stats: BTreeMap<StatId, StatDef>,
     groups: BTreeMap<GroupId, Aggregate>,
+    /// Explain labels per content ID (ADR-0220). Unlabelled content falls back to a generic key.
+    labels: BTreeMap<ContentId, I18nKey>,
 }
 
 impl Rules {
@@ -164,6 +176,34 @@ impl Rules {
 
     /// Evaluate `id` in `ctx`. Panics on an undefined stat: that is a load-time bug, not a rule.
     pub fn stat(&self, id: StatId, ctx: &StatCtx) -> Fx {
+        self.run(id, ctx, None)
+    }
+
+    /// Evaluate `id` in `ctx` like [`Rules::stat`], recording each step (architecture §5). The
+    /// value is always `stat`'s value. Never call this during simulation.
+    pub fn explain(&self, id: StatId, ctx: &StatCtx) -> Explanation {
+        let mut steps = Vec::new();
+        let value = self.run(id, ctx, Some(&mut steps));
+        Explanation {
+            stat: id,
+            value: value.0,
+            scale: explain::SCALE,
+            steps,
+            parts: Vec::new(),
+        }
+    }
+
+    /// Register the i18n key for a content ID's modifiers. Each content ID has at most one key.
+    pub fn define_label(&mut self, content: ContentId, label: I18nKey) -> Result<(), RulesError> {
+        if self.labels.contains_key(&content) {
+            return Err(RulesError::DuplicateLabel(content));
+        }
+        self.labels.insert(content, label);
+        Ok(())
+    }
+
+    /// The one evaluation loop behind `stat` and `explain`, so the two cannot drift apart.
+    fn run(&self, id: StatId, ctx: &StatCtx, mut trace: Option<&mut Vec<ExplainStep>>) -> Fx {
         let def = self.stats.get(&id).expect("stat is not defined");
         // The total order makes the result independent of the order of `ctx.modifiers`.
         let mut mods: Vec<&Modifier> = ctx.modifiers.iter().filter(|m| m.stat == id).collect();
@@ -171,17 +211,86 @@ impl Rules {
         let steps = self.merge_groups(&mods);
 
         let mut value = (def.base)(ctx, self);
+        note(&mut trace, || ExplainStep {
+            phase: Phase::Base,
+            source: SourceRef::Stat,
+            label: key(BASE),
+            args: Vec::new(),
+            op: Op::Set,
+            operand: value.0,
+            result: value.0,
+        });
         for phase in Phase::ALL {
             if phase == Phase::Round {
                 value = Fx::from_int(value.to_int(def.round));
+                note(&mut trace, || {
+                    stat_step(Phase::Round, ROUND, Op::Set, value, value)
+                });
             }
             for m in steps.iter().filter(|m| m.phase == phase) {
                 value = apply(value, m, def.round);
+                note(&mut trace, || self.modifier_step(m, value));
             }
         }
         match def.clamp {
-            Some((lo, hi)) => Fx(value.0.clamp(lo.0, hi.0)),
+            Some((lo, hi)) => {
+                // Two steps, floor then cap. With lo <= hi (checked by `define_stat`) this is
+                // exactly `clamp`.
+                value = value.max(lo);
+                note(&mut trace, || {
+                    stat_step(Phase::Round, CLAMP_MIN, Op::Floor, lo, value)
+                });
+                value = value.min(hi);
+                note(&mut trace, || {
+                    stat_step(Phase::Round, CLAMP_MAX, Op::Cap, hi, value)
+                });
+                value
+            }
             None => value,
+        }
+    }
+}
+
+/// A step that belongs to the stat itself (rounding, clamp). `operand` is the bound or value it
+/// applied, and `result` the value after it.
+fn stat_step(phase: Phase, label: &str, op: Op, operand: Fx, result: Fx) -> ExplainStep {
+    ExplainStep {
+        phase,
+        source: SourceRef::Stat,
+        label: key(label),
+        args: Vec::new(),
+        op,
+        operand: operand.0,
+        result: result.0,
+    }
+}
+
+/// Records a step only when a trace is wanted, so the fast path does no extra work.
+fn note(trace: &mut Option<&mut Vec<ExplainStep>>, step: impl FnOnce() -> ExplainStep) {
+    if let Some(steps) = trace {
+        steps.push(step());
+    }
+}
+
+impl Rules {
+    /// The explain step for a (possibly merged) modifier. `result` is the running value after it.
+    fn modifier_step(&self, m: &Modifier, result: Fx) -> ExplainStep {
+        let (label, args) = match self.labels.get(&m.content) {
+            Some(label) => (label.clone(), Vec::new()),
+            None => (key(UNLABELLED), alloc::vec![i64::from(m.content.0)]),
+        };
+        ExplainStep {
+            phase: m.phase,
+            source: SourceRef::Modifier {
+                rank: m.source,
+                content: m.content,
+                entity: m.entity,
+            },
+            label,
+            args,
+            op: m.op,
+            operand: m.operand.0,
+            result: result.0,
         }
     }
 }
