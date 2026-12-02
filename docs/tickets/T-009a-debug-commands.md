@@ -1,5 +1,5 @@
 # T-009a: mom-core: Debug command family behind the debug flag
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-009
 Architecture: §3 Commands and events ("Settings that change rules, and debug commands")
@@ -22,10 +22,11 @@ Test and debug operations that normal games refuse, so the debug shortcuts (T-10
 - Reroll AI personalities (Alt+P): see the AI tickets (T-097).
 
 ## Acceptance criteria
-- [ ] Debug commands are rejected in a non-debug game and accepted in a debug game.
-- [ ] Every debug op's patch undoes exactly (inverse restores the hash).
-- [ ] Golden hashes re-recorded on purpose, with the reason in the commit message.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass.
+- [x] Debug commands are rejected in a non-debug game and accepted in a debug game.
+- [x] Every debug op's patch undoes exactly (inverse restores the hash).
+- [x] Golden hashes re-recorded on purpose, with the reason in the commit message.
+- [x] CI green: `pnpm check` and `cargo deny check` pass.
 
 ## Notes
 - Split from T-009 (the original ticket covered decisions, debug and options together).
+- Shapes, seat rule and gold encoding: ADR-0140 (proposed, provisional).
