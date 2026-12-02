@@ -6,11 +6,12 @@
 
 use alloc::vec::Vec;
 use serde::de::DeserializeOwned;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::state::{FieldKey, GameState, Meta, Row, TableKey};
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum PatchOp {
     Create {
         table: TableKey,
@@ -81,7 +82,8 @@ impl PatchOp {
 }
 
 /// The ops of one command, in the order they were made.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct Patch {
     pub ops: Vec<PatchOp>,
 }

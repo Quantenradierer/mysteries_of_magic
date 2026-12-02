@@ -1,7 +1,7 @@
 # T-009: mom-core: decisions with deadlines, Debug commands, SetOption and the option registry
 Status: ready
 Epic: Core foundations
-Depends on: T-008
+Depends on: T-008, T-008a
 Architecture: §3 Commands and events ("Decisions inside a command", "Settings that change rules, and debug commands"), §6 Mod system ("Fidelity layer")
 Requirements: NFR-07, NFR-08
 Tests: new unit tests

@@ -1,7 +1,7 @@
 # T-022: mom-session: game host, command log, controllers, sequential scheduler
 Status: ready
 Epic: Core foundations
-Depends on: T-008, T-009
+Depends on: T-008a, T-009
 Architecture: §7 Turns and multiplayer (`TurnScheduler`), §3 Commands and events, §16 Roadmap ("Build first" item 3)
 Requirements: TRN-01
 Tests: new unit tests
