@@ -4,7 +4,8 @@
 //! (architecture §1). This is the toolchain-spike version: a toy world that exercises
 //! commands, validation, seeded randomness, map wrap and the canonical state hash, so the
 //! same log can be replayed natively and in WASM and compared hash by hash.
-#![cfg_attr(not(test), no_std)]
+// The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
+#![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
 
@@ -17,6 +18,11 @@ pub type UnitId = u32;
 
 /// Every input — human, AI, network, replay, test — is a Command (architecture §3).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Command.d.ts")
+)]
 #[serde(tag = "t")]
 pub enum Command {
     Spawn { x: u16, y: u16 },
@@ -27,6 +33,11 @@ pub enum Command {
 
 /// Outputs for presentation, logs and AI; nothing in the core reacts to them.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Event.d.ts")
+)]
 #[serde(tag = "t")]
 pub enum Event {
     Spawned { unit: UnitId, x: u16, y: u16 },
@@ -36,6 +47,11 @@ pub enum Event {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Reject.d.ts")
+)]
 pub enum Reject {
     UnknownUnit(UnitId),
     OutOfBounds,
@@ -61,9 +77,33 @@ pub struct GameState {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Outcome.d.ts")
+)]
 pub struct Outcome {
     pub events: Vec<Event>,
+    /// Crosses the boundary as a decimal string (see `u64_as_string`).
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
+    #[serde(with = "u64_as_string")]
     pub hash: u64,
+}
+
+/// rmp-serde writes the smallest integer encoding, so a bare u64 can arrive in JS as a number
+/// or a BigInt depending on its value. A decimal string is the one form that always decodes alike.
+mod u64_as_string {
+    use alloc::string::String;
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    pub fn serialize<S: Serializer>(v: &u64, s: S) -> Result<S::Ok, S::Error> {
+        s.collect_str(v)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<u64, D::Error> {
+        let text = String::deserialize(d)?;
+        text.parse().map_err(serde::de::Error::custom)
+    }
 }
 
 impl GameState {
@@ -206,5 +246,35 @@ mod tests {
         let b = replay(7, 60, 40, &sample_log());
         assert_eq!(a, b);
         assert_ne!(a, replay(8, 60, 40, &sample_log()));
+    }
+
+    #[test]
+    fn outcome_hash_crosses_as_decimal_string() {
+        // rmp-serde shrinks small integers, so a bare u64 could arrive as a JS number.
+        let o = Outcome {
+            events: Vec::new(),
+            hash: 5,
+        };
+        assert_eq!(
+            serde_json::to_string(&o).unwrap(),
+            r#"{"events":[],"hash":"5"}"#
+        );
+        let back: Outcome = serde_json::from_str(r#"{"events":[],"hash":"5"}"#).unwrap();
+        assert_eq!(back, o);
+    }
+}
+
+#[cfg(all(test, feature = "ts"))]
+mod ts_tests {
+    use super::*;
+    use ts_rs::TS;
+
+    #[test]
+    fn outcome_hash_is_bigint_and_events_are_tagged() {
+        let cfg = ts_rs::Config::default();
+        let outcome = <Outcome as TS>::decl(&cfg);
+        assert!(outcome.contains("hash: string"), "{outcome}");
+        let event = <Event as TS>::decl(&cfg);
+        assert!(event.contains("\"t\""), "{event}");
     }
 }

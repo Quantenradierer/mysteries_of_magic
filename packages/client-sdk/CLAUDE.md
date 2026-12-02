@@ -1,0 +1,8 @@
+# client-sdk
+
+The only TypeScript that touches the core (architecture §11).
+
+- `generated/` is written by `pnpm types` (ts-rs from `mom-core` and `mom-wasm`, behind their `ts` features). Never edit it by hand; CI fails if it drifts from the Rust types.
+- Add a boundary type by deriving `ts_rs::TS` behind the crate's `ts` feature, then re-export it from `index.ts`.
+- u64 values are `bigint` (ts-rs default for u64); they cross as MessagePack integers and are decoded with `useBigInt64`.
+- No rule logic here.

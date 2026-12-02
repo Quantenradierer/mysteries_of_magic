@@ -17,6 +17,8 @@ postcard = { version = "1", default-features = false, features = ["alloc"] }
 xxhash-rust = { version = "0.8", default-features = false, features = ["xxh3"] }
 rmp-serde = "1"
 wasm-bindgen = "0.2"
+# Build-time TypeScript export only; behind each crate's `ts` feature, never in the no_std core.
+ts-rs = "12"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

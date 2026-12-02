@@ -6,8 +6,13 @@ use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
 #[derive(Serialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Reply.d.ts")
+)]
 #[serde(tag = "t")]
-enum Reply {
+pub enum Reply {
     Ok(mom_core::Outcome),
     Rejected { reason: mom_core::Reject },
     BadInput { message: String },

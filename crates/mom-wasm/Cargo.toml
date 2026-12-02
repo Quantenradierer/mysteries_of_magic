@@ -9,11 +9,16 @@ publish.workspace = true
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+# Exports the wire `Reply` to TypeScript (`pnpm types`). Off by default.
+ts = ["mom-core/ts", "dep:ts-rs"]
+
 [dependencies]
 mom-core.workspace = true
 rmp-serde.workspace = true
 wasm-bindgen.workspace = true
 serde.workspace = true
+ts-rs = { workspace = true, optional = true }
 
 [lints]
 workspace = true
