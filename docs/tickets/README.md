@@ -104,8 +104,9 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-006](T-006-mom-core-state-tx-patches.md) | mom-core: entity tables, Tx with recorded patch ops, inverse, RNG streams in state | Core foundations | T-005a | done |
 | [T-007](T-007-derive-tracked.md) | mom-derive: #[derive(Tracked)] generates recording setters | Core foundations | T-006 | done |
 | [T-007a](T-007a-component-map-writes.md) | mom-core: component map on entity rows, set_component(key, Value) | Core foundations | T-007, T-005a | ready |
-| [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry, seats vs wizards, rule_profile | Core foundations | T-002, T-006 | ready |
-| [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008 | ready |
+| [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry | Core foundations | T-002, T-006 | done |
+| [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | ready |
+| [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008, T-008a | ready |
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | ready |
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: portals, per-seat explored and visible bitmaps, remembered terrain, vision | Core foundations | T-010 | ready |
 | [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011 | ready |
@@ -119,7 +120,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-019](T-019-modhost-schemas-validation.md) | mom-modhost: content schemas, validation, interning, reference checks | Core foundations | T-018a, T-016 | ready |
 | [T-020](T-020-modhost-patches-conflicts.md) | mom-modhost: add, merge and JSON Patch with key selectors, conflict report | Core foundations | T-019 | ready |
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019 | ready |
-| [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008, T-009 | ready |
+| [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | ready |
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view filter for state, patches and events | Core foundations | T-022, T-011 | ready |
 | [T-025](T-025-persist-save-format.md) | mom-persist: save = setup + lock + snapshots + log, MessagePack + deflate | Core foundations | T-022 | ready |

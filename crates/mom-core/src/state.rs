@@ -17,7 +17,8 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
 /// Names a table inside [`GameState`] in patch ops. Never renumber: patches may be logged.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum TableKey {
     Meta,
     Rng,
@@ -35,6 +36,7 @@ pub enum TableKey {
 /// Names one field of a tracked row inside a `Set` op. Numbered in declaration order and never
 /// renumbered (`mom-derive` generates the numbers).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct FieldKey(pub u16);
 
 /// Rows with generated field setters. `#[derive(Tracked)]` implements it; applying a field's

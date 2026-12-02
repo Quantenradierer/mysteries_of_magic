@@ -1,9 +1,10 @@
 //! Headless simulation core.
 //!
-//! The core is a pure state machine: `apply(state, command) -> (state', events, hash)`
-//! (architecture §1). The state is entity tables written through a transaction that records
-//! patch ops (architecture §2). The toy commands (spawn, move, roll, end turn) run on it so the
-//! same log can be replayed natively and in WASM and compared hash by hash.
+//! The core is a pure state machine: `apply(state, envelope) -> (state', events, patch, hash)`
+//! (architecture §1). A command arrives in a [`CommandEnvelope`], is validated read-only by its
+//! handler, then applied in one transaction that records patch ops (architecture §2, §3). The toy
+//! commands (spawn, move, roll, end turn) run on it so the same log can be replayed natively and
+//! in WASM and compared hash by hash.
 // The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
 #![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
@@ -12,16 +13,17 @@ extern crate alloc;
 extern crate self as mom_core;
 
 use alloc::vec::Vec;
-use mom_std::ids::UnitId;
+use mom_std::ids::{SeatId, WizardId};
 use script::ScriptFault;
 use serde::{Deserialize, Serialize};
-use state::{MetaWriter, UnitWriter};
 
+pub mod handler;
 pub mod patch;
 pub mod script;
 pub mod state;
 pub mod tx;
 
+pub use handler::CommandHandler;
 pub use patch::{Patch, PatchOp};
 pub use state::{GameState, Unit};
 pub use tx::Tx;
@@ -29,10 +31,27 @@ pub use tx::Tx;
 /// Toy end-of-turn hook for the spike: the counter moves by a fixed integer rule.
 pub const TOY_HOOK: &str = "fn on_end_turn(counter, turn) { (counter * 3 + turn) % 1000 }";
 
-/// The stream the toy `Roll` draws from.
-const CORE_STREAM: &str = "core";
+/// Every input — human, AI, network, replay, test — is a command, carried in an envelope
+/// (architecture §3). The envelope's `seq` and `seat` come from the session host, never the payload.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "CommandEnvelope.d.ts")
+)]
+pub struct CommandEnvelope {
+    /// Total order, assigned by the session host. Crosses as a decimal string (ADR-0006).
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
+    #[serde(with = "u64_as_string")]
+    pub seq: u64,
+    /// `SeatId` crosses as a plain number.
+    #[cfg_attr(feature = "ts", ts(type = "number"))]
+    pub seat: SeatId,
+    pub turn: u32,
+    pub client_ref: Option<u32>,
+    pub cmd: Command,
+}
 
-/// Every input — human, AI, network, replay, test — is a Command (architecture §3).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "ts",
@@ -47,19 +66,53 @@ pub enum Command {
     EndTurn,
 }
 
-/// Outputs for presentation, logs and AI; nothing in the core reacts to them.
+/// What happened, for presentation, logs and AI; nothing in the core reacts to it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "EventKind.d.ts")
+)]
+#[serde(tag = "t")]
+pub enum EventKind {
+    Spawned { unit: u32, x: u16, y: u16 },
+    Moved { unit: u32, x: u16, y: u16 },
+    Rolled { sides: u32, value: u32 },
+    TurnStarted { turn: u32 },
+}
+
+/// Who may learn of an event. Every event carries one; the session host filters on it (T-024).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Visibility.d.ts")
+)]
+pub enum Visibility {
+    /// Public.
+    All,
+    /// Only the wizard that owns the thing it is about.
+    #[cfg_attr(feature = "ts", ts(type = "number"))]
+    Owner(WizardId),
+    /// Anyone who can see this map tile.
+    Tile { plane: u8, x: u16, y: u16 },
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "ts",
     derive(ts_rs::TS),
     ts(export, export_to = "Event.d.ts")
 )]
-#[serde(tag = "t")]
-pub enum Event {
-    Spawned { unit: u32, x: u16, y: u16 },
-    Moved { unit: u32, x: u16, y: u16 },
-    Rolled { sides: u32, value: u32 },
-    TurnStarted { turn: u32 },
+pub struct Event {
+    pub kind: EventKind,
+    /// The turn after the command was applied.
+    pub turn: u32,
+    /// The envelope's `seq`, as a decimal string.
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
+    #[serde(with = "u64_as_string")]
+    pub seq: u64,
+    pub vis: Visibility,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -73,6 +126,8 @@ pub enum Reject {
     OutOfBounds,
     InvalidDie,
     Script(ScriptFault),
+    /// The operation is not implemented yet (view and explain stubs).
+    Unsupported,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -83,10 +138,30 @@ pub enum Reject {
 )]
 pub struct Outcome {
     pub events: Vec<Event>,
+    /// The writes of this command: the undo log and the delta for clients (architecture §2).
+    pub patch: Patch,
     /// Crosses the boundary as a decimal string (see `u64_as_string`).
     #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub hash: u64,
+}
+
+/// Placeholders for the `Simulation` stubs; filled by the view (T-024) and explain (T-015) tickets.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SeatView;
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ExplainQuery;
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Explanation;
+
+/// Everything the outside world can do with a running game (architecture §1). `lock`, the
+/// ruleset lock, arrives with the rules loader.
+pub trait Simulation {
+    fn apply(&mut self, env: &CommandEnvelope) -> Result<Outcome, Reject>;
+    fn view(&self, seat: SeatId) -> SeatView;
+    fn explain(&self, q: &ExplainQuery, seat: SeatId) -> Result<Explanation, Reject>;
+    fn snapshot(&self) -> GameState;
+    fn hash(&self) -> u64;
 }
 
 /// rmp-serde writes the smallest integer encoding, so a bare u64 can arrive in JS as a number
@@ -106,82 +181,70 @@ mod u64_as_string {
 }
 
 impl GameState {
-    /// Validate, then apply. A rejected command changes nothing.
+    /// Apply a bare command, with seq 0 and the seat 0 envelope the toy replays use.
     pub fn apply(&mut self, cmd: &Command) -> Result<Outcome, Reject> {
-        self.apply_patch(cmd).map(|(outcome, _)| outcome)
+        let env = CommandEnvelope {
+            seq: 0,
+            seat: SeatId(0),
+            turn: self.meta().turn,
+            client_ref: None,
+            cmd: cmd.clone(),
+        };
+        self.apply_envelope(&env)
     }
 
-    /// As `apply`, also returning the command's patch (architecture §2: one command, one patch).
-    pub fn apply_patch(&mut self, cmd: &Command) -> Result<(Outcome, Patch), Reject> {
+    /// Validate, then apply. A rejected command changes nothing: validation is read-only, and
+    /// a failure while applying rolls back the writes made so far (ADR-0031).
+    pub fn apply_envelope(&mut self, env: &CommandEnvelope) -> Result<Outcome, Reject> {
+        let handler = handler::handler(&env.cmd);
+        handler.validate(self, &env.cmd)?;
         let mut tx = Tx::new(self);
-        let events = match run(&mut tx, cmd) {
-            Ok(events) => events,
+        let raw = match handler.apply(&mut tx, &env.cmd) {
+            Ok(raw) => raw,
             Err(reject) => {
                 tx.rollback();
                 return Err(reject);
             }
         };
+        let turn = tx.state().meta().turn;
         let patch = tx.commit();
-        let outcome = Outcome {
+        let events = raw
+            .into_iter()
+            .map(|(kind, vis)| Event {
+                kind,
+                turn,
+                seq: env.seq,
+                vis,
+            })
+            .collect();
+        Ok(Outcome {
             events,
+            patch,
             hash: self.hash(),
-        };
-        Ok((outcome, patch))
+        })
     }
 }
 
-/// The toy rules. Reads through `tx.state()`, writes only through `tx`.
-fn run(tx: &mut Tx, cmd: &Command) -> Result<Vec<Event>, Reject> {
-    Ok(match *cmd {
-        Command::Spawn { x, y } => {
-            let map = &tx.state().map;
-            if x >= map.width || y >= map.height {
-                return Err(Reject::OutOfBounds);
-            }
-            let id = tx.create_unit(Unit { x, y });
-            alloc::vec![Event::Spawned { unit: id.0, x, y }]
-        }
-        Command::Move { unit, dx, dy } => {
-            let (ux, uy, width, height) = {
-                let u = tx
-                    .state()
-                    .units
-                    .get(&UnitId(unit))
-                    .ok_or(Reject::UnknownUnit(unit))?;
-                let map = &tx.state().map;
-                (u.x, u.y, map.width, map.height)
-            };
-            // East–west wrap, no north–south wrap (classic map rule).
-            let y = i32::from(uy) + i32::from(dy);
-            if y < 0 || y >= i32::from(height) {
-                return Err(Reject::OutOfBounds);
-            }
-            let x = (i32::from(ux) + i32::from(dx)).rem_euclid(i32::from(width));
-            let (x, y) = (x as u16, y as u16);
-            // The unit was read above, so both writes land; each records one `Set` op.
-            let mut writer = UnitWriter::new(tx, UnitId(unit));
-            writer.set_x(x);
-            writer.set_y(y);
-            alloc::vec![Event::Moved { unit, x, y }]
-        }
-        Command::Roll { sides } => {
-            if sides == 0 {
-                return Err(Reject::InvalidDie);
-            }
-            let value = tx.draw_die(CORE_STREAM, 0, sides);
-            alloc::vec![Event::Rolled { sides, value }]
-        }
-        Command::EndTurn => {
-            let meta = tx.state().meta();
-            let (hook, counter, next_turn) = (meta.hook.clone(), meta.counter, meta.turn + 1);
-            let counter = script::run_end_turn(&hook, counter, i64::from(next_turn))
-                .map_err(Reject::Script)?;
-            let mut meta = MetaWriter::new(tx, ());
-            meta.set_counter(counter);
-            meta.set_turn(next_turn);
-            alloc::vec![Event::TurnStarted { turn: next_turn }]
-        }
-    })
+impl Simulation for GameState {
+    fn apply(&mut self, env: &CommandEnvelope) -> Result<Outcome, Reject> {
+        self.apply_envelope(env)
+    }
+
+    fn view(&self, _seat: SeatId) -> SeatView {
+        SeatView
+    }
+
+    fn explain(&self, _q: &ExplainQuery, _seat: SeatId) -> Result<Explanation, Reject> {
+        Err(Reject::Unsupported)
+    }
+
+    fn snapshot(&self) -> GameState {
+        self.clone()
+    }
+
+    fn hash(&self) -> u64 {
+        GameState::hash(self)
+    }
 }
 
 /// Replay a command log from a fresh state; returns the hash after every command.
@@ -202,6 +265,8 @@ pub fn replay_from(mut s: GameState, log: &[Command]) -> Vec<u64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::state::Unit;
+    use mom_std::ids::UnitId;
 
     fn sample_log() -> Vec<Command> {
         alloc::vec![
@@ -238,7 +303,8 @@ mod tests {
                 unit: 1,
                 dx: 0,
                 dy: -1
-            }),
+            })
+            .map(|_| ()),
             Err(Reject::OutOfBounds)
         );
     }
@@ -271,16 +337,16 @@ mod tests {
         let log = sample_log();
         for cmd in &log {
             let before = s.hash();
-            let Ok((outcome, patch)) = s.apply_patch(cmd) else {
+            let Ok(outcome) = s.apply(cmd) else {
                 // A rejected command leaves nothing to invert.
                 assert_eq!(s.hash(), before, "rejected {cmd:?} changed the state");
                 continue;
             };
             assert_eq!(outcome.hash, s.hash());
-            patch.inverse().apply(&mut s);
+            outcome.patch.inverse().apply(&mut s);
             assert_eq!(s.hash(), before, "inverse of {cmd:?}");
             // Re-apply the forward patch to get back to the same state.
-            patch.apply(&mut s);
+            outcome.patch.apply(&mut s);
             assert_eq!(s.hash(), outcome.hash);
         }
     }
@@ -299,7 +365,7 @@ mod tests {
         let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { c * 1.5 }");
         let before = s.hash();
         assert_eq!(
-            s.apply(&Command::EndTurn),
+            s.apply(&Command::EndTurn).map(|_| ()),
             Err(Reject::Script(ScriptFault::Compile))
         );
         assert_eq!(s.meta().turn, 1);
@@ -310,9 +376,9 @@ mod tests {
     fn runaway_script_is_rejected_deterministically() {
         let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { loop { } }");
         let before = s.hash();
-        let first = s.apply(&Command::EndTurn);
+        let first = s.apply(&Command::EndTurn).map(|_| ());
         assert_eq!(first, Err(Reject::Script(ScriptFault::Limit)));
-        assert_eq!(s.apply(&Command::EndTurn), first);
+        assert_eq!(s.apply(&Command::EndTurn).map(|_| ()), first);
         assert_eq!(s.meta().turn, 1);
         assert_eq!(before, s.hash());
     }
@@ -321,7 +387,7 @@ mod tests {
     fn script_returning_a_non_integer_is_a_bad_result() {
         let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { \"x\" }");
         assert_eq!(
-            s.apply(&Command::EndTurn),
+            s.apply(&Command::EndTurn).map(|_| ()),
             Err(Reject::Script(ScriptFault::BadResult))
         );
     }
@@ -339,13 +405,15 @@ mod tests {
         // rmp-serde shrinks small integers, so a bare u64 could arrive as a JS number.
         let o = Outcome {
             events: Vec::new(),
+            patch: Patch::default(),
             hash: 5,
         };
         assert_eq!(
             serde_json::to_string(&o).unwrap(),
-            r#"{"events":[],"hash":"5"}"#
+            r#"{"events":[],"patch":{"ops":[]},"hash":"5"}"#
         );
-        let back: Outcome = serde_json::from_str(r#"{"events":[],"hash":"5"}"#).unwrap();
+        let back: Outcome =
+            serde_json::from_str(r#"{"events":[],"patch":{"ops":[]},"hash":"5"}"#).unwrap();
         assert_eq!(back, o);
     }
 }
@@ -356,11 +424,11 @@ mod ts_tests {
     use ts_rs::TS;
 
     #[test]
-    fn outcome_hash_is_bigint_and_events_are_tagged() {
+    fn outcome_hash_is_string_and_events_are_tagged() {
         let cfg = ts_rs::Config::default();
         let outcome = <Outcome as TS>::decl(&cfg);
         assert!(outcome.contains("hash: string"), "{outcome}");
-        let event = <Event as TS>::decl(&cfg);
-        assert!(event.contains("\"t\""), "{event}");
+        let kind = <EventKind as TS>::decl(&cfg);
+        assert!(kind.contains("\"t\""), "{kind}");
     }
 }
