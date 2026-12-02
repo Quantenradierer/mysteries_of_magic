@@ -234,6 +234,7 @@ version = "0.0.1"
 dependencies = [
  "mom-derive",
  "mom-map",
+ "mom-rules",
  "mom-std",
  "postcard",
  "rhai",
