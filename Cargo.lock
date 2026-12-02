@@ -273,6 +273,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "mom-rules"
+version = "0.0.1"
+dependencies = [
+ "mom-std",
+]
+
+[[package]]
 name = "mom-std"
 version = "0.0.1"
 dependencies = [

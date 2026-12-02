@@ -1,0 +1,13 @@
+[package]
+name = "mom-rules"
+description = "Rules engine: stats as queries over ordered modifiers, integer and fixed-point only (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mom-std.workspace = true
+
+[lints]
+workspace = true
