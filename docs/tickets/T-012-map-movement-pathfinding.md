@@ -1,7 +1,7 @@
 # T-012: mom-map: movement profiles, cost layers in half points, A* with wrap and portals
 Status: ready
 Epic: Core foundations
-Depends on: T-011
+Depends on: T-011, T-011b
 Architecture: §9 Map ("Pathfinding and vision")
 Requirements: WLD-06, WLD-07
 Tests: AT-WLD-05 (unit form with test terrain), new pathfinding tests

@@ -109,8 +109,10 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008, T-008a | ready |
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
 | [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | ready |
-| [T-011](T-011-map-portals-fog-vision.md) | mom-map: portals, per-seat explored and visible bitmaps, remembered terrain, vision | Core foundations | T-010 | ready |
-| [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011 | ready |
+| [T-011](T-011-map-portals-fog-vision.md) | mom-map: per-seat explored and visible masks, remembered terrain, fog patches | Core foundations | T-010 | done |
+| [T-011a](T-011a-map-vision-stamping.md) | mom-core: stamp_vision for one seat, written through Tx | Core foundations | T-011 | ready |
+| [T-011b](T-011b-map-portals.md) | mom-core: portal ends as site entities, portals_at | Core foundations | T-011 | ready |
+| [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011, T-011b | ready |
 | [T-013](T-013-rules-stats-modifiers.md) | mom-rules: stat registry, modifier phases, total order, clamp, rounding | Core foundations | T-008 | done |
 | [T-013a](T-013a-rules-modifier-groups.md) | mom-rules: modifier groups, sum and max aggregation | Core foundations | T-013 | ready |
 | [T-014](T-014-rules-expression-language.md) | mom-rules: expression and condition language | Core foundations | T-013 | ready |
@@ -124,14 +126,14 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019 | ready |
 | [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | ready |
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
-| [T-024](T-024-session-view-filter.md) | mom-session: seat view filter for state, patches and events | Core foundations | T-022, T-011 | ready |
+| [T-024](T-024-session-view-filter.md) | mom-session: seat view filter for state, patches and events | Core foundations | T-022, T-011, T-011a | ready |
 | [T-025](T-025-persist-save-format.md) | mom-persist: save = setup + lock + snapshots + log, MessagePack + deflate | Core foundations | T-022 | ready |
 | [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | ready |
 | [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | ready |
 | [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-002 | ready |
 | [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | ready |
 | [T-030](T-030-new-game-capital-calendar.md) | New game: setup, seats, capital from data, calendar and turn start | Vertical slice | T-029 | ready |
-| [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012 | ready |
+| [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012, T-011a | ready |
 | [T-032](T-032-city-stats-food-growth.md) | City stats I: food, maximum size and growth with explain | Vertical slice | T-030, T-015, T-016 | ready |
 | [T-033](T-033-city-stats-production-gold.md) | City stats II: production and tax income with explain | Vertical slice | T-032 | ready |
 | [T-034](T-034-cities-gold-phases.md) | City build orders and the cities and gold phases | Vertical slice | T-033, T-023 | ready |
@@ -159,7 +161,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-056](T-056-game-setup-options.md) | Game setup options: difficulty, opponents, land, magic, map size, banners | World and setup | T-030 | ready |
 | [T-057](T-057-wizard-creation-rules.md) | Wizard creation: picks, books, retorts, starting skill, race availability | World and setup | T-056 | ready |
 | [T-058](T-058-mapgen-land-terrain.md) | Map generator I: landmasses, terrain, climate, both planes | World and setup | T-056, T-029 | ready |
-| [T-059](T-059-mapgen-nodes-towers-sites.md) | Map generator II: nodes, plane links, encounter sites | World and setup | T-058, T-011 | ready |
+| [T-059](T-059-mapgen-nodes-towers-sites.md) | Map generator II: nodes, plane links, encounter sites | World and setup | T-058, T-011b | ready |
 | [T-060](T-060-mapgen-cities-specials-rivers.md) | Map generator III: capitals, neutral cities, specials, roads, rivers | World and setup | T-059 | ready |
 | [T-061](T-061-roads-planes-long-orders.md) | Roads, plane crossing and long-running unit orders | World and setup | T-031, T-059 | ready |
 | [T-062](T-062-nodes-meld-power.md) | Magic nodes: power, melding, auras | World and setup | T-059, T-035 | ready |

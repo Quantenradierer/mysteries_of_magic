@@ -4,7 +4,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use mom_map::{LayerKey, TileRef};
+use mom_map::{FogLayer, LayerKey, TileRef};
 use mom_std::ids::{UnitId, WizardId};
 use mom_std::rng::Rng;
 use serde::Serialize;
@@ -169,6 +169,34 @@ impl<'a> Tx<'a> {
         Ok(())
     }
 
+    /// Set one seat's fog cell at a tile. A rejected write records nothing.
+    pub fn set_fog(
+        &mut self,
+        tile: TileRef,
+        seat: u8,
+        layer: FogLayer,
+        value: u32,
+    ) -> Result<(), Reject> {
+        let index = self
+            .state
+            .map
+            .index(tile)
+            .map_err(|_| Reject::OutOfBounds)?;
+        let prev = self
+            .state
+            .map
+            .write_fog(layer, seat, index, value)
+            .map_err(|_| Reject::OutOfBounds)?;
+        self.ops.push(PatchOp::Fog {
+            layer,
+            seat,
+            index,
+            value,
+            prev,
+        });
+        Ok(())
+    }
+
     /// Roll a die on a named RNG stream. A stream that does not exist yet is created from
     /// `stream_seed(game seed, name, key)`, which is recorded like any other insert.
     pub fn draw_die(&mut self, name: &str, key: u64, sides: u32) -> u32 {
@@ -293,6 +321,37 @@ mod tests {
         assert!(!UnitWriter::new(&mut tx, UnitId(99))
             .set_component(String::from("test:c/a"), Value::Int(1)));
         assert!(tx.commit().ops.is_empty());
+    }
+
+    #[test]
+    fn fog_writes_are_patched_and_their_inverse_restores_the_hash() {
+        let mut s = base();
+        s.map = mom_map::MapState::with_seats(s.map.planes.clone(), 2).unwrap();
+        let tile = TileRef {
+            plane: 0,
+            x: 3,
+            y: 4,
+        };
+        let p = round_trip(&mut s, |tx| {
+            tx.set_fog(tile, 1, FogLayer::Explored, 1).unwrap();
+            tx.set_fog(tile, 1, FogLayer::Remembered, 9).unwrap();
+            tx.commit()
+        });
+        assert_eq!(p.ops.len(), 2);
+        assert_eq!(
+            s.map.seen_terrain(1, s.map.index(tile).unwrap()),
+            None,
+            "explored with no visible bit: remembered terrain is what seat 1 last saw"
+        );
+        let mut tx = Tx::new(&mut s);
+        assert!(
+            tx.set_fog(tile, 2, FogLayer::Visible, 1).is_err(),
+            "no seat 2"
+        );
+        assert!(
+            tx.commit().ops.is_empty(),
+            "a rejected fog write records nothing"
+        );
     }
 
     #[test]

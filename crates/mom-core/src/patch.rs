@@ -8,7 +8,7 @@ use alloc::vec::Vec;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
-use mom_map::LayerKey;
+use mom_map::{FogLayer, LayerKey};
 
 use crate::state::{FieldKey, GameState, Meta, Row, TableKey};
 
@@ -36,6 +36,15 @@ pub enum PatchOp {
     },
     Tile {
         layer: LayerKey,
+        index: u32,
+        value: u32,
+        prev: u32,
+    },
+    /// One seat's fog cell (`mom_map::FogLayer`): a bit for explored and visible, a byte for
+    /// remembered terrain.
+    Fog {
+        layer: FogLayer,
+        seat: u8,
         index: u32,
         value: u32,
         prev: u32,
@@ -75,6 +84,19 @@ impl PatchOp {
                 prev,
             } => PatchOp::Tile {
                 layer: *layer,
+                index: *index,
+                value: *prev,
+                prev: *value,
+            },
+            PatchOp::Fog {
+                layer,
+                seat,
+                index,
+                value,
+                prev,
+            } => PatchOp::Fog {
+                layer: *layer,
+                seat: *seat,
                 index: *index,
                 value: *prev,
                 prev: *value,
@@ -122,6 +144,17 @@ impl Patch {
                     s.map
                         .write(*layer, *index, *value)
                         .expect("tile patch was recorded from this map");
+                }
+                PatchOp::Fog {
+                    layer,
+                    seat,
+                    index,
+                    value,
+                    ..
+                } => {
+                    s.map
+                        .write_fog(*layer, *seat, *index, *value)
+                        .expect("fog patch was recorded from this map");
                 }
             }
         }

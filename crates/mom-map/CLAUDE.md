@@ -6,5 +6,6 @@ Map planes and flat tile layers: `PlaneDef` and `MapState` (`map.rs`), `TileRef`
 - Index = offset[plane] + y × width + x. Offsets are derived from the plane list, never stored.
 - Core layer element types are fixed width: terrain and special `u8`, flags `u16`, site `u32`. Mod layers (T-010a) are not here yet.
 - Core layers are written only through `mom-core`'s `Tx::set_tile`, which records the patch. `MapState::write` is the raw write; it exists for `Tx` and patch apply/undo only.
+- Per-seat fog (WLD-04): explored and visible are one bit per seat in a `u32` per tile; remembered terrain is one `u8` layer per seat slot. Seat slots are fixed at `MapState::with_seats` (at most 32) and written only through `Tx::set_fog` (`MapState::write_fog` is the raw write). ADR-0110.
 - Plane sizes are checked at construction: 1..=240 × 1..=160. A plane's ID is its position in the list.
 - Each plane wraps by its own flags. `step` returns `None` when a non-wrapping edge would be crossed.

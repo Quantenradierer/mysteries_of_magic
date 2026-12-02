@@ -1,7 +1,7 @@
 # T-031: Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move
 Status: ready
 Epic: Vertical slice
-Depends on: T-030, T-012
+Depends on: T-030, T-012, T-011a
 Architecture: §3 Commands and events, §9 Map ("Pathfinding and vision")
 Requirements: UNT-07 (subset), TRN-02 (Go To), WLD-02, WLD-04, WLD-06
 Tests: AT-UNT-07 (Move, Go To, Done, Sentry only), AT-WLD-02, AT-WLD-04, AT-WLD-05
