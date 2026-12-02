@@ -10,5 +10,5 @@ extern crate alloc;
 pub mod map;
 pub mod plane;
 
-pub use map::{LayerKey, MapError, MapState};
+pub use map::{FogLayer, LayerKey, MapError, MapState, MAX_SEATS};
 pub use plane::{PlaneDef, TileRef, MAX_HEIGHT, MAX_WIDTH};

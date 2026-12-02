@@ -1,5 +1,6 @@
 //! `MapState`: the plane list and the flat layers, plus indexing and writes (architecture §9).
 
+use alloc::collections::BTreeSet;
 use alloc::vec::Vec;
 use serde::{Deserialize, Serialize};
 
@@ -15,8 +16,23 @@ pub enum LayerKey {
     Site,
 }
 
+/// Per-seat layers (architecture §9, WLD-04). Explored and visible hold one bit per seat in a
+/// `u32` per tile; remembered terrain is one `u8` per tile for each seat slot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub enum FogLayer {
+    Explored,
+    Visible,
+    Remembered,
+}
+
+/// The most seat slots a map holds: one bit each in the `u32` fog masks.
+pub const MAX_SEATS: u8 = 32;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MapError {
+    /// More seat slots than the fog masks have bits.
+    TooManySeats { seats: u8 },
     /// A map needs at least one plane.
     NoPlanes,
     /// Plane `id` must equal its position in the list.
@@ -39,11 +55,27 @@ pub struct MapState {
     pub flags: Vec<u16>,
     pub special: Vec<u8>,
     pub site: Vec<u32>,
+    /// Seat slots, 0 to `MAX_SEATS`. Fixed when the map is made.
+    pub seats: u8,
+    /// Bit `seat` set: that seat has explored the tile (WLD-04).
+    pub explored: Vec<u32>,
+    /// Bit `seat` set: that seat sees the tile now.
+    pub visible: Vec<u32>,
+    /// One layer per seat slot: the terrain each seat last saw on a tile.
+    pub remembered: Vec<Vec<u8>>,
 }
 
 impl MapState {
-    /// Check the planes and allocate zeroed core layers.
+    /// Check the planes and allocate zeroed layers, with no seat slots.
     pub fn new(planes: Vec<PlaneDef>) -> Result<Self, MapError> {
+        Self::with_seats(planes, 0)
+    }
+
+    /// As `new`, with `seats` fog slots for vision and exploration.
+    pub fn with_seats(planes: Vec<PlaneDef>, seats: u8) -> Result<Self, MapError> {
+        if seats > MAX_SEATS {
+            return Err(MapError::TooManySeats { seats });
+        }
         if planes.is_empty() {
             return Err(MapError::NoPlanes);
         }
@@ -72,6 +104,10 @@ impl MapState {
             flags: alloc::vec![0; tiles],
             special: alloc::vec![0; tiles],
             site: alloc::vec![0; tiles],
+            seats,
+            explored: alloc::vec![0; tiles],
+            visible: alloc::vec![0; tiles],
+            remembered: alloc::vec![alloc::vec![0; tiles]; usize::from(seats)],
         })
     }
 
@@ -157,6 +193,95 @@ impl MapState {
             LayerKey::Flags => self.flags.get(i).map(|&v| u32::from(v)),
             LayerKey::Special => self.special.get(i).map(|&v| u32::from(v)),
             LayerKey::Site => self.site.get(i).copied(),
+        }
+    }
+
+    /// Every tile within `radius` of `centre` (a disc in tile steps, wrapping where the plane
+    /// wraps), each once, in ascending order.
+    pub fn disc(&self, centre: TileRef, radius: u8) -> Vec<TileRef> {
+        let r = i32::from(radius);
+        let mut out = BTreeSet::new();
+        for dy in -r..=r {
+            for dx in -r..=r {
+                if dx * dx + dy * dy <= r * r {
+                    if let Some(t) = self.step(centre, dx, dy) {
+                        out.insert(t);
+                    }
+                }
+            }
+        }
+        out.into_iter().collect()
+    }
+
+    /// Read one fog cell: a bit for explored and visible, the terrain byte for remembered.
+    /// `None` if the seat or index is out of range.
+    pub fn fog(&self, layer: FogLayer, seat: u8, index: u32) -> Option<u32> {
+        if seat >= self.seats {
+            return None;
+        }
+        let i = index as usize;
+        match layer {
+            FogLayer::Explored => self.explored.get(i).map(|m| (*m >> seat) & 1),
+            FogLayer::Visible => self.visible.get(i).map(|m| (*m >> seat) & 1),
+            FogLayer::Remembered => self
+                .remembered
+                .get(usize::from(seat))?
+                .get(i)
+                .map(|&v| u32::from(v)),
+        }
+    }
+
+    /// What a seat knows of a tile: `None` if unexplored, the current terrain if visible,
+    /// otherwise the terrain it had when the seat last saw it (WLD-04).
+    pub fn seen_terrain(&self, seat: u8, index: u32) -> Option<u8> {
+        if self.fog(FogLayer::Explored, seat, index)? == 0 {
+            return None;
+        }
+        if self.fog(FogLayer::Visible, seat, index)? == 1 {
+            return self.terrain.get(index as usize).copied();
+        }
+        u8::try_from(self.fog(FogLayer::Remembered, seat, index)?).ok()
+    }
+
+    /// Write one fog cell and return the previous value. Explored and visible take 0 or 1.
+    /// Used by `Tx::set_fog` and by patch apply/undo; nothing else should call it.
+    pub fn write_fog(
+        &mut self,
+        layer: FogLayer,
+        seat: u8,
+        index: u32,
+        value: u32,
+    ) -> Result<u32, MapError> {
+        if seat >= self.seats {
+            return Err(MapError::OutOfBounds);
+        }
+        let i = index as usize;
+        match layer {
+            FogLayer::Explored | FogLayer::Visible => {
+                if value > 1 {
+                    return Err(MapError::ValueWidth);
+                }
+                let masks = match layer {
+                    FogLayer::Explored => &mut self.explored,
+                    _ => &mut self.visible,
+                };
+                let slot = masks.get_mut(i).ok_or(MapError::OutOfBounds)?;
+                let prev = (*slot >> seat) & 1;
+                let bit = 1u32 << seat;
+                if value == 1 {
+                    *slot |= bit;
+                } else {
+                    *slot &= !bit;
+                }
+                Ok(prev)
+            }
+            FogLayer::Remembered => {
+                let cells = self
+                    .remembered
+                    .get_mut(usize::from(seat))
+                    .ok_or(MapError::OutOfBounds)?;
+                cell(cells, i, value)
+            }
         }
     }
 
