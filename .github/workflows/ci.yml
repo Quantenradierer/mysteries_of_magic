@@ -48,8 +48,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Generated TypeScript types must match the Rust types (architecture §2 "Generated types").
       - run: pnpm types:check
-      - run: pnpm typecheck
       - run: pnpm build
+      # After the build: typecheck needs the generated wasm-pack output.
+      - run: pnpm typecheck
       # WASM under Node: the same golden hashes through the browser's glue (architecture §13).
       - run: pnpm --filter client-web test:node
       # Gzip size budget for the browser core (architecture §14).
