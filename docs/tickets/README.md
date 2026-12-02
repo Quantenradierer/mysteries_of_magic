@@ -110,7 +110,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-009a](T-009a-debug-commands.md) | mom-core: Debug command family behind the debug flag | Core foundations | T-009 | ready |
 | [T-009b](T-009b-option-registry-setoption.md) | mom-core: option registry and SetOption | Core foundations | T-009, T-013 | ready |
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
-| [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | ready |
+| [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | done |
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: per-seat explored and visible masks, remembered terrain, fog patches | Core foundations | T-010 | done |
 | [T-011a](T-011a-map-vision-stamping.md) | mom-core: stamp_vision for one seat, written through Tx | Core foundations | T-011 | ready |
 | [T-011b](T-011b-map-portals.md) | mom-core: portal ends as site entities, portals_at | Core foundations | T-011 | ready |
