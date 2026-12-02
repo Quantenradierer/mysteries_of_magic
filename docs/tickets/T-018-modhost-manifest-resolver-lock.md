@@ -1,7 +1,7 @@
 # T-018: mom-modhost: manifests, load order, loading pipeline, ruleset lock
 Status: ready
 Epic: Core foundations
-Depends on: T-005
+Depends on: T-005a
 Architecture: §6 Mod system ("Manifest", "Patch semantics, load order and conflicts", "Data mods in detail")
 Requirements: NFR-02, LP-02
 Tests: new unit tests

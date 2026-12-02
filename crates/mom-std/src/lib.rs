@@ -5,5 +5,6 @@
 
 extern crate alloc;
 
+pub mod fixed;
 pub mod hash;
 pub mod rng;

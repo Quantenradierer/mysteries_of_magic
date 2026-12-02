@@ -99,8 +99,9 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-002](T-002-generated-ts-types.md) | Generated TS types (ts-rs) for boundary types + CI drift check | Phase 0: toolchain spike | T-001 | done |
 | [T-003](T-003-rhai-hook-spike.md) | Rhai hook in the spike: integer-only engine, op limit, same hash native and WASM | Phase 0: toolchain spike | T-001 | done |
 | [T-004](T-004-ci-determinism-matrix.md) | CI determinism matrix: WASM under Node, macOS aarch64 native, WASM size budget | Phase 0: toolchain spike | T-001 | done |
-| [T-005](T-005-mom-std-fixed-point-ids-tables.md) | mom-std: Fx fixed-point, mul_div with named rounding, IDs, ordered tables, Value | Core foundations | T-001 | ready |
-| [T-006](T-006-mom-core-state-tx-patches.md) | mom-core: entity tables, Tx with recorded patch ops, inverse, RNG streams in state | Core foundations | T-005 | ready |
+| [T-005](T-005-mom-std-fixed-point.md) | mom-std: Fx fixed-point, mul_div with named rounding, rationals, wrap helpers | Core foundations | T-001 | done |
+| [T-005a](T-005a-mom-std-ids-tables-value.md) | mom-std: ID newtypes, ordered tables, Value; WASM test in CI | Core foundations | T-005 | ready |
+| [T-006](T-006-mom-core-state-tx-patches.md) | mom-core: entity tables, Tx with recorded patch ops, inverse, RNG streams in state | Core foundations | T-005a | ready |
 | [T-007](T-007-derive-tracked.md) | mom-derive: #[derive(Tracked)] generates recording setters | Core foundations | T-006 | ready |
 | [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry, seats vs wizards, rule_profile | Core foundations | T-002, T-006 | ready |
 | [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008 | ready |
@@ -112,7 +113,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-015](T-015-rules-explain-traces.md) | mom-rules: explain mode and Explanation boundary types | Core foundations | T-013 | ready |
 | [T-016](T-016-rules-providers-grants-aggregates.md) | mom-rules: effect providers, per-stat index, grants, aggregate stats | Core foundations | T-014 | ready |
 | [T-017](T-017-rules-hooks-triggers-actions.md) | mom-rules: hooks, triggers, declarative actions, restrictions | Core foundations | T-016, T-009 | ready |
-| [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, loading pipeline, ruleset lock | Core foundations | T-005 | ready |
+| [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, loading pipeline, ruleset lock | Core foundations | T-005a | ready |
 | [T-019](T-019-modhost-schemas-validation.md) | mom-modhost: content schemas, validation, interning, reference checks | Core foundations | T-018, T-016 | ready |
 | [T-020](T-020-modhost-patches-conflicts.md) | mom-modhost: add, merge and JSON Patch with key selectors, conflict report | Core foundations | T-019 | ready |
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019 | ready |
