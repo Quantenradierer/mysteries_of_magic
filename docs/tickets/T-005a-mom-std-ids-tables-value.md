@@ -1,5 +1,5 @@
 # T-005a: mom-std: ID newtypes, ordered tables, Value
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-005
 Architecture: §2 Game state model ("Entities and IDs"), §4 Determinism ("Hash-ordered collections"), §15 (mom-std)
@@ -21,11 +21,11 @@ The ID and table primitives that entity tables and component maps are built from
 - Entity structs and `Tx` (T-006).
 
 ## Acceptance criteria
-- [ ] Tests: iteration over `Table` is ascending whatever the insert order; IDs order by number.
-- [ ] `Value` serialises to identical bytes natively and in the WASM build (pinned bytes in `tests/serial.rs` and `tests/wasm.rs`).
-- [ ] CI runs the wasm test on every PR.
-- [ ] Update `crates/mom-std/CLAUDE.md`.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Tests: iteration over `Table` is ascending whatever the insert order; IDs order by number.
+- [x] `Value` serialises to identical bytes natively and in the WASM build (pinned bytes in `tests/serial.rs` and `tests/wasm.rs`).
+- [x] CI runs the wasm test on every PR.
+- [x] Update `crates/mom-std/CLAUDE.md`.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 The first draft of these modules (ID macro, `Table`, `Value`, their tests and the `Value` golden bytes) was written in the T-005 session and is not on `main`. Rebuild it from this ticket; it is about 150 lines of code and tests.

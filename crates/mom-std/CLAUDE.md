@@ -1,6 +1,6 @@
 # mom-std
 
-Deterministic foundations: RNG streams (`rng.rs`), hashing (`hash.rs`), fixed-point maths (`fixed.rs`). Later: IDs and ordered tables, `Value` (T-005a; architecture §2, §4, §15).
+Deterministic foundations: RNG streams (`rng.rs`), hashing (`hash.rs`), fixed-point maths (`fixed.rs`), ID newtypes (`ids.rs`), ordered tables (`table.rs`), `Value` (`value.rs`; architecture §2, §4, §15).
 
 - `no_std`, no dependencies that use floats, clocks or hash-seeded maps.
 - `Rng` is xoshiro128** with our own distributions. `golden_sequence` pins its output; changing it breaks every save and replay.
@@ -11,4 +11,6 @@ Deterministic foundations: RNG streams (`rng.rs`), hashing (`hash.rs`), fixed-po
 - Content rationals come from `Ratio::parse("3/2")`. Decimals are refused: content never carries floats.
 - `wrap_i16`, `wrap_u8` and `trunc_div` are for named quirk flags only.
 - Serialised values are postcard integers (varints), pinned by `tests/serial.rs`. Re-derive the bytes by hand before changing a pin.
+- IDs are `u32` newtypes (`UnitId`, `CityId`, …) ordered by number. `Table<I, T>` is a `BTreeMap`, so iteration is ascending whatever the insert order.
+- `Value` has no float variant. Its postcard tag is the declaration order (Bool, Int, Fx, Text, List, Map): never reorder or delete variants, only append (ADR-0020, provisional).
 - WASM: `tests/wasm.rs` runs under Node. Install the CLI once (`cargo install wasm-bindgen-cli --version 0.2.130 --locked`), then run `CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=wasm-bindgen-test-runner cargo test -p mom-std --target wasm32-unknown-unknown`.

@@ -7,4 +7,7 @@ extern crate alloc;
 
 pub mod fixed;
 pub mod hash;
+pub mod ids;
 pub mod rng;
+pub mod table;
+pub mod value;
