@@ -100,7 +100,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-003](T-003-rhai-hook-spike.md) | Rhai hook in the spike: integer-only engine, op limit, same hash native and WASM | Phase 0: toolchain spike | T-001 | done |
 | [T-004](T-004-ci-determinism-matrix.md) | CI determinism matrix: WASM under Node, macOS aarch64 native, WASM size budget | Phase 0: toolchain spike | T-001 | done |
 | [T-005](T-005-mom-std-fixed-point.md) | mom-std: Fx fixed-point, mul_div with named rounding, rationals, wrap helpers | Core foundations | T-001 | done |
-| [T-005a](T-005a-mom-std-ids-tables-value.md) | mom-std: ID newtypes, ordered tables, Value; WASM test in CI | Core foundations | T-005 | ready |
+| [T-005a](T-005a-mom-std-ids-tables-value.md) | mom-std: ID newtypes, ordered tables, Value; WASM test in CI | Core foundations | T-005 | done |
 | [T-006](T-006-mom-core-state-tx-patches.md) | mom-core: entity tables, Tx with recorded patch ops, inverse, RNG streams in state | Core foundations | T-005a | ready |
 | [T-007](T-007-derive-tracked.md) | mom-derive: #[derive(Tracked)] generates recording setters | Core foundations | T-006 | ready |
 | [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry, seats vs wizards, rule_profile | Core foundations | T-002, T-006 | ready |

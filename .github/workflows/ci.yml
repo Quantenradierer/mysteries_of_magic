@@ -17,6 +17,12 @@ jobs:
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
       - run: cargo build -p mom-core -p mom-std --target wasm32-unknown-unknown
+      # WASM tests under Node: the same pinned bytes as the native build (architecture §4).
+      # The CLI version must match the wasm-bindgen version in Cargo.lock (0.2.130).
+      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: cargo test -p mom-std --target wasm32-unknown-unknown
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
 
   # Native aarch64 leg of the determinism matrix (architecture §13). Core crates only, to save minutes.
   macos:
