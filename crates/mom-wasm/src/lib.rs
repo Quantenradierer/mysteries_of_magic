@@ -18,6 +18,10 @@ pub enum Reply {
     BadInput { message: String },
 }
 
+fn parse_seed(seed: &str) -> Result<u64, JsError> {
+    seed.parse().map_err(|_| JsError::new("seed must be a u64"))
+}
+
 #[wasm_bindgen]
 pub struct GameHandle {
     state: GameState,
@@ -28,11 +32,21 @@ impl GameHandle {
     /// The seed crosses as a string: JS numbers cannot hold every u64.
     #[wasm_bindgen(constructor)]
     pub fn new(seed: &str, width: u16, height: u16) -> Result<GameHandle, JsError> {
-        let seed: u64 = seed
-            .parse()
-            .map_err(|_| JsError::new("seed must be a u64"))?;
         Ok(Self {
-            state: GameState::new(seed, width, height),
+            state: GameState::new(parse_seed(seed)?, width, height),
+        })
+    }
+
+    /// Same as the constructor, with the end-of-turn Rhai hook given as source (T-003 fixture).
+    #[wasm_bindgen(js_name = withHook)]
+    pub fn with_hook(
+        seed: &str,
+        width: u16,
+        height: u16,
+        hook: &str,
+    ) -> Result<GameHandle, JsError> {
+        Ok(Self {
+            state: GameState::with_hook(parse_seed(seed)?, width, height, hook),
         })
     }
 
