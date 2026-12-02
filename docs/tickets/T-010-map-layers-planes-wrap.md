@@ -24,7 +24,7 @@ Flat struct-of-arrays map storage for any number of planes and any size up to 24
 - [x] Index round trip tests for 1, 2 and 3 planes of different sizes.
 - [x] A 2 × 240 × 160 map allocates and hashes (test, no timing assertion).
 - [x] Golden hashes unchanged, or re-recorded on purpose in this PR with the reason (re-recorded: the state now serialises the mom-map plane list; see the commit message)
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Keep layer element types fixed-width (`u8`, `u16`, `u32`).
