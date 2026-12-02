@@ -22,7 +22,7 @@ jobs:
       # WASM tests under Node: the same pinned bytes as the native build (architecture §4).
       # The CLI version must match the wasm-bindgen version in Cargo.lock (0.2.130).
       - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
-      - run: cargo test -p mom-std --target wasm32-unknown-unknown
+      - run: cargo test -p mom-std -p mom-map --target wasm32-unknown-unknown
         env:
           CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
 

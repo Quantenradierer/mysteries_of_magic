@@ -18,5 +18,8 @@ ts-rs = { workspace = true, optional = true }
 mom-std.workspace = true
 postcard.workspace = true
 
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3.80"
+
 [lints]
 workspace = true

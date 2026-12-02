@@ -8,6 +8,7 @@
 extern crate alloc;
 
 pub mod map;
+pub mod path;
 pub mod plane;
 
 pub use map::{FogLayer, Layer, LayerKey, MapError, MapState, MAX_SEATS};
