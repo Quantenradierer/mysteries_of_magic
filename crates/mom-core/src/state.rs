@@ -84,6 +84,8 @@ pub struct Meta {
     pub counter: i64,
     /// Rhai source of the end-of-turn hook; part of the state, so it is hashed and saved.
     pub hook: String,
+    /// Set at creation. Debug commands are refused unless it is set (`Command::Debug`).
+    pub debug: bool,
 }
 
 /// Names one RNG stream: `(name, key)`, seeded by `stream_seed(game_seed, name, key)`.
@@ -288,7 +290,16 @@ impl GameState {
         Self::with_hook(seed, width, height, crate::TOY_HOOK)
     }
 
+    /// A game created with debug enabled: debug commands are accepted (architecture §3).
+    pub fn new_debug(seed: u64, width: u16, height: u16) -> Self {
+        Self::build(seed, width, height, crate::TOY_HOOK, true)
+    }
+
     pub fn with_hook(seed: u64, width: u16, height: u16, hook: &str) -> Self {
+        Self::build(seed, width, height, hook, false)
+    }
+
+    fn build(seed: u64, width: u16, height: u16, hook: &str, debug: bool) -> Self {
         let mut s = Self::default();
         s.meta.insert(
             (),
@@ -298,6 +309,7 @@ impl GameState {
                 next_id: 1,
                 counter: 0,
                 hook: hook.into(),
+                debug,
             },
         );
         // The toy world is one plane that wraps east–west only (WLD-02). A size the map refuses

@@ -15,4 +15,5 @@ Simulation core: state, commands, events, canonical bytes and hash (architecture
 - Wizard options (`options.rs`, ADR-0150): the registry holds test content only; a wizard's values live in `Wizard::options` and start at the registry defaults. Change one only through `SetOption` (`WizardWriter::set_option`). `enabledIf` gates are stored, not evaluated, until T-014.
 - Canonical bytes are postcard over the state; anything serialised must be fixed-width and ordered.
 - Boundary types derive `ts_rs::TS` behind the export-only `ts` feature (`pnpm types`). That feature drops `no_std`; the shipped and WASM builds never enable it. u64 fields on the boundary cross as decimal strings (ADR-0006).
+- Debug commands (`debug.rs`, `Command::Debug`) are refused unless the game was made with `GameState::new_debug` (`Meta.debug`, hashed and saved). Every op writes through `Tx`; each emits `debug.applied`. Gold crosses as a decimal string (ADR-0140).
 - `tests/golden.rs` replays a fixed log; the browser spike (`packages/client-web`) runs the same log and the hashes must match.

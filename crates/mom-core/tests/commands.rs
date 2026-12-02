@@ -69,6 +69,8 @@ fn kind_index(cmd: &Command) -> usize {
         Command::CreateWizard { .. } => 5,
         Command::Decide { .. } => 6,
         Command::SetOption { .. } => 7,
+        // `random_command` never draws a debug op; those are covered in tests/debug.rs.
+        Command::Debug { .. } => unreachable!("random_command makes no debug ops"),
     }
 }
 

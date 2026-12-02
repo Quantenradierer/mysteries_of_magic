@@ -19,6 +19,7 @@ use mom_std::ids::{SeatId, WizardId};
 use script::ScriptFault;
 use serde::{Deserialize, Serialize};
 
+pub mod debug;
 pub mod decision;
 pub mod handler;
 pub mod options;
@@ -99,6 +100,9 @@ pub enum Command {
         wizard: u32,
         option: String,
         value: options::OptionValue,
+    /// Debug operation; refused unless the game was created with `Meta.debug` (T-009a).
+    Debug {
+        op: debug::DebugOp,
     },
 }
 
@@ -151,6 +155,9 @@ pub enum EventKind {
         wizard: u32,
         option: String,
         value: options::OptionValue,
+    /// A debug operation was applied; `op` names it (`DebugOp::name`).
+    DebugApplied {
+        op: String,
     },
 }
 
@@ -222,6 +229,10 @@ pub enum Reject {
     UnknownOption(String),
     /// A value of a different kind from the option's default.
     WrongOptionKind(String),
+    /// A debug command in a game created without debug enabled.
+    DebugDisabled,
+    /// A gold change whose sum would overflow `i64`.
+    Overflow,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

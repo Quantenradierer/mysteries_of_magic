@@ -39,6 +39,7 @@ pub fn handler(cmd: &Command) -> &'static dyn CommandHandler {
         Command::CreateWizard { .. } => &CreateWizard,
         Command::Decide { .. } => &crate::decision::DecideCmd,
         Command::SetOption { .. } => &SetOption,
+        Command::Debug { .. } => &crate::debug::DebugCmd,
     }
 }
 
