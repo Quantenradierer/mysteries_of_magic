@@ -7,20 +7,43 @@ import golden from "../../../fixtures/golden-replay.json";
 
 export type SpikeResult = { lines: string[]; hashes: string[]; match: boolean } | { error: string };
 
+// u64 values do not fit a JS number, so decode 64-bit ints as BigInt.
+const show = (reply: unknown) =>
+  JSON.stringify(reply, (_k, v) => (typeof v === "bigint" ? v.toString() : v));
+
 self.onmessage = async () => {
   try {
     await init();
     const game = new GameHandle(golden.seed, golden.width, golden.height);
     const hashes: string[] = [];
     const lines = (golden.log as Command[]).map((cmd, i) => {
-      // u64 values do not fit a JS number, so decode 64-bit ints as BigInt.
       const reply = decode(game.submit(encode(cmd)), { useBigInt64: true }) as Reply;
-      const text = JSON.stringify(reply, (_k, v) => (typeof v === "bigint" ? v.toString() : v));
       hashes.push(game.hash());
-      return `wasm #${i}: ${game.hash()}   ${text}`;
+      return `wasm #${i}: ${game.hash()}   ${show(reply)}`;
     });
     const match = hashes.every((h, i) => h === golden.hashes[i]);
-    self.postMessage({ lines, hashes, match } satisfies SpikeResult);
+
+    // Runaway hook: the command must be rejected with the fixture's reason, and the hash must not move.
+    const r = golden.runaway;
+    const runaway = GameHandle.withHook(golden.seed, golden.width, golden.height, r.hook);
+    const runawayHashes: string[] = [];
+    const replies: Reply[] = [];
+    const runawayLines = (r.log as Command[]).map((cmd, i) => {
+      const reply = decode(runaway.submit(encode(cmd)), { useBigInt64: true }) as Reply;
+      replies.push(reply);
+      runawayHashes.push(runaway.hash());
+      return `wasm runaway #${i}: ${runaway.hash()}   ${show(reply)}`;
+    });
+    const runawayOk =
+      replies[0]?.t === "Rejected" &&
+      show((replies[0] as { reason?: unknown }).reason) === show(r.reject) &&
+      runawayHashes.every((h, i) => h === r.hashes[i]);
+
+    self.postMessage({
+      lines: [...lines, ...runawayLines],
+      hashes: [...hashes, ...runawayHashes],
+      match: match && runawayOk,
+    } satisfies SpikeResult);
   } catch (err) {
     self.postMessage({ error: String(err) } satisfies SpikeResult);
   }

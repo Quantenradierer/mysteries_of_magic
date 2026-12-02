@@ -10,11 +10,18 @@
 extern crate alloc;
 
 use alloc::collections::BTreeMap;
+use alloc::string::String;
 use alloc::vec::Vec;
 use mom_std::rng::Rng;
+use script::ScriptFault;
 use serde::{Deserialize, Serialize};
 
+pub mod script;
+
 pub type UnitId = u32;
+
+/// Toy end-of-turn hook for the spike: the counter moves by a fixed integer rule.
+pub const TOY_HOOK: &str = "fn on_end_turn(counter, turn) { (counter * 3 + turn) % 1000 }";
 
 /// Every input — human, AI, network, replay, test — is a Command (architecture §3).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -56,6 +63,7 @@ pub enum Reject {
     UnknownUnit(UnitId),
     OutOfBounds,
     InvalidDie,
+    Script(ScriptFault),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -72,6 +80,10 @@ pub struct GameState {
     /// Runtime IDs come from one counter and are never reused (architecture §2).
     pub next_id: UnitId,
     pub rng: Rng,
+    /// Value adjusted by the end-of-turn hook.
+    pub counter: i64,
+    /// Rhai source of the end-of-turn hook; part of the state, so it is hashed and saved.
+    pub hook: String,
     /// Ordered table: iteration is always ascending by ID.
     pub units: BTreeMap<UnitId, Unit>,
 }
@@ -108,12 +120,18 @@ mod u64_as_string {
 
 impl GameState {
     pub fn new(seed: u64, width: u16, height: u16) -> Self {
+        Self::with_hook(seed, width, height, TOY_HOOK)
+    }
+
+    pub fn with_hook(seed: u64, width: u16, height: u16, hook: &str) -> Self {
         Self {
             width,
             height,
             turn: 1,
             next_id: 1,
             rng: Rng::from_seed(mom_std::hash::stream_seed(seed, "core", 0)),
+            counter: 0,
+            hook: hook.into(),
             units: BTreeMap::new(),
         }
     }
@@ -151,6 +169,10 @@ impl GameState {
                 alloc::vec![Event::Rolled { sides, value }]
             }
             Command::EndTurn => {
+                let counter =
+                    script::run_end_turn(&self.hook, self.counter, i64::from(self.turn + 1))
+                        .map_err(Reject::Script)?;
+                self.counter = counter;
                 self.turn += 1;
                 alloc::vec![Event::TurnStarted { turn: self.turn }]
             }
@@ -173,7 +195,11 @@ impl GameState {
 
 /// Replay a command log from a fresh state; returns the hash after every command.
 pub fn replay(seed: u64, width: u16, height: u16, log: &[Command]) -> Vec<u64> {
-    let mut s = GameState::new(seed, width, height);
+    replay_from(GameState::new(seed, width, height), log)
+}
+
+/// Replay a command log from the given state; returns the hash after every command.
+pub fn replay_from(mut s: GameState, log: &[Command]) -> Vec<u64> {
     log.iter()
         .map(|c| match s.apply(c) {
             Ok(o) => o.hash,
@@ -238,6 +264,47 @@ mod tests {
             })
             .is_err());
         assert_eq!(before, s.hash());
+    }
+
+    #[test]
+    fn end_turn_hook_adjusts_counter() {
+        let mut s = GameState::new(1, 60, 40);
+        s.apply(&Command::EndTurn).unwrap();
+        assert_eq!(s.counter, 2);
+        s.apply(&Command::EndTurn).unwrap();
+        assert_eq!(s.counter, 9);
+    }
+
+    #[test]
+    fn float_literal_script_fails_to_compile_and_changes_nothing() {
+        let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { c * 1.5 }");
+        let before = s.hash();
+        assert_eq!(
+            s.apply(&Command::EndTurn),
+            Err(Reject::Script(ScriptFault::Compile))
+        );
+        assert_eq!(s.turn, 1);
+        assert_eq!(before, s.hash());
+    }
+
+    #[test]
+    fn runaway_script_is_rejected_deterministically() {
+        let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { loop { } }");
+        let before = s.hash();
+        let first = s.apply(&Command::EndTurn);
+        assert_eq!(first, Err(Reject::Script(ScriptFault::Limit)));
+        assert_eq!(s.apply(&Command::EndTurn), first);
+        assert_eq!(s.turn, 1);
+        assert_eq!(before, s.hash());
+    }
+
+    #[test]
+    fn script_returning_a_non_integer_is_a_bad_result() {
+        let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { \"x\" }");
+        assert_eq!(
+            s.apply(&Command::EndTurn),
+            Err(Reject::Script(ScriptFault::BadResult))
+        );
     }
 
     #[test]

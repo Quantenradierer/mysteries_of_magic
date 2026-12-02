@@ -15,6 +15,7 @@ mom-std.workspace = true
 serde.workspace = true
 postcard.workspace = true
 ts-rs = { workspace = true, optional = true }
+rhai.workspace = true
 
 [lints]
 workspace = true

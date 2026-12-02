@@ -19,6 +19,8 @@ rmp-serde = "1"
 wasm-bindgen = "0.2"
 # Build-time TypeScript export only; behind each crate's `ts` feature, never in the no_std core.
 ts-rs = "12"
+# Integer-only, no-float, no-std script engine (architecture §4, ADR-02). Features are fixed here so every crate gets the same engine.
+rhai = { version = "1", default-features = false, features = ["no_std", "only_i64", "no_float"] }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
