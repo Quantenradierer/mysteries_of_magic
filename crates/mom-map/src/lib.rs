@@ -2,7 +2,8 @@
 //!
 //! Storage is struct-of-arrays: one flat `Vec` per layer, covering every plane in turn.
 //! Planes wrap by their own flags; nothing here assumes two planes or a classic size.
-#![cfg_attr(not(test), no_std)]
+// The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
+#![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
 

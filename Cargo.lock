@@ -258,6 +258,7 @@ dependencies = [
  "mom-std",
  "postcard",
  "serde",
+ "ts-rs",
 ]
 
 [[package]]

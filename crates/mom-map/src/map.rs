@@ -7,6 +7,7 @@ use crate::plane::{step_xy, PlaneDef, TileRef, MAX_HEIGHT, MAX_WIDTH};
 
 /// The core layers. Element widths are fixed: terrain and special `u8`, flags `u16`, site `u32`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum LayerKey {
     Terrain,
     Flags,
