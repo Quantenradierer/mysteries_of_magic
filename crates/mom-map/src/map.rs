@@ -1,6 +1,7 @@
 //! `MapState`: the plane list and the flat layers, plus indexing and writes (architecture §9).
 
-use alloc::collections::BTreeSet;
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::string::String;
 use alloc::vec::Vec;
 use serde::{Deserialize, Serialize};
 
@@ -26,6 +27,40 @@ pub enum FogLayer {
     Remembered,
 }
 
+/// A mod layer (architecture §9): one fixed-width element per tile of every plane. The width is
+/// part of the layer, so the stored bytes are the same on every build.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Layer {
+    U8(Vec<u8>),
+    U16(Vec<u16>),
+    U32(Vec<u32>),
+}
+
+impl Layer {
+    /// Number of elements (one per tile).
+    pub fn len(&self) -> usize {
+        match self {
+            Layer::U8(v) => v.len(),
+            Layer::U16(v) => v.len(),
+            Layer::U32(v) => v.len(),
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// Read one element as `u32`; `None` if the index is off the layer.
+    pub fn get(&self, index: u32) -> Option<u32> {
+        let i = usize::try_from(index).ok()?;
+        match self {
+            Layer::U8(v) => v.get(i).map(|&x| u32::from(x)),
+            Layer::U16(v) => v.get(i).map(|&x| u32::from(x)),
+            Layer::U32(v) => v.get(i).copied(),
+        }
+    }
+}
+
 /// The most seat slots a map holds: one bit each in the `u32` fog masks.
 pub const MAX_SEATS: u8 = 32;
 
@@ -45,6 +80,8 @@ pub enum MapError {
     OutOfBounds,
     /// The value does not fit the layer's element type.
     ValueWidth,
+    /// A mod layer does not have one element per tile of the map.
+    LayerLength { expected: u32, found: usize },
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -63,6 +100,9 @@ pub struct MapState {
     pub visible: Vec<u32>,
     /// One layer per seat slot: the terrain each seat last saw on a tile.
     pub remembered: Vec<Vec<u8>>,
+    /// Mod layers by key (`seasons:snow`). Each has one element per tile; ordered by key, so the
+    /// canonical bytes are fixed.
+    pub ext: BTreeMap<String, Layer>,
 }
 
 impl MapState {
@@ -108,7 +148,22 @@ impl MapState {
             explored: alloc::vec![0; tiles],
             visible: alloc::vec![0; tiles],
             remembered: alloc::vec![alloc::vec![0; tiles]; usize::from(seats)],
+            ext: BTreeMap::new(),
         })
+    }
+
+    /// Store a mod layer under `key`, replacing any layer already there. Its length must equal
+    /// `total_tiles()`; otherwise nothing is stored.
+    pub fn add_ext_layer(&mut self, key: &str, layer: Layer) -> Result<(), MapError> {
+        let expected = self.total_tiles();
+        if layer.len() != expected as usize {
+            return Err(MapError::LayerLength {
+                expected,
+                found: layer.len(),
+            });
+        }
+        self.ext.insert(String::from(key), layer);
+        Ok(())
     }
 
     pub fn plane(&self, id: u8) -> Option<&PlaneDef> {
