@@ -1,5 +1,5 @@
 # T-011b: mom-core: portal ends as site entities, portals_at
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-011
 Architecture: §9 Map ("Links between planes are data")
@@ -18,11 +18,11 @@ Plane links as map data: a portal end is a site entity on a tile that leads to a
 - Plane crossing commands (T-061), tower placement (T-059).
 
 ## Acceptance criteria
-- [ ] A portal created between two tiles is found from either end; `portals_at` on an empty tile is empty.
-- [ ] A portal to a tile off the map is rejected and changes the hash nothing.
-- [ ] Patch inverse restores the hash after a portal is created.
-- [ ] Golden hashes unchanged (sites are empty in the golden replay)
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] A portal created between two tiles is found from either end; `portals_at` on an empty tile is empty.
+- [x] A portal to a tile off the map is rejected and changes the hash nothing.
+- [x] Patch inverse restores the hash after a portal is created.
+- [x] Golden hashes unchanged (sites are empty in the golden replay)
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Each end is a separate row so a portal is two ordinary inserts and each end's inverse is plain.

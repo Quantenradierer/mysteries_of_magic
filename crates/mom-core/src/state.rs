@@ -7,7 +7,7 @@ use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 use mom_derive::Tracked;
-use mom_map::{MapState, PlaneDef};
+use mom_map::{MapState, PlaneDef, TileRef};
 use mom_std::ids::{
     BattleId, CityId, CondId, DecisionId, EnchId, ItemId, SeatId, SiteId, UnitId, WizardId,
 };
@@ -211,10 +211,16 @@ pub struct Enchantment {
     pub target: TargetRef,
 }
 
+/// A point of interest on a tile. A portal end is a site whose `portal_to` names the tile it
+/// leads to (`Tx::create_portal`, architecture §9). `plane`, `portal_to` are appended after
+/// `x` and `y`, so the existing field numbers stay as they are.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Site {
     pub x: u16,
     pub y: u16,
+    pub plane: u8,
+    /// Where a portal end leads; `None` for a site that is not a portal end.
+    pub portal_to: Option<TileRef>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]

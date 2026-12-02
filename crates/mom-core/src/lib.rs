@@ -24,6 +24,7 @@ pub mod decision;
 pub mod handler;
 pub mod options;
 pub mod patch;
+pub mod portal;
 pub mod script;
 pub mod state;
 pub mod tx;
