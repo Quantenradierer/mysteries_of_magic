@@ -22,7 +22,7 @@ Remove hand-written setters: a derive macro generates typed writers that apply t
 - [x] A write through a generated setter produces exactly one `Set` op whose inverse restores the field.
 - [x] Golden hashes unchanged (pure refactor).
 - [x] Golden hashes unchanged, or re-recorded on purpose in this PR with the reason
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Keep the macro output readable (`cargo expand` in the PR description for one struct).
