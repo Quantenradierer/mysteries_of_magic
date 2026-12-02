@@ -12,6 +12,7 @@ ts = ["dep:ts-rs"]
 
 [dependencies]
 mom-std.workspace = true
+mom-derive.workspace = true
 serde.workspace = true
 postcard.workspace = true
 ts-rs = { workspace = true, optional = true }

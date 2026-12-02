@@ -8,7 +8,7 @@ use alloc::vec::Vec;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 
-use crate::state::{GameState, Meta, Row, TableKey};
+use crate::state::{FieldKey, GameState, Meta, Row, TableKey};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PatchOp {
@@ -22,9 +22,12 @@ pub enum PatchOp {
         key: Vec<u8>,
         prev: Vec<u8>,
     },
+    /// One field of a tracked row (`field: Some`), or a whole row (`field: None`, used by
+    /// `Tx::update`). `value` and `prev` are the postcard bytes of that field or row.
     Set {
         table: TableKey,
         key: Vec<u8>,
+        field: Option<FieldKey>,
         value: Vec<u8>,
         prev: Vec<u8>,
     },
@@ -52,11 +55,13 @@ impl PatchOp {
             PatchOp::Set {
                 table,
                 key,
+                field,
                 value,
                 prev,
             } => PatchOp::Set {
                 table: *table,
                 key: key.clone(),
+                field: *field,
                 value: prev.clone(),
                 prev: value.clone(),
             },
@@ -90,11 +95,19 @@ impl Patch {
                 | PatchOp::Set {
                     table,
                     key,
+                    field: None,
                     value: row,
                     ..
                 } => {
                     write(s, *table, key, Some(row));
                 }
+                PatchOp::Set {
+                    table,
+                    key,
+                    field: Some(field),
+                    value,
+                    ..
+                } => write_field(s, *table, key, *field, value),
                 PatchOp::Delete { table, key, .. } => write(s, *table, key, None),
                 PatchOp::Tile {
                     layer,
@@ -130,6 +143,31 @@ fn write(s: &mut GameState, table: TableKey, key: &[u8], row: Option<&[u8]>) {
     }
 }
 
+fn write_field(s: &mut GameState, table: TableKey, key: &[u8], field: FieldKey, bytes: &[u8]) {
+    match table {
+        TableKey::Meta => put_field::<Meta>(s, key, field, bytes),
+        TableKey::Rng => put_field::<mom_std::rng::Rng>(s, key, field, bytes),
+        TableKey::Wizards => put_field::<crate::state::Wizard>(s, key, field, bytes),
+        TableKey::Cities => put_field::<crate::state::City>(s, key, field, bytes),
+        TableKey::Units => put_field::<crate::state::Unit>(s, key, field, bytes),
+        TableKey::Items => put_field::<crate::state::Item>(s, key, field, bytes),
+        TableKey::Enchantments => put_field::<crate::state::Enchantment>(s, key, field, bytes),
+        TableKey::Sites => put_field::<crate::state::Site>(s, key, field, bytes),
+        TableKey::Conditions => put_field::<crate::state::Condition>(s, key, field, bytes),
+        TableKey::Battles => put_field::<crate::state::Battle>(s, key, field, bytes),
+        TableKey::Decisions => put_field::<crate::state::Decision>(s, key, field, bytes),
+    }
+}
+
+fn put_field<R: Row>(s: &mut GameState, key: &[u8], field: FieldKey, bytes: &[u8]) {
+    let key: R::Key = decode(key);
+    if let Some(row) = R::table_mut(s).get_mut(&key) {
+        // The op was recorded from a `Tx` on this state, so the field exists.
+        let known = row.set_field_bytes(field, bytes);
+        assert!(known, "field op names a field of this row");
+    }
+}
+
 fn put<R: Row>(s: &mut GameState, key: &[u8], row: Option<&[u8]>) {
     let key: R::Key = decode(key);
     match row {
@@ -145,6 +183,12 @@ fn put<R: Row>(s: &mut GameState, key: &[u8], row: Option<&[u8]>) {
 
 pub(crate) fn encode<T: Serialize>(value: &T) -> Vec<u8> {
     postcard::to_allocvec(value).expect("postcard encodes rows and keys")
+}
+
+/// Decodes one field's bytes for `#[derive(Tracked)]`. Written by `encode`, so a failure is a bug.
+#[doc(hidden)]
+pub fn decode_field<T: DeserializeOwned>(bytes: &[u8]) -> T {
+    decode(bytes)
 }
 
 fn decode<T: DeserializeOwned>(bytes: &[u8]) -> T {

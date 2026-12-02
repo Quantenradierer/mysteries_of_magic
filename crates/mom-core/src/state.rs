@@ -6,6 +6,7 @@
 use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
+use mom_derive::Tracked;
 use mom_std::ids::{
     BattleId, CityId, CondId, DecisionId, EnchId, ItemId, SiteId, UnitId, WizardId,
 };
@@ -31,8 +32,20 @@ pub enum TableKey {
     Decisions,
 }
 
+/// Names one field of a tracked row inside a `Set` op. Numbered in declaration order and never
+/// renumbered (`mom-derive` generates the numbers).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FieldKey(pub u16);
+
+/// Rows with generated field setters. `#[derive(Tracked)]` implements it; applying a field's
+/// bytes is how a `Set` op with a field is replayed or undone.
+pub trait Tracked {
+    /// Overwrite one field from its postcard bytes. Returns `false` for an unknown field.
+    fn set_field_bytes(&mut self, field: FieldKey, bytes: &[u8]) -> bool;
+}
+
 /// A row type stored in one table. Keys are postcard-encoded inside patch ops.
-pub trait Row: Clone + Serialize + DeserializeOwned {
+pub trait Row: Clone + Serialize + DeserializeOwned + Tracked {
     type Key: Clone + Ord + Serialize + DeserializeOwned;
     const TABLE: TableKey;
     fn table(s: &GameState) -> &Table<Self::Key, Self>;
@@ -55,7 +68,7 @@ macro_rules! row {
 }
 
 /// Global values of one game: one row, keyed by `()`.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Meta {
     pub seed: u64,
     pub turn: u32,
@@ -75,24 +88,24 @@ pub struct StreamKey {
     pub key: u64,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Wizard {
     pub gold: i64,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct City {
     pub x: u16,
     pub y: u16,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Unit {
     pub x: u16,
     pub y: u16,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Item {
     pub value: u32,
 }
@@ -106,30 +119,37 @@ pub enum TargetRef {
     Site(SiteId),
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Enchantment {
     pub target: TargetRef,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Site {
     pub x: u16,
     pub y: u16,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Condition {
     pub turns_left: u32,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Battle {
     pub round: u32,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Decision {
     pub deadline_turn: u32,
+}
+
+impl Tracked for Rng {
+    // Streams are written whole (`Tx::draw_die`); they have no field setters.
+    fn set_field_bytes(&mut self, _field: FieldKey, _bytes: &[u8]) -> bool {
+        false
+    }
 }
 
 row!(Wizard, WizardId, Wizards, wizards);

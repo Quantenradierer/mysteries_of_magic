@@ -11,6 +11,7 @@ publish = false
 [workspace.dependencies]
 mom-std = { path = "crates/mom-std" }
 mom-core = { path = "crates/mom-core" }
+mom-derive = { path = "crates/mom-derive" }
 
 serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
 postcard = { version = "1", default-features = false, features = ["alloc"] }
