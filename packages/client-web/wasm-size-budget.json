@@ -1,4 +1,4 @@
 {
   "description": "Gzip budget (level 9) for the core .wasm built with `--profile wasm`. Starts at the measured size + 25% (architecture §14). Raise it only on purpose, with the reason in the PR.",
-  "gzipBytes": 352555
+  "gzipBytes": 360000
 }

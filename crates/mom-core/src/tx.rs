@@ -123,7 +123,7 @@ impl<'a> Tx<'a> {
     }
 
     /// Take the next runtime ID. Counter values are never reused.
-    fn next_id(&mut self) -> u32 {
+    pub(crate) fn next_id(&mut self) -> u32 {
         let id = self.state.meta().next_id;
         MetaWriter::new(self, ()).set_next_id(id + 1);
         id

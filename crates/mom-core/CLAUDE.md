@@ -14,6 +14,7 @@ Simulation core: state, commands, events, canonical bytes and hash (architecture
 - A rejected command must leave the hash unchanged: `apply_envelope` rolls back any writes made before the rejection (ADR-0031).
 - Decisions (`decision.rs`): a rule opens a `Decision` row with `decision::open` and stops; `Decide` removes it and resumes the rule through the continuation registered for its kind. Only the decision's seat answers; `answer_default` answers with the default from that seat. The core stores deadlines and never reads the clock (ADR-0130).
 - Wizard options (`options.rs`, ADR-0150): the registry holds test content only; a wizard's values live in `Wizard::options` and start at the registry defaults. Change one only through `SetOption` (`WizardWriter::set_option`). `enabledIf` gates are stored, not evaluated, until T-014.
+- Portals (`portal.rs`, ADR-0180): each end is a `Site` with `portal_to`; create both through `Tx::create_portal`, read with `GameState::portals_at`.
 - Canonical bytes are postcard over the state; anything serialised must be fixed-width and ordered.
 - Boundary types derive `ts_rs::TS` behind the export-only `ts` feature (`pnpm types`). That feature drops `no_std`; the shipped and WASM builds never enable it. u64 fields on the boundary cross as decimal strings (ADR-0006).
 - Debug commands (`debug.rs`, `Command::Debug`) are refused unless the game was made with `GameState::new_debug` (`Meta.debug`, hashed and saved). Every op writes through `Tx`; each emits `debug.applied`. Gold crosses as a decimal string (ADR-0140).
