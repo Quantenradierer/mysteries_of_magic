@@ -144,10 +144,32 @@ pub struct City {
     pub y: u16,
 }
 
+/// Key of one component in a row's component map: a namespaced content ID string, as saves
+/// store them (architecture §2). A registry or interned IDs come with the content tickets.
+pub type ComponentKey = String;
+
+/// An open component map, ordered by key so its bytes are canonical (architecture §2).
+pub type Components = BTreeMap<ComponentKey, Value>;
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Unit {
     pub x: u16,
     pub y: u16,
+    /// Components that data mods add to a unit.
+    pub c: Components,
+}
+
+impl UnitWriter<'_, '_> {
+    /// Set one component, recording one `Set` op on field `c` whose inverse restores the whole
+    /// previous map. Returns `false`, and records nothing, if the unit is absent.
+    pub fn set_component(&mut self, key: ComponentKey, value: Value) -> bool {
+        let Some(unit) = self.tx.state().units.get(&self.key) else {
+            return false;
+        };
+        let mut map = unit.c.clone();
+        map.insert(key, value);
+        self.set_c(map)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]

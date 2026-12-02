@@ -1,5 +1,5 @@
 # T-007a: mom-core: component map on entity rows, set_component(key, Value)
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-007, T-005a
 Architecture: §2 Game state model (`Unit.c: Components`, `Value`), §2 "Writes, patches and diffs"
@@ -18,8 +18,8 @@ Split off T-007. Entity rows carry a component map, and writes to it go through 
 - Component keys as a registry or interned IDs (decided with the content tickets).
 
 ## Acceptance criteria
-- [ ] `set_component` produces one `Set` op whose inverse restores the previous component map.
-- [ ] Golden hashes re-recorded on purpose, with the reason in the commit message.
+- [x] `set_component` produces one `Set` op whose inverse restores the previous component map.
+- [x] Golden hashes re-recorded on purpose, with the reason in the commit message.
 - [ ] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes

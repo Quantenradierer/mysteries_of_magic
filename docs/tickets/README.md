@@ -103,7 +103,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-005a](T-005a-mom-std-ids-tables-value.md) | mom-std: ID newtypes, ordered tables, Value; WASM test in CI | Core foundations | T-005 | done |
 | [T-006](T-006-mom-core-state-tx-patches.md) | mom-core: entity tables, Tx with recorded patch ops, inverse, RNG streams in state | Core foundations | T-005a | done |
 | [T-007](T-007-derive-tracked.md) | mom-derive: #[derive(Tracked)] generates recording setters | Core foundations | T-006 | done |
-| [T-007a](T-007a-component-map-writes.md) | mom-core: component map on entity rows, set_component(key, Value) | Core foundations | T-007, T-005a | ready |
+| [T-007a](T-007a-component-map-writes.md) | mom-core: component map on entity rows, set_component(key, Value) | Core foundations | T-007, T-005a | done |
 | [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry | Core foundations | T-002, T-006 | done |
 | [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | done |
 | [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008, T-008a | ready |

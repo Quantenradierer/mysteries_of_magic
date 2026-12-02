@@ -326,7 +326,14 @@ mod tests {
             dy: 0,
         })
         .unwrap();
-        assert_eq!(s.units.get(&UnitId(1)), Some(&Unit { x: 0, y: 0 }));
+        assert_eq!(
+            s.units.get(&UnitId(1)),
+            Some(&Unit {
+                x: 0,
+                y: 0,
+                c: Default::default()
+            })
+        );
         assert_eq!(
             s.apply(&Command::Move {
                 unit: 1,

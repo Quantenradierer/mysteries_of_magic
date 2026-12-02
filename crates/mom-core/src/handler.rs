@@ -63,7 +63,7 @@ impl CommandHandler for Spawn {
 
     fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         dispatched!(cmd, &Command::Spawn { x, y } => {
-            let id = tx.create_unit(Unit { x, y });
+            let id = tx.create_unit(Unit { x, y, c: Default::default() });
             Ok(alloc::vec![(
                 EventKind::Spawned { unit: id.0, x, y },
                 Visibility::Tile { plane: 0, x, y },

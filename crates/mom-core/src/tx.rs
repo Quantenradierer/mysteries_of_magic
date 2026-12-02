@@ -190,6 +190,7 @@ mod tests {
     use super::*;
     use crate::state::{Battle, FieldKey, MetaWriter, RuleProfile, UnitWriter};
     use mom_std::ids::{BattleId, SeatId, WizardId};
+    use mom_std::value::Value;
 
     /// Run `f` in one transaction, check the patch inverse restores the hash, and that
     /// applying the patch to a copy reproduces the forward hash.
@@ -211,7 +212,11 @@ mod tests {
     fn base() -> GameState {
         let mut s = GameState::new(1, 60, 40);
         let mut tx = Tx::new(&mut s);
-        tx.create_unit(Unit { x: 3, y: 4 });
+        tx.create_unit(Unit {
+            x: 3,
+            y: 4,
+            c: Default::default(),
+        });
         let p = tx.commit();
         assert_eq!(p.ops.len(), 2, "id counter plus the unit");
         s
@@ -221,7 +226,11 @@ mod tests {
     fn inverse_of_create_restores_hash() {
         let mut s = base();
         let p = round_trip(&mut s, |tx| {
-            tx.create_unit(Unit { x: 9, y: 9 });
+            tx.create_unit(Unit {
+                x: 9,
+                y: 9,
+                c: Default::default(),
+            });
             tx.commit()
         });
         assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Create { .. })));
@@ -247,6 +256,46 @@ mod tests {
     }
 
     #[test]
+    fn set_component_records_one_set_op_whose_inverse_restores_the_map() {
+        let mut s = base();
+        {
+            let mut tx = Tx::new(&mut s);
+            assert!(UnitWriter::new(&mut tx, UnitId(1))
+                .set_component(String::from("test:c/a"), Value::Int(1)));
+            tx.commit();
+        }
+        let before = s.units.get(&UnitId(1)).unwrap().c.clone();
+        assert_eq!(before.len(), 1);
+        let p = round_trip(&mut s, |tx| {
+            assert!(UnitWriter::new(tx, UnitId(1))
+                .set_component(String::from("test:c/b"), Value::Bool(true)));
+            tx.commit()
+        });
+        assert_eq!(p.ops.len(), 1, "one set_component call is one Set op");
+        assert!(matches!(
+            p.ops[0],
+            PatchOp::Set {
+                field: Some(FieldKey(2)),
+                ..
+            }
+        ));
+        assert_eq!(
+            s.units.get(&UnitId(1)).unwrap().c,
+            before,
+            "the inverse restores the previous component map"
+        );
+    }
+
+    #[test]
+    fn set_component_on_an_absent_row_returns_false_and_records_nothing() {
+        let mut s = base();
+        let mut tx = Tx::new(&mut s);
+        assert!(!UnitWriter::new(&mut tx, UnitId(99))
+            .set_component(String::from("test:c/a"), Value::Int(1)));
+        assert!(tx.commit().ops.is_empty());
+    }
+
+    #[test]
     fn setter_on_an_absent_row_returns_false_and_records_nothing() {
         let mut s = base();
         let mut tx = Tx::new(&mut s);
@@ -258,6 +307,7 @@ mod tests {
     fn tracked_fields_are_numbered_in_declaration_order() {
         assert_eq!(UnitWriter::FIELD_X, FieldKey(0));
         assert_eq!(UnitWriter::FIELD_Y, FieldKey(1));
+        assert_eq!(UnitWriter::FIELD_C, FieldKey(2));
         assert_eq!(MetaWriter::FIELD_SEED, FieldKey(0));
         assert_eq!(MetaWriter::FIELD_TURN, FieldKey(1));
     }
@@ -297,7 +347,11 @@ mod tests {
         round_trip(&mut s, |tx| {
             MetaWriter::new(tx, ()).set_turn(5);
             MetaWriter::new(tx, ()).set_counter(-3);
-            let id = tx.create_unit(Unit { x: 1, y: 1 });
+            let id = tx.create_unit(Unit {
+                x: 1,
+                y: 1,
+                c: Default::default(),
+            });
             UnitWriter::new(tx, id).set_x(2);
             UnitWriter::new(tx, id).set_y(2);
             tx.remove::<Unit>(&UnitId(1));
@@ -350,9 +404,17 @@ mod tests {
     fn ids_are_never_reused() {
         let mut s = base();
         let mut tx = Tx::new(&mut s);
-        let first = tx.create_unit(Unit { x: 0, y: 0 });
+        let first = tx.create_unit(Unit {
+            x: 0,
+            y: 0,
+            c: Default::default(),
+        });
         tx.remove::<Unit>(&first);
-        let second = tx.create_unit(Unit { x: 0, y: 0 });
+        let second = tx.create_unit(Unit {
+            x: 0,
+            y: 0,
+            c: Default::default(),
+        });
         assert!(second > first);
     }
 
