@@ -1,5 +1,5 @@
 # T-011a: mom-core: stamp_vision for one seat, written through Tx
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-011
 Architecture: §9 Map ("Vision is stamped")
@@ -19,11 +19,11 @@ Recompute what a seat sees from vision sources, writing only the changes.
 - Portals (T-011b).
 
 ## Acceptance criteria
-- [ ] AT-WLD-04 (unit form, vision): a tile seen then left shows the terrain it had when last seen, even after it changes; unexplored reports unknown after stamping.
-- [ ] Vision radius on a wrapped edge stamps across the seam.
-- [ ] Restamping unchanged vision records no ops; each stamp's patch inverse restores the hash.
-- [ ] Golden hashes unchanged
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] AT-WLD-04 (unit form, vision): a tile seen then left shows the terrain it had when last seen, even after it changes; unexplored reports unknown after stamping.
+- [x] Vision radius on a wrapped edge stamps across the seam.
+- [x] Restamping unchanged vision records no ops; each stamp's patch inverse restores the hash.
+- [x] Golden hashes unchanged
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 The stamp scans every tile for the seat's visible bits, which is fine for classic maps and is the first thing to index if it shows up in T-116 benchmarks.

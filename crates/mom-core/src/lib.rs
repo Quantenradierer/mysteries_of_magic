@@ -26,6 +26,7 @@ pub mod patch;
 pub mod script;
 pub mod state;
 pub mod tx;
+pub mod vision;
 
 pub use handler::CommandHandler;
 pub use patch::{Patch, PatchOp};
