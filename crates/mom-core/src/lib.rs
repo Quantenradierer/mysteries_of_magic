@@ -25,7 +25,7 @@ pub mod tx;
 
 pub use handler::CommandHandler;
 pub use patch::{Patch, PatchOp};
-pub use state::{GameState, Unit};
+pub use state::{GameState, RuleProfile, SeatController, Unit};
 pub use tx::Tx;
 
 /// Toy end-of-turn hook for the spike: the counter moves by a fixed integer rule.
@@ -60,10 +60,30 @@ pub struct CommandEnvelope {
 )]
 #[serde(tag = "t")]
 pub enum Command {
-    Spawn { x: u16, y: u16 },
-    Move { unit: u32, dx: i8, dy: i8 },
-    Roll { sides: u32 },
+    Spawn {
+        x: u16,
+        y: u16,
+    },
+    Move {
+        unit: u32,
+        dx: i8,
+        dy: i8,
+    },
+    Roll {
+        sides: u32,
+    },
     EndTurn,
+    /// Setup window only (turn 1): sets what drives a seat.
+    SetSeat {
+        #[cfg_attr(feature = "ts", ts(type = "number"))]
+        seat: SeatId,
+        controller: SeatController,
+    },
+    /// Setup window only (turn 1): creates the seat's wizard, with its rule profile fixed here.
+    CreateWizard {
+        #[cfg_attr(feature = "ts", ts(type = "number"))]
+        seat: SeatId,
+    },
 }
 
 /// What happened, for presentation, logs and AI; nothing in the core reacts to it.
@@ -79,6 +99,8 @@ pub enum EventKind {
     Moved { unit: u32, x: u16, y: u16 },
     Rolled { sides: u32, value: u32 },
     TurnStarted { turn: u32 },
+    SeatSet { seat: u32 },
+    WizardCreated { wizard: u32, seat: u32 },
 }
 
 /// Who may learn of an event. Every event carries one; the session host filters on it (T-024).
@@ -126,6 +148,13 @@ pub enum Reject {
     OutOfBounds,
     InvalidDie,
     Script(ScriptFault),
+    /// `SetSeat` and `CreateWizard` are accepted only in turn 1.
+    NotSetupWindow,
+    UnknownSeat(u32),
+    /// A seat with no controller cannot have a wizard.
+    SeatEmpty(u32),
+    /// One wizard per seat; a seat that has a wizard keeps its controller through setup.
+    SeatHasWizard(u32),
     /// The operation is not implemented yet (view and explain stubs).
     Unsupported,
 }

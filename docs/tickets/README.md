@@ -105,7 +105,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-007](T-007-derive-tracked.md) | mom-derive: #[derive(Tracked)] generates recording setters | Core foundations | T-006 | done |
 | [T-007a](T-007a-component-map-writes.md) | mom-core: component map on entity rows, set_component(key, Value) | Core foundations | T-007, T-005a | ready |
 | [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry | Core foundations | T-002, T-006 | done |
-| [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | ready |
+| [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | done |
 | [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008, T-008a | ready |
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
 | [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | ready |

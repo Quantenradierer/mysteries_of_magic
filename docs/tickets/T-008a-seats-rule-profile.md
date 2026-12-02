@@ -1,5 +1,5 @@
 # T-008a: mom-core: seats vs wizards, rule_profile, setup window
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-008
 Architecture: §2 Game state model ("Seats are not wizards"), §3 Settings that change rules
@@ -20,13 +20,15 @@ A seat is a controller slot; a wizard is the in-game entity; a wizard's `rule_pr
 - Decisions, Debug and SetOption commands (T-009); the session host's controllers and seat-to-wizard authentication (T-022).
 
 ## Acceptance criteria
-- [ ] Setup commands are rejected after turn 1 and change nothing; no command changes a wizard's `rule_profile`.
-- [ ] A rejected command still leaves the state hash unchanged over the new command kinds (extend the T-008 property test).
-- [ ] The grep check fails on a planted `is_human` check and passes on the tree.
-- [ ] Generated TS types updated and drift check green.
-- [ ] Golden hashes re-recorded on purpose in this PR, with the reason in the commit message.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Setup commands are rejected after turn 1 and change nothing; no command changes a wizard's `rule_profile`.
+- [x] A rejected command still leaves the state hash unchanged over the new command kinds (extend the T-008 property test).
+- [x] The grep check fails on a planted `is_human` check and passes on the tree.
+- [x] Generated TS types updated and drift check green.
+- [x] Golden hashes re-recorded on purpose in this PR, with the reason in the commit message.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 - `rule_profile` names are engine terms: the ticket uses `Human` and `Ai`, while architecture §2 writes `ClassicHuman` and `ClassicAi`. Use the ticket's names and record the choice in the ADR for the setup window.
-- The setup-window rule is open in the docs: write it as a proposed ADR in `docs/adr/` (0071 or the next free number in 0070-0079).
+- The setup-window rule is open in the docs: written as a proposed, provisional ADR in `docs/adr/0090-setup-window-and-rule-profile-derivation.md` (0090-0099 range for this builder, per the orchestrator). It covers the window (turn 1), the derivation of the profile from the seat, one wizard per seat, and the names `Human`/`Ai`.
+- Golden hashes were re-recorded because the `seats` table adds to the canonical state bytes; the command log is unchanged.
+- The grep check is `scripts/check-no-is-human.sh`; it runs in `pnpm check` and in CI. Its simulation crate list includes `mom-rules` (T-013), which is skipped until that crate exists.

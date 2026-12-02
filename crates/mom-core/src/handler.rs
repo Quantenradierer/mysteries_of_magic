@@ -4,9 +4,11 @@
 use alloc::vec::Vec;
 
 use mom_map::TileRef;
-use mom_std::ids::UnitId;
+use mom_std::ids::{SeatId, UnitId, WizardId};
 
-use crate::state::{GameState, MetaWriter, Unit, UnitWriter};
+use crate::state::{
+    GameState, MetaWriter, RuleProfile, Seat, SeatController, Unit, UnitWriter, Wizard,
+};
 use crate::tx::Tx;
 use crate::{script, Command, EventKind, Reject, Visibility};
 
@@ -27,6 +29,8 @@ pub fn handler(cmd: &Command) -> &'static dyn CommandHandler {
         Command::Move { .. } => &Move,
         Command::Roll { .. } => &Roll,
         Command::EndTurn => &EndTurn,
+        Command::SetSeat { .. } => &SetSeat,
+        Command::CreateWizard { .. } => &CreateWizard,
     }
 }
 
@@ -34,6 +38,8 @@ struct Spawn;
 struct Move;
 struct Roll;
 struct EndTurn;
+struct SetSeat;
+struct CreateWizard;
 
 /// Each handler is only reached through `handler`, which matches its own kind.
 macro_rules! dispatched {
@@ -143,5 +149,72 @@ impl CommandHandler for EndTurn {
             EventKind::TurnStarted { turn: next_turn },
             Visibility::All,
         )])
+    }
+}
+
+/// The setup window is turn 1. Nothing a setup command writes can change after it.
+fn in_setup_window(s: &GameState) -> Result<(), Reject> {
+    if s.meta().turn == 1 {
+        Ok(())
+    } else {
+        Err(Reject::NotSetupWindow)
+    }
+}
+
+/// The wizard of a seat, if one was created for it.
+fn wizard_of(s: &GameState, seat: SeatId) -> Option<WizardId> {
+    s.wizards
+        .iter()
+        .find(|(_, w)| w.seat == seat)
+        .map(|(id, _)| *id)
+}
+
+impl CommandHandler for SetSeat {
+    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
+        dispatched!(cmd, &Command::SetSeat { seat, .. } => {
+            in_setup_window(s)?;
+            match wizard_of(s, seat) {
+                Some(_) => Err(Reject::SeatHasWizard(seat.0)),
+                None => Ok(()),
+            }
+        })
+    }
+
+    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+        dispatched!(cmd, Command::SetSeat { seat, controller } => {
+            tx.insert(*seat, Seat { controller: controller.clone() });
+            Ok(alloc::vec![(EventKind::SeatSet { seat: seat.0 }, Visibility::All)])
+        })
+    }
+}
+
+impl CommandHandler for CreateWizard {
+    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
+        dispatched!(cmd, &Command::CreateWizard { seat } => {
+            in_setup_window(s)?;
+            let row = s.seats.get(&seat).ok_or(Reject::UnknownSeat(seat.0))?;
+            if row.controller == SeatController::Empty {
+                return Err(Reject::SeatEmpty(seat.0));
+            }
+            if wizard_of(s, seat).is_some() {
+                return Err(Reject::SeatHasWizard(seat.0));
+            }
+            Ok(())
+        })
+    }
+
+    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+        dispatched!(cmd, &Command::CreateWizard { seat } => {
+            // `validate` found the seat, so the controller is read from the state it saw.
+            let rule_profile = match tx.state().seats.get(&seat).map(|row| &row.controller) {
+                Some(SeatController::AiProfile { .. }) => RuleProfile::Ai,
+                _ => RuleProfile::Human,
+            };
+            let wizard = tx.create_wizard(Wizard { gold: 0, seat, rule_profile });
+            Ok(alloc::vec![(
+                EventKind::WizardCreated { wizard: wizard.0, seat: seat.0 },
+                Visibility::All,
+            )])
+        })
     }
 }

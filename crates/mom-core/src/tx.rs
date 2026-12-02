@@ -5,12 +5,12 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use mom_map::{LayerKey, TileRef};
-use mom_std::ids::UnitId;
+use mom_std::ids::{UnitId, WizardId};
 use mom_std::rng::Rng;
 use serde::Serialize;
 
 use crate::patch::{encode, Patch, PatchOp};
-use crate::state::{City, FieldKey, GameState, MetaWriter, Row, StreamKey, Unit};
+use crate::state::{City, FieldKey, GameState, MetaWriter, Row, StreamKey, Unit, Wizard};
 use crate::Reject;
 
 pub struct Tx<'a> {
@@ -135,6 +135,12 @@ impl<'a> Tx<'a> {
         id
     }
 
+    pub fn create_wizard(&mut self, wizard: Wizard) -> WizardId {
+        let id = WizardId(self.next_id());
+        self.insert(id, wizard);
+        id
+    }
+
     pub fn create_city(&mut self, city: City) -> u32 {
         let id = self.next_id();
         self.insert(mom_std::ids::CityId(id), city);
@@ -182,8 +188,8 @@ impl<'a> Tx<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::{Battle, FieldKey, MetaWriter, UnitWriter, Wizard};
-    use mom_std::ids::{BattleId, WizardId};
+    use crate::state::{Battle, FieldKey, MetaWriter, RuleProfile, UnitWriter};
+    use mom_std::ids::{BattleId, SeatId, WizardId};
 
     /// Run `f` in one transaction, check the patch inverse restores the hash, and that
     /// applying the patch to a copy reproduces the forward hash.
@@ -296,7 +302,14 @@ mod tests {
             UnitWriter::new(tx, id).set_y(2);
             tx.remove::<Unit>(&UnitId(1));
             tx.draw_die("combat", 7, 10);
-            tx.insert(WizardId(1), Wizard { gold: 50 });
+            tx.insert(
+                WizardId(1),
+                Wizard {
+                    gold: 50,
+                    seat: SeatId(0),
+                    rule_profile: RuleProfile::Human,
+                },
+            );
             tx.commit()
         });
     }

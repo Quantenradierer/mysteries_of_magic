@@ -9,7 +9,7 @@ use alloc::vec::Vec;
 use mom_derive::Tracked;
 use mom_map::{MapState, PlaneDef};
 use mom_std::ids::{
-    BattleId, CityId, CondId, DecisionId, EnchId, ItemId, SiteId, UnitId, WizardId,
+    BattleId, CityId, CondId, DecisionId, EnchId, ItemId, SeatId, SiteId, UnitId, WizardId,
 };
 use mom_std::rng::Rng;
 use mom_std::table::Table;
@@ -32,6 +32,7 @@ pub enum TableKey {
     Conditions,
     Battles,
     Decisions,
+    Seats,
 }
 
 /// Names one field of a tracked row inside a `Set` op. Numbered in declaration order and never
@@ -91,9 +92,50 @@ pub struct StreamKey {
     pub key: u64,
 }
 
+/// What drives a seat (architecture §2, "Seats are not wizards"). A seat is a controller slot;
+/// the wizard in it is a separate row.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "SeatController.d.ts")
+)]
+#[serde(tag = "k")]
+pub enum SeatController {
+    LocalHuman,
+    RemoteHuman,
+    /// An AI profile, named by its content ID.
+    AiProfile {
+        profile: String,
+    },
+    Empty,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
+pub struct Seat {
+    pub controller: SeatController,
+}
+
+/// The rules a wizard plays under, fixed when the wizard is created (architecture §2). Rules
+/// read this, never the controller: AI takeover changes who sends commands, not these rules.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "RuleProfile.d.ts")
+)]
+pub enum RuleProfile {
+    Human,
+    Ai,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Wizard {
     pub gold: i64,
+    /// The seat this wizard was created for. Set once, at creation.
+    pub seat: SeatId,
+    /// Set once, at creation, from the seat's controller. No command writes it afterwards.
+    pub rule_profile: RuleProfile,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
@@ -155,6 +197,7 @@ impl Tracked for Rng {
     }
 }
 
+row!(Seat, SeatId, Seats, seats);
 row!(Wizard, WizardId, Wizards, wizards);
 row!(City, CityId, Cities, cities);
 row!(Unit, UnitId, Units, units);
@@ -172,6 +215,8 @@ pub struct GameState {
     pub meta: Table<(), Meta>,
     /// Every RNG stream's state (`RngStreams`, architecture §4).
     pub rng: Table<StreamKey, Rng>,
+    /// Controller slots, keyed by seat. Written only in the setup window (turn 1).
+    pub seats: Table<SeatId, Seat>,
     pub wizards: Table<WizardId, Wizard>,
     pub cities: Table<CityId, City>,
     /// Ordered table: iteration is always ascending by ID.

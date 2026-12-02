@@ -148,6 +148,7 @@ fn write(s: &mut GameState, table: TableKey, key: &[u8], row: Option<&[u8]>) {
         TableKey::Conditions => put::<crate::state::Condition>(s, key, row),
         TableKey::Battles => put::<crate::state::Battle>(s, key, row),
         TableKey::Decisions => put::<crate::state::Decision>(s, key, row),
+        TableKey::Seats => put::<crate::state::Seat>(s, key, row),
     }
 }
 
@@ -164,6 +165,7 @@ fn write_field(s: &mut GameState, table: TableKey, key: &[u8], field: FieldKey, 
         TableKey::Conditions => put_field::<crate::state::Condition>(s, key, field, bytes),
         TableKey::Battles => put_field::<crate::state::Battle>(s, key, field, bytes),
         TableKey::Decisions => put_field::<crate::state::Decision>(s, key, field, bytes),
+        TableKey::Seats => put_field::<crate::state::Seat>(s, key, field, bytes),
     }
 }
 

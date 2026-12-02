@@ -15,6 +15,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
+      # Simulation code branches on rule_profile, never on who controls a seat (T-008a).
+      - run: bash scripts/check-no-is-human.sh
       - run: cargo test --workspace
       - run: cargo build -p mom-core -p mom-std --target wasm32-unknown-unknown
       # WASM tests under Node: the same pinned bytes as the native build (architecture §4).
