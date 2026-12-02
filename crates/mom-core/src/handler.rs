@@ -17,9 +17,14 @@ const CORE_STREAM: &str = "core";
 
 pub trait CommandHandler {
     /// Read-only checks. Must not write.
-    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject>;
+    fn validate(&self, s: &GameState, seat: SeatId, cmd: &Command) -> Result<(), Reject>;
     /// Writes through `tx` and names the events (with their visibility) it produced.
-    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject>;
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject>;
 }
 
 /// The handler for each kind. The match is exhaustive, so a new command cannot ship without one.
@@ -31,6 +36,7 @@ pub fn handler(cmd: &Command) -> &'static dyn CommandHandler {
         Command::EndTurn => &EndTurn,
         Command::SetSeat { .. } => &SetSeat,
         Command::CreateWizard { .. } => &CreateWizard,
+        Command::Decide { .. } => &crate::decision::DecideCmd,
     }
 }
 
@@ -52,7 +58,7 @@ macro_rules! dispatched {
 }
 
 impl CommandHandler for Spawn {
-    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
+    fn validate(&self, s: &GameState, _seat: SeatId, cmd: &Command) -> Result<(), Reject> {
         dispatched!(cmd, &Command::Spawn { x, y } => {
             s.map
                 .index(TileRef { plane: 0, x, y })
@@ -61,7 +67,12 @@ impl CommandHandler for Spawn {
         })
     }
 
-    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         dispatched!(cmd, &Command::Spawn { x, y } => {
             let id = tx.create_unit(Unit { x, y, c: Default::default() });
             Ok(alloc::vec![(
@@ -92,13 +103,18 @@ fn move_target(s: &GameState, unit: u32, dx: i8, dy: i8) -> Result<(u16, u16), R
 }
 
 impl CommandHandler for Move {
-    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
+    fn validate(&self, s: &GameState, _seat: SeatId, cmd: &Command) -> Result<(), Reject> {
         dispatched!(cmd, &Command::Move { unit, dx, dy } => {
             move_target(s, unit, dx, dy).map(|_| ())
         })
     }
 
-    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         dispatched!(cmd, &Command::Move { unit, dx, dy } => {
             let (x, y) = move_target(tx.state(), unit, dx, dy)?;
             // The unit was read by `move_target`, so both writes land; each records one `Set` op.
@@ -114,7 +130,7 @@ impl CommandHandler for Move {
 }
 
 impl CommandHandler for Roll {
-    fn validate(&self, _s: &GameState, cmd: &Command) -> Result<(), Reject> {
+    fn validate(&self, _s: &GameState, _seat: SeatId, cmd: &Command) -> Result<(), Reject> {
         dispatched!(cmd, &Command::Roll { sides } => {
             if sides == 0 {
                 return Err(Reject::InvalidDie);
@@ -123,7 +139,12 @@ impl CommandHandler for Roll {
         })
     }
 
-    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         dispatched!(cmd, &Command::Roll { sides } => {
             let value = tx.draw_die(CORE_STREAM, 0, sides);
             Ok(alloc::vec![(EventKind::Rolled { sides, value }, Visibility::All)])
@@ -132,12 +153,17 @@ impl CommandHandler for Roll {
 }
 
 impl CommandHandler for EndTurn {
-    fn validate(&self, _s: &GameState, _cmd: &Command) -> Result<(), Reject> {
+    fn validate(&self, _s: &GameState, _seat: SeatId, _cmd: &Command) -> Result<(), Reject> {
         // A hook that fails is found while applying; the rollback undoes what was written.
         Ok(())
     }
 
-    fn apply(&self, tx: &mut Tx, _cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        _cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         let meta = tx.state().meta();
         let (hook, counter, next_turn) = (meta.hook.clone(), meta.counter, meta.turn + 1);
         let counter =
@@ -170,7 +196,7 @@ fn wizard_of(s: &GameState, seat: SeatId) -> Option<WizardId> {
 }
 
 impl CommandHandler for SetSeat {
-    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
+    fn validate(&self, s: &GameState, _seat: SeatId, cmd: &Command) -> Result<(), Reject> {
         dispatched!(cmd, &Command::SetSeat { seat, .. } => {
             in_setup_window(s)?;
             match wizard_of(s, seat) {
@@ -180,7 +206,12 @@ impl CommandHandler for SetSeat {
         })
     }
 
-    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         dispatched!(cmd, Command::SetSeat { seat, controller } => {
             tx.insert(*seat, Seat { controller: controller.clone() });
             Ok(alloc::vec![(EventKind::SeatSet { seat: seat.0 }, Visibility::All)])
@@ -189,7 +220,7 @@ impl CommandHandler for SetSeat {
 }
 
 impl CommandHandler for CreateWizard {
-    fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
+    fn validate(&self, s: &GameState, _seat: SeatId, cmd: &Command) -> Result<(), Reject> {
         dispatched!(cmd, &Command::CreateWizard { seat } => {
             in_setup_window(s)?;
             let row = s.seats.get(&seat).ok_or(Reject::UnknownSeat(seat.0))?;
@@ -203,7 +234,12 @@ impl CommandHandler for CreateWizard {
         })
     }
 
-    fn apply(&self, tx: &mut Tx, cmd: &Command) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
         dispatched!(cmd, &Command::CreateWizard { seat } => {
             // `validate` found the seat, so the controller is read from the state it saw.
             let rule_profile = match tx.state().seats.get(&seat).map(|row| &row.controller) {

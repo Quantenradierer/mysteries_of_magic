@@ -89,7 +89,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | Base content pack | T-124 – T-127 | **Blocked on ADR-0004.** Original content designed with the owner, and the version 1 gate that needs it. |
 | Later planned (after v1) | T-128 – T-130 | LP items outside the v1 scope, one placeholder per group, blocked until the version 1 gate. |
 
-**Not ticketed, blocked on ADR-0004.** The quirk registry rows that reproduce specific 1.31 bugs (BUG-01 – BUG-18, the `classic.*` rows in architecture §6, and the "1.31 bug" clauses inside other requirements) and the "Classic parity gate" (§16). The generic option and deviation registry they would use is built in T-009, so they can be added later as data if the owner decides so.
+**Not ticketed, blocked on ADR-0004.** The quirk registry rows that reproduce specific 1.31 bugs (BUG-01 – BUG-18, the `classic.*` rows in architecture §6, and the "1.31 bug" clauses inside other requirements) and the "Classic parity gate" (§16). The generic option and deviation registry they would use is built in T-009b, so they can be added later as data if the owner decides so.
 
 ## Index
 
@@ -106,7 +106,9 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-007a](T-007a-component-map-writes.md) | mom-core: component map on entity rows, set_component(key, Value) | Core foundations | T-007, T-005a | done |
 | [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry | Core foundations | T-002, T-006 | done |
 | [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | done |
-| [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008, T-008a | ready |
+| [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines (prompts that pause a rule) | Core foundations | T-008, T-008a | done |
+| [T-009a](T-009a-debug-commands.md) | mom-core: Debug command family behind the debug flag | Core foundations | T-009 | ready |
+| [T-009b](T-009b-option-registry-setoption.md) | mom-core: option registry and SetOption | Core foundations | T-009, T-013 | ready |
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
 | [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | ready |
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: per-seat explored and visible masks, remembered terrain, fog patches | Core foundations | T-010 | done |
@@ -208,7 +210,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-103](T-103-event-effects.md) | Event effects with test events | Events and victory | T-102, T-065 | ready |
 | [T-104](T-104-victory-score-history.md) | Victory, defeat, score and history | Events and victory | T-087 | ready |
 | [T-105](T-105-ui-main-menu-new-game.md) | Main menu and new-game flow | User interface | T-057, T-080, T-054, T-053 | ready |
-| [T-106](T-106-ui-main-screen.md) | Main screen: top bar, minimap, planes, unit panel, hotkeys | User interface | T-061, T-068 | ready |
+| [T-106](T-106-ui-main-screen.md) | Main screen: top bar, minimap, planes, unit panel, hotkeys | User interface | T-061, T-068, T-009a | ready |
 | [T-107](T-107-ui-help-tooltips.md) | Context help and explain tooltips everywhere | User interface | T-106 | ready |
 | [T-108](T-108-ui-city-screen.md) | City screen and production list | User interface | T-107, T-070, T-065, T-067 | ready |
 | [T-109](T-109-ui-magic-research-spellbook.md) | Magic, research and spellbook screens | User interface | T-107, T-083, T-081, T-095 | ready |
@@ -217,7 +219,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-112](T-112-ui-advisors-turn-report.md) | Advisors and turn report | User interface | T-107, T-104, T-097 | ready |
 | [T-113](T-113-ui-battle-screen.md) | Battle screen complete | User interface | T-045, T-091, T-092, T-094 | ready |
 | [T-114](T-114-ui-announcements-endings.md) | Announcements, animations and ending sequences | User interface | T-107, T-086, T-104 | ready |
-| [T-115](T-115-ui-settings-hof-accessibility.md) | Settings, Hall of Fame, accessibility and UI inventory check | User interface | T-105, T-104 | ready |
+| [T-115](T-115-ui-settings-hof-accessibility.md) | Settings, Hall of Fame, accessibility and UI inventory check | User interface | T-105, T-104, T-009b | ready |
 | [T-116](T-116-benchmarks-memo-cache.md) | Benchmarks with budgets and the stat memo cache | Performance | T-047 | ready |
 | [T-117](T-117-large-maps-pathfinding-rendering.md) | Large maps: HPA*, Dijkstra maps, rendering at 240 × 160 | Performance | T-116, T-060 | ready |
 | [T-118](T-118-parallel-ai-budgets-soak.md) | Parallel AI Workers, 14-wizard budgets and nightly soak | Performance | T-101, T-117 | ready |
@@ -240,7 +242,7 @@ Every requirement group (SET, WLD, TRN, ECO, CTY, UNT, HER, ITM, MAG, CMB, DIP, 
 
 **Not covered (blocked on ADR-0004 or excluded by it)**
 
-- BUG-01 – BUG-18, WLD-44, and the 1.31-bug and quirk clauses inside SET-08, WLD-08, WLD-10, WLD-14, WLD-34, WLD-40, CTY-02, CTY-18, UNT-13, UNT-14, HER-10, HER-11, ITM-05, ECO-15 (the load-time upkeep patch), MAG-12, MAG-15, MAG-18, CMB-06, CMB-07, CMB-12, CMB-30, DIP-10, DIP-14, DIP-15, AI-03, AI-09, EVT-07, WIN-05 and SYS-04 (Continue save keeps moves): quirk rows, see the epic note above. The tickets build the intended rule. NFR-07 is covered only by the option and deviation registry (T-009).
+- BUG-01 – BUG-18, WLD-44, and the 1.31-bug and quirk clauses inside SET-08, WLD-08, WLD-10, WLD-14, WLD-34, WLD-40, CTY-02, CTY-18, UNT-13, UNT-14, HER-10, HER-11, ITM-05, ECO-15 (the load-time upkeep patch), MAG-12, MAG-15, MAG-18, CMB-06, CMB-07, CMB-12, CMB-30, DIP-10, DIP-14, DIP-15, AI-03, AI-09, EVT-07, WIN-05 and SYS-04 (Continue save keeps moves): quirk rows, see the epic note above. The tickets build the intended rule. NFR-07 is covered only by the option and deviation registry (T-009b).
 - The "Classic parity gate" (§16) and data provenance checks against original data (§6).
 - Classic-look skin and the original-asset importer (§11 Skins), `momod import-lbx` (§6), `momod spec-sync` (§15), original save import (§12) and DOSBox differential testing (§13).
 - The original's named content and look: premade wizards and the 14 portraits (SET-07, AT-SET-08 portrait count), named races (SET-13), the 35 named heroes (HER-03), exact spell counts and names (MAG-01), the original screen inventory (UI-06), original cinematics (UI-10), the exact 19 settings toggles (SYS-02), the file names SAVE1–SAVE9 and MAGIC.SET (SYS-04, SYS-05). Tickets build the mechanics; the content comes from the base content pack (T-124 – T-126, blocked).

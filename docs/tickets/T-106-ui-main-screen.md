@@ -1,7 +1,7 @@
 # T-106: Main screen: top bar, minimap, planes, unit panel, hotkeys
 Status: ready
 Epic: User interface
-Depends on: T-061, T-068
+Depends on: T-061, T-068, T-009a
 Architecture: §11 Presentation ("Accessibility and touch")
 Requirements: UI-01, UI-02, UI-04, UI-05 (main screen), UI-07, WLD-05, NFR-06, NFR-08 (debug shortcuts)
 Tests: AT-UI-01, AT-UI-02, AT-UI-06

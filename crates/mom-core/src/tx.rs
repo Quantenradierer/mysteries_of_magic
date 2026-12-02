@@ -5,12 +5,12 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use mom_map::{FogLayer, LayerKey, TileRef};
-use mom_std::ids::{UnitId, WizardId};
+use mom_std::ids::{DecisionId, UnitId, WizardId};
 use mom_std::rng::Rng;
 use serde::Serialize;
 
 use crate::patch::{encode, Patch, PatchOp};
-use crate::state::{City, FieldKey, GameState, MetaWriter, Row, StreamKey, Unit, Wizard};
+use crate::state::{City, Decision, FieldKey, GameState, MetaWriter, Row, StreamKey, Unit, Wizard};
 use crate::Reject;
 
 pub struct Tx<'a> {
@@ -138,6 +138,12 @@ impl<'a> Tx<'a> {
     pub fn create_wizard(&mut self, wizard: Wizard) -> WizardId {
         let id = WizardId(self.next_id());
         self.insert(id, wizard);
+        id
+    }
+
+    pub fn create_decision(&mut self, decision: Decision) -> DecisionId {
+        let id = DecisionId(self.next_id());
+        self.insert(id, decision);
         id
     }
 

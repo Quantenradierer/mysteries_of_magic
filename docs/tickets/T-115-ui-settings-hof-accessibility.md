@@ -1,7 +1,7 @@
 # T-115: Settings, Hall of Fame, accessibility and UI inventory check
 Status: ready
 Epic: User interface
-Depends on: T-105, T-104
+Depends on: T-105, T-104, T-009b
 Architecture: §12 Persistence ("Settings and Hall of Fame"), §11 Presentation ("Accessibility and touch")
 Requirements: SYS-02, SYS-05, SYS-08, WIN-06, NFR-06, LP-08 (v1 part), UI-06 (reframed)
 Tests: AT-SYS-03, AT-WIN-05, AT-UI-05 (reframed)
