@@ -22,4 +22,4 @@ Exported on 2026-12-02 from the claude.ai Docs where they are maintained:
 | Traceability | `spec/10-traceability.md` |
 | Later planned | `spec/11-later-planned.md` |
 
-`adr/` holds architecture decisions made after the export. `backlog.md` is the ticket queue for agents.
+`adr/` holds architecture decisions made after the export. `tickets/` is the ticket queue for agents (`tickets/README.md`).

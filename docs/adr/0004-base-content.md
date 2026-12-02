@@ -18,5 +18,5 @@ The engine design itself (deterministic core, rules engine, mods, multiplayer, A
 ## Consequences
 
 - "Classic 1.31 parity", the quirk registry for 1.31 bugs and the parity gate (architecture §6, §16) are dropped or reframed as "the base ruleset".
-- Engine work (T-002 to T-016 in `docs/backlog.md`) is unaffected and can start now with neutral test content.
+- Engine work (`docs/tickets/`, everything not marked blocked on this ADR) is unaffected and can start now with neutral test content.
 - The owner and an agent design the original content pack as its own workstream.

@@ -11,7 +11,7 @@ Browser-first fantasy 4X: a deterministic Rust simulation core compiled to WebAs
 
 ## Current phase and work queue
 
-The toolchain spike is done: the toy core gives the same golden hashes natively and as WASM in Chromium, Firefox and WebKit (`fixtures/golden-replay.json`). Work comes from **`docs/backlog.md`**: take the lowest ready ticket whose dependencies are done.
+The toolchain spike is done: the toy core gives the same golden hashes natively and as WASM in Chromium, Firefox and WebKit (`fixtures/golden-replay.json`). Work comes from **`docs/tickets/README.md`**: take the lowest ready ticket whose dependencies are done.
 
 **Content:** until `docs/adr/0004-base-content.md` is accepted, use only neutral test content (`data/test-content`). Never transcribe names or values from the spec's reference tabs into data files.
 

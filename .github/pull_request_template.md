@@ -1,6 +1,6 @@
 ## Ticket
 
-<!-- Backlog ID (docs/backlog.md), e.g. T-003 -->
+<!-- Ticket ID and file (docs/tickets/), e.g. T-003 -->
 
 ## Requirements and tests
 
