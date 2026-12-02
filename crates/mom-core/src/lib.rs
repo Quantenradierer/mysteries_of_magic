@@ -9,6 +9,8 @@
 #![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
+
+use alloc::string::String;
 // Lets `#[derive(Tracked)]` output, which names `::mom_core`, compile inside this crate too.
 extern crate self as mom_core;
 
@@ -17,6 +19,7 @@ use mom_std::ids::{SeatId, WizardId};
 use script::ScriptFault;
 use serde::{Deserialize, Serialize};
 
+pub mod decision;
 pub mod handler;
 pub mod patch;
 pub mod script;
@@ -84,6 +87,11 @@ pub enum Command {
         #[cfg_attr(feature = "ts", ts(type = "number"))]
         seat: SeatId,
     },
+    /// Answers an open decision. Only the seat the decision was opened for may answer.
+    Decide {
+        decision: u32,
+        option: String,
+    },
 }
 
 /// What happened, for presentation, logs and AI; nothing in the core reacts to it.
@@ -95,12 +103,41 @@ pub enum Command {
 )]
 #[serde(tag = "t")]
 pub enum EventKind {
-    Spawned { unit: u32, x: u16, y: u16 },
-    Moved { unit: u32, x: u16, y: u16 },
-    Rolled { sides: u32, value: u32 },
-    TurnStarted { turn: u32 },
-    SeatSet { seat: u32 },
-    WizardCreated { wizard: u32, seat: u32 },
+    Spawned {
+        unit: u32,
+        x: u16,
+        y: u16,
+    },
+    Moved {
+        unit: u32,
+        x: u16,
+        y: u16,
+    },
+    Rolled {
+        sides: u32,
+        value: u32,
+    },
+    TurnStarted {
+        turn: u32,
+    },
+    SeatSet {
+        seat: u32,
+    },
+    WizardCreated {
+        wizard: u32,
+        seat: u32,
+    },
+    /// A rule paused on a prompt; the seat answers with `Decide`.
+    DecisionRequired {
+        decision: u32,
+        seat: u32,
+        kind: String,
+    },
+    /// The answer was applied and the rule resumed.
+    DecisionResolved {
+        decision: u32,
+        option: String,
+    },
 }
 
 /// Who may learn of an event. Every event carries one; the session host filters on it (T-024).
@@ -157,6 +194,13 @@ pub enum Reject {
     SeatHasWizard(u32),
     /// The operation is not implemented yet (view and explain stubs).
     Unsupported,
+    UnknownDecision(u32),
+    /// `Decide` from a seat other than the one the decision was opened for.
+    NotYourDecision(u32),
+    /// An option the decision does not list (or a default that is not one of its options).
+    InvalidOption(String),
+    /// No continuation is registered under this decision kind.
+    UnknownDecisionKind(String),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -226,9 +270,9 @@ impl GameState {
     /// a failure while applying rolls back the writes made so far (ADR-0031).
     pub fn apply_envelope(&mut self, env: &CommandEnvelope) -> Result<Outcome, Reject> {
         let handler = handler::handler(&env.cmd);
-        handler.validate(self, &env.cmd)?;
+        handler.validate(self, env.seat, &env.cmd)?;
         let mut tx = Tx::new(self);
-        let raw = match handler.apply(&mut tx, &env.cmd) {
+        let raw = match handler.apply(&mut tx, env.seat, &env.cmd) {
             Ok(raw) => raw,
             Err(reject) => {
                 tx.rollback();

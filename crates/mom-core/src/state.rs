@@ -207,9 +207,20 @@ pub struct Battle {
     pub round: u32,
 }
 
+/// An open prompt (architecture §3, "Decisions inside a command"). Rules write one when they
+/// pause; `Decide` removes it when the answer resumes the rule.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]
 pub struct Decision {
-    pub deadline_turn: u32,
+    /// The seat that answers. Set once, when the decision is opened.
+    pub seat: SeatId,
+    /// Names the continuation that resumes the rule (`decision::CONTINUATIONS`).
+    pub kind: String,
+    /// The answers `Decide` accepts; never empty, and `default` is one of them.
+    pub options: Vec<String>,
+    /// The answer a timeout, AI takeover or `answer_default` gives.
+    pub default: String,
+    /// The turn after which the host may answer with `default`. The core stores it; the host acts.
+    pub deadline: u32,
 }
 
 impl Tracked for Rng {

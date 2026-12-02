@@ -11,6 +11,7 @@ Simulation core: state, commands, events, canonical bytes and hash (architecture
 - RNG draws go through `Tx::draw_die(name, key, sides)`; a stream is created on first use from `stream_seed(meta.seed, name, key)`. Streams are independent.
 - Commands arrive in a `CommandEnvelope` and go to one `CommandHandler` per kind (`handler.rs`). `validate` reads only; `apply` writes through `Tx` and names each event's `Visibility`. The framework stamps seq and turn.
 - A rejected command must leave the hash unchanged: `apply_envelope` rolls back any writes made before the rejection (ADR-0031).
+- Decisions (`decision.rs`): a rule opens a `Decision` row with `decision::open` and stops; `Decide` removes it and resumes the rule through the continuation registered for its kind. Only the decision's seat answers; `answer_default` answers with the default from that seat. The core stores deadlines and never reads the clock (ADR-0130).
 - Canonical bytes are postcard over the state; anything serialised must be fixed-width and ordered.
 - Boundary types derive `ts_rs::TS` behind the export-only `ts` feature (`pnpm types`). That feature drops `no_std`; the shipped and WASM builds never enable it. u64 fields on the boundary cross as decimal strings (ADR-0006).
 - `tests/golden.rs` replays a fixed log; the browser spike (`packages/client-web`) runs the same log and the hashes must match.
