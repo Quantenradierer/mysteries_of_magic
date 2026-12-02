@@ -1,0 +1,11 @@
+# mom-modhost
+
+Mod manifests (`manifest.rs`), load-order resolver (`resolve.rs`), ruleset lock (`lock.rs`), errors (`error.rs`). Architecture §6.
+
+- `no_std` + `alloc`. No I/O: a mod is an in-memory file map (`ModFiles`), read by the caller.
+- Input order never matters. Mods are sorted by ID before any check, so load order, errors and the lock are the same for permuted inputs.
+- Ties in the topological sort go to the lower mod ID.
+- Versions are semver (`semver` crate, default features off). Ranges are semver `VersionReq`.
+- Only `affectsSim` mods enter the `RulesetLock`. The lock hash is xxh3 over postcard bytes (`mom_std::hash::state_hash`).
+- The engine version is passed in by the caller, never read from the environment.
+- Manifests are JSON only for now. YAML is not accepted yet (see ADR-0040).

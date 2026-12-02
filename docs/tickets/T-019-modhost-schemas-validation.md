@@ -1,7 +1,7 @@
 # T-019: mom-modhost: content schemas, validation, interning, reference checks
 Status: ready
 Epic: Core foundations
-Depends on: T-018, T-016
+Depends on: T-018a, T-016
 Architecture: §5 Rules engine ("Content as data"), §6 Mod system ("Versioned schema", "Validator")
 Requirements: NFR-02
 Tests: new unit tests
