@@ -25,7 +25,7 @@ A seat is a controller slot; a wizard is the in-game entity; a wizard's `rule_pr
 - [x] The grep check fails on a planted `is_human` check and passes on the tree.
 - [x] Generated TS types updated and drift check green.
 - [x] Golden hashes re-recorded on purpose in this PR, with the reason in the commit message.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 - `rule_profile` names are engine terms: the ticket uses `Human` and `Ai`, while architecture §2 writes `ClassicHuman` and `ClassicAi`. Use the ticket's names and record the choice in the ADR for the setup window.
