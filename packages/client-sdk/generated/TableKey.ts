@@ -3,4 +3,4 @@
 /**
  * Names a table inside [`GameState`] in patch ops. Never renumber: patches may be logged.
  */
-export type TableKey = "Meta" | "Rng" | "Wizards" | "Cities" | "Units" | "Items" | "Enchantments" | "Sites" | "Conditions" | "Battles" | "Decisions";
+export type TableKey = "Meta" | "Rng" | "Wizards" | "Cities" | "Units" | "Items" | "Enchantments" | "Sites" | "Conditions" | "Battles" | "Decisions" | "Seats";

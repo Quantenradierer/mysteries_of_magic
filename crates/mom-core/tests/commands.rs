@@ -1,6 +1,7 @@
 //! T-008 acceptance: command envelope, handler registry, visibility on every event, rejected
 //! commands change nothing, and the `Simulation` trait.
 
+use mom_core::state::SeatController;
 use mom_core::{Command, CommandEnvelope, GameState, Reject, Simulation, Visibility};
 use mom_std::ids::{SeatId, WizardId};
 use mom_std::rng::Rng;
@@ -18,7 +19,7 @@ fn env(cmd: Command) -> CommandEnvelope {
 /// A random command of any kind. Coordinates and dice sometimes fall outside the rules, so
 /// both accepted and rejected commands come up.
 fn random_command(rng: &mut Rng) -> Command {
-    match rng.below(4) {
+    match rng.below(6) {
         0 => Command::Spawn {
             x: rng.below(70) as u16,
             y: rng.below(50) as u16,
@@ -31,7 +32,21 @@ fn random_command(rng: &mut Rng) -> Command {
         2 => Command::Roll {
             sides: rng.below(3) * 6,
         },
-        _ => Command::EndTurn,
+        3 => Command::EndTurn,
+        4 => Command::SetSeat {
+            seat: SeatId(rng.below(4)),
+            controller: match rng.below(4) {
+                0 => SeatController::LocalHuman,
+                1 => SeatController::RemoteHuman,
+                2 => SeatController::AiProfile {
+                    profile: "test:ai/balanced".into(),
+                },
+                _ => SeatController::Empty,
+            },
+        },
+        _ => Command::CreateWizard {
+            seat: SeatId(rng.below(4)),
+        },
     }
 }
 
@@ -41,6 +56,8 @@ fn kind_index(cmd: &Command) -> usize {
         Command::Move { .. } => 1,
         Command::Roll { .. } => 2,
         Command::EndTurn => 3,
+        Command::SetSeat { .. } => 4,
+        Command::CreateWizard { .. } => 5,
     }
 }
 
@@ -51,8 +68,8 @@ fn a_rejected_command_leaves_the_hash_unchanged_for_every_kind() {
         mom_core::TOY_HOOK,
         "fn on_end_turn(counter, turn) { loop { } }",
     ];
-    let mut accepted = [false; 4];
-    let mut rejected = [false; 4];
+    let mut accepted = [false; 6];
+    let mut rejected = [false; 6];
     for hook in hooks {
         let mut s = GameState::with_hook(7, 60, 40, hook);
         let mut rng = Rng::from_seed(0x5eed);
@@ -75,11 +92,11 @@ fn a_rejected_command_leaves_the_hash_unchanged_for_every_kind() {
         }
     }
     assert_eq!(
-        accepted, [true; 4],
+        accepted, [true; 6],
         "every kind must be accepted at least once"
     );
     assert_eq!(
-        rejected, [true; 4],
+        rejected, [true; 6],
         "every kind must be rejected at least once"
     );
 }

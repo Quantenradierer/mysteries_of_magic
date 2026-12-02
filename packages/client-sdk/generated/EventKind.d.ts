@@ -3,4 +3,4 @@
 /**
  * What happened, for presentation, logs and AI; nothing in the core reacts to it.
  */
-export type EventKind = { "t": "Spawned", unit: number, x: number, y: number, } | { "t": "Moved", unit: number, x: number, y: number, } | { "t": "Rolled", sides: number, value: number, } | { "t": "TurnStarted", turn: number, };
+export type EventKind = { "t": "Spawned", unit: number, x: number, y: number, } | { "t": "Moved", unit: number, x: number, y: number, } | { "t": "Rolled", sides: number, value: number, } | { "t": "TurnStarted", turn: number, } | { "t": "SeatSet", seat: number, } | { "t": "WizardCreated", wizard: number, seat: number, };
