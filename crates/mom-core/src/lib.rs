@@ -100,6 +100,7 @@ pub enum Command {
         wizard: u32,
         option: String,
         value: options::OptionValue,
+    },
     /// Debug operation; refused unless the game was created with `Meta.debug` (T-009a).
     Debug {
         op: debug::DebugOp,
@@ -155,6 +156,7 @@ pub enum EventKind {
         wizard: u32,
         option: String,
         value: options::OptionValue,
+    },
     /// A debug operation was applied; `op` names it (`DebugOp::name`).
     DebugApplied {
         op: String,
