@@ -1,0 +1,214 @@
+//! The game state shape (architecture §2, "Entity tables" and §4, "Random streams").
+//!
+//! Every row is a minimal placeholder: later tickets add the fields they need. Rows reach the
+//! state only through [`crate::tx::Tx`], which records each write as a patch op.
+
+use alloc::collections::BTreeMap;
+use alloc::string::String;
+use alloc::vec::Vec;
+use mom_std::ids::{
+    BattleId, CityId, CondId, DecisionId, EnchId, ItemId, SiteId, UnitId, WizardId,
+};
+use mom_std::rng::Rng;
+use mom_std::table::Table;
+use mom_std::value::Value;
+use serde::de::DeserializeOwned;
+use serde::{Deserialize, Serialize};
+
+/// Names a table inside [`GameState`] in patch ops. Never renumber: patches may be logged.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TableKey {
+    Meta,
+    Rng,
+    Wizards,
+    Cities,
+    Units,
+    Items,
+    Enchantments,
+    Sites,
+    Conditions,
+    Battles,
+    Decisions,
+}
+
+/// A row type stored in one table. Keys are postcard-encoded inside patch ops.
+pub trait Row: Clone + Serialize + DeserializeOwned {
+    type Key: Clone + Ord + Serialize + DeserializeOwned;
+    const TABLE: TableKey;
+    fn table(s: &GameState) -> &Table<Self::Key, Self>;
+    fn table_mut(s: &mut GameState) -> &mut Table<Self::Key, Self>;
+}
+
+macro_rules! row {
+    ($ty:ty, $key:ty, $kind:ident, $field:ident) => {
+        impl Row for $ty {
+            type Key = $key;
+            const TABLE: TableKey = TableKey::$kind;
+            fn table(s: &GameState) -> &Table<$key, Self> {
+                &s.$field
+            }
+            fn table_mut(s: &mut GameState) -> &mut Table<$key, Self> {
+                &mut s.$field
+            }
+        }
+    };
+}
+
+/// Global values of one game: one row, keyed by `()`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Meta {
+    pub seed: u64,
+    pub turn: u32,
+    /// Runtime IDs of every kind come from this one counter and are never reused.
+    pub next_id: u32,
+    /// Value adjusted by the end-of-turn hook.
+    pub counter: i64,
+    /// Rhai source of the end-of-turn hook; part of the state, so it is hashed and saved.
+    pub hook: String,
+}
+
+/// Names one RNG stream: `(name, key)`, seeded by `stream_seed(game_seed, name, key)`.
+/// Combat streams use the battle ID as key.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct StreamKey {
+    pub name: String,
+    pub key: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Wizard {
+    pub gold: i64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct City {
+    pub x: u16,
+    pub y: u16,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Unit {
+    pub x: u16,
+    pub y: u16,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Item {
+    pub value: u32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TargetRef {
+    World,
+    Wizard(WizardId),
+    City(CityId),
+    Unit(UnitId),
+    Site(SiteId),
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Enchantment {
+    pub target: TargetRef,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Site {
+    pub x: u16,
+    pub y: u16,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Condition {
+    pub turns_left: u32,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Battle {
+    pub round: u32,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Decision {
+    pub deadline_turn: u32,
+}
+
+row!(Wizard, WizardId, Wizards, wizards);
+row!(City, CityId, Cities, cities);
+row!(Unit, UnitId, Units, units);
+row!(Item, ItemId, Items, items);
+row!(Enchantment, EnchId, Enchantments, enchantments);
+row!(Site, SiteId, Sites, sites);
+row!(Condition, CondId, Conditions, conditions);
+row!(Battle, BattleId, Battles, battles);
+row!(Decision, DecisionId, Decisions, decisions);
+row!(Meta, (), Meta, meta);
+row!(Rng, StreamKey, Rng, rng);
+
+/// Flat map layers. Placeholder: one terrain layer, written only through `Tx::set_tile`.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MapState {
+    pub width: u16,
+    pub height: u16,
+    pub layers: Vec<Vec<u16>>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GameState {
+    pub meta: Table<(), Meta>,
+    /// Every RNG stream's state (`RngStreams`, architecture §4).
+    pub rng: Table<StreamKey, Rng>,
+    pub wizards: Table<WizardId, Wizard>,
+    pub cities: Table<CityId, City>,
+    /// Ordered table: iteration is always ascending by ID.
+    pub units: Table<UnitId, Unit>,
+    pub items: Table<ItemId, Item>,
+    pub enchantments: Table<EnchId, Enchantment>,
+    pub sites: Table<SiteId, Site>,
+    pub conditions: Table<CondId, Condition>,
+    pub battles: Table<BattleId, Battle>,
+    pub decisions: Table<DecisionId, Decision>,
+    pub map: MapState,
+    /// World-level state owned by mods, keyed by mod key.
+    pub ext: BTreeMap<String, Value>,
+}
+
+impl GameState {
+    pub fn new(seed: u64, width: u16, height: u16) -> Self {
+        Self::with_hook(seed, width, height, crate::TOY_HOOK)
+    }
+
+    pub fn with_hook(seed: u64, width: u16, height: u16, hook: &str) -> Self {
+        let mut s = Self::default();
+        s.meta.insert(
+            (),
+            Meta {
+                seed,
+                turn: 1,
+                next_id: 1,
+                counter: 0,
+                hook: hook.into(),
+            },
+        );
+        s.map = MapState {
+            width,
+            height,
+            layers: alloc::vec![alloc::vec![0; usize::from(width) * usize::from(height)]],
+        };
+        s
+    }
+
+    pub fn meta(&self) -> &Meta {
+        self.meta
+            .get(&())
+            .expect("GameState::with_hook inserts meta")
+    }
+
+    /// Canonical bytes: postcard, ordered maps, fixed-width integers only.
+    pub fn canonical_bytes(&self) -> Vec<u8> {
+        postcard::to_allocvec(self).expect("state serialises")
+    }
+
+    pub fn hash(&self) -> u64 {
+        mom_std::hash::state_hash(&self.canonical_bytes())
+    }
+}

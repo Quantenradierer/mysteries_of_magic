@@ -2,8 +2,12 @@
 
 Simulation core: state, commands, events, canonical bytes and hash (architecture §1–§3).
 
-- Currently the toolchain-spike toy (spawn, move with east–west wrap, roll, end turn). It is replaced by the real entity tables, `Tx` and patch log in the vertical slice.
-- `apply` validates first; a rejected command must leave the hash unchanged.
+- State (`state.rs`) is entity tables plus `Meta`, RNG streams and the map placeholder. Rows are minimal; later tickets add fields.
+- Writes go only through `Tx` (`tx.rs`), which records each write as a `PatchOp` with the previous value (`patch.rs`). `Patch::inverse` undoes a command exactly. Keys and rows are stored as postcard bytes (ADR-0030).
+- Rule code reads `tx.state()` and writes through `Tx`; the toy commands (spawn, move with east–west wrap, roll, end turn) are the only rules so far.
+- Ids come from `meta.next_id` through `Tx::create_*`; they are never reused.
+- RNG draws go through `Tx::draw_die(name, key, sides)`; a stream is created on first use from `stream_seed(meta.seed, name, key)`. Streams are independent.
+- A rejected command must leave the hash unchanged: `apply_patch` rolls back any writes made before the rejection (ADR-0031).
 - Canonical bytes are postcard over the state; anything serialised must be fixed-width and ordered.
 - Boundary types derive `ts_rs::TS` behind the export-only `ts` feature (`pnpm types`). That feature drops `no_std`; the shipped and WASM builds never enable it. u64 fields on the boundary cross as decimal strings (ADR-0006).
 - `tests/golden.rs` replays a fixed log; the browser spike (`packages/client-web`) runs the same log and the hashes must match.
