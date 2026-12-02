@@ -5,8 +5,8 @@
 
 extern crate alloc;
 
-pub mod expr;
 mod explain;
+pub mod expr;
 
 pub use explain::{ExplainStep, Explanation, I18nKey, SourceRef};
 
