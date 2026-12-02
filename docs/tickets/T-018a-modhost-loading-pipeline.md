@@ -1,5 +1,5 @@
 # T-018a: mom-modhost: loading pipeline skeleton
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-018
 Architecture: §6 Mod system ("Data mods in detail", "Classic content: sources and the original data files" for the pipeline order)
@@ -20,10 +20,10 @@ One loading pipeline for the base content and every mod: discover, resolve, pars
 - Schemas, migrations and validation (T-019), patches (T-020), `base` as a dependency (T-019 decides how it is checked).
 
 ## Acceptance criteria
-- [ ] Same mods in any input order give the same record hand-off (test).
-- [ ] A content file that is not JSON stops the load and the report names the mod and the file (test).
-- [ ] Glob matching: `**`, `*` and `?` select the expected files, and nothing outside the mod's map is read (test).
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Same mods in any input order give the same record hand-off (test).
+- [x] A content file that is not JSON stops the load and the report names the mod and the file (test).
+- [x] Glob matching: `**`, `*` and `?` select the expected files, and nothing outside the mod's map is read (test).
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Split from T-018 (see ADR-0040). The lock is built by the pipeline's caller from the load order returned here.
