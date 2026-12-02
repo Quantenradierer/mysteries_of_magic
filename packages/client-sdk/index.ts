@@ -5,3 +5,7 @@ export type { Event } from "./generated/Event";
 export type { Reject } from "./generated/Reject";
 export type { Outcome } from "./generated/Outcome";
 export type { Reply } from "./generated/Reply";
+export type { Explanation } from "./generated/Explanation";
+export type { ExplainStep } from "./generated/ExplainStep";
+export type { SourceRef } from "./generated/SourceRef";
+export type { I18nKey } from "./generated/I18nKey";
