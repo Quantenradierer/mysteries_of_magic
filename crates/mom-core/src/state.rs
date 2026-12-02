@@ -7,6 +7,7 @@ use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 use mom_derive::Tracked;
+use mom_map::{MapState, PlaneDef};
 use mom_std::ids::{
     BattleId, CityId, CondId, DecisionId, EnchId, ItemId, SiteId, UnitId, WizardId,
 };
@@ -166,14 +167,6 @@ row!(Decision, DecisionId, Decisions, decisions);
 row!(Meta, (), Meta, meta);
 row!(Rng, StreamKey, Rng, rng);
 
-/// Flat map layers. Placeholder: one terrain layer, written only through `Tx::set_tile`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct MapState {
-    pub width: u16,
-    pub height: u16,
-    pub layers: Vec<Vec<u16>>,
-}
-
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GameState {
     pub meta: Table<(), Meta>,
@@ -211,11 +204,18 @@ impl GameState {
                 hook: hook.into(),
             },
         );
-        s.map = MapState {
+        // The toy world is one plane that wraps east–west only (WLD-02). A size the map refuses
+        // is a caller bug here; real setup reports it as an error.
+        s.map = MapState::new(alloc::vec![PlaneDef {
+            id: 0,
+            key: "test:plane/main".into(),
             width,
             height,
-            layers: alloc::vec![alloc::vec![0; usize::from(width) * usize::from(height)]],
-        };
+            wrap_x: true,
+            wrap_y: false,
+            temporary: false,
+        }])
+        .expect("toy plane size is valid");
         s
     }
 

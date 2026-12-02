@@ -8,11 +8,12 @@ publish.workspace = true
 
 [features]
 # Exports the boundary types to TypeScript (`pnpm types`). Off by default.
-ts = ["dep:ts-rs"]
+ts = ["dep:ts-rs", "mom-map/ts"]
 
 [dependencies]
 mom-std.workspace = true
 mom-derive.workspace = true
+mom-map.workspace = true
 serde.workspace = true
 postcard.workspace = true
 ts-rs = { workspace = true, optional = true }

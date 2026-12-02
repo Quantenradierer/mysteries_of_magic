@@ -3,6 +3,7 @@
 
 use alloc::vec::Vec;
 
+use mom_map::TileRef;
 use mom_std::ids::UnitId;
 
 use crate::state::{GameState, MetaWriter, Unit, UnitWriter};
@@ -47,11 +48,10 @@ macro_rules! dispatched {
 impl CommandHandler for Spawn {
     fn validate(&self, s: &GameState, cmd: &Command) -> Result<(), Reject> {
         dispatched!(cmd, &Command::Spawn { x, y } => {
-            let map = &s.map;
-            if x >= map.width || y >= map.height {
-                return Err(Reject::OutOfBounds);
-            }
-            Ok(())
+            s.map
+                .index(TileRef { plane: 0, x, y })
+                .map(|_| ())
+                .map_err(|_| Reject::OutOfBounds)
         })
     }
 
@@ -66,19 +66,23 @@ impl CommandHandler for Spawn {
     }
 }
 
-/// The target tile of a move. East–west wrap, no north–south wrap (classic map rule).
+/// The target tile of a move. The map applies the plane's wrap rules: east–west wraps,
+/// north–south does not (WLD-02).
 fn move_target(s: &GameState, unit: u32, dx: i8, dy: i8) -> Result<(u16, u16), Reject> {
     let u = s
         .units
         .get(&UnitId(unit))
         .ok_or(Reject::UnknownUnit(unit))?;
-    let map = &s.map;
-    let y = i32::from(u.y) + i32::from(dy);
-    if y < 0 || y >= i32::from(map.height) {
-        return Err(Reject::OutOfBounds);
-    }
-    let x = (i32::from(u.x) + i32::from(dx)).rem_euclid(i32::from(map.width));
-    Ok((x as u16, y as u16))
+    let from = TileRef {
+        plane: 0,
+        x: u.x,
+        y: u.y,
+    };
+    let to = s
+        .map
+        .step(from, i32::from(dx), i32::from(dy))
+        .ok_or(Reject::OutOfBounds)?;
+    Ok((to.x, to.y))
 }
 
 impl CommandHandler for Move {

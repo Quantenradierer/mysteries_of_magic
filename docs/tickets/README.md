@@ -107,7 +107,8 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-008](T-008-commands-seats-rule-profile.md) | mom-core: commands, events, envelope, handler registry | Core foundations | T-002, T-006 | done |
 | [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | ready |
 | [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines, Debug commands, SetOption and the option registry | Core foundations | T-008, T-008a | ready |
-| [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | ready |
+| [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
+| [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | ready |
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: portals, per-seat explored and visible bitmaps, remembered terrain, vision | Core foundations | T-010 | ready |
 | [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011 | ready |
 | [T-013](T-013-rules-stats-modifiers.md) | mom-rules: stat registry, modifier phases, total order, aggregation, rounding | Core foundations | T-008 | ready |

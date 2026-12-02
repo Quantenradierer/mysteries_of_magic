@@ -8,6 +8,8 @@ use alloc::vec::Vec;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
+use mom_map::LayerKey;
+
 use crate::state::{FieldKey, GameState, Meta, Row, TableKey};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,10 +35,10 @@ pub enum PatchOp {
         prev: Vec<u8>,
     },
     Tile {
-        layer: u16,
+        layer: LayerKey,
         index: u32,
-        value: u16,
-        prev: u16,
+        value: u32,
+        prev: u32,
     },
 }
 
@@ -116,7 +118,11 @@ impl Patch {
                     index,
                     value,
                     ..
-                } => s.map.layers[usize::from(*layer)][*index as usize] = *value,
+                } => {
+                    s.map
+                        .write(*layer, *index, *value)
+                        .expect("tile patch was recorded from this map");
+                }
             }
         }
     }
