@@ -1,7 +1,7 @@
 # T-059: Map generator II: nodes, plane links, encounter sites
 Status: ready
 Epic: World and setup
-Depends on: T-058, T-011
+Depends on: T-058, T-011b
 Architecture: §9 Map
 Requirements: WLD-11, WLD-16, WLD-19, WLD-24, WLD-25, WLD-26, WLD-32
 Tests: AT-WLD-01, AT-WLD-13, AT-WLD-18 (mechanic forms)

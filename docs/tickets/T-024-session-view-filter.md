@@ -1,7 +1,7 @@
 # T-024: mom-session: seat view filter for state, patches and events
 Status: ready
 Epic: Core foundations
-Depends on: T-022, T-011
+Depends on: T-022, T-011, T-011a
 Architecture: §7 Turns and multiplayer ("Network model"), §1 Layering (`view`)
 Requirements: WLD-04, NFR-01
 Tests: groundwork for AT-MP-03
