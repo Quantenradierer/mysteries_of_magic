@@ -1,0 +1,319 @@
+//! The write transaction. Rule code reads through `Tx::state` and writes only through `Tx`,
+//! which records every write as a patch op (architecture §2, "Writes, patches and diffs").
+
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use mom_std::ids::UnitId;
+use mom_std::rng::Rng;
+
+use crate::patch::{encode, Patch, PatchOp};
+use crate::state::{City, GameState, Meta, Row, StreamKey, Unit};
+use crate::Reject;
+
+pub struct Tx<'a> {
+    state: &'a mut GameState,
+    ops: Vec<PatchOp>,
+}
+
+impl<'a> Tx<'a> {
+    pub(crate) fn new(state: &'a mut GameState) -> Self {
+        Self {
+            state,
+            ops: Vec::new(),
+        }
+    }
+
+    pub fn state(&self) -> &GameState {
+        self.state
+    }
+
+    /// The patch of everything written so far; the transaction is then finished.
+    pub(crate) fn commit(&mut self) -> Patch {
+        Patch {
+            ops: core::mem::take(&mut self.ops),
+        }
+    }
+
+    /// Undo everything written so far; used when a command is rejected after writing.
+    pub(crate) fn rollback(self) {
+        Patch { ops: self.ops }.inverse().apply(self.state);
+    }
+
+    /// Insert a row, recording `Create` or `Set` (with the previous row) as appropriate.
+    pub fn insert<R: Row>(&mut self, key: R::Key, row: R) {
+        let key_bytes = encode(&key);
+        let new = encode(&row);
+        let op = match R::table_mut(self.state).insert(key, row) {
+            Some(old) => PatchOp::Set {
+                table: R::TABLE,
+                key: key_bytes,
+                value: new,
+                prev: encode(&old),
+            },
+            None => PatchOp::Create {
+                table: R::TABLE,
+                key: key_bytes,
+                row: new,
+            },
+        };
+        self.ops.push(op);
+    }
+
+    /// Remove a row if present; returns whether one was removed.
+    pub fn remove<R: Row>(&mut self, key: &R::Key) -> bool {
+        let key_bytes = encode(key);
+        match R::table_mut(self.state).remove(key) {
+            Some(old) => {
+                self.ops.push(PatchOp::Delete {
+                    table: R::TABLE,
+                    key: key_bytes,
+                    prev: encode(&old),
+                });
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// Mutate a row in place. Returns `None` if the key is absent.
+    pub fn update<R: Row, T>(&mut self, key: &R::Key, f: impl FnOnce(&mut R) -> T) -> Option<T> {
+        let row = R::table_mut(self.state).get_mut(key)?;
+        let prev = encode(row);
+        let out = f(row);
+        let value = encode(row);
+        self.ops.push(PatchOp::Set {
+            table: R::TABLE,
+            key: encode(key),
+            value,
+            prev,
+        });
+        Some(out)
+    }
+
+    /// Take the next runtime ID. Counter values are never reused.
+    fn next_id(&mut self) -> u32 {
+        self.update::<Meta, _>(&(), |m| {
+            let id = m.next_id;
+            m.next_id += 1;
+            id
+        })
+        .expect("meta exists")
+    }
+
+    pub fn create_unit(&mut self, unit: Unit) -> UnitId {
+        let id = UnitId(self.next_id());
+        self.insert(id, unit);
+        id
+    }
+
+    pub fn create_city(&mut self, city: City) -> u32 {
+        let id = self.next_id();
+        self.insert(mom_std::ids::CityId(id), city);
+        id
+    }
+
+    pub fn set_turn(&mut self, turn: u32) {
+        self.update::<Meta, _>(&(), |m| m.turn = turn)
+            .expect("meta exists");
+    }
+
+    pub fn set_counter(&mut self, counter: i64) {
+        self.update::<Meta, _>(&(), |m| m.counter = counter)
+            .expect("meta exists");
+    }
+
+    /// Returns `false` if the unit does not exist.
+    pub fn set_unit_pos(&mut self, id: UnitId, x: u16, y: u16) -> bool {
+        self.update::<Unit, _>(&id, |u| {
+            u.x = x;
+            u.y = y;
+        })
+        .is_some()
+    }
+
+    /// Set one map cell. Rejects a layer or index outside the map.
+    pub fn set_tile(&mut self, layer: u16, index: u32, value: u16) -> Result<(), Reject> {
+        let cells = self
+            .state
+            .map
+            .layers
+            .get_mut(usize::from(layer))
+            .ok_or(Reject::OutOfBounds)?;
+        let prev = *cells.get(index as usize).ok_or(Reject::OutOfBounds)?;
+        cells[index as usize] = value;
+        self.ops.push(PatchOp::Tile {
+            layer,
+            index,
+            value,
+            prev,
+        });
+        Ok(())
+    }
+
+    /// Roll a die on a named RNG stream. A stream that does not exist yet is created from
+    /// `stream_seed(game seed, name, key)`, which is recorded like any other insert.
+    pub fn draw_die(&mut self, name: &str, key: u64, sides: u32) -> u32 {
+        let stream = StreamKey {
+            name: String::from(name),
+            key,
+        };
+        if !self.state.rng.contains(&stream) {
+            let seed = mom_std::hash::stream_seed(self.state.meta().seed, name, key);
+            self.insert(stream.clone(), Rng::from_seed(seed));
+        }
+        self.update::<Rng, _>(&stream, |r| r.die(sides))
+            .expect("stream was inserted above")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::state::{Battle, Wizard};
+    use mom_std::ids::{BattleId, WizardId};
+
+    /// Run `f` in one transaction, check the patch inverse restores the hash, and that
+    /// applying the patch to a copy reproduces the forward hash.
+    fn round_trip(s: &mut GameState, f: impl FnOnce(&mut Tx) -> Patch) -> Patch {
+        let before = s.hash();
+        let patch = {
+            let mut tx = Tx::new(s);
+            f(&mut tx)
+        };
+        let after = s.hash();
+        let mut copy = s.clone();
+        patch.apply(&mut copy);
+        assert_eq!(copy.hash(), after, "forward patch reproduces the state");
+        patch.inverse().apply(s);
+        assert_eq!(s.hash(), before, "inverse restores the previous hash");
+        patch
+    }
+
+    fn base() -> GameState {
+        let mut s = GameState::new(1, 60, 40);
+        let mut tx = Tx::new(&mut s);
+        tx.create_unit(Unit { x: 3, y: 4 });
+        let p = tx.commit();
+        assert_eq!(p.ops.len(), 2, "id counter plus the unit");
+        s
+    }
+
+    #[test]
+    fn inverse_of_create_restores_hash() {
+        let mut s = base();
+        let p = round_trip(&mut s, |tx| {
+            tx.create_unit(Unit { x: 9, y: 9 });
+            tx.commit()
+        });
+        assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Create { .. })));
+    }
+
+    #[test]
+    fn inverse_of_set_restores_hash() {
+        let mut s = base();
+        let p = round_trip(&mut s, |tx| {
+            assert!(tx.set_unit_pos(UnitId(1), 7, 8));
+            tx.commit()
+        });
+        assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Set { .. })));
+    }
+
+    #[test]
+    fn inverse_of_delete_restores_hash() {
+        let mut s = base();
+        let p = round_trip(&mut s, |tx| {
+            assert!(tx.remove::<Unit>(&UnitId(1)));
+            tx.commit()
+        });
+        assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Delete { .. })));
+    }
+
+    #[test]
+    fn inverse_of_tile_restores_hash() {
+        let mut s = base();
+        let p = round_trip(&mut s, |tx| {
+            tx.set_tile(0, 5, 42).unwrap();
+            tx.commit()
+        });
+        assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Tile { .. })));
+    }
+
+    #[test]
+    fn inverse_of_a_mixed_transaction_restores_hash() {
+        let mut s = base();
+        round_trip(&mut s, |tx| {
+            tx.set_turn(5);
+            tx.set_counter(-3);
+            let id = tx.create_unit(Unit { x: 1, y: 1 });
+            tx.set_unit_pos(id, 2, 2);
+            tx.remove::<Unit>(&UnitId(1));
+            tx.draw_die("combat", 7, 10);
+            tx.insert(WizardId(1), Wizard { gold: 50 });
+            tx.commit()
+        });
+    }
+
+    #[test]
+    fn rollback_undoes_writes_made_before_a_rejection() {
+        let mut s = base();
+        let before = s.hash();
+        let mut tx = Tx::new(&mut s);
+        tx.set_counter(99);
+        tx.draw_die("core", 0, 6);
+        tx.rollback();
+        assert_eq!(s.hash(), before);
+    }
+
+    #[test]
+    fn set_tile_rejects_cells_outside_the_map() {
+        let mut s = base();
+        let mut tx = Tx::new(&mut s);
+        assert_eq!(tx.set_tile(1, 0, 1), Err(Reject::OutOfBounds));
+        assert_eq!(tx.set_tile(0, 60 * 40, 1), Err(Reject::OutOfBounds));
+        assert!(tx.commit().ops.is_empty());
+    }
+
+    #[test]
+    fn ids_are_never_reused() {
+        let mut s = base();
+        let mut tx = Tx::new(&mut s);
+        let first = tx.create_unit(Unit { x: 0, y: 0 });
+        tx.remove::<Unit>(&first);
+        let second = tx.create_unit(Unit { x: 0, y: 0 });
+        assert!(second > first);
+    }
+
+    #[test]
+    fn drawing_from_one_stream_does_not_change_another() {
+        let mut alone = GameState::new(5, 60, 40);
+        let mut busy = GameState::new(5, 60, 40);
+        {
+            let mut tx = Tx::new(&mut busy);
+            for battle in 0..5u64 {
+                for _ in 0..10 {
+                    tx.draw_die("combat", battle, 100);
+                }
+            }
+            tx.commit();
+        }
+        let a = Tx::new(&mut alone).draw_die("mapgen", 0, 1000);
+        let b = Tx::new(&mut busy).draw_die("mapgen", 0, 1000);
+        assert_eq!(a, b);
+        // Drawing from the other stream also leaves 'mapgen' where it was.
+        let a2 = Tx::new(&mut alone).draw_die("mapgen", 0, 1000);
+        let b2 = Tx::new(&mut busy).draw_die("mapgen", 0, 1000);
+        assert_eq!(a2, b2);
+    }
+
+    #[test]
+    fn battle_rows_round_trip_through_a_patch() {
+        let mut s = GameState::new(1, 60, 40);
+        let before = s.hash();
+        let mut tx = Tx::new(&mut s);
+        tx.insert(BattleId(3), Battle { round: 1 });
+        let patch = tx.commit();
+        patch.inverse().apply(&mut s);
+        assert_eq!(s.hash(), before);
+    }
+}

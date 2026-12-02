@@ -1,27 +1,33 @@
 //! Headless simulation core.
 //!
 //! The core is a pure state machine: `apply(state, command) -> (state', events, hash)`
-//! (architecture §1). This is the toolchain-spike version: a toy world that exercises
-//! commands, validation, seeded randomness, map wrap and the canonical state hash, so the
+//! (architecture §1). The state is entity tables written through a transaction that records
+//! patch ops (architecture §2). The toy commands (spawn, move, roll, end turn) run on it so the
 //! same log can be replayed natively and in WASM and compared hash by hash.
 // The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
 #![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
 
-use alloc::collections::BTreeMap;
-use alloc::string::String;
 use alloc::vec::Vec;
-use mom_std::rng::Rng;
+use mom_std::ids::UnitId;
 use script::ScriptFault;
 use serde::{Deserialize, Serialize};
 
+pub mod patch;
 pub mod script;
+pub mod state;
+pub mod tx;
 
-pub type UnitId = u32;
+pub use patch::{Patch, PatchOp};
+pub use state::{GameState, Unit};
+pub use tx::Tx;
 
 /// Toy end-of-turn hook for the spike: the counter moves by a fixed integer rule.
 pub const TOY_HOOK: &str = "fn on_end_turn(counter, turn) { (counter * 3 + turn) % 1000 }";
+
+/// The stream the toy `Roll` draws from.
+const CORE_STREAM: &str = "core";
 
 /// Every input — human, AI, network, replay, test — is a Command (architecture §3).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,7 +39,7 @@ pub const TOY_HOOK: &str = "fn on_end_turn(counter, turn) { (counter * 3 + turn)
 #[serde(tag = "t")]
 pub enum Command {
     Spawn { x: u16, y: u16 },
-    Move { unit: UnitId, dx: i8, dy: i8 },
+    Move { unit: u32, dx: i8, dy: i8 },
     Roll { sides: u32 },
     EndTurn,
 }
@@ -47,8 +53,8 @@ pub enum Command {
 )]
 #[serde(tag = "t")]
 pub enum Event {
-    Spawned { unit: UnitId, x: u16, y: u16 },
-    Moved { unit: UnitId, x: u16, y: u16 },
+    Spawned { unit: u32, x: u16, y: u16 },
+    Moved { unit: u32, x: u16, y: u16 },
     Rolled { sides: u32, value: u32 },
     TurnStarted { turn: u32 },
 }
@@ -60,32 +66,10 @@ pub enum Event {
     ts(export, export_to = "Reject.d.ts")
 )]
 pub enum Reject {
-    UnknownUnit(UnitId),
+    UnknownUnit(u32),
     OutOfBounds,
     InvalidDie,
     Script(ScriptFault),
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Unit {
-    pub x: u16,
-    pub y: u16,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct GameState {
-    pub width: u16,
-    pub height: u16,
-    pub turn: u32,
-    /// Runtime IDs come from one counter and are never reused (architecture §2).
-    pub next_id: UnitId,
-    pub rng: Rng,
-    /// Value adjusted by the end-of-turn hook.
-    pub counter: i64,
-    /// Rhai source of the end-of-turn hook; part of the state, so it is hashed and saved.
-    pub hook: String,
-    /// Ordered table: iteration is always ascending by ID.
-    pub units: BTreeMap<UnitId, Unit>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -119,78 +103,78 @@ mod u64_as_string {
 }
 
 impl GameState {
-    pub fn new(seed: u64, width: u16, height: u16) -> Self {
-        Self::with_hook(seed, width, height, TOY_HOOK)
-    }
-
-    pub fn with_hook(seed: u64, width: u16, height: u16, hook: &str) -> Self {
-        Self {
-            width,
-            height,
-            turn: 1,
-            next_id: 1,
-            rng: Rng::from_seed(mom_std::hash::stream_seed(seed, "core", 0)),
-            counter: 0,
-            hook: hook.into(),
-            units: BTreeMap::new(),
-        }
-    }
-
     /// Validate, then apply. A rejected command changes nothing.
     pub fn apply(&mut self, cmd: &Command) -> Result<Outcome, Reject> {
-        let events = match *cmd {
-            Command::Spawn { x, y } => {
-                if x >= self.width || y >= self.height {
-                    return Err(Reject::OutOfBounds);
-                }
-                let id = self.next_id;
-                self.next_id += 1;
-                self.units.insert(id, Unit { x, y });
-                alloc::vec![Event::Spawned { unit: id, x, y }]
-            }
-            Command::Move { unit, dx, dy } => {
-                let u = self.units.get(&unit).ok_or(Reject::UnknownUnit(unit))?;
-                // East–west wrap, no north–south wrap (classic map rule).
-                let y = i32::from(u.y) + i32::from(dy);
-                if y < 0 || y >= i32::from(self.height) {
-                    return Err(Reject::OutOfBounds);
-                }
-                let w = i32::from(self.width);
-                let x = (i32::from(u.x) + i32::from(dx)).rem_euclid(w);
-                let (x, y) = (x as u16, y as u16);
-                self.units.insert(unit, Unit { x, y });
-                alloc::vec![Event::Moved { unit, x, y }]
-            }
-            Command::Roll { sides } => {
-                if sides == 0 {
-                    return Err(Reject::InvalidDie);
-                }
-                let value = self.rng.die(sides);
-                alloc::vec![Event::Rolled { sides, value }]
-            }
-            Command::EndTurn => {
-                let counter =
-                    script::run_end_turn(&self.hook, self.counter, i64::from(self.turn + 1))
-                        .map_err(Reject::Script)?;
-                self.counter = counter;
-                self.turn += 1;
-                alloc::vec![Event::TurnStarted { turn: self.turn }]
+        self.apply_patch(cmd).map(|(outcome, _)| outcome)
+    }
+
+    /// As `apply`, also returning the command's patch (architecture §2: one command, one patch).
+    pub fn apply_patch(&mut self, cmd: &Command) -> Result<(Outcome, Patch), Reject> {
+        let mut tx = Tx::new(self);
+        let events = match run(&mut tx, cmd) {
+            Ok(events) => events,
+            Err(reject) => {
+                tx.rollback();
+                return Err(reject);
             }
         };
-        Ok(Outcome {
+        let patch = tx.commit();
+        let outcome = Outcome {
             events,
             hash: self.hash(),
-        })
+        };
+        Ok((outcome, patch))
     }
+}
 
-    /// Canonical bytes: postcard, ordered maps, fixed-width integers only.
-    pub fn canonical_bytes(&self) -> Vec<u8> {
-        postcard::to_allocvec(self).expect("state serialises")
-    }
-
-    pub fn hash(&self) -> u64 {
-        mom_std::hash::state_hash(&self.canonical_bytes())
-    }
+/// The toy rules. Reads through `tx.state()`, writes only through `tx`.
+fn run(tx: &mut Tx, cmd: &Command) -> Result<Vec<Event>, Reject> {
+    Ok(match *cmd {
+        Command::Spawn { x, y } => {
+            let map = &tx.state().map;
+            if x >= map.width || y >= map.height {
+                return Err(Reject::OutOfBounds);
+            }
+            let id = tx.create_unit(Unit { x, y });
+            alloc::vec![Event::Spawned { unit: id.0, x, y }]
+        }
+        Command::Move { unit, dx, dy } => {
+            let (ux, uy, width, height) = {
+                let u = tx
+                    .state()
+                    .units
+                    .get(&UnitId(unit))
+                    .ok_or(Reject::UnknownUnit(unit))?;
+                let map = &tx.state().map;
+                (u.x, u.y, map.width, map.height)
+            };
+            // East–west wrap, no north–south wrap (classic map rule).
+            let y = i32::from(uy) + i32::from(dy);
+            if y < 0 || y >= i32::from(height) {
+                return Err(Reject::OutOfBounds);
+            }
+            let x = (i32::from(ux) + i32::from(dx)).rem_euclid(i32::from(width));
+            let (x, y) = (x as u16, y as u16);
+            tx.set_unit_pos(UnitId(unit), x, y);
+            alloc::vec![Event::Moved { unit, x, y }]
+        }
+        Command::Roll { sides } => {
+            if sides == 0 {
+                return Err(Reject::InvalidDie);
+            }
+            let value = tx.draw_die(CORE_STREAM, 0, sides);
+            alloc::vec![Event::Rolled { sides, value }]
+        }
+        Command::EndTurn => {
+            let meta = tx.state().meta();
+            let (hook, counter, next_turn) = (meta.hook.clone(), meta.counter, meta.turn + 1);
+            let counter = script::run_end_turn(&hook, counter, i64::from(next_turn))
+                .map_err(Reject::Script)?;
+            tx.set_counter(counter);
+            tx.set_turn(next_turn);
+            alloc::vec![Event::TurnStarted { turn: next_turn }]
+        }
+    })
 }
 
 /// Replay a command log from a fresh state; returns the hash after every command.
@@ -241,7 +225,7 @@ mod tests {
             dy: 0,
         })
         .unwrap();
-        assert_eq!(s.units[&1], Unit { x: 0, y: 0 });
+        assert_eq!(s.units.get(&UnitId(1)), Some(&Unit { x: 0, y: 0 }));
         assert_eq!(
             s.apply(&Command::Move {
                 unit: 1,
@@ -267,12 +251,40 @@ mod tests {
     }
 
     #[test]
+    fn rejected_command_after_writes_changes_nothing() {
+        let mut s = GameState::with_hook(1, 60, 40, "fn on_end_turn(c, t) { c * 1.5 }");
+        let before = s.hash();
+        assert!(s.apply(&Command::EndTurn).is_err());
+        assert_eq!(before, s.hash());
+    }
+
+    #[test]
+    fn apply_patch_inverse_restores_the_previous_hash() {
+        let mut s = GameState::new(7, 60, 40);
+        let log = sample_log();
+        for cmd in &log {
+            let before = s.hash();
+            let Ok((outcome, patch)) = s.apply_patch(cmd) else {
+                // A rejected command leaves nothing to invert.
+                assert_eq!(s.hash(), before, "rejected {cmd:?} changed the state");
+                continue;
+            };
+            assert_eq!(outcome.hash, s.hash());
+            patch.inverse().apply(&mut s);
+            assert_eq!(s.hash(), before, "inverse of {cmd:?}");
+            // Re-apply the forward patch to get back to the same state.
+            patch.apply(&mut s);
+            assert_eq!(s.hash(), outcome.hash);
+        }
+    }
+
+    #[test]
     fn end_turn_hook_adjusts_counter() {
         let mut s = GameState::new(1, 60, 40);
         s.apply(&Command::EndTurn).unwrap();
-        assert_eq!(s.counter, 2);
+        assert_eq!(s.meta().counter, 2);
         s.apply(&Command::EndTurn).unwrap();
-        assert_eq!(s.counter, 9);
+        assert_eq!(s.meta().counter, 9);
     }
 
     #[test]
@@ -283,7 +295,7 @@ mod tests {
             s.apply(&Command::EndTurn),
             Err(Reject::Script(ScriptFault::Compile))
         );
-        assert_eq!(s.turn, 1);
+        assert_eq!(s.meta().turn, 1);
         assert_eq!(before, s.hash());
     }
 
@@ -294,7 +306,7 @@ mod tests {
         let first = s.apply(&Command::EndTurn);
         assert_eq!(first, Err(Reject::Script(ScriptFault::Limit)));
         assert_eq!(s.apply(&Command::EndTurn), first);
-        assert_eq!(s.turn, 1);
+        assert_eq!(s.meta().turn, 1);
         assert_eq!(before, s.hash());
     }
 

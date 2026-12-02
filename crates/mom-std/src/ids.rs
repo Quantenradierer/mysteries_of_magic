@@ -15,7 +15,9 @@ macro_rules! id_newtype {
     };
 }
 
-id_newtype!(UnitId, CityId, WizardId, EnchId, SiteId, ItemId, BattleId, DecisionId, SeatId,);
+id_newtype!(
+    UnitId, CityId, WizardId, EnchId, SiteId, ItemId, CondId, BattleId, DecisionId, SeatId,
+);
 
 #[cfg(test)]
 mod tests {

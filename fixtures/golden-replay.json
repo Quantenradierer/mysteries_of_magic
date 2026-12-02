@@ -1,5 +1,5 @@
 {
-  "description": "Golden replay for the toolchain spike. Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
+  "description": "Golden replay for the toolchain spike. Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
   "seed": "7",
   "width": 60,
   "height": 40,
@@ -11,16 +11,18 @@
     { "t": "Roll", "sides": 512 }
   ],
   "hashes": [
-    "15899582863443973938",
-    "6832232035090747428",
-    "10725687968399262721",
-    "15510129841171223734",
-    "8450526895465371825"
+    "1848012205024151284",
+    "1693143444686099351",
+    "1214993993101705427",
+    "11821800468022012428",
+    "2893929508434165111"
   ],
   "runaway": {
     "hook": "fn on_end_turn(counter, turn) { loop { } }",
     "log": [ { "t": "EndTurn" } ],
-    "hashes": [ "10936986305697193512" ],
+    "hashes": [
+    "5814134471025797967"
+  ],
     "reject": { "Script": "Limit" }
   }
 }
