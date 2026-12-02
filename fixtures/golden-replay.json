@@ -1,5 +1,5 @@
 {
-  "description": "Golden replay for the toolchain spike. Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
+  "description": "Golden replay for the toolchain spike. Re-recorded for T-010 (the map is now mom-map MapState: a plane list with key, size and wrap flags, plus the same flat layers; the hash covers the whole state, so every hash moved; the replayed commands and their results are unchanged). Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
   "seed": "7",
   "width": 60,
   "height": 40,
@@ -11,17 +11,17 @@
     { "t": "Roll", "sides": 512 }
   ],
   "hashes": [
-    "1848012205024151284",
-    "1693143444686099351",
-    "1214993993101705427",
-    "11821800468022012428",
-    "2893929508434165111"
+    "2976489963849673107",
+    "1214225094532568805",
+    "7631080101555139982",
+    "5553249526740426133",
+    "14152923362838279617"
   ],
   "runaway": {
     "hook": "fn on_end_turn(counter, turn) { loop { } }",
     "log": [ { "t": "EndTurn" } ],
     "hashes": [
-    "5814134471025797967"
+    "2080143147031465496"
   ],
     "reject": { "Script": "Limit" }
   }

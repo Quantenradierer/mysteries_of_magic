@@ -233,6 +233,7 @@ name = "mom-core"
 version = "0.0.1"
 dependencies = [
  "mom-derive",
+ "mom-map",
  "mom-std",
  "postcard",
  "rhai",
@@ -248,6 +249,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "mom-map"
+version = "0.0.1"
+dependencies = [
+ "mom-std",
+ "postcard",
+ "serde",
 ]
 
 [[package]]

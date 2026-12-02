@@ -4,6 +4,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
+use mom_map::{LayerKey, TileRef};
 use mom_std::ids::UnitId;
 use mom_std::rng::Rng;
 use serde::Serialize;
@@ -140,16 +141,19 @@ impl<'a> Tx<'a> {
         id
     }
 
-    /// Set one map cell. Rejects a layer or index outside the map.
-    pub fn set_tile(&mut self, layer: u16, index: u32, value: u16) -> Result<(), Reject> {
-        let cells = self
+    /// Set one core-layer cell. Rejects a tile off the map or a value too wide for the layer;
+    /// a rejected write records nothing.
+    pub fn set_tile(&mut self, tile: TileRef, layer: LayerKey, value: u32) -> Result<(), Reject> {
+        let index = self
             .state
             .map
-            .layers
-            .get_mut(usize::from(layer))
-            .ok_or(Reject::OutOfBounds)?;
-        let prev = *cells.get(index as usize).ok_or(Reject::OutOfBounds)?;
-        cells[index as usize] = value;
+            .index(tile)
+            .map_err(|_| Reject::OutOfBounds)?;
+        let prev = self
+            .state
+            .map
+            .write(layer, index, value)
+            .map_err(|_| Reject::OutOfBounds)?;
         self.ops.push(PatchOp::Tile {
             layer,
             index,
@@ -266,7 +270,16 @@ mod tests {
     fn inverse_of_tile_restores_hash() {
         let mut s = base();
         let p = round_trip(&mut s, |tx| {
-            tx.set_tile(0, 5, 42).unwrap();
+            tx.set_tile(
+                TileRef {
+                    plane: 0,
+                    x: 5,
+                    y: 0,
+                },
+                LayerKey::Terrain,
+                42,
+            )
+            .unwrap();
             tx.commit()
         });
         assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Tile { .. })));
@@ -303,8 +316,20 @@ mod tests {
     fn set_tile_rejects_cells_outside_the_map() {
         let mut s = base();
         let mut tx = Tx::new(&mut s);
-        assert_eq!(tx.set_tile(1, 0, 1), Err(Reject::OutOfBounds));
-        assert_eq!(tx.set_tile(0, 60 * 40, 1), Err(Reject::OutOfBounds));
+        let t = |plane, x, y| TileRef { plane, x, y };
+        assert_eq!(
+            tx.set_tile(t(1, 0, 0), LayerKey::Terrain, 1),
+            Err(Reject::OutOfBounds)
+        );
+        assert_eq!(
+            tx.set_tile(t(0, 0, 40), LayerKey::Terrain, 1),
+            Err(Reject::OutOfBounds)
+        );
+        // A value wider than the layer is refused and records nothing.
+        assert_eq!(
+            tx.set_tile(t(0, 0, 0), LayerKey::Terrain, 256),
+            Err(Reject::OutOfBounds)
+        );
         assert!(tx.commit().ops.is_empty());
     }
 

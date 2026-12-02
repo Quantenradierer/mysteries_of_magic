@@ -1,0 +1,17 @@
+[package]
+name = "mom-map"
+description = "Map planes and layers: indexing, wrap, steps, size limits (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+mom-std.workspace = true
+postcard.workspace = true
+
+[lints]
+workspace = true
