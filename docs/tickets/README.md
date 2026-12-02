@@ -114,7 +114,9 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: per-seat explored and visible masks, remembered terrain, fog patches | Core foundations | T-010 | done |
 | [T-011a](T-011a-map-vision-stamping.md) | mom-core: stamp_vision for one seat, written through Tx | Core foundations | T-011 | done |
 | [T-011b](T-011b-map-portals.md) | mom-core: portal ends as site entities, portals_at | Core foundations | T-011 | done |
-| [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011, T-011b | ready |
+| [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap | Core foundations | T-011, T-011b | done |
+| [T-012a](T-012a-map-portal-edges-in-search.md) | mom-map: portal edges in A* and path_cost | Core foundations | T-012 | ready |
+| [T-012b](T-012b-map-cost-layers-as-state.md) | mom-core: cost layers as state behind classic.terrain-change-keeps-move-cost | Core foundations | T-012, T-009b | ready |
 | [T-013](T-013-rules-stats-modifiers.md) | mom-rules: stat registry, modifier phases, total order, clamp, rounding | Core foundations | T-008 | done |
 | [T-013a](T-013a-rules-modifier-groups.md) | mom-rules: modifier groups, sum and max aggregation | Core foundations | T-013 | done |
 | [T-014](T-014-rules-expression-language.md) | mom-rules: expression language: grammar, types, load errors | Core foundations | T-013 | done |
@@ -136,7 +138,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-002 | ready |
 | [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | ready |
 | [T-030](T-030-new-game-capital-calendar.md) | New game: setup, seats, capital from data, calendar and turn start | Vertical slice | T-029 | ready |
-| [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012, T-011a | ready |
+| [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012a, T-011a | ready |
 | [T-032](T-032-city-stats-food-growth.md) | City stats I: food, maximum size and growth with explain | Vertical slice | T-030, T-015, T-016 | ready |
 | [T-033](T-033-city-stats-production-gold.md) | City stats II: production and tax income with explain | Vertical slice | T-032 | ready |
 | [T-034](T-034-cities-gold-phases.md) | City build orders and the cities and gold phases | Vertical slice | T-033, T-023 | ready |
