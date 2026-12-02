@@ -6,6 +6,7 @@ Simulation core: state, commands, events, canonical bytes and hash (architecture
 - Map writes go only through `Tx::set_tile(TileRef, LayerKey, value)`, which records a `PatchOp::Tile`. Map geometry and wrap live in `mom-map`.
 - Writes go only through `Tx` (`tx.rs`), which records each write as a `PatchOp` with the previous value (`patch.rs`). `Patch::inverse` undoes a command exactly. Keys and rows are stored as postcard bytes (ADR-0030).
 - Rule code reads `tx.state()` and writes through `Tx`; the toy commands (spawn, move with east–west wrap, roll, end turn) are the only rules so far. Visibility of toy events: ADR-0070.
+- `Unit.c` is the open component map (`Components`, ADR-0120). Write one key with `UnitWriter::set_component`, which records one `Set` op on field `c`.
 - Ids come from `meta.next_id` through `Tx::create_*`; they are never reused.
 - RNG draws go through `Tx::draw_die(name, key, sides)`; a stream is created on first use from `stream_seed(meta.seed, name, key)`. Streams are independent.
 - Commands arrive in a `CommandEnvelope` and go to one `CommandHandler` per kind (`handler.rs`). `validate` reads only; `apply` writes through `Tx` and names each event's `Visibility`. The framework stamps seq and turn.

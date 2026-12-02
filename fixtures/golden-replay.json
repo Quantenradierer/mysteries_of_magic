@@ -1,5 +1,5 @@
 {
-  "description": "Golden replay for the toolchain spike. Re-recorded 2026-12-02 for T-008a (the state gained a seats table and the Wizard row gained seat and rule_profile, so the canonical bytes changed and every hash moved; the command log is unchanged). Re-recorded for T-010 (the map is now mom-map MapState: a plane list with key, size and wrap flags, plus the same flat layers; the hash covers the whole state, so every hash moved; the replayed commands and their results are unchanged). Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
+  "description": "Golden replay for the toolchain spike. Re-recorded 2026-12-02 for T-007a (Unit gained the component map `c`, so the canonical bytes of every unit changed and every hash after the first Spawn moved; the command log and the runaway hashes are unchanged). Re-recorded 2026-12-02 for T-008a (the state gained a seats table and the Wizard row gained seat and rule_profile, so the canonical bytes changed and every hash moved; the command log is unchanged). Re-recorded for T-010 (the map is now mom-map MapState: a plane list with key, size and wrap flags, plus the same flat layers; the hash covers the whole state, so every hash moved; the replayed commands and their results are unchanged). Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
   "seed": "7",
   "width": 60,
   "height": 40,
@@ -11,11 +11,11 @@
     { "t": "Roll", "sides": 512 }
   ],
   "hashes": [
-    "1796383640483992146",
-    "12210135924286236992",
-    "11663891404109067146",
-    "7904426574812352029",
-    "15633428206180950436"
+    "6625397564263667317",
+    "10522334221073023728",
+    "4536765691115756780",
+    "1427627026566755823",
+    "2970581405075053442"
   ],
   "runaway": {
     "hook": "fn on_end_turn(counter, turn) { loop { } }",
