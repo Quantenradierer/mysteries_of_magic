@@ -1,7 +1,7 @@
 # T-006: mom-core: entity tables, Tx with recorded patch ops, inverse, RNG streams in state
 Status: ready
 Epic: Core foundations
-Depends on: T-005
+Depends on: T-005a
 Architecture: §2 Game state model ("Writes, patches and diffs"), §4 Determinism ("Random streams")
 Requirements: NFR-03
 Tests: golden replay (re-recorded), new patch inverse tests
