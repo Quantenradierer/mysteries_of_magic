@@ -112,7 +112,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
 | [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | done |
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: per-seat explored and visible masks, remembered terrain, fog patches | Core foundations | T-010 | done |
-| [T-011a](T-011a-map-vision-stamping.md) | mom-core: stamp_vision for one seat, written through Tx | Core foundations | T-011 | ready |
+| [T-011a](T-011a-map-vision-stamping.md) | mom-core: stamp_vision for one seat, written through Tx | Core foundations | T-011 | done |
 | [T-011b](T-011b-map-portals.md) | mom-core: portal ends as site entities, portals_at | Core foundations | T-011 | ready |
 | [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011, T-011b | ready |
 | [T-013](T-013-rules-stats-modifiers.md) | mom-rules: stat registry, modifier phases, total order, clamp, rounding | Core foundations | T-008 | done |
