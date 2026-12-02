@@ -117,9 +117,10 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap and portals | Core foundations | T-011, T-011b | ready |
 | [T-013](T-013-rules-stats-modifiers.md) | mom-rules: stat registry, modifier phases, total order, clamp, rounding | Core foundations | T-008 | done |
 | [T-013a](T-013a-rules-modifier-groups.md) | mom-rules: modifier groups, sum and max aggregation | Core foundations | T-013 | done |
-| [T-014](T-014-rules-expression-language.md) | mom-rules: expression and condition language | Core foundations | T-013 | ready |
+| [T-014](T-014-rules-expression-language.md) | mom-rules: expression language: grammar, types, load errors | Core foundations | T-013 | done |
+| [T-014a](T-014a-rules-expression-evaluation.md) | mom-rules: expression evaluation | Core foundations | T-014 | ready |
 | [T-015](T-015-rules-explain-traces.md) | mom-rules: explain mode and Explanation boundary types | Core foundations | T-013 | ready |
-| [T-016](T-016-rules-providers-grants-aggregates.md) | mom-rules: effect providers, per-stat index, grants, aggregate stats | Core foundations | T-014 | ready |
+| [T-016](T-016-rules-providers-grants-aggregates.md) | mom-rules: effect providers, per-stat index, grants, aggregate stats | Core foundations | T-014a | ready |
 | [T-017](T-017-rules-hooks-triggers-actions.md) | mom-rules: hooks, triggers, declarative actions, restrictions | Core foundations | T-016, T-009 | ready |
 | [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, ruleset lock | Core foundations | T-005a | done |
 | [T-018a](T-018a-modhost-loading-pipeline.md) | mom-modhost: loading pipeline skeleton (discovery, globs, JSON hand-off) | Core foundations | T-018 | done |

@@ -1,7 +1,7 @@
 # T-016: mom-rules: effect providers, per-stat index, grants, aggregate stats
 Status: ready
 Epic: Core foundations
-Depends on: T-014
+Depends on: T-014a
 Architecture: §5 Rules engine ("Collecting and ordering modifiers", worked example 5)
 Requirements: NFR-02, UNT-06
 Tests: new unit tests

@@ -4,6 +4,8 @@
 
 extern crate alloc;
 
+pub mod expr;
+
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 
