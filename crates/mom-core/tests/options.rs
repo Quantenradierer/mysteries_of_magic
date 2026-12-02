@@ -75,6 +75,7 @@ fn power(s: &GameState, wizard: u32) -> Fx {
             op: Op::Add,
             operand: Fx::from_int(5),
             round: None,
+            group: None,
         });
     }
     rules.stat(POWER, &ctx)

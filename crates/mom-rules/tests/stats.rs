@@ -51,6 +51,7 @@ fn modi(phase: Phase, op: Op, operand: Fx) -> Modifier {
         op,
         operand,
         round: None,
+        group: None,
     }
 }
 

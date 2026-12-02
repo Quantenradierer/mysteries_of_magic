@@ -1,5 +1,5 @@
 # T-013a: mom-rules: modifier groups, sum and max aggregation
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-013
 Architecture: §5 Rules engine ("Collecting and ordering modifiers", aggregation rules)
@@ -22,11 +22,11 @@ Split off T-013. Modifiers can share a group, and a group decides how its member
 - Expressions (T-014), explain (T-015), providers (T-016).
 
 ## Acceptance criteria
-- [ ] Tests for pct grouping (group sums, applied once) against ungrouped compounding.
-- [ ] Tests for max-aggregation on `Add`, `Pct` and `Mul`.
-- [ ] Tests that `Sum` on `Add` matches ungrouped adds, and that `Cap`, `Floor` and `Set` ignore groups.
-- [ ] Shuffling the input modifier list still never changes a result, with grouped modifiers included.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Tests for pct grouping (group sums, applied once) against ungrouped compounding.
+- [x] Tests for max-aggregation on `Add`, `Pct` and `Mul`.
+- [x] Tests that `Sum` on `Add` matches ungrouped adds, and that `Cap`, `Floor` and `Set` ignore groups.
+- [x] Shuffling the input modifier list still never changes a result, with grouped modifiers included.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Integers and `Fx` only. Starts from the stat evaluation in `crates/mom-rules/src/lib.rs` (T-013).
