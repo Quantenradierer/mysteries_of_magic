@@ -1,0 +1,23 @@
+[package]
+name = "mom-session"
+description = "Session host: seat-authenticated command log, controllers and the sequential turn scheduler (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Exports the host's boundary types to TypeScript (`pnpm types`). Off by default.
+ts = ["mom-core/ts", "dep:ts-rs"]
+
+[dependencies]
+mom-core.workspace = true
+mom-std.workspace = true
+serde.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
