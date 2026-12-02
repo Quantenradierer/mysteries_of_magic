@@ -25,7 +25,7 @@ Split off to T-014a: evaluation (exact rational arithmetic, runtime values, divi
 - [x] Parser tests including precedence, rationals and decimals rejected (`"1.5"` is an error, `"3/2"` is fine). (`tests/expr.rs`: `multiplication_binds_tighter_than_addition`, `comparison_binds_tighter_than_not_and_and_or`, `decimals_are_refused_with_their_span`, `rational_literal_is_written_without_spaces`)
 - [x] Unknown field or function gives a load error with the span. (`unknown_field_is_a_load_error_with_its_span`, `unknown_function_is_a_load_error_with_its_span`)
 - [x] Fuzz test (proptest) that the parser never panics. (`parser_never_panics_on_arbitrary_text`, `parser_never_panics_on_grammar_shaped_text`)
-- [ ] CI green: `pnpm check` and `cargo deny check` pass (checked at the end of the session; see the commit report)
+- [x] CI green: `pnpm check` and `cargo deny check` pass (rebased on T-013a; WASM 356433 bytes gzip against the 360000 budget)
 
 ## Notes
 - The grammar is documented in `crates/mom-rules/CLAUDE.md`.
