@@ -1,0 +1,5 @@
+[toolchain]
+# Pinned for determinism (architecture §15); bump deliberately, with the golden tests green.
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+mom-std = { path = "crates/mom-std" }
+mom-core = { path = "crates/mom-core" }
+
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh3"] }
+rmp-serde = "1"
+wasm-bindgen = "0.2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Determinism (architecture §4). Rule crates must never do float maths.
+float_arithmetic = "deny"
+disallowed_types = "deny"
+disallowed_methods = "deny"
+
+# Overflow behaves the same in every build (architecture §4, "Integer overflow").
+[profile.dev]
+overflow-checks = true
+
+[profile.release]
+overflow-checks = true
+lto = true
+codegen-units = 1
+opt-level = "s"

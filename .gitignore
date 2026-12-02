@@ -1,0 +1,10 @@
+/target/
+node_modules/
+dist/
+pkg/
+packages/client-web/src/wasm/
+*.momr
+.env
+.claude/settings.local.json
+test-results/
+playwright-report/

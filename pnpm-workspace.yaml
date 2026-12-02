@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+
+# Vite needs esbuild's native binary.
+allowBuilds:
+  esbuild: true

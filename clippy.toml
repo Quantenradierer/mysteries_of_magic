@@ -1,0 +1,11 @@
+# Determinism rules (architecture §4). HashMap/HashSet use a per-process random seed.
+disallowed-types = [
+    { path = "std::collections::HashMap", reason = "iteration order is random; use BTreeMap or IndexMap" },
+    { path = "std::collections::HashSet", reason = "iteration order is random; use BTreeSet" },
+    { path = "hashbrown::HashMap", reason = "iteration order is random; use BTreeMap or IndexMap" },
+    { path = "hashbrown::HashSet", reason = "iteration order is random; use BTreeSet" },
+]
+disallowed-methods = [
+    { path = "std::time::Instant::now", reason = "no clock in the core; time enters as commands" },
+    { path = "std::time::SystemTime::now", reason = "no clock in the core; time enters as commands" },
+]

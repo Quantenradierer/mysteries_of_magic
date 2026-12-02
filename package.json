@@ -1,0 +1,15 @@
+{
+  "name": "mysteries-of-magic",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "wasm": "wasm-pack build crates/mom-wasm --target web --out-dir ../../packages/client-web/src/wasm",
+    "dev": "pnpm wasm && pnpm --filter client-web dev",
+    "build": "pnpm wasm && pnpm --filter client-web build",
+    "typecheck": "pnpm -r typecheck",
+    "test:e2e": "pnpm wasm && pnpm --filter client-web test:e2e",
+    "check": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace && pnpm build && pnpm --filter client-web test:e2e"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mysteries of Magic – toolchain spike</title>
+  </head>
+  <body>
+    <h1>Toolchain spike</h1>
+    <p>Replays the golden log in the WASM core (inside a Worker) and prints the state hash after each command. Compare with <code>cargo test -p mom-core -- --nocapture</code>.</p>
+    <p>Golden hashes: <strong id="status">running</strong></p>
+    <pre id="out">running…</pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

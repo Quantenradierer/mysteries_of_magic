@@ -1,0 +1,19 @@
+[package]
+name = "mom-core"
+description = "Headless simulation core: state, commands, events, state hash (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mom-std.workspace = true
+serde.workspace = true
+postcard.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

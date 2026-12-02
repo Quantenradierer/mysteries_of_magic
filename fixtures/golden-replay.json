@@ -1,0 +1,20 @@
+{
+  "description": "Golden replay for the toolchain spike. Native (cargo test), WASM under Node and the browser page must all produce these hashes. Recorded 2026-12-02; re-record only on purpose, in the same PR as the rule change.",
+  "seed": "7",
+  "width": 60,
+  "height": 40,
+  "log": [
+    { "t": "Spawn", "x": 59, "y": 0 },
+    { "t": "Move", "unit": 1, "dx": 1, "dy": 0 },
+    { "t": "Roll", "sides": 10 },
+    { "t": "EndTurn" },
+    { "t": "Roll", "sides": 512 }
+  ],
+  "hashes": [
+    "13292943867297817438",
+    "11562194005987413011",
+    "1681374188499983084",
+    "9537934765161028978",
+    "10911713923894539041"
+  ]
+}
