@@ -26,7 +26,7 @@ Split off T-013. Modifiers can share a group, and a group decides how its member
 - [x] Tests for max-aggregation on `Add`, `Pct` and `Mul`.
 - [x] Tests that `Sum` on `Add` matches ungrouped adds, and that `Cap`, `Floor` and `Set` ignore groups.
 - [x] Shuffling the input modifier list still never changes a result, with grouped modifiers included.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Integers and `Fx` only. Starts from the stat evaluation in `crates/mom-rules/src/lib.rs` (T-013).
