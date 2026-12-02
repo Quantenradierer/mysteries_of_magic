@@ -96,7 +96,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | ID | Title | Epic | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | [T-001](T-001-toolchain-spike.md) | Toolchain spike: native + WASM, Worker, MessagePack, golden hashes in 3 browsers | Phase 0: toolchain spike | — | done |
-| [T-002](T-002-generated-ts-types.md) | Generated TS types (ts-rs) for boundary types + CI drift check | Phase 0: toolchain spike | T-001 | ready |
+| [T-002](T-002-generated-ts-types.md) | Generated TS types (ts-rs) for boundary types + CI drift check | Phase 0: toolchain spike | T-001 | done |
 | [T-003](T-003-rhai-hook-spike.md) | Rhai hook in the spike: integer-only engine, op limit, same hash native and WASM | Phase 0: toolchain spike | T-001 | ready |
 | [T-004](T-004-ci-determinism-matrix.md) | CI determinism matrix: WASM under Node, macOS aarch64 native, WASM size budget | Phase 0: toolchain spike | T-001 | done |
 | [T-005](T-005-mom-std-fixed-point-ids-tables.md) | mom-std: Fx fixed-point, mul_div with named rounding, IDs, ordered tables, Value | Core foundations | T-001 | ready |
