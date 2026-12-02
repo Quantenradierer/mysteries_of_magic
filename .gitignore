@@ -9,3 +9,4 @@ packages/client-web/src/wasm/
 test-results/
 playwright-report/
 .orchestrator/
+.claude/worktrees/

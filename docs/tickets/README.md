@@ -4,7 +4,7 @@ The work queue for builder agents. Each ticket is one file, `T-NNN-short-title.m
 
 ## Picking a ticket
 
-Take the **lowest-numbered ticket with `Status: ready` whose dependencies are all `done`** and that no open pull request has claimed. Numbers follow the roadmap (architecture §16), so this rule gives a sensible build order. Check claims with `gh pr list --state open` (branch names start with the ticket ID).
+Take the **lowest-numbered ticket with `Status: ready` whose dependencies are all `done`** and that is not already in flight. Numbers follow the roadmap (architecture §16), so this rule gives a sensible build order. The orchestrator agent picks tickets and tracks which are in flight in `.orchestrator/handover.md` (not committed); see CLAUDE.md, Workflow.
 
 Read only what the ticket names: its architecture sections, its requirement IDs in `docs/spec/00-requirements.md` and its AT tests in `docs/spec/09-acceptance-tests.md`.
 
@@ -14,31 +14,33 @@ Read only what the ticket names: its architecture sections, its requirement IDs 
 | --- | --- |
 | `ready` | Can be built once its dependencies are `done`. A ticket waiting only on dependencies is still `ready`, not `blocked`. |
 | `blocked (reason)` | Waiting on something outside the ticket graph: an owner decision (for example ADR-0004) or a later phase. Only the owner removes a block. |
-| `in progress (branch t-NNN-name)` | Claimed by an open pull request. |
+| `waiting for owner` | Built as far as possible; needs the owner (a phase gate such as the play-test in T-047 or the version 1 gate T-127). |
 | `done` | Merged to `main`. |
 
-## Claiming and finishing
+## Building and finishing
 
-1. Create the branch `t-NNN-short-name` (CLAUDE.md, Workflow).
-2. First commit: set `Status: in progress (branch t-NNN-short-name)` in the ticket file and in the index row below. Push and open a **draft PR** at once; the open PR is the claim.
-3. Build the ticket. Tick each acceptance criterion in the ticket file as it passes.
-4. Before asking for review: set `Status: done` in the ticket file and the index row in the same PR. Merging makes it true; if the PR is closed unmerged, nothing changed on `main` and the ticket is free again.
+There are no pull requests and no reviews (CLAUDE.md, Workflow).
+
+1. Create the local branch `t-NNN-short-name` from the current `main`. Commit freely on it; do not push it and do not touch `main`.
+2. Build the ticket test-first. Tick each acceptance criterion in the ticket file as it passes.
+3. When it is finished, set `Status: done` in the ticket file and in the index row below, on the same branch, and run `pnpm check` and `cargo deny check`.
+4. The orchestrator merges the branch into `main` with the merge commit `T-NNN: title` and pushes. Merging makes `done` true; a branch that is never merged changes nothing on `main`.
 5. Turn the ticket's `pending` entries in `crates/mom-scenarios/excluded.toml` into real scenarios (once T-027 exists).
 
 ## Dependencies
 
 - `Depends on` lists tickets that must be `done` first. A few tickets depend on a higher-numbered one; they simply wait.
 - Never start a ticket whose dependencies are not merged, even if the code looks independent.
-- If you find a missing dependency, add it to the ticket file in your PR and say so in the PR description.
+- If you find a missing dependency, add it to the ticket file on your branch and mention it in your report to the orchestrator.
 
 ## Size and splitting
 
-- One ticket = one agent session = one PR, roughly **≤ 400 changed lines** of hand-written code and tests (generated types, schemas, fixtures and lockfiles do not count).
-- If a ticket turns out too big, stop at a coherent, green point. Finish the PR with what is done and split the rest:
-  - narrow the original ticket's Scope and Acceptance criteria to what the PR delivers;
+- One ticket = one agent session = one branch, roughly **≤ 400 changed lines** of hand-written code and tests (generated types, schemas, fixtures and lockfiles do not count).
+- If a ticket turns out too big, stop at a coherent, green point. Finish the branch with what is done and split the rest:
+  - narrow the original ticket's Scope and Acceptance criteria to what the branch delivers;
   - add follow-up tickets `T-NNNa`, `T-NNNb` (same epic, listed right after the original in the index) with the remaining scope;
   - point every ticket that depended on the original at the follow-up that delivers what it needs.
-- New work found along the way that does not belong to an existing ticket gets a suffixed ID next to the ticket it relates to, or the next free number if it belongs to no phase; describe it in the PR.
+- New work found along the way that does not belong to an existing ticket gets a suffixed ID next to the ticket it relates to, or the next free number if it belongs to no phase; mention it in your report to the orchestrator.
 - Anything the docs do not decide becomes a short proposed ADR in `docs/adr/` for the owner (CLAUDE.md, Workflow).
 
 ## Ticket format
@@ -59,7 +61,7 @@ Tests: AT-xxx and/or new tests
 ## Notes
 ```
 
-Every ticket that touches the simulation ends with the golden-hash rule: hashes in `fixtures/golden-replay.json` stay the same, or are re-recorded on purpose in the same PR with the reason. Every ticket needs CI green (`pnpm check`, `cargo deny check`).
+Every ticket that touches the simulation ends with the golden-hash rule: hashes in `fixtures/golden-replay.json` stay the same, or are re-recorded on purpose on the same branch with the reason in the commit message. Every ticket needs CI green (`pnpm check`, `cargo deny check`).
 
 ## Content rule
 

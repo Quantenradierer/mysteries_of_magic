@@ -49,7 +49,7 @@ These keep native and WASM builds bit-identical (architecture §4). CI and Clipp
 ## Workflow
 
 - No pull requests. The project is new; the owner reviews the finished work on `main` directly.
-- An orchestrator agent runs the queue. Each ticket is built on a local branch `t-NNN-short-name` from the current `main`, checked by a reviewer agent, then merged into `main` by the orchestrator with a merge commit `T-NNN: title` and pushed. Builders commit freely on their branch but never push and never touch `main`.
+- An orchestrator agent runs the queue. Each ticket is built on a local branch `t-NNN-short-name` from the current `main`, then merged into `main` by the orchestrator with a merge commit `T-NNN: title` and pushed. Builders commit freely on their branch but never push and never touch `main`.
 - A ticket is `done` when it is merged into `main`; the orchestrator's handover file (`.orchestrator/handover.md`, not committed) tracks which tickets are in flight.
 - Before merging into `main`, run `pnpm check` and `cargo deny check` on the branch, and again on `main` after the merge. Never leave `main` red.
 - A decision the docs don't cover becomes a short proposed ADR in `docs/adr/`. Don't wait for the owner: pick the most reversible option, mark the ADR "provisional", and continue. Only the owner accepts ADRs, lifts `blocked` statuses and passes phase gates.
