@@ -9,3 +9,4 @@ Map planes and flat tile layers: `PlaneDef` and `MapState` (`map.rs`), `TileRef`
 - Per-seat fog (WLD-04): explored and visible are one bit per seat in a `u32` per tile; remembered terrain is one `u8` layer per seat slot. Seat slots are fixed at `MapState::with_seats` (at most 32) and written only through `Tx::set_fog` (`MapState::write_fog` is the raw write). ADR-0110.
 - Plane sizes are checked at construction: 1..=240 × 1..=160. A plane's ID is its position in the list.
 - Each plane wraps by its own flags. `step` returns `None` when a non-wrapping edge would be crossed.
+- Search (`path.rs`) is pure over `MapState` and a `CostLayer`. Portals are `PortalLink`s passed in by the caller; `mom-map` never reads sites (ADR-0080). Portal cost is per profile in half points (ADR-0240).

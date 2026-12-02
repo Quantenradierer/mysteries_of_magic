@@ -1,5 +1,5 @@
 # T-012a: mom-map: portal edges in A* and path_cost
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-012
 Architecture: §9 Map ("Pathfinding and vision")
@@ -19,11 +19,11 @@ A portal is a search edge: standing on its `from` tile moves a unit to `to` for 
 - Deciding the portal cost from rules data (T-016).
 
 ## Acceptance criteria
-- [ ] A portal is taken for its portal cost and only from its `from` end.
-- [ ] A portal can lead to another plane.
-- [ ] A* cost matches brute-force Dijkstra on seeded random maps with portals.
-- [ ] Golden hashes unchanged.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] A portal is taken for its portal cost and only from its `from` end.
+- [x] A portal can lead to another plane.
+- [x] A* cost matches brute-force Dijkstra on seeded random maps with portals.
+- [x] Golden hashes unchanged.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
-The portal cost value and the link input shape are a proposed ADR (0211) for the owner.
+The portal cost value and the link input shape are a proposed ADR-0240 for the owner (provisional; written in place of the 0211 number in the first draft).
