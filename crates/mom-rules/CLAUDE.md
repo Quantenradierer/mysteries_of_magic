@@ -7,3 +7,14 @@ Rules engine: stats evaluated from a base plus ordered modifiers (architecture Â
 - `Pct` operands are percentages in `Fx` (`from_int(10)` is 10%). `Pct` and `Mul` take their rounding from `Modifier.round` or else the stat's `round`. Never round implicitly (ADR-0100).
 - Clamp applies after rounding. Undefined stats panic: that is a load-time bug.
 - Modifier groups (`Rules::define_group`, `Modifier.group`) merge members of one group with the same phase and op at the position of the first member. `Sum` adds `Add` and `Pct` operands; `Max` keeps the largest of `Add`, `Pct` and `Mul`. `Cap`, `Floor` and `Set` never merge. The merge rule is ADR-0190.
+
+## Expression language (T-014, ADR-0200, ADR-0201)
+
+Expressions (`src/expr/`) are parsed and type-checked at load against a schema of `Field { path, ty }`. Checking resolves field and function names and reports errors with byte spans. Evaluation is T-014a.
+
+- Precedence, lowest first: `or`; `and`; `not` (prefix); `== != < <= > >= in` (non-chaining); `+ -`; `* /`; unary `-`.
+- Literals: integers; rationals `N/D` with no spaces, reduced (`3/2`, `-3/2`); text in single quotes, no escapes; `true`, `false`; lists `[a, b]` of one element type, never empty.
+- Decimals (`1.5`) are refused. `/` with spaces is division and yields a rational. `x / 3/4` is refused: write `x / 3 / 4` or `x / (3/4)`.
+- Names are dotted paths (`spell.realm`). Functions: `min`, `max` (2 args), `clamp` (3), `abs`, `ceil`, `floor` (1). `ceil` and `floor` return integers; `min`, `max`, `abs`, `clamp` keep integers when all arguments are integers.
+- Nesting is limited to 64 levels.
+- Nothing here rounds. Division is exact; rounding happens at the stat boundary (ADR-0100, ADR-0200).
