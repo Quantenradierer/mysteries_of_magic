@@ -25,6 +25,8 @@ pnpm install
 pnpm dev                                   # wasm-pack build + Vite dev server (spike page)
 pnpm build
 pnpm test:e2e                              # browser golden-hash test (Playwright)
+pnpm --filter client-web test:node        # WASM replay under Node (after pnpm wasm)
+pnpm --filter client-web size:wasm         # core .wasm gzip size budget
 pnpm check                                 # everything CI runs except cargo deny
 cargo deny check                           # licences and advisories
 ```

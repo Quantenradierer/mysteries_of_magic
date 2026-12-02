@@ -18,6 +18,15 @@ jobs:
       - run: cargo test --workspace
       - run: cargo build -p mom-core -p mom-std --target wasm32-unknown-unknown
 
+  # Native aarch64 leg of the determinism matrix (architecture §13). Core crates only, to save minutes.
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p mom-core -- --nocapture
+
   deny:
     runs-on: ubuntu-latest
     steps:
@@ -38,6 +47,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # WASM under Node: the same golden hashes through the browser's glue (architecture §13).
+      - run: pnpm --filter client-web test:node
+      # Gzip size budget for the browser core (architecture §14).
+      - run: pnpm --filter client-web size:wasm
       # Determinism cross-check: the WASM core must reproduce the native golden hashes
       # in all three browser engines (architecture §13).
       - run: pnpm --filter client-web exec playwright install --with-deps chromium firefox webkit

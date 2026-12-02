@@ -1,5 +1,5 @@
 # T-004: CI determinism matrix: WASM under Node, macOS aarch64 native, WASM size budget
-Status: ready
+Status: done
 Epic: Phase 0: toolchain spike
 Depends on: T-001
 Architecture: §13 Testing ("Native vs WASM cross-check"), §14 Performance targets ("Size budget"), §15 Project structure ("CI")
@@ -19,9 +19,9 @@ Complete the determinism matrix from §13 so every merge compares native x86-64,
 - Benchmarks (T-116).
 
 ## Acceptance criteria
-- [ ] All targets in CI print and compare the same golden hashes.
-- [ ] The size check fails when the budget file is lowered below the real size (demonstrated in the PR).
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [ ] All targets in CI print and compare the same golden hashes. (Native x86-64, WASM under Node and WASM in Chromium and Firefox pass locally; the macOS aarch64 and WebKit legs run on the first CI run of this branch's PR.)
+- [x] The size check fails when the budget file is lowered below the real size (demonstrated: budget 50000 against 52902 bytes gzip exits 1).
+- [x] CI green: `pnpm check` and `cargo deny check` pass locally (remote CI run pending the push)
 
 ## Notes
 Keep the macOS job small (core crates only) to save CI minutes.

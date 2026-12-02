@@ -36,3 +36,9 @@ overflow-checks = true
 lto = true
 codegen-units = 1
 opt-level = "s"
+
+# Browser build (`wasm-pack --profile wasm`): no unwinding, so the WASM is smaller (architecture §14).
+# Kept out of `release` so native builds keep unwinding.
+[profile.wasm]
+inherits = "release"
+panic = "abort"

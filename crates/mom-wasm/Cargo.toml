@@ -17,3 +17,7 @@ serde.workspace = true
 
 [lints]
 workspace = true
+
+# wasm-pack runs wasm-opt with -Oz for the browser profile (architecture §14).
+[package.metadata.wasm-pack.profile.wasm]
+wasm-opt = ["-Oz"]

@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "test:node": "node scripts/golden-node.mjs",
+    "size:wasm": "node scripts/wasm-size.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
