@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 /// How an inexact quotient is turned into an integer. Every call site names one.
 ///
 /// Ties in `HalfUp` round away from zero, so `-x` rounds to `-round(x)` (provisional, ADR-0010).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Rounding {
     /// Toward negative infinity.
     Floor,
