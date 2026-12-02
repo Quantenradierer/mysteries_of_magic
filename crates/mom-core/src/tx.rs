@@ -6,9 +6,10 @@ use alloc::vec::Vec;
 
 use mom_std::ids::UnitId;
 use mom_std::rng::Rng;
+use serde::Serialize;
 
 use crate::patch::{encode, Patch, PatchOp};
-use crate::state::{City, GameState, Meta, Row, StreamKey, Unit};
+use crate::state::{City, FieldKey, GameState, MetaWriter, Row, StreamKey, Unit};
 use crate::Reject;
 
 pub struct Tx<'a> {
@@ -48,6 +49,7 @@ impl<'a> Tx<'a> {
             Some(old) => PatchOp::Set {
                 table: R::TABLE,
                 key: key_bytes,
+                field: None,
                 value: new,
                 prev: encode(&old),
             },
@@ -85,20 +87,45 @@ impl<'a> Tx<'a> {
         self.ops.push(PatchOp::Set {
             table: R::TABLE,
             key: encode(key),
+            field: None,
             value,
             prev,
         });
         Some(out)
     }
 
+    /// Write one field of a row, recording one `Set` op with the field's previous value.
+    /// Generated setters call this (`mom-derive`). Returns `false`, and records nothing, if the
+    /// row is absent.
+    pub fn set_field<R: Row, F: Serialize>(
+        &mut self,
+        key: &R::Key,
+        field: FieldKey,
+        slot: fn(&mut R) -> &mut F,
+        value: F,
+    ) -> bool {
+        let Some(row) = R::table_mut(self.state).get_mut(key) else {
+            return false;
+        };
+        let target = slot(row);
+        let prev = encode(&*target);
+        *target = value;
+        let value = encode(&*target);
+        self.ops.push(PatchOp::Set {
+            table: R::TABLE,
+            key: encode(key),
+            field: Some(field),
+            value,
+            prev,
+        });
+        true
+    }
+
     /// Take the next runtime ID. Counter values are never reused.
     fn next_id(&mut self) -> u32 {
-        self.update::<Meta, _>(&(), |m| {
-            let id = m.next_id;
-            m.next_id += 1;
-            id
-        })
-        .expect("meta exists")
+        let id = self.state.meta().next_id;
+        MetaWriter::new(self, ()).set_next_id(id + 1);
+        id
     }
 
     pub fn create_unit(&mut self, unit: Unit) -> UnitId {
@@ -111,25 +138,6 @@ impl<'a> Tx<'a> {
         let id = self.next_id();
         self.insert(mom_std::ids::CityId(id), city);
         id
-    }
-
-    pub fn set_turn(&mut self, turn: u32) {
-        self.update::<Meta, _>(&(), |m| m.turn = turn)
-            .expect("meta exists");
-    }
-
-    pub fn set_counter(&mut self, counter: i64) {
-        self.update::<Meta, _>(&(), |m| m.counter = counter)
-            .expect("meta exists");
-    }
-
-    /// Returns `false` if the unit does not exist.
-    pub fn set_unit_pos(&mut self, id: UnitId, x: u16, y: u16) -> bool {
-        self.update::<Unit, _>(&id, |u| {
-            u.x = x;
-            u.y = y;
-        })
-        .is_some()
     }
 
     /// Set one map cell. Rejects a layer or index outside the map.
@@ -170,7 +178,7 @@ impl<'a> Tx<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::{Battle, Wizard};
+    use crate::state::{Battle, FieldKey, MetaWriter, UnitWriter, Wizard};
     use mom_std::ids::{BattleId, WizardId};
 
     /// Run `f` in one transaction, check the patch inverse restores the hash, and that
@@ -210,13 +218,38 @@ mod tests {
     }
 
     #[test]
-    fn inverse_of_set_restores_hash() {
+    fn generated_setter_records_one_set_op_whose_inverse_restores_the_field() {
         let mut s = base();
         let p = round_trip(&mut s, |tx| {
-            assert!(tx.set_unit_pos(UnitId(1), 7, 8));
+            assert!(UnitWriter::new(tx, UnitId(1)).set_x(7));
             tx.commit()
         });
-        assert!(p.ops.iter().any(|op| matches!(op, PatchOp::Set { .. })));
+        assert_eq!(p.ops.len(), 1, "one setter call is one Set op");
+        assert!(matches!(
+            p.ops[0],
+            PatchOp::Set {
+                field: Some(FieldKey(0)),
+                ..
+            }
+        ));
+        let unit = s.units.get(&UnitId(1)).unwrap();
+        assert_eq!((unit.x, unit.y), (3, 4));
+    }
+
+    #[test]
+    fn setter_on_an_absent_row_returns_false_and_records_nothing() {
+        let mut s = base();
+        let mut tx = Tx::new(&mut s);
+        assert!(!UnitWriter::new(&mut tx, UnitId(99)).set_y(1));
+        assert!(tx.commit().ops.is_empty());
+    }
+
+    #[test]
+    fn tracked_fields_are_numbered_in_declaration_order() {
+        assert_eq!(UnitWriter::FIELD_X, FieldKey(0));
+        assert_eq!(UnitWriter::FIELD_Y, FieldKey(1));
+        assert_eq!(MetaWriter::FIELD_SEED, FieldKey(0));
+        assert_eq!(MetaWriter::FIELD_TURN, FieldKey(1));
     }
 
     #[test]
@@ -243,10 +276,11 @@ mod tests {
     fn inverse_of_a_mixed_transaction_restores_hash() {
         let mut s = base();
         round_trip(&mut s, |tx| {
-            tx.set_turn(5);
-            tx.set_counter(-3);
+            MetaWriter::new(tx, ()).set_turn(5);
+            MetaWriter::new(tx, ()).set_counter(-3);
             let id = tx.create_unit(Unit { x: 1, y: 1 });
-            tx.set_unit_pos(id, 2, 2);
+            UnitWriter::new(tx, id).set_x(2);
+            UnitWriter::new(tx, id).set_y(2);
             tx.remove::<Unit>(&UnitId(1));
             tx.draw_die("combat", 7, 10);
             tx.insert(WizardId(1), Wizard { gold: 50 });
@@ -259,7 +293,7 @@ mod tests {
         let mut s = base();
         let before = s.hash();
         let mut tx = Tx::new(&mut s);
-        tx.set_counter(99);
+        MetaWriter::new(&mut tx, ()).set_counter(99);
         tx.draw_die("core", 0, 6);
         tx.rollback();
         assert_eq!(s.hash(), before);

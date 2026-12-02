@@ -8,11 +8,14 @@
 #![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
+// Lets `#[derive(Tracked)]` output, which names `::mom_core`, compile inside this crate too.
+extern crate self as mom_core;
 
 use alloc::vec::Vec;
 use mom_std::ids::UnitId;
 use script::ScriptFault;
 use serde::{Deserialize, Serialize};
+use state::{MetaWriter, UnitWriter};
 
 pub mod patch;
 pub mod script;
@@ -155,7 +158,10 @@ fn run(tx: &mut Tx, cmd: &Command) -> Result<Vec<Event>, Reject> {
             }
             let x = (i32::from(ux) + i32::from(dx)).rem_euclid(i32::from(width));
             let (x, y) = (x as u16, y as u16);
-            tx.set_unit_pos(UnitId(unit), x, y);
+            // The unit was read above, so both writes land; each records one `Set` op.
+            let mut writer = UnitWriter::new(tx, UnitId(unit));
+            writer.set_x(x);
+            writer.set_y(y);
             alloc::vec![Event::Moved { unit, x, y }]
         }
         Command::Roll { sides } => {
@@ -170,8 +176,9 @@ fn run(tx: &mut Tx, cmd: &Command) -> Result<Vec<Event>, Reject> {
             let (hook, counter, next_turn) = (meta.hook.clone(), meta.counter, meta.turn + 1);
             let counter = script::run_end_turn(&hook, counter, i64::from(next_turn))
                 .map_err(Reject::Script)?;
-            tx.set_counter(counter);
-            tx.set_turn(next_turn);
+            let mut meta = MetaWriter::new(tx, ());
+            meta.set_counter(counter);
+            meta.set_turn(next_turn);
             alloc::vec![Event::TurnStarted { turn: next_turn }]
         }
     })
