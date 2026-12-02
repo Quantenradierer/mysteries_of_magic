@@ -17,6 +17,8 @@ use mom_std::value::Value;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
+use crate::options::OptionValue;
+
 /// Names a table inside [`GameState`] in patch ops. Never renumber: patches may be logged.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
@@ -136,6 +138,22 @@ pub struct Wizard {
     pub seat: SeatId,
     /// Set once, at creation, from the seat's controller. No command writes it afterwards.
     pub rule_profile: RuleProfile,
+    /// Game options, by registry ID. Created with every registry default; changed only by
+    /// `SetOption` (architecture §3). Ordered by key, so the bytes are canonical.
+    pub options: BTreeMap<String, OptionValue>,
+}
+
+impl WizardWriter<'_, '_> {
+    /// Set one option, recording one `Set` op on field `options` whose inverse restores the whole
+    /// previous map. Returns `false`, and records nothing, if the wizard is absent.
+    pub fn set_option(&mut self, key: String, value: OptionValue) -> bool {
+        let Some(wizard) = self.tx.state().wizards.get(&self.key) else {
+            return false;
+        };
+        let mut map = wizard.options.clone();
+        map.insert(key, value);
+        self.set_options(map)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Tracked)]

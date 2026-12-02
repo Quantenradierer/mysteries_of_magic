@@ -19,7 +19,7 @@ fn env(cmd: Command) -> CommandEnvelope {
 /// A random command of any kind. Coordinates and dice sometimes fall outside the rules, so
 /// both accepted and rejected commands come up.
 fn random_command(rng: &mut Rng) -> Command {
-    match rng.below(7) {
+    match rng.below(8) {
         0 => Command::Spawn {
             x: rng.below(70) as u16,
             y: rng.below(50) as u16,
@@ -47,9 +47,14 @@ fn random_command(rng: &mut Rng) -> Command {
         5 => Command::CreateWizard {
             seat: SeatId(rng.below(4)),
         },
-        _ => Command::Decide {
+        6 => Command::Decide {
             decision: rng.below(3),
             option: "a".into(),
+        },
+        _ => Command::SetOption {
+            wizard: rng.below(3),
+            option: "test:option/gate".into(),
+            value: mom_core::options::OptionValue::Bool(rng.below(2) == 1),
         },
     }
 }
@@ -63,6 +68,7 @@ fn kind_index(cmd: &Command) -> usize {
         Command::SetSeat { .. } => 4,
         Command::CreateWizard { .. } => 5,
         Command::Decide { .. } => 6,
+        Command::SetOption { .. } => 7,
     }
 }
 
@@ -73,8 +79,8 @@ fn a_rejected_command_leaves_the_hash_unchanged_for_every_kind() {
         mom_core::TOY_HOOK,
         "fn on_end_turn(counter, turn) { loop { } }",
     ];
-    let mut accepted = [false; 7];
-    let mut rejected = [false; 7];
+    let mut accepted = [false; 8];
+    let mut rejected = [false; 8];
     for hook in hooks {
         let mut s = GameState::with_hook(7, 60, 40, hook);
         let mut rng = Rng::from_seed(0x5eed);
@@ -97,14 +103,15 @@ fn a_rejected_command_leaves_the_hash_unchanged_for_every_kind() {
         }
     }
     // The sweep never opens a decision, so Decide is always rejected here. Its acceptance is
-    // tested by the decision module's unit tests.
+    // tested by the decision module's unit tests. SetOption needs a wizard of seat 0, which
+    // turn-1 setup rarely produces in this sweep; its acceptance is tested in tests/options.rs.
     assert_eq!(
         accepted,
-        [true, true, true, true, true, true, false],
+        [true, true, true, true, true, true, false, false],
         "every reachable kind must be accepted at least once"
     );
     assert_eq!(
-        rejected, [true; 7],
+        rejected, [true; 8],
         "every kind must be rejected at least once"
     );
 }

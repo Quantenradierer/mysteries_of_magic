@@ -8,6 +8,7 @@ use mom_std::ids::{SeatId, UnitId, WizardId};
 
 use crate::state::{
     GameState, MetaWriter, RuleProfile, Seat, SeatController, Unit, UnitWriter, Wizard,
+    WizardWriter,
 };
 use crate::tx::Tx;
 use crate::{script, Command, EventKind, Reject, Visibility};
@@ -37,6 +38,7 @@ pub fn handler(cmd: &Command) -> &'static dyn CommandHandler {
         Command::SetSeat { .. } => &SetSeat,
         Command::CreateWizard { .. } => &CreateWizard,
         Command::Decide { .. } => &crate::decision::DecideCmd,
+        Command::SetOption { .. } => &SetOption,
     }
 }
 
@@ -46,6 +48,7 @@ struct Roll;
 struct EndTurn;
 struct SetSeat;
 struct CreateWizard;
+struct SetOption;
 
 /// Each handler is only reached through `handler`, which matches its own kind.
 macro_rules! dispatched {
@@ -246,9 +249,50 @@ impl CommandHandler for CreateWizard {
                 Some(SeatController::AiProfile { .. }) => RuleProfile::Ai,
                 _ => RuleProfile::Human,
             };
-            let wizard = tx.create_wizard(Wizard { gold: 0, seat, rule_profile });
+            let options = crate::options::wizard_defaults();
+            let wizard = tx.create_wizard(Wizard { gold: 0, seat, rule_profile, options });
             Ok(alloc::vec![(
                 EventKind::WizardCreated { wizard: wizard.0, seat: seat.0 },
+                Visibility::All,
+            )])
+        })
+    }
+}
+
+impl CommandHandler for SetOption {
+    fn validate(&self, s: &GameState, seat: SeatId, cmd: &Command) -> Result<(), Reject> {
+        dispatched!(cmd, Command::SetOption { wizard, option, value } => {
+            let row = s
+                .wizards
+                .get(&WizardId(*wizard))
+                .ok_or(Reject::UnknownWizard(*wizard))?;
+            if row.seat != seat {
+                return Err(Reject::NotYourWizard(*wizard));
+            }
+            let def = crate::options::find(option)
+                .ok_or_else(|| Reject::UnknownOption(option.clone()))?;
+            if !crate::options::same_kind(&def.default, value) {
+                return Err(Reject::WrongOptionKind(option.clone()));
+            }
+            Ok(())
+        })
+    }
+
+    fn apply(
+        &self,
+        tx: &mut Tx,
+        _seat: SeatId,
+        cmd: &Command,
+    ) -> Result<Vec<(EventKind, Visibility)>, Reject> {
+        dispatched!(cmd, Command::SetOption { wizard, option, value } => {
+            // `validate` found the wizard, so the write lands.
+            WizardWriter::new(tx, WizardId(*wizard)).set_option(option.clone(), value.clone());
+            Ok(alloc::vec![(
+                EventKind::OptionSet {
+                    wizard: *wizard,
+                    option: option.clone(),
+                    value: value.clone(),
+                },
                 Visibility::All,
             )])
         })

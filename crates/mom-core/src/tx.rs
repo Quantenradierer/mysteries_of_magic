@@ -427,6 +427,7 @@ mod tests {
                     gold: 50,
                     seat: SeatId(0),
                     rule_profile: RuleProfile::Human,
+                    options: Default::default(),
                 },
             );
             tx.commit()

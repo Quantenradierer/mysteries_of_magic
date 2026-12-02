@@ -21,6 +21,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod decision;
 pub mod handler;
+pub mod options;
 pub mod patch;
 pub mod script;
 pub mod state;
@@ -92,6 +93,13 @@ pub enum Command {
         decision: u32,
         option: String,
     },
+    /// Sets one wizard option. Only the wizard's own seat may send it (ADR-0150).
+    SetOption {
+        #[cfg_attr(feature = "ts", ts(type = "number"))]
+        wizard: u32,
+        option: String,
+        value: options::OptionValue,
+    },
 }
 
 /// What happened, for presentation, logs and AI; nothing in the core reacts to it.
@@ -137,6 +145,12 @@ pub enum EventKind {
     DecisionResolved {
         decision: u32,
         option: String,
+    },
+    /// A wizard option was set (`option.set`). Visibility is `All` (ADR-0150).
+    OptionSet {
+        wizard: u32,
+        option: String,
+        value: options::OptionValue,
     },
 }
 
@@ -201,6 +215,13 @@ pub enum Reject {
     InvalidOption(String),
     /// No continuation is registered under this decision kind.
     UnknownDecisionKind(String),
+    UnknownWizard(u32),
+    /// `SetOption` from a seat other than the wizard's own.
+    NotYourWizard(u32),
+    /// An option the registry does not list.
+    UnknownOption(String),
+    /// A value of a different kind from the option's default.
+    WrongOptionKind(String),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

@@ -108,7 +108,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-008a](T-008a-seats-rule-profile.md) | mom-core: seats vs wizards, rule_profile, setup window, is_human grep check | Core foundations | T-008 | done |
 | [T-009](T-009-decisions-debug-options.md) | mom-core: decisions with deadlines (prompts that pause a rule) | Core foundations | T-008, T-008a | done |
 | [T-009a](T-009a-debug-commands.md) | mom-core: Debug command family behind the debug flag | Core foundations | T-009 | ready |
-| [T-009b](T-009b-option-registry-setoption.md) | mom-core: option registry and SetOption | Core foundations | T-009, T-013 | ready |
+| [T-009b](T-009b-option-registry-setoption.md) | mom-core: option registry and SetOption | Core foundations | T-009, T-013 | done |
 | [T-010](T-010-map-layers-planes-wrap.md) | mom-map: N planes × W × H layers, wrap, indexing, size limits | Core foundations | T-006 | done |
 | [T-010a](T-010a-map-mod-layers.md) | mom-map: mod layers with fixed-width elements, sized to the map | Core foundations | T-010 | done |
 | [T-011](T-011-map-portals-fog-vision.md) | mom-map: per-seat explored and visible masks, remembered terrain, fog patches | Core foundations | T-010 | done |
