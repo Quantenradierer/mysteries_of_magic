@@ -7,11 +7,15 @@
 extern crate alloc;
 
 pub mod error;
+pub mod glob;
 pub mod lock;
 pub mod manifest;
+pub mod pipeline;
 pub mod resolve;
 
 pub use error::ModError;
+pub use glob::glob_match;
 pub use lock::{content_hash, LockedMod, RulesetLock};
 pub use manifest::{parse_manifest, Manifest, Tier};
+pub use pipeline::{load_mods, ContentFile, LoadedMod, ModSource, PatchFile};
 pub use resolve::{resolve_order, ModFiles};

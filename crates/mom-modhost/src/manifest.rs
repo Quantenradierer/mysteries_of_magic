@@ -139,6 +139,7 @@ fn check_id(id: &str) -> Result<(), String> {
 
 fn manifest_error(mod_id: &str, message: String) -> ModError {
     ModError::Manifest {
+        source: String::new(),
         mod_id: mod_id.to_string(),
         message,
     }

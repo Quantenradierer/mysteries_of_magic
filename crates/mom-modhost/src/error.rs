@@ -7,7 +7,21 @@ use core::fmt;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ModError {
     /// The manifest is not valid JSON or a field is malformed. `mod_id` is empty if the ID is unreadable.
-    Manifest { mod_id: String, message: String },
+    /// `source` is the caller's label for where the mod came from (empty when parsed on its own).
+    Manifest {
+        source: String,
+        mod_id: String,
+        message: String,
+    },
+    /// A matched content file is not valid JSON. `line` and `column` are 1-based.
+    Content {
+        source: String,
+        mod_id: String,
+        file: String,
+        line: usize,
+        column: usize,
+        reason: String,
+    },
     /// Two inputs carry the same mod ID.
     DuplicateId { mod_id: String },
     /// The mod's `engine` range does not admit this engine version.
@@ -40,14 +54,59 @@ pub enum ModError {
     Cycle { mods: Vec<String> },
 }
 
+/// " (from <source>)" when the caller gave a label, otherwise nothing.
+fn source_label(source: &str) -> String {
+    if source.is_empty() {
+        String::new()
+    } else {
+        alloc::format!(" (from {source})")
+    }
+}
+
+impl ModError {
+    /// Attach the caller's source label to a manifest error. Other errors pass through unchanged.
+    pub fn in_source(self, label: &str) -> Self {
+        match self {
+            ModError::Manifest {
+                mod_id, message, ..
+            } => ModError::Manifest {
+                source: label.into(),
+                mod_id,
+                message,
+            },
+            other => other,
+        }
+    }
+}
+
 impl fmt::Display for ModError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            ModError::Manifest { mod_id, message } if mod_id.is_empty() => {
-                write!(f, "invalid mod manifest: {message}")
+            ModError::Manifest {
+                source,
+                mod_id,
+                message,
+            } => {
+                let from = source_label(source);
+                if mod_id.is_empty() {
+                    write!(f, "invalid mod manifest{from}: {message}")
+                } else {
+                    write!(f, "invalid manifest for mod {mod_id}{from}: {message}")
+                }
             }
-            ModError::Manifest { mod_id, message } => {
-                write!(f, "invalid manifest for mod {mod_id}: {message}")
+            ModError::Content {
+                source,
+                mod_id,
+                file,
+                line,
+                column,
+                reason,
+            } => {
+                let from = source_label(source);
+                write!(
+                    f,
+                    "mod {mod_id}{from}: {file} is not valid JSON at line {line}, column {column}: {reason}"
+                )
             }
             ModError::DuplicateId { mod_id } => {
                 write!(f, "mod {mod_id} is supplied more than once")
