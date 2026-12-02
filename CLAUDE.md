@@ -42,12 +42,14 @@ These keep native and WASM builds bit-identical (architecture §4). CI and Clipp
 - Randomness only from `mom_std::rng::Rng` streams stored in state, never `rand`'s distributions.
 - State changes only through commands; rejected commands change nothing.
 - Never rename a stored ID or change the RNG algorithm without a migration; golden tests guard both.
-- `fixtures/golden-replay.json` is the shared golden log for native and browser tests. If a change alters its hashes, re-record them on purpose in the same PR and say why.
+- `fixtures/golden-replay.json` is the shared golden log for native and browser tests. If a change alters its hashes, re-record them on purpose in the same change and give the reason in the commit message.
 
 ## Workflow
 
-- One ticket per branch (`t-NNN-short-name`), small PRs using `.github/pull_request_template.md`. Never push to `main` directly; never merge your own PR.
-- Before opening a PR, run `pnpm check` and `cargo deny check`.
-- A decision the docs don't cover becomes a short ADR in `docs/adr/` for the owner to approve.
+- No pull requests. The project is new; the owner reviews the finished work on `main` directly.
+- An orchestrator agent runs the queue. Each ticket is built on a local branch `t-NNN-short-name` from the current `main`, checked by a reviewer agent, then merged into `main` by the orchestrator with a merge commit `T-NNN: title` and pushed. Builders commit freely on their branch but never push and never touch `main`.
+- A ticket is `done` when it is merged into `main`; the orchestrator's handover file (`.orchestrator/handover.md`, not committed) tracks which tickets are in flight.
+- Before merging into `main`, run `pnpm check` and `cargo deny check` on the branch, and again on `main` after the merge. Never leave `main` red.
+- A decision the docs don't cover becomes a short proposed ADR in `docs/adr/`. Don't wait for the owner: pick the most reversible option, mark the ADR "provisional", and continue. Only the owner accepts ADRs, lifts `blocked` statuses and passes phase gates.
 - Every crate and package has its own short `CLAUDE.md` with its local rules.
 - Licence: AGPL-3.0-or-later for code. Never commit, ship or download original game assets or data files.
