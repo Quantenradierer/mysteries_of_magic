@@ -85,8 +85,8 @@ fn power(s: &GameState, wizard: u32) -> Fx {
 fn registry_has_the_ruleconstants_shape_with_test_content_only() {
     for def in options::REGISTRY {
         assert!(
-            def.id.starts_with("test:option/"),
-            "{} is not neutral test content",
+            def.id.starts_with("test:option/") || def.id == options::TERRAIN_CHANGE_KEEPS_MOVE_COST,
+            "{} is not neutral test content or the ADR-0260 quirk row",
             def.id
         );
     }

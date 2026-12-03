@@ -22,6 +22,7 @@ use serde::{Deserialize, Serialize};
 pub mod debug;
 pub mod decision;
 pub mod handler;
+pub mod move_costs;
 pub mod options;
 pub mod patch;
 pub mod portal;

@@ -270,7 +270,7 @@ impl CommandHandler for SetOption {
             if row.seat != seat {
                 return Err(Reject::NotYourWizard(*wizard));
             }
-            let def = crate::options::find(option)
+            let def = crate::options::find_wizard(option)
                 .ok_or_else(|| Reject::UnknownOption(option.clone()))?;
             if !crate::options::same_kind(&def.default, value) {
                 return Err(Reject::WrongOptionKind(option.clone()));

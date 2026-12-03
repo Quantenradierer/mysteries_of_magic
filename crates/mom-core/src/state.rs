@@ -86,6 +86,9 @@ pub struct Meta {
     pub hook: String,
     /// Set at creation. Debug commands are refused unless it is set (`Command::Debug`).
     pub debug: bool,
+    /// Game-scoped options by registry ID (ADR-0310). Created with every game-scoped default;
+    /// read through `move_costs::terrain_change_keeps_move_cost`. Ordered by key.
+    pub game_options: BTreeMap<String, OptionValue>,
 }
 
 /// Names one RNG stream: `(name, key)`, seeded by `stream_seed(game_seed, name, key)`.
@@ -316,6 +319,7 @@ impl GameState {
                 counter: 0,
                 hook: hook.into(),
                 debug,
+                game_options: crate::options::game_defaults(),
             },
         );
         // The toy world is one plane that wraps east–west only (WLD-02). A size the map refuses
