@@ -1,14 +1,22 @@
 //! Browser bindings. Coarse calls only: one crossing per command, MessagePack bytes in
 //! and out (architecture §1, "The TypeScript ↔ WebAssembly boundary").
 
+#[cfg(not(feature = "session"))]
 use mom_core::{Command, GameState};
 use serde::Serialize;
+#[cfg(not(feature = "session"))]
 use wasm_bindgen::prelude::*;
 
+#[cfg(any(feature = "persist", feature = "session"))]
+pub mod reply;
 #[cfg(feature = "persist")]
 pub mod session;
 #[cfg(feature = "persist")]
 pub use session::SessionHandle;
+#[cfg(feature = "session")]
+pub mod game;
+#[cfg(feature = "session")]
+pub use game::{encode_view, GameHandle, SeatViewWire};
 
 #[derive(Serialize)]
 #[cfg_attr(
@@ -23,15 +31,18 @@ pub enum Reply {
     BadInput { message: String },
 }
 
+#[cfg(not(feature = "session"))]
 fn parse_seed(seed: &str) -> Result<u64, JsError> {
     seed.parse().map_err(|_| JsError::new("seed must be a u64"))
 }
 
+#[cfg(not(feature = "session"))]
 #[wasm_bindgen]
 pub struct GameHandle {
     state: GameState,
 }
 
+#[cfg(not(feature = "session"))]
 #[wasm_bindgen]
 impl GameHandle {
     /// The seed crosses as a string: JS numbers cannot hold every u64.

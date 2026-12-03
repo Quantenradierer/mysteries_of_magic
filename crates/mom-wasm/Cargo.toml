@@ -11,10 +11,14 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 # Exports the wire `Reply` to TypeScript (`pnpm types`). Off by default.
-ts = ["mom-core/ts", "dep:ts-rs"]
+ts = ["mom-core/ts", "dep:ts-rs", "mom-session?/ts"]
 # Save and load in WASM (`SessionHandle`). Off by default: it does not fit the core size budget
 # (T-025b). Built on its own into `src/wasm-persist` (`pnpm wasm:persist`), never into the core.
 persist = ["dep:mom-persist", "dep:mom-session", "dep:mom-modhost", "dep:mom-std"]
+# The session-host `GameHandle` for the browser Worker (T-028, ADR-0530). Built on its own into
+# `src/wasm-session` (`pnpm wasm:session`). It replaces the spike `GameHandle` in that build and
+# is not part of the shipped core budget (ADR-0480 pattern).
+session = ["dep:mom-session", "dep:mom-std"]
 
 [dependencies]
 mom-core.workspace = true
@@ -30,10 +34,15 @@ ts-rs = { workspace = true, optional = true }
 [dev-dependencies]
 serde_json = "1"
 
+# Needs the `session` feature: `cargo test -p mom-wasm --features session` (run by `pnpm check`).
 # Needs the `persist` feature: `cargo test -p mom-wasm --features persist` (run by `pnpm check`).
 [[test]]
 name = "save_bytes"
 required-features = ["persist"]
+
+[[test]]
+name = "session_handle"
+required-features = ["session"]
 
 [lints]
 workspace = true

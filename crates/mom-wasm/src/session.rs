@@ -7,19 +7,11 @@ use std::collections::BTreeMap;
 use mom_core::Command;
 use mom_modhost::RulesetLock;
 use mom_persist::{initial_state, load, open, save, GameSetup, SaveMeta};
-use mom_session::{ControllerKind, HostMsg, SessionError, SessionHost};
+use mom_session::{ControllerKind, SessionHost};
 use mom_std::ids::SeatId;
-use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
-/// What `submit` returns, MessagePack. Refused inputs change nothing.
-#[derive(Serialize)]
-#[serde(tag = "t")]
-enum SessionReply {
-    Ok(HostMsg),
-    Rejected { error: SessionError },
-    BadInput { message: String },
-}
+use crate::reply::SessionReply;
 
 #[wasm_bindgen]
 pub struct SessionHandle {

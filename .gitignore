@@ -4,6 +4,7 @@ dist/
 pkg/
 packages/client-web/src/wasm/
 packages/client-web/src/wasm-persist/
+packages/client-web/src/wasm-session/
 *.momr
 .env
 .claude/settings.local.json
