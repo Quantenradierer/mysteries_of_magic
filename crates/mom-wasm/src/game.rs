@@ -75,6 +75,9 @@ impl GameHandle {
 
     /// MessagePack `Command` in, MessagePack `SessionReply` out. The seat is the caller's.
     pub fn submit(&mut self, seat: u32, cmd: &[u8]) -> Vec<u8> {
+        crate::panic_report::record(cmd, self.hash());
+        #[cfg(test)]
+        crate::panic_report::panic_if_armed();
         let reply = match rmp_serde::from_slice::<Command>(cmd) {
             Ok(c) => match self.host.submit(SeatId(seat), c) {
                 Ok(msg) => SessionReply::Ok(msg),
@@ -96,4 +99,16 @@ impl GameHandle {
     pub fn hash(&self) -> String {
         self.host.state().hash().to_string()
     }
+}
+
+/// The browser build reports every panic to the console (T-028b). Only the wasm build installs it.
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen(start)]
+fn start() {
+    #[wasm_bindgen]
+    extern "C" {
+        #[wasm_bindgen(js_namespace = console, js_name = error)]
+        fn console_error(text: &str);
+    }
+    crate::panic_report::install(console_error);
 }

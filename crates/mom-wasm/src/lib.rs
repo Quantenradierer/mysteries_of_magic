@@ -16,6 +16,8 @@ pub use session::SessionHandle;
 #[cfg(feature = "session")]
 pub mod game;
 #[cfg(feature = "session")]
+pub mod panic_report;
+#[cfg(feature = "session")]
 pub use game::{encode_view, GameHandle, SeatViewWire};
 
 #[derive(Serialize)]
