@@ -130,9 +130,10 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-017a](T-017a-rules-restrictions-hook-decisions.md) | mom-rules: restrictions and hook-opened decisions | Core foundations | T-017, T-009 | ready |
 | [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, ruleset lock | Core foundations | T-005a | done |
 | [T-018a](T-018a-modhost-loading-pipeline.md) | mom-modhost: loading pipeline skeleton (discovery, globs, JSON hand-off) | Core foundations | T-018 | done |
-| [T-019](T-019-modhost-schemas-validation.md) | mom-modhost: content schemas, validation, interning, reference checks | Core foundations | T-018a, T-016 | ready |
+| [T-019](T-019-modhost-schemas-validation.md) | mom-modhost: content schemas, typed records, interning | Core foundations | T-018a, T-016 | done |
+| [T-019a](T-019a-modhost-reference-checks-freeze.md) | mom-modhost: reference checks, building cycles, expressions, freeze into Rules | Core foundations | T-019, T-014b, T-016 | ready |
 | [T-020](T-020-modhost-patches-conflicts.md) | mom-modhost: add, merge and JSON Patch with key selectors, conflict report | Core foundations | T-019 | ready |
-| [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019 | ready |
+| [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019a | ready |
 | [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | done |
 | [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | done |
 | [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | done |
