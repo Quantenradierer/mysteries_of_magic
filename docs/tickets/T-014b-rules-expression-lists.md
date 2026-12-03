@@ -1,5 +1,5 @@
 # T-014b: mom-rules: expression list values and membership
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-014a
 Architecture: §5 Rules engine ("Content as data": `"spell.realm in ['life','nature']"`)
@@ -20,10 +20,10 @@ Evaluate list literals and `in`, so that a condition such as `spell.realm in ['l
 - Providers and schema catalogues (T-016).
 
 ## Acceptance criteria
-- [ ] `realm in ['life', 'nature']` is true for `'nature'` and false for `'death'` (test).
-- [ ] `'flying' in tags` over a context list works; `base in [1, 2, 3]` and `base / 2 in [3/2, 5/2]` are exact (tests).
-- [ ] Membership of a literal or context list performs no heap allocation (checked by code review).
-- [ ] CI green: `pnpm check` and `cargo deny check` pass.
+- [x] `realm in ['life', 'nature']` is true for `'nature'` and false for `'death'` (test).
+- [x] `'flying' in tags` over a context list works; `base in [1, 2, 3]` and `base / 2 in [3/2, 5/2]` are exact (tests).
+- [x] Membership of a literal or context list performs no heap allocation (checked by code review).
+- [x] CI green: `pnpm check` and `cargo deny check` pass.
 
 ## Notes
 The checker already accepts these expressions (T-014 tests). Only evaluation is missing.

@@ -10,7 +10,7 @@ Rules engine: stats evaluated from a base plus ordered modifiers (architecture Â
 
 ## Expression language (T-014, ADR-0200, ADR-0201)
 
-Expressions (`src/expr/`) are parsed and type-checked at load against a schema of `Field { path, ty }`. Checking resolves field and function names and reports errors with byte spans. Evaluation is T-014a.
+Expressions (`src/expr/`) are parsed and type-checked at load against a schema of `Field { path, ty }`. Checking resolves field and function names and reports errors with byte spans. Evaluation is T-014a; lists and `in` are T-014b (ADR-0280): a literal list is evaluated in order and stops at the first match, and membership never allocates.
 
 - Precedence, lowest first: `or`; `and`; `not` (prefix); `== != < <= > >= in` (non-chaining); `+ -`; `* /`; unary `-`.
 - Literals: integers; rationals `N/D` with no spaces, reduced (`3/2`, `-3/2`); text in single quotes, no escapes; `true`, `false`; lists `[a, b]` of one element type, never empty.

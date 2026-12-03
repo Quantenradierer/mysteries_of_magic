@@ -1,7 +1,9 @@
 //! Evaluation: exact integer and rational arithmetic, checked errors, no panics (architecture §5,
 //! ADR-0200). Test content only: every field name here is neutral.
 
-use mom_rules::expr::{EvalError, EvalErrorKind, Expr, Field, Rat, Ty, Value};
+use std::rc::Rc;
+
+use mom_rules::expr::{Elem, EvalError, EvalErrorKind, Expr, Field, Rat, Ty, Value};
 use proptest::prelude::*;
 
 /// Schema order matters: field references are indices into it.
@@ -27,6 +29,14 @@ fn schema() -> Vec<Field<'static>> {
             path: "realm",
             ty: Ty::Text,
         },
+        Field {
+            path: "tags",
+            ty: Ty::List(Elem::Text),
+        },
+        Field {
+            path: "nums",
+            ty: Ty::List(Elem::Int),
+        },
     ]
 }
 
@@ -41,6 +51,8 @@ fn ctx(base: i64, other: i64) -> Vec<Value<'static>> {
         Value::Rat(Rat::new(i128::MAX, 1).unwrap()),
         Value::Bool(false),
         Value::Text("nature"),
+        Value::List(Rc::from(vec![Value::Text("flying"), Value::Text("fire")])),
+        Value::List(Rc::from(vec![Value::Int(1), Value::Int(2), Value::Int(3)])),
     ]
 }
 
@@ -134,6 +146,94 @@ fn eval_cond_returns_a_bool_and_refuses_other_types() {
         kind(not_a_cond.eval_cond(&ctx(1, 0)).map(|_| Value::Bool(true))),
         EvalErrorKind::TypeMismatch
     );
+}
+
+// Lists and `in` (ADR-0200, architecture §5 "Content as data").
+
+#[test]
+fn literal_list_membership_for_text() {
+    // Test content only: `realm` is the neutral text field of the schema.
+    assert_eq!(run("realm in ['life', 'nature']", 0), Ok(Value::Bool(true)));
+    let expr = compile("realm in ['life', 'nature']");
+    let mut values = ctx(0, 0);
+    values[4] = Value::Text("death");
+    assert_eq!(expr.eval(&values), Ok(Value::Bool(false)));
+}
+
+#[test]
+fn context_list_membership_for_text() {
+    assert_eq!(run("'flying' in tags", 0), Ok(Value::Bool(true)));
+    assert_eq!(run("'water' in tags", 0), Ok(Value::Bool(false)));
+    let expr = compile("'flying' in tags");
+    let mut values = ctx(0, 0);
+    values[5] = Value::List(Rc::from(Vec::new()));
+    assert_eq!(expr.eval(&values), Ok(Value::Bool(false)), "empty list");
+}
+
+#[test]
+fn literal_and_context_list_membership_for_integers() {
+    assert_eq!(run("base in [1, 2, 3]", 2), Ok(Value::Bool(true)));
+    assert_eq!(run("base in [1, 2, 3]", 4), Ok(Value::Bool(false)));
+    assert_eq!(run("base in nums", 3), Ok(Value::Bool(true)));
+    assert_eq!(run("base in nums", 9), Ok(Value::Bool(false)));
+}
+
+#[test]
+fn rational_membership_is_exact() {
+    assert_eq!(run("base / 2 in [3/2, 5/2]", 3), Ok(Value::Bool(true)));
+    assert_eq!(run("base / 2 in [3/2, 5/2]", 5), Ok(Value::Bool(true)));
+    assert_eq!(run("base / 2 in [3/2, 5/2]", 4), Ok(Value::Bool(false)));
+    assert_eq!(run("base / 2 in [3/2, 5/2]", 2), Ok(Value::Bool(false)));
+    // A rational needle against an integer list is exact too: 3/2 is not in [1, 2].
+    assert_eq!(run("base / 2 in [1, 2]", 3), Ok(Value::Bool(false)));
+    assert_eq!(run("base / 2 in [1, 2]", 4), Ok(Value::Bool(true)));
+}
+
+#[test]
+fn list_items_are_evaluated_in_order_and_stop_at_the_first_match() {
+    // The item after a match is never evaluated, so its division by zero does not happen.
+    assert_eq!(run("base / 2 in [1/2, base / 0]", 1), Ok(Value::Bool(true)));
+    assert_eq!(
+        kind(run("base / 2 in [1/2, base / 0]", 2)),
+        EvalErrorKind::DivisionByZero
+    );
+}
+
+#[test]
+fn a_context_list_reached_through_a_bad_index_is_an_error() {
+    let expr = compile("base in nums");
+    let short = vec![Value::Int(1)];
+    assert_eq!(kind(expr.eval(&short)), EvalErrorKind::MissingField(6));
+    let mut wrong = ctx(1, 0);
+    wrong[6] = Value::Int(1);
+    assert_eq!(kind(expr.eval(&wrong)), EvalErrorKind::TypeMismatch);
+}
+
+#[test]
+fn a_list_literal_evaluates_to_a_list_value() {
+    let expr = compile("[1, base]");
+    assert_eq!(
+        expr.eval(&ctx(3, 0)),
+        Ok(Value::List(Rc::from(vec![Value::Int(1), Value::Int(3)])))
+    );
+    let expr = compile("[base / 2, 3/2]");
+    assert_eq!(
+        expr.eval(&ctx(3, 0)),
+        Ok(Value::List(Rc::from(vec![rat(3, 2), rat(3, 2)])))
+    );
+}
+
+#[test]
+fn list_values_are_covariant_in_their_lifetime() {
+    // Compiles only if `Value<'a>` is covariant: a longer-lived value shortens to any `'b`.
+    fn shorten<'a, 'b>(v: Value<'a>) -> Value<'b>
+    where
+        'a: 'b,
+    {
+        v
+    }
+    let owned: Value<'static> = Value::List(Rc::from(vec![Value::Text("x")]));
+    let _short: Value<'_> = shorten(owned);
 }
 
 // Errors, never panics.
