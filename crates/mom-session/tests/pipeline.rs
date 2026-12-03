@@ -9,8 +9,6 @@ use mom_session::pipeline::{PhaseDef, PipelineError, TurnPipeline};
 use mom_session::{ControllerKind, Input, ReplayError, SessionError, SessionHost};
 use mom_std::ids::SeatId;
 
-const BASE: &str = include_str!("../../../data/test-content/pipeline/turn-pipeline.json");
-
 fn seat(n: u32) -> SeatId {
     SeatId(n)
 }
@@ -24,8 +22,22 @@ fn controllers() -> BTreeMap<SeatId, ControllerKind> {
     .collect()
 }
 
+/// The base list of the test content (`test:turnPipeline/classic`, data/test-content/content).
 fn base() -> Vec<PhaseDef> {
-    serde_json::from_str(BASE).expect("the test pipeline parses")
+    vec![
+        PhaseDef {
+            id: NOOP.into(),
+            rule: "test:noop".into(),
+            before: None,
+            after: None,
+        },
+        PhaseDef {
+            id: COUNTER.into(),
+            rule: "test:counter".into(),
+            before: None,
+            after: None,
+        },
+    ]
 }
 
 fn phase(id: &str, rule: &str, before: Option<&str>, after: Option<&str>) -> PhaseDef {

@@ -1,4 +1,0 @@
-[
-  {"id":"test:phase/noop","rule":"test:noop"},
-  {"id":"test:phase/counter","rule":"test:counter"}
-]

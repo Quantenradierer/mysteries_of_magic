@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TurnPipeline",
+  "description": "The turn pipeline's phases (architecture §7, ADR-0500). A phase with no anchor belongs to the\nbase list; a phase with `before` or `after` is inserted into it. Phases name their rule function\nby its registered name, so this record holds no expressions.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TurnPhase"
+      }
+    },
+    "provenance": {
+      "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "phases"
+  ],
+  "$defs": {
+    "Provenance": {
+      "description": "Where a record's values came from. Neutral test content says `source: \"test\"`.",
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ]
+    },
+    "TurnPhase": {
+      "description": "One phase of a turn pipeline record.",
+      "type": "object",
+      "properties": {
+        "after": {
+          "description": "Insert this phase just after the named phase.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "before": {
+          "description": "Insert this phase just before the named phase.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "description": "The phase ID. Its event is `phase.<id>`.",
+          "type": "string"
+        },
+        "rule": {
+          "description": "The rule function that runs it, by its registered name.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rule"
+      ]
+    }
+  }
+}

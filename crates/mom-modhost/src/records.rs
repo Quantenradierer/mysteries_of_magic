@@ -13,7 +13,7 @@ use alloc::vec::Vec;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
-use crate::content::Record;
+use crate::content::{Record, TurnPhase};
 use crate::error::ModError;
 use crate::pipeline::LoadedMod;
 
@@ -124,6 +124,34 @@ pub fn build_content(mods: &[LoadedMod]) -> Result<Content, ModError> {
     Ok(Content { names, entries })
 }
 
+/// The turn pipeline's phases, split into the base list (phases with no anchor) and the mod phases
+/// (phases with `before` or `after`). Both keep the content's canonical order: records by ID, then
+/// the order inside each record (ADR-0500). Load order never matters, so the same mods give the same
+/// pipeline in any input order. `mom-session` builds the pipeline from this.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TurnPipelineInput {
+    pub base: Vec<TurnPhase>,
+    pub mods: Vec<TurnPhase>,
+}
+
+/// Collects every `turnPipeline` record's phases from the content.
+pub fn turn_pipeline_phases(content: &Content) -> TurnPipelineInput {
+    let mut input = TurnPipelineInput::default();
+    for entry in content.entries() {
+        let Record::TurnPipeline(pipeline) = &entry.record else {
+            continue;
+        };
+        for phase in &pipeline.phases {
+            if phase.before.is_none() && phase.after.is_none() {
+                input.base.push(phase.clone());
+            } else {
+                input.mods.push(phase.clone());
+            }
+        }
+    }
+    input
+}
+
 /// Parse one record. The `kind` member picks the struct; the struct is then read with path
 /// tracking. (Serde's internally tagged enums buffer their content, which drops the path, so the
 /// tag is taken out first.) Errors give the path inside the record and the reason.
@@ -149,6 +177,7 @@ pub(crate) fn parse_record(item: &Value) -> Result<Record, (String, String)> {
         "building" => Record::Building(read(body)?),
         "terrain" => Record::Terrain(read(body)?),
         "ruleConstants" => Record::RuleConstants(read(body)?),
+        "turnPipeline" => Record::TurnPipeline(read(body)?),
         other => return Err(("kind".to_string(), format!("unknown kind {other:?}"))),
     })
 }
