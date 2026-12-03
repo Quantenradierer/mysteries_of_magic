@@ -1,0 +1,27 @@
+[package]
+name = "mom-server"
+description = "Native game host: axum WebSocket server, one game actor per game, seat tokens (ADR-03)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+getrandom = "0.3"
+mom-core.workspace = true
+mom-persist.workspace = true
+mom-session.workspace = true
+mom-std.workspace = true
+rmp-serde.workspace = true
+serde.workspace = true
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "sync"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.27"
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

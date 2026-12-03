@@ -14,7 +14,8 @@ pub enum Boundary {
     EndOfTurn,
 }
 
-pub trait TurnScheduler {
+/// `Send` so a host can move into a server task (T-039, architecture §7). Adds no behaviour.
+pub trait TurnScheduler: Send {
     fn id(&self) -> &'static str;
     /// Starts a turn for the given acting seats.
     fn begin(&mut self, turn: u32, acting: &[SeatId]);
