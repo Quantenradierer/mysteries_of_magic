@@ -109,7 +109,7 @@ pub(crate) fn entity_keys(s: &GameState) -> Vec<EntityKey> {
     keys
 }
 
-fn owns(scope: ViewScope, seat: SeatId) -> bool {
+pub(crate) fn owns(scope: ViewScope, seat: SeatId) -> bool {
     match scope {
         ViewScope::All => true,
         ViewScope::Seat(own) => own == seat,
@@ -118,7 +118,7 @@ fn owns(scope: ViewScope, seat: SeatId) -> bool {
 
 /// Whether the scope can see a tile right now. Units and cities carry no plane yet, so they are
 /// placed on plane 0 by the caller.
-fn sees_tile(s: &GameState, scope: ViewScope, plane: u8, x: u16, y: u16) -> bool {
+pub(crate) fn sees_tile(s: &GameState, scope: ViewScope, plane: u8, x: u16, y: u16) -> bool {
     match scope {
         ViewScope::All => true,
         ViewScope::Seat(seat) => {

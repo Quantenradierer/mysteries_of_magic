@@ -1,5 +1,5 @@
 # T-024b: mom-session: event filter per seat view
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-024a
 Architecture: §7 Turns and multiplayer ("Network model"), §1 Layering (`view`)
@@ -17,9 +17,9 @@ Each seat learns of only the events its scope may see (ADR-0320, ADR-0370). Spli
 - Patch filter (T-024a). Network transport (T-039).
 
 ## Acceptance criteria
-- [ ] Events are kept only where the scope may see them: a test with one event of each visibility, for a seat, the other seat and the observer.
-- [ ] Golden hashes unchanged.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Events are kept only where the scope may see them: a test with one event of each visibility, for a seat, the other seat and the observer.
+- [x] Golden hashes unchanged.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Owner visibility resolves the owner through the wizard's seat, since units and cities have no owner until T-031 (ADR-0320).

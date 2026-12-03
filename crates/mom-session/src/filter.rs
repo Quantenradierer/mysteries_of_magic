@@ -12,12 +12,13 @@ use alloc::vec::Vec;
 
 use mom_core::patch::PatchOp;
 use mom_core::state::TableKey;
-use mom_core::{GameState, Patch};
+use mom_core::{Event, GameState, Patch, Visibility};
 use mom_map::{FogLayer, LayerKey};
 use serde::{Deserialize, Serialize};
 
 use crate::view::{
-    entity_keys, is_positional, project_entity, terrain_of, EntityKey, SeatView, ViewScope,
+    entity_keys, is_positional, owns, project_entity, sees_tile, terrain_of, EntityKey, SeatView,
+    ViewScope,
 };
 
 /// One change to a seat view. Rows are the postcard bytes the view stores (ADR-0030).
@@ -105,6 +106,23 @@ pub fn filter(prev: &SeatView, s: &GameState, scope: ViewScope, patch: &Patch) -
         }
     }
     out
+}
+
+/// The events of one command that `scope` may see, in their order (ADR-0320, ADR-0370).
+/// `s` is the state after the command, so an owner is resolved through its wizard's seat as it
+/// stands then. An owner event whose wizard does not exist is seen by no seat, only the observer.
+pub fn filter_events(s: &GameState, scope: ViewScope, events: &[Event]) -> Vec<Event> {
+    events
+        .iter()
+        .filter(|e| match (scope, &e.vis) {
+            (ViewScope::All, _) | (_, Visibility::All) => true,
+            (_, Visibility::Owner(wizard)) => {
+                s.wizards.get(wizard).is_some_and(|w| owns(scope, w.seat))
+            }
+            (_, Visibility::Tile { plane, x, y }) => sees_tile(s, scope, *plane, *x, *y),
+        })
+        .cloned()
+        .collect()
 }
 
 /// Advances `view` by a filtered patch.
