@@ -1,6 +1,6 @@
 # mom-modhost
 
-Mod manifests (`manifest.rs`), load-order resolver (`resolve.rs`), ruleset lock (`lock.rs`), errors (`error.rs`). Architecture §6.
+Mod manifests (`manifest.rs`), load-order resolver (`resolve.rs`), ruleset lock (`lock.rs`), errors (`error.rs`), JSON Merge Patch and JSON Patch with key selectors (`patch.rs`, ADR-0390). Architecture §6.
 
 - `no_std` + `alloc`. No I/O: a mod is an in-memory file map (`ModFiles`), read by the caller.
 - Input order never matters. Mods are sorted by ID before any check, so load order, errors and the lock are the same for permuted inputs.
