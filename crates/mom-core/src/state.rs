@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 use crate::options::OptionValue;
 
 /// Names a table inside [`GameState`] in patch ops. Never renumber: patches may be logged.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub enum TableKey {
     Meta,

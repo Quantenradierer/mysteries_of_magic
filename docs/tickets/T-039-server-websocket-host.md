@@ -1,7 +1,7 @@
 # T-039: mom-server: axum WebSocket host, game actor, seat tokens
 Status: ready
 Epic: Vertical slice
-Depends on: T-024, T-025
+Depends on: T-024a, T-025
 Architecture: §7 Turns and multiplayer (ADR-03, "Network model"), §15 Project structure
 Requirements: NFR-01
 Tests: new integration tests
@@ -12,7 +12,7 @@ A native server hosts a game and talks to clients with the same MessagePack byte
 ## Scope
 - New crate `crates/mom-server` (`CLAUDE.md`): axum + tokio; one tokio task per game owning a `SessionHost`.
 - Create game (from a `GameSetup` JSON), join with a seat token, WebSocket carrying `CommandEnvelope` in and `HostMsg` batches out; seat view snapshot on join.
-- Each seat receives only its filtered patches and events (T-024).
+- Each seat receives only its filtered patches and events (T-024a).
 - In-memory games only; config by env vars; `cargo run -p mom-server`.
 
 ## Out of scope

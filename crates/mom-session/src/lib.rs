@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod host;
 pub mod scheduler;
+pub mod view;
 
 pub use host::{ReplayError, SessionHost};
 pub use scheduler::{Boundary, SequentialScheduler, TurnScheduler};
@@ -87,8 +88,9 @@ pub struct LogEntry {
     pub hash: u64,
 }
 
-/// The batch a client receives for one accepted input: its events, its patch and the hash after
-/// it. Filtering by seat view is T-024; for now every event goes to every client.
+/// The batch for one accepted input: its events, its patch and the hash after it. This is the
+/// unfiltered batch. `view` holds the per-seat projection (T-024); the filtered batch is T-024a,
+/// and the transport that sends it is T-039.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "ts",
