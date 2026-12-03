@@ -3,7 +3,7 @@
 //!
 //! `project` builds a seat's view from state: visible entity rows (a row is the postcard bytes
 //! of its view form, keyed by table and postcard ID as in patch ops) and the terrain the seat
-//! knows of each explored tile. The filtered patch that keeps a view current is T-024a.
+//! knows of each explored tile. The filtered patch that keeps a view current is `filter::filter`.
 //!
 //! Only the tables listed in `project_entity` are projected. Everything else (meta, RNG streams,
 //! seats, items, enchantments, conditions, battles) is left out until its visibility is decided.
@@ -53,7 +53,12 @@ pub fn project(s: &GameState, scope: ViewScope) -> SeatView {
 
 /// The view form of one entity, or `None` if the scope may not see it. Wizards are public
 /// except their gold, which is zeroed for other seats (ADR-0320).
-fn project_entity(s: &GameState, scope: ViewScope, table: TableKey, key: &[u8]) -> Option<Vec<u8>> {
+pub(crate) fn project_entity(
+    s: &GameState,
+    scope: ViewScope,
+    table: TableKey,
+    key: &[u8],
+) -> Option<Vec<u8>> {
     match table {
         TableKey::Wizards => {
             let mut w: Wizard = s.wizards.get(&decode::<WizardId>(key)?)?.clone();
@@ -82,7 +87,7 @@ fn project_entity(s: &GameState, scope: ViewScope, table: TableKey, key: &[u8]) 
     }
 }
 
-fn entity_keys(s: &GameState) -> Vec<EntityKey> {
+pub(crate) fn entity_keys(s: &GameState) -> Vec<EntityKey> {
     let mut keys = Vec::new();
     keys.extend(
         s.wizards
@@ -128,7 +133,7 @@ fn sees_tile(s: &GameState, scope: ViewScope, plane: u8, x: u16, y: u16) -> bool
     }
 }
 
-fn terrain_of(s: &GameState, scope: ViewScope, index: u32) -> Option<u32> {
+pub(crate) fn terrain_of(s: &GameState, scope: ViewScope, index: u32) -> Option<u32> {
     match scope {
         ViewScope::All => s.map.get(LayerKey::Terrain, index),
         ViewScope::Seat(seat) => {
@@ -144,4 +149,10 @@ fn encode<T: Serialize>(value: &T) -> Vec<u8> {
 
 fn decode<T: DeserializeOwned>(key: &[u8]) -> Option<T> {
     postcard::from_bytes(key).ok()
+}
+
+/// Whether a table holds positional rows (units, cities, sites): the rows that enter and leave
+/// sight with the seat's fog.
+pub(crate) fn is_positional(table: TableKey) -> bool {
+    matches!(table, TableKey::Cities | TableKey::Units | TableKey::Sites)
 }

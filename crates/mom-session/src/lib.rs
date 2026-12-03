@@ -14,6 +14,7 @@ use mom_core::{Command, Event, Patch, Reject};
 use mom_std::ids::SeatId;
 use serde::{Deserialize, Serialize};
 
+pub mod filter;
 pub mod host;
 pub mod scheduler;
 pub mod view;
