@@ -22,6 +22,17 @@ pub enum ModError {
         column: usize,
         reason: String,
     },
+    /// A content record is invalid: a field fails its type, an unknown member, a bad ID or a duplicate.
+    /// `path` is the JSON path inside the file, such as `[0].cost`.
+    Record {
+        source: String,
+        mod_id: String,
+        file: String,
+        path: String,
+        reason: String,
+    },
+    /// More IDs than a `u16` index can hold.
+    TooManyIds { count: usize },
     /// Two inputs carry the same mod ID.
     DuplicateId { mod_id: String },
     /// The mod's `engine` range does not admit this engine version.
@@ -107,6 +118,19 @@ impl fmt::Display for ModError {
                     f,
                     "mod {mod_id}{from}: {file} is not valid JSON at line {line}, column {column}: {reason}"
                 )
+            }
+            ModError::Record {
+                source,
+                mod_id,
+                file,
+                path,
+                reason,
+            } => {
+                let from = source_label(source);
+                write!(f, "mod {mod_id}{from}: {file} at {path}: {reason}")
+            }
+            ModError::TooManyIds { count } => {
+                write!(f, "{count} content IDs; at most 65536 fit in a u16 index")
             }
             ModError::DuplicateId { mod_id } => {
                 write!(f, "mod {mod_id} is supplied more than once")

@@ -9,3 +9,4 @@ Mod manifests (`manifest.rs`), load-order resolver (`resolve.rs`), ruleset lock 
 - Only `affectsSim` mods enter the `RulesetLock`. The lock hash is xxh3 over postcard bytes (`mom_std::hash::state_hash`).
 - The engine version is passed in by the caller, never read from the environment.
 - Manifests are JSON only for now. YAML is not accepted yet (see ADR-0040).
+- Content (`content.rs`, `records.rs`, ADR-0360): each content file is a JSON array of records with a `kind`. Read the kind first, then the struct, so JSON paths stay exact. Interned IDs are sorted by string; never index by file or mod order. Schemas in `data/schemas/1/` are generated: regenerate with `MOM_WRITE_SCHEMAS=1 cargo test -p mom-modhost --test schemas`.

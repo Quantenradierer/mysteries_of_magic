@@ -6,16 +6,20 @@
 
 extern crate alloc;
 
+pub mod content;
 pub mod error;
 pub mod glob;
 pub mod lock;
 pub mod manifest;
 pub mod pipeline;
+pub mod records;
 pub mod resolve;
 
+pub use content::{schema_files, Record};
 pub use error::ModError;
 pub use glob::glob_match;
 pub use lock::{content_hash, LockedMod, RulesetLock};
 pub use manifest::{parse_manifest, Manifest, Tier};
 pub use pipeline::{load_mods, ContentFile, LoadedMod, ModSource, PatchFile};
+pub use records::{build_content, Content, Entry};
 pub use resolve::{resolve_order, ModFiles};

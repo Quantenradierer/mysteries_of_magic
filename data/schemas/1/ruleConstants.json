@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuleConstants",
+  "description": "A table of named integer constants, such as step tables or quirk flags (0 or 1).",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "values"
+  ]
+}

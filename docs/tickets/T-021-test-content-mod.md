@@ -1,7 +1,7 @@
 # T-021: data/test-content: neutral test data mod through the public loader
 Status: ready
 Epic: Core foundations
-Depends on: T-019
+Depends on: T-019a
 Architecture: §6 Mod system ("Data mods in detail"), §16 Roadmap ("Build first" item 7)
 Requirements: NFR-02
 Tests: loader test, AT-NFR-02 groundwork
