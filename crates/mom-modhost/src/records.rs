@@ -24,6 +24,8 @@ pub struct Entry {
     pub source: String,
     pub mod_id: String,
     pub file: String,
+    /// Position of the record in its file (the `[i]` of its JSON path).
+    pub index: usize,
     pub record: Record,
 }
 
@@ -44,6 +46,12 @@ impl Content {
     /// Records in index order.
     pub fn entries(&self) -> &[Entry] {
         &self.entries
+    }
+
+    /// The entry with this ID, if it exists.
+    pub fn get(&self, id: &str) -> Option<&Entry> {
+        self.index_of(id)
+            .and_then(|i| self.entries.get(usize::from(i)))
     }
 
     /// The interned index of an ID, if it exists.
@@ -94,6 +102,7 @@ pub fn build_content(mods: &[LoadedMod]) -> Result<Content, ModError> {
                         source: m.source.clone(),
                         mod_id: m.manifest.id.clone(),
                         file: file.path.clone(),
+                        index: i,
                         record,
                     },
                 );

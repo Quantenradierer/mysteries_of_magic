@@ -64,6 +64,14 @@
     {
       "type": "object",
       "properties": {
+        "condition": {
+          "description": "A boolean expression over `BUILDING_CONTEXT` (ADR-0201). Absent means always true.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
         "cost": {
           "type": "integer",
           "format": "uint32",

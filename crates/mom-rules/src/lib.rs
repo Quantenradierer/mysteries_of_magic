@@ -21,6 +21,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use explain::{key, BASE, CLAMP_MAX, CLAMP_MIN, ROUND, UNLABELLED};
+use expr::Expr;
 use mom_std::fixed::{mul_div, Fx, Rounding};
 use mom_std::ids::{UnitId, WizardId};
 
@@ -160,6 +161,27 @@ pub struct Rules {
     /// Explain labels per content ID (ADR-0220). Unlabelled content falls back to a generic key.
     labels: BTreeMap<ContentId, I18nKey>,
     hooks: BTreeMap<String, HookId>,
+    /// Compiled content expressions, keyed by content ID and field (T-019a, ADR-0201).
+    exprs: BTreeMap<String, Expr>,
+}
+
+/// Equal when the data is equal. Stat base functions are code and are not compared: comparing
+/// function pointers is not meaningful. Stats compare by ID, context shape, rounding and clamp.
+impl PartialEq for Rules {
+    fn eq(&self, other: &Rules) -> bool {
+        self.stats.len() == other.stats.len()
+            && self
+                .stats
+                .iter()
+                .zip(&other.stats)
+                .all(|((ka, a), (kb, b))| {
+                    ka == kb && a.ctx == b.ctx && a.round == b.round && a.clamp == b.clamp
+                })
+            && self.groups == other.groups
+            && self.labels == other.labels
+            && self.hooks == other.hooks
+            && self.exprs == other.exprs
+    }
 }
 
 impl Rules {
@@ -229,6 +251,21 @@ impl Rules {
         }
         self.labels.insert(content, label);
         Ok(())
+    }
+
+    /// Store a compiled content expression under `key` (by convention `<content ID>#<field>`).
+    /// Returns `false` if the key is already taken.
+    pub fn define_expr(&mut self, key: &str, expr: Expr) -> bool {
+        if self.exprs.contains_key(key) {
+            return false;
+        }
+        self.exprs.insert(key.into(), expr);
+        true
+    }
+
+    /// The compiled expression stored under `key`.
+    pub fn expr(&self, key: &str) -> Option<&Expr> {
+        self.exprs.get(key)
     }
 
     /// Evaluate an aggregate stat `id` over `entities` (ADR-0340). Each entity's `of` stat is

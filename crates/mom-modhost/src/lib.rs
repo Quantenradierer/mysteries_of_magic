@@ -6,6 +6,7 @@
 
 extern crate alloc;
 
+pub mod checks;
 pub mod content;
 pub mod error;
 pub mod glob;
@@ -15,6 +16,7 @@ pub mod pipeline;
 pub mod records;
 pub mod resolve;
 
+pub use checks::{check, context_schema, freeze, Frozen, BUILDING_CONTEXT};
 pub use content::{schema_files, Record};
 pub use error::ModError;
 pub use glob::glob_match;

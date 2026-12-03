@@ -61,6 +61,9 @@ pub enum ModError {
         requirement: String,
         found: String,
     },
+    /// Buildings require each other in a cycle. `ids` are the building IDs on the cycle, in
+    /// the order they are required.
+    BuildingCycle { ids: Vec<String> },
     /// `dependsOn`, `loadAfter` and `loadBefore` form a cycle. Lists the mods that could not be ordered.
     Cycle { mods: Vec<String> },
 }
@@ -117,6 +120,13 @@ impl fmt::Display for ModError {
                 write!(
                     f,
                     "mod {mod_id}{from}: {file} is not valid JSON at line {line}, column {column}: {reason}"
+                )
+            }
+            ModError::BuildingCycle { ids } => {
+                write!(
+                    f,
+                    "building prerequisites form a cycle: {}",
+                    ids.join(" -> ")
                 )
             }
             ModError::Record {
