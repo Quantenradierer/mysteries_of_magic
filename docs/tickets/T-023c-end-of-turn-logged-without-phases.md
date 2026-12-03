@@ -1,5 +1,5 @@
 # T-023c: log the end of turn when the pipeline has no phases
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-023
 Architecture: §3 (log), §7 (turn pipeline)
@@ -19,10 +19,10 @@ A game with an empty turn pipeline can be replayed and saved past its first end 
 - Mod-defined phases (T-023a, T-023b).
 
 ## Acceptance criteria
-- [ ] The repro in ADR-0510 loads and continues to the same hash as the game that wrote it.
-- [ ] `replay` and `load` reproduce every end of turn with no phases.
-- [ ] The T-026 generator includes `EndOfTurn` steps and its four properties pass.
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] The repro in ADR-0510 loads and continues to the same hash as the game that wrote it.
+- [x] `replay` and `load` reproduce every end of turn with no phases.
+- [x] The T-026 generator includes `EndOfTurn` steps and its four properties pass.
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Found by T-026. If the change alters the log's TS types, regenerate them (`pnpm types`).

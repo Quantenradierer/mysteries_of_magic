@@ -29,6 +29,9 @@ pub struct SessionHost {
     /// The AI seats that have finished in the open window (T-023a). Empty unless the cursor is at a
     /// window phase, and cleared when the window closes.
     window_done: Vec<SeatId>,
+    /// Whether the running end of turn is logged (its `TurnEnd` entry, ADR-0510). Set by the first
+    /// run of the end of turn, cleared when the turn finishes.
+    turn_end_begun: bool,
 }
 
 /// Why a log does not replay.
@@ -63,6 +66,7 @@ impl SessionHost {
             closing: None,
             acting,
             window_done: Vec::new(),
+            turn_end_begun: false,
         }
     }
 
@@ -121,6 +125,7 @@ impl SessionHost {
                 Input::Command { cmd } => host.submit(entry.seat, cmd.clone()).map(drop),
                 Input::TurnReady => host.turn_ready(entry.seat).map(drop),
                 Input::WindowDone => host.window_done(entry.seat).map(drop),
+                Input::TurnEnd => host.replay_turn_end(entry.seat).map(drop),
                 // The decisions' `Decide` entries were replayed above; this entry only readies.
                 Input::Timeout => host.close_timeout(entry.seat).map(drop),
             };
@@ -180,15 +185,19 @@ impl SessionHost {
         Ok(self.record_ready(seq, seat, Input::TurnReady))
     }
 
-    /// Runs the end-of-turn pipeline once every acting seat is ready: each phase is one logged
-    /// `SysPhase`, in pipeline order, with its own hash checkpoint. A phase the core refuses stops
-    /// the run; the phases before it stay logged, and the turn stays open at that phase.
+    /// Runs the end-of-turn pipeline once every acting seat is ready. The end of turn is logged
+    /// first (`TurnEnd`, ADR-0510), then each phase is one logged `SysPhase`, in pipeline order,
+    /// with its own hash checkpoint. A phase the core refuses stops the run; the phases before it
+    /// stay logged, and the turn stays open at that phase.
     pub fn run_end_of_turn(&mut self) -> Result<Vec<HostMsg>, SessionError> {
         if !self.end_of_turn_due() {
             return Err(SessionError::TurnOpen);
         }
         let seat = self.phase_seat()?;
         let mut msgs = Vec::new();
+        if !self.turn_end_begun {
+            msgs.push(self.begin_turn_end(seat)?);
+        }
         // Stops at an open window (its seats act and finish first) or at the end of the pipeline.
         // Nothing here resets the cursor, so the loop cannot start the next turn's pipeline.
         loop {
@@ -306,6 +315,29 @@ impl SessionHost {
             .map(|(id, _)| *id)
     }
 
+    /// Logs the start of an end of turn (ADR-0510): one `TurnEnd` entry, before its first phase,
+    /// under the seat that records the phases. It changes no state. The caller settles the pipeline.
+    fn begin_turn_end(&mut self, seat: SeatId) -> Result<HostMsg, SessionError> {
+        self.check_seat(seat)?;
+        if !self.end_of_turn_due() {
+            return Err(SessionError::TurnOpen);
+        }
+        if self.turn_end_begun {
+            return Err(SessionError::NotNextPhase);
+        }
+        let seq = self.next_seq;
+        self.turn_end_begun = true;
+        Ok(self.record_ready(seq, seat, Input::TurnEnd))
+    }
+
+    /// Replays a logged `TurnEnd`: the end of turn begins, and the pipeline is settled as it is
+    /// after any phase (a pipeline with no phases finishes the turn here).
+    fn replay_turn_end(&mut self, seat: SeatId) -> Result<HostMsg, SessionError> {
+        let msg = self.begin_turn_end(seat)?;
+        self.settle();
+        Ok(msg)
+    }
+
     /// Runs the next phase of the pipeline, as replay does: the phase must be the next one, and the
     /// pipeline is settled afterwards (empty windows skipped, the turn finished at its end).
     fn run_phase(&mut self, seat: SeatId, cmd: Command) -> Result<HostMsg, SessionError> {
@@ -417,6 +449,7 @@ impl SessionHost {
     fn finish_turn(&mut self) {
         self.cursor = 0;
         self.closing = None;
+        self.turn_end_begun = false;
         self.scheduler.begin(self.state.meta().turn, &self.acting);
     }
 

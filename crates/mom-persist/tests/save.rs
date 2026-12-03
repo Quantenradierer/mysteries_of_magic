@@ -246,3 +246,26 @@ fn a_snapshot_is_refused_where_a_seat_has_already_ended_its_turn() {
         Err(SaveError::NoSuchEntry(99))
     );
 }
+
+/// T-023c regression (ADR-0510): a save taken after an end of turn with no pipeline phases loads,
+/// and continues to the hashes of the game that wrote it.
+#[test]
+fn a_save_after_an_end_of_turn_with_no_phases_loads_and_continues() {
+    let mut host = two_humans();
+    host.turn_ready(seat(0)).unwrap();
+    host.turn_ready(seat(1)).unwrap();
+    host.run_end_of_turn().unwrap();
+    host.submit(seat(0), Command::Spawn { x: 3, y: 0 }).unwrap();
+
+    let bytes = save(&host, SETUP, meta("after end of turn"));
+    let mut loaded = load(&bytes).expect("the save loads past its end of turn");
+    assert_eq!(loaded.state().hash(), host.state().hash());
+    assert_eq!(loaded.log(), host.log());
+
+    host.turn_ready(seat(0)).unwrap();
+    loaded.turn_ready(seat(0)).unwrap();
+    let want = host.submit(seat(1), Command::Roll { sides: 6 }).unwrap();
+    let got = loaded.submit(seat(1), Command::Roll { sides: 6 }).unwrap();
+    assert_eq!(got.hash, want.hash);
+    assert_eq!(loaded.log(), host.log());
+}

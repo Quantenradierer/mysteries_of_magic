@@ -37,8 +37,9 @@ scenario!(
         twin.with_test_content().hotseat(SEED, 2);
         play(s);
         play(&mut twin);
-        // 4 setup commands, 20 inputs, and the 2 pipeline phases of each of the 2 turns.
-        assert_eq!(s.hashes().len(), 4 + 20 + 4);
+        // 4 setup commands, 20 inputs, and each of the 2 turns' end of turn: its TurnEnd and its
+        // 2 pipeline phases (ADR-0510).
+        assert_eq!(s.hashes().len(), 4 + 20 + 2 * (1 + 2));
         assert_eq!(s.hashes(), twin.hashes());
         s.expect_identical_replay();
     }

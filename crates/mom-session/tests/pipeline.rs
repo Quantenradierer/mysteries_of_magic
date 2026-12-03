@@ -134,9 +134,14 @@ fn each_phase_produces_exactly_one_log_entry_and_hash_checkpoint() {
         })
         .collect();
     assert_eq!(phases.len(), 2, "two base phases, one entry each");
-    assert_eq!(added.len(), phases.len(), "no other entries from the run");
-    assert_eq!(msgs.len(), 2);
-    for (entry, msg) in added.iter().zip(&msgs) {
+    assert_eq!(
+        added.len(),
+        phases.len() + 1,
+        "the run's only other entry is its TurnEnd (ADR-0510)"
+    );
+    assert_eq!(added[0].input, Input::TurnEnd, "TurnEnd comes first");
+    assert_eq!(msgs.len(), added.len());
+    for (entry, msg) in added.iter().zip(&msgs).skip(1) {
         assert_eq!(entry.hash, msg.hash, "the checkpoint is the batch's hash");
         assert_eq!(msg.seq, entry.seq);
         let raised = msg
