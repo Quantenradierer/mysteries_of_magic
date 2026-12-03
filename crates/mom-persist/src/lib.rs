@@ -5,6 +5,11 @@
 //! its own), then the DEFLATE-compressed MessagePack body (`SaveBody`). Loading rebuilds the
 //! initial state from the setup and replays the log, which checks every stored hash.
 //!
+//! A compact save (`save_compact`) keeps one snapshot of the game state at a seq and the log after
+//! it. Loading decodes the snapshot, checks its hash against the checkpoint kept for its seq, and
+//! replays the tail. Checkpoints of the trimmed entries are kept in the body (ADR-0460). The
+//! snapshot is MessagePack because `SeatController`'s internal tag cannot be read back by postcard.
+//!
 //! This crate is `std` (rmp-serde needs it) and holds no clock: `saved_at` comes from the host.
 
 use std::collections::BTreeMap;
@@ -18,7 +23,7 @@ use serde::{Deserialize, Serialize};
 /// The container magic (`.momr` files).
 pub const MAGIC: [u8; 4] = *b"MOMR";
 /// The container format version. Bump it with a migration (T-055).
-pub const FORMAT: u16 = 1;
+pub const FORMAT: u16 = 2;
 /// DEFLATE level for bodies. Part of the format: changing it changes the bytes.
 const LEVEL: u8 = 6;
 
@@ -56,12 +61,19 @@ pub struct SaveHeader {
     pub saved_at: String,
 }
 
-/// The compressed part: the setup, the initial state's hash and the whole command log. Each log
-/// entry carries the hash it produced, so the log is also the hash checkpoints.
+/// The compressed part: the setup, the initial state's hash, the snapshots, the checkpoints of
+/// trimmed entries and the log. Each log entry carries the hash it produced.
+///
+/// A full save has no snapshots and no checkpoints: its log starts at the setup. A compact save
+/// has one snapshot `(seq, MessagePack GameState)` (ADR-0460); its checkpoints cover every trimmed
+/// seq, and its log holds the entries after the snapshot.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SaveBody {
     pub setup: GameSetup,
     pub initial_hash: u64,
+    pub snapshots: Vec<(u64, Vec<u8>)>,
+    /// `(seq, hash)` for every trimmed entry, oldest first.
+    pub hashes: Vec<(u64, u64)>,
     pub log: Vec<LogEntry>,
 }
 
@@ -88,11 +100,20 @@ pub enum SaveError {
     SetupMismatch,
     /// The log does not replay to the stored hashes (or is not a legal game).
     Replay(ReplayError),
+    /// The snapshot's bytes do not hash to its checkpoint.
+    SnapshotMismatch(u64),
+    /// The snapshot's seq has no checkpoint.
+    MissingCheckpoint(u64),
+    /// The snapshot bytes do not decode as a game state.
+    Snapshot(String),
+    /// The seq is not in the log.
+    NoSuchEntry(u64),
+    /// A seat has already ended its turn at this seq, so the scheduler state is not in the state.
+    NotSnapshotPoint(u64),
 }
 
-/// Saves a host's game. `setup` must be the setup the game was started from.
-pub fn save(host: &SessionHost, setup: GameSetup, meta: SaveMeta) -> Vec<u8> {
-    let header = SaveHeader {
+fn header_for(host: &SessionHost, meta: SaveMeta) -> SaveHeader {
+    SaveHeader {
         magic: MAGIC,
         format: FORMAT,
         engine: env!("CARGO_PKG_VERSION").into(),
@@ -101,13 +122,53 @@ pub fn save(host: &SessionHost, setup: GameSetup, meta: SaveMeta) -> Vec<u8> {
         seats: host.controllers().clone(),
         title: meta.title,
         saved_at: meta.saved_at,
-    };
+    }
+}
+
+/// Saves a host's game in full. `setup` must be the setup the game was started from.
+pub fn save(host: &SessionHost, setup: GameSetup, meta: SaveMeta) -> Vec<u8> {
     let body = SaveBody {
         setup,
         initial_hash: initial_state(setup).hash(),
+        snapshots: Vec::new(),
+        hashes: Vec::new(),
         log: host.log().to_vec(),
     };
-    seal(&header, &body)
+    seal(&header_for(host, meta), &body)
+}
+
+/// Saves a compact game: a snapshot at `snapshot_seq`, the checkpoints of the entries up to it and
+/// the log after it. The prefix is replayed from the setup to take the snapshot, so every trimmed
+/// hash is checked here. `snapshot_seq` must be a snapshot point (see `is_snapshot_point`).
+pub fn save_compact(
+    host: &SessionHost,
+    setup: GameSetup,
+    meta: SaveMeta,
+    snapshot_seq: u64,
+) -> Result<Vec<u8>, SaveError> {
+    let log = host.log();
+    let cut = log
+        .iter()
+        .position(|e| e.seq == snapshot_seq)
+        .ok_or(SaveError::NoSuchEntry(snapshot_seq))?;
+    let prefix = SessionHost::replay(
+        initial_state(setup),
+        host.controllers().clone(),
+        &log[..=cut],
+    )
+    .map_err(SaveError::Replay)?;
+    if !prefix.is_snapshot_point() {
+        return Err(SaveError::NotSnapshotPoint(snapshot_seq));
+    }
+    let state = rmp_serde::to_vec_named(prefix.state()).expect("a game state serialises");
+    let body = SaveBody {
+        setup,
+        initial_hash: initial_state(setup).hash(),
+        snapshots: vec![(snapshot_seq, state)],
+        hashes: log[..=cut].iter().map(|e| (e.seq, e.hash)).collect(),
+        log: log[cut + 1..].to_vec(),
+    };
+    Ok(seal(&header_for(host, meta), &body))
 }
 
 /// Encodes a header and body into save bytes.
@@ -150,13 +211,30 @@ pub fn open(bytes: &[u8]) -> Result<(SaveHeader, SaveBody), SaveError> {
     Ok((header, body))
 }
 
-/// Loads a save: rebuilds the initial state, then replays the log, checking every stored hash.
-/// The returned host continues the game (its log is the saved log).
+/// Loads a save. A full save rebuilds the initial state and replays the whole log. A compact save
+/// decodes its latest snapshot, checks it against its checkpoint, and replays the log after it.
+/// The returned host continues the game; a compact host's `log()` holds only the tail.
 pub fn load(bytes: &[u8]) -> Result<SessionHost, SaveError> {
     let (header, body) = open(bytes)?;
-    let initial = initial_state(body.setup);
-    if initial.hash() != body.initial_hash {
-        return Err(SaveError::SetupMismatch);
+    let Some((seq, snapshot)) = body.snapshots.last() else {
+        let initial = initial_state(body.setup);
+        if initial.hash() != body.initial_hash {
+            return Err(SaveError::SetupMismatch);
+        }
+        return SessionHost::replay(initial, header.seats, &body.log).map_err(SaveError::Replay);
+    };
+    let state: GameState =
+        rmp_serde::from_slice(snapshot).map_err(|e| SaveError::Snapshot(e.to_string()))?;
+    let (_, want) = body
+        .hashes
+        .iter()
+        .find(|(s, _)| s == seq)
+        .ok_or(SaveError::MissingCheckpoint(*seq))?;
+    if state.hash() != *want {
+        return Err(SaveError::SnapshotMismatch(*seq));
     }
-    SessionHost::replay(initial, header.seats, &body.log).map_err(SaveError::Replay)
+    let next = seq
+        .checked_add(1)
+        .ok_or_else(|| SaveError::Snapshot("snapshot seq overflows".into()))?;
+    SessionHost::replay_from_seq(state, header.seats, next, &body.log).map_err(SaveError::Replay)
 }
