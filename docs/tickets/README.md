@@ -125,7 +125,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-014b](T-014b-rules-expression-lists.md) | mom-rules: expression list values and membership | Core foundations | T-014a | done |
 | [T-015](T-015-rules-explain-traces.md) | mom-rules: explain mode and Explanation boundary types | Core foundations | T-013 | done |
 | [T-016](T-016-rules-providers-grants-aggregates.md) | mom-rules: effect providers, per-stat index, grants | Core foundations | T-014a, T-014b | done |
-| [T-016a](T-016a-rules-aggregate-stats.md) | mom-rules: aggregate stats (sum over a scope, then phases) | Core foundations | T-016 | ready |
+| [T-016a](T-016a-rules-aggregate-stats.md) | mom-rules: aggregate stats (sum over a scope, then phases) | Core foundations | T-016 | done |
 | [T-017](T-017-rules-hooks-triggers-actions.md) | mom-rules: hooks, triggers, declarative actions | Core foundations | T-016, T-009 | done |
 | [T-017a](T-017a-rules-restrictions-hook-decisions.md) | mom-rules: restrictions and hook-opened decisions | Core foundations | T-017, T-009 | ready |
 | [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, ruleset lock | Core foundations | T-005a | done |
