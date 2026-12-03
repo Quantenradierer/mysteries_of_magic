@@ -3,4 +3,4 @@ import type { DebugOp } from "./DebugOp.d";
 import type { OptionValue } from "./OptionValue.d";
 import type { SeatController } from "./SeatController.d";
 
-export type Command = { "t": "Spawn", x: number, y: number, } | { "t": "Move", unit: number, dx: number, dy: number, } | { "t": "Roll", sides: number, } | { "t": "EndTurn" } | { "t": "SetSeat", seat: number, controller: SeatController, } | { "t": "CreateWizard", seat: number, } | { "t": "Decide", decision: number, option: string, } | { "t": "SetOption", wizard: number, option: string, value: OptionValue, } | { "t": "Debug", op: DebugOp, };
+export type Command = { "t": "Spawn", x: number, y: number, } | { "t": "Move", unit: number, dx: number, dy: number, } | { "t": "Roll", sides: number, } | { "t": "EndTurn" } | { "t": "SysPhase", phase: string, rule: string, } | { "t": "SetSeat", seat: number, controller: SeatController, } | { "t": "CreateWizard", seat: number, } | { "t": "Decide", decision: number, option: string, } | { "t": "SetOption", wizard: number, option: string, value: OptionValue, } | { "t": "Debug", op: DebugOp, };

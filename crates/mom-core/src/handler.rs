@@ -35,6 +35,7 @@ pub fn handler(cmd: &Command) -> &'static dyn CommandHandler {
         Command::Move { .. } => &Move,
         Command::Roll { .. } => &Roll,
         Command::EndTurn => &EndTurn,
+        Command::SysPhase { .. } => &crate::phase::SysPhaseCmd,
         Command::SetSeat { .. } => &SetSeat,
         Command::CreateWizard { .. } => &CreateWizard,
         Command::Decide { .. } => &crate::decision::DecideCmd,

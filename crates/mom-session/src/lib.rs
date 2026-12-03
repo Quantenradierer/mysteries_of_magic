@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod filter;
 pub mod host;
+pub mod pipeline;
 pub mod scheduler;
 pub mod view;
 
@@ -128,6 +129,14 @@ pub enum SessionError {
     Core(Reject),
     /// A `Timeout` entry was replayed while the seat still had a decision open (its ID).
     OpenDecisions(u32),
+    /// A client sent a `SysPhase`; the host issues those itself at the end of a turn (T-023).
+    SystemOnly,
+    /// The end of turn cannot run: a seat has not ended its turn yet.
+    TurnOpen,
+    /// A phase is not the next one of the pipeline (or there is none).
+    NotNextPhase,
+    /// The end of turn needs a seat to record its phases under, and no seat has a controller.
+    NoSeats,
 }
 
 /// The scheduler's decision on one command.

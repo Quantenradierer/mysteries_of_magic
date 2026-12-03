@@ -140,7 +140,9 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | done |
 | [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | done |
 | [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | done |
-| [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
+| [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | done |
+| [T-023a](T-023a-turn-pipeline-window-phases.md) | mom-session: window phases in the turn pipeline (AI turn) | Core foundations | T-023 | ready |
+| [T-023b](T-023b-turn-pipeline-content.md) | mom-modhost: turn pipeline as a content record | Core foundations | T-023, T-019 | ready |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view projection (state, visibility, redaction) | Core foundations | T-022, T-011, T-011a | done |
 | [T-024a](T-024a-session-view-patches.md) | mom-session: filtered patches per seat view | Core foundations | T-024 | done |
 | [T-024b](T-024b-session-event-filter.md) | mom-session: event filter per seat view | Core foundations | T-024a | done |
@@ -185,7 +187,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-061](T-061-roads-planes-long-orders.md) | Roads, plane crossing and long-running unit orders | World and setup | T-031, T-059 | ready |
 | [T-062](T-062-nodes-meld-power.md) | Magic nodes: power, melding, auras | World and setup | T-059, T-035 | ready |
 | [T-063](T-063-encounter-sites-guardians-treasure.md) | Encounter sites: guardians, confirmation, treasure | World and setup | T-059, T-038 | ready |
-| [T-064](T-064-neutral-player.md) | Neutral player: neutral cities, raiders, rampaging monsters | World and setup | T-060, T-063, T-034 | ready |
+| [T-064](T-064-neutral-player.md) | Neutral player: neutral cities, raiders, rampaging monsters | World and setup | T-060, T-063, T-034, T-023a | ready |
 | [T-065](T-065-tax-unrest-rebels.md) | Tax rate, unrest and rebels | Economy and cities | T-033 | ready |
 | [T-066](T-066-upkeep-shortfalls-caps.md) | Upkeep, food deficit, shortfalls and reserve caps | Economy and cities | T-034, T-016a | ready |
 | [T-067](T-067-catchment-specials-farmers.md) | City catchment, terrain specials and farmer minimum | Economy and cities | T-033, T-060 | ready |
@@ -219,7 +221,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-095](T-095-contact-relations.md) | Contact, relations and diplomacy points | Diplomacy and AI | T-047, T-024 | ready |
 | [T-096](T-096-treaties-war.md) | Treaties, exchanges, threats and war | Diplomacy and AI | T-095, T-081 | ready |
 | [T-097](T-097-ai-profiles-difficulty.md) | AI profiles, hostility and difficulty rules | Diplomacy and AI | T-096, T-057 | ready |
-| [T-098](T-098-ai-harness.md) | mom-ai: AiPlayer trait, budgets, what-if views, AI-only runner | Diplomacy and AI | T-047 | ready |
+| [T-098](T-098-ai-harness.md) | mom-ai: AiPlayer trait, budgets, what-if views, AI-only runner | Diplomacy and AI | T-047, T-023a | ready |
 | [T-099](T-099-ai-economy-planner.md) | AI economy planner and auto city production | Diplomacy and AI | T-098, T-097, T-068, T-070 | ready |
 | [T-100](T-100-ai-military-planner.md) | AI military planner | Diplomacy and AI | T-099, T-094, T-063 | ready |
 | [T-101](T-101-ai-magic-diplomacy.md) | AI magic, research and diplomacy initiative; AI-only game test | Diplomacy and AI | T-100, T-086, T-096, T-079 | ready |

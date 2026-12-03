@@ -7,6 +7,7 @@ use alloc::vec::Vec;
 use mom_core::{Command, CommandEnvelope, GameState, Patch};
 use mom_std::ids::{SeatId, WizardId};
 
+use crate::pipeline::TurnPipeline;
 use crate::scheduler::{SequentialScheduler, TurnScheduler};
 use crate::{Admit, ControllerKind, HostMsg, Input, LogEntry, SessionError};
 
@@ -17,6 +18,14 @@ pub struct SessionHost {
     log: Vec<LogEntry>,
     /// The seq of the next accepted input. Refused inputs do not take one.
     next_seq: u64,
+    /// The turn-pipeline phases, in order (T-023). Empty means the turn ends with no phases.
+    pipeline: TurnPipeline,
+    /// The index of the next phase of the running end of turn.
+    cursor: usize,
+    /// The seat whose `TurnReady` closed the turn. Its phases are logged under this seat.
+    closing: Option<SeatId>,
+    /// The acting seats of the turn, which the scheduler begins again when the pipeline ends.
+    acting: Vec<SeatId>,
 }
 
 /// Why a log does not replay.
@@ -46,7 +55,17 @@ impl SessionHost {
             scheduler: Box::new(scheduler),
             log: Vec::new(),
             next_seq: 0,
+            pipeline: TurnPipeline::default(),
+            cursor: 0,
+            closing: None,
+            acting,
         }
+    }
+
+    /// Sets the turn pipeline. Call it before any input: the log's phases must match it.
+    pub fn with_pipeline(mut self, pipeline: TurnPipeline) -> Self {
+        self.pipeline = pipeline;
+        self
     }
 
     /// Rebuilds a game from its initial state and log. Every entry must be admitted and must
@@ -56,7 +75,17 @@ impl SessionHost {
         controllers: BTreeMap<SeatId, ControllerKind>,
         log: &[LogEntry],
     ) -> Result<Self, ReplayError> {
-        Self::replay_from_seq(state, controllers, 0, log)
+        Self::replay_with(state, controllers, TurnPipeline::default(), log)
+    }
+
+    /// As `replay`, with the turn pipeline the log was recorded under.
+    pub fn replay_with(
+        state: GameState,
+        controllers: BTreeMap<SeatId, ControllerKind>,
+        pipeline: TurnPipeline,
+        log: &[LogEntry],
+    ) -> Result<Self, ReplayError> {
+        Self::replay_from_seq_with(state, controllers, pipeline, 0, log)
     }
 
     /// As `replay`, for a state that already holds every input before `next_seq` (a snapshot).
@@ -67,10 +96,24 @@ impl SessionHost {
         next_seq: u64,
         log: &[LogEntry],
     ) -> Result<Self, ReplayError> {
-        let mut host = Self::sequential(state, controllers);
+        Self::replay_from_seq_with(state, controllers, TurnPipeline::default(), next_seq, log)
+    }
+
+    /// `replay_from_seq` with the turn pipeline the log was recorded under.
+    pub fn replay_from_seq_with(
+        state: GameState,
+        controllers: BTreeMap<SeatId, ControllerKind>,
+        pipeline: TurnPipeline,
+        next_seq: u64,
+        log: &[LogEntry],
+    ) -> Result<Self, ReplayError> {
+        let mut host = Self::sequential(state, controllers).with_pipeline(pipeline);
         host.next_seq = next_seq;
         for (index, entry) in log.iter().enumerate() {
             let step = match &entry.input {
+                Input::Command {
+                    cmd: cmd @ Command::SysPhase { .. },
+                } => host.run_phase(entry.seat, cmd.clone()).map(drop),
                 Input::Command { cmd } => host.submit(entry.seat, cmd.clone()).map(drop),
                 Input::TurnReady => host.turn_ready(entry.seat).map(drop),
                 // The decisions' `Decide` entries were replayed above; this entry only readies.
@@ -88,6 +131,9 @@ impl SessionHost {
     /// A command from an authenticated seat. The seat comes from the transport, never the payload.
     pub fn submit(&mut self, seat: SeatId, cmd: Command) -> Result<HostMsg, SessionError> {
         self.check_seat(seat)?;
+        if matches!(cmd, Command::SysPhase { .. }) {
+            return Err(SessionError::SystemOnly);
+        }
         if let Admit::Reject(error) = self.scheduler.admit(seat, &cmd) {
             return Err(error);
         }
@@ -125,7 +171,33 @@ impl SessionHost {
         }
         let seq = self.next_seq;
         self.scheduler.ready(seat);
+        self.closing = Some(seat);
         Ok(self.record_ready(seq, seat, Input::TurnReady))
+    }
+
+    /// Runs the end-of-turn pipeline once every acting seat is ready: each phase is one logged
+    /// `SysPhase`, in pipeline order, with its own hash checkpoint. A phase the core refuses stops
+    /// the run; the phases before it stay logged, and the turn stays open at that phase.
+    pub fn run_end_of_turn(&mut self) -> Result<Vec<HostMsg>, SessionError> {
+        if !self.end_of_turn_due() {
+            return Err(SessionError::TurnOpen);
+        }
+        let seat = self.phase_seat()?;
+        // The last phase resets the cursor (`finish_turn`), so count the phases left, not the cursor.
+        let remaining = self.pipeline.phases().len() - self.cursor;
+        let mut msgs = Vec::new();
+        for _ in 0..remaining {
+            let def = &self.pipeline.phases()[self.cursor];
+            let cmd = Command::SysPhase {
+                phase: def.id.clone(),
+                rule: def.rule.clone(),
+            };
+            msgs.push(self.run_phase(seat, cmd)?);
+        }
+        if self.pipeline.phases().is_empty() {
+            self.finish_turn();
+        }
+        Ok(msgs)
     }
 
     /// The host gives up on a seat: each of its open decisions is answered with its default (a
@@ -199,6 +271,66 @@ impl SessionHost {
             .iter()
             .find(|(_, w)| w.seat == seat)
             .map(|(id, _)| *id)
+    }
+
+    /// Runs the next phase of the pipeline. Used by `run_end_of_turn` and by replay, which must
+    /// see the same phase in the same order and under the same seat.
+    fn run_phase(&mut self, seat: SeatId, cmd: Command) -> Result<HostMsg, SessionError> {
+        self.check_seat(seat)?;
+        if self.scheduler.next().is_none() {
+            return Err(SessionError::TurnOpen);
+        }
+        let expected = matches!(
+            (&cmd, self.pipeline.phases().get(self.cursor)),
+            (Command::SysPhase { phase, rule }, Some(def)) if *phase == def.id && *rule == def.rule
+        );
+        if !expected {
+            return Err(SessionError::NotNextPhase);
+        }
+        let seq = self.next_seq;
+        let env = CommandEnvelope {
+            seq,
+            seat,
+            turn: self.state.meta().turn,
+            client_ref: None,
+            cmd: cmd.clone(),
+        };
+        let out = self
+            .state
+            .apply_envelope(&env)
+            .map_err(SessionError::Core)?;
+        self.record(seq, seat, Input::Command { cmd }, out.hash);
+        self.cursor += 1;
+        if self.cursor == self.pipeline.phases().len() {
+            self.finish_turn();
+        }
+        Ok(HostMsg {
+            seq,
+            events: out.events,
+            patch: out.patch,
+            hash: out.hash,
+        })
+    }
+
+    /// The seat that records the phases: the one that closed the turn, or else the first seat
+    /// with a controller (a turn with no acting seat has no closing seat).
+    fn phase_seat(&self) -> Result<SeatId, SessionError> {
+        if let Some(seat) = self.closing {
+            return Ok(seat);
+        }
+        self.controllers
+            .iter()
+            .find(|(_, kind)| **kind != ControllerKind::Empty)
+            .map(|(seat, _)| *seat)
+            .ok_or(SessionError::NoSeats)
+    }
+
+    /// The pipeline is over: the next turn's scheduler begins with the same acting seats. The turn
+    /// number moves on in the turn-start phase (T-030), not here.
+    fn finish_turn(&mut self) {
+        self.cursor = 0;
+        self.closing = None;
+        self.scheduler.begin(self.state.meta().turn, &self.acting);
     }
 
     /// Readies a seat for a `Timeout` entry, once none of its decisions is still open.
