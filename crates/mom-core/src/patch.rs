@@ -4,10 +4,12 @@
 //! Rows and keys are stored as postcard bytes (ADR-0030): the op type does not depend on each
 //! row type, and the bytes are the canonical encoding the hash already uses.
 
+use alloc::string::String;
 use alloc::vec::Vec;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
+use mom_map::path::CostLayer;
 use mom_map::{FogLayer, LayerKey};
 
 use crate::state::{FieldKey, GameState, Meta, Row, TableKey};
@@ -48,6 +50,12 @@ pub enum PatchOp {
         index: u32,
         value: u32,
         prev: u32,
+    },
+    /// One profile's stored cost layer (WLD-08), encoded as postcard. `None` is no layer.
+    MoveCost {
+        profile: String,
+        prev: Option<Vec<u8>>,
+        value: Option<Vec<u8>>,
     },
 }
 
@@ -100,6 +108,15 @@ impl PatchOp {
                 index: *index,
                 value: *prev,
                 prev: *value,
+            },
+            PatchOp::MoveCost {
+                profile,
+                prev,
+                value,
+            } => PatchOp::MoveCost {
+                profile: profile.clone(),
+                prev: value.clone(),
+                value: prev.clone(),
             },
         }
     }
@@ -155,6 +172,12 @@ impl Patch {
                     s.map
                         .write_fog(*layer, *seat, *index, *value)
                         .expect("fog patch was recorded from this map");
+                }
+                PatchOp::MoveCost { profile, value, .. } => {
+                    let layer = value.as_deref().map(decode::<CostLayer>);
+                    s.map
+                        .write_move_cost(profile, layer)
+                        .expect("cost patch was recorded from this map");
                 }
             }
         }

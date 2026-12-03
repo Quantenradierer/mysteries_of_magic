@@ -13,6 +13,8 @@ use alloc::vec;
 use alloc::vec::Vec;
 use core::cmp::Reverse;
 
+use serde::{Deserialize, Serialize};
+
 use crate::map::MapState;
 use crate::plane::TileRef;
 
@@ -61,8 +63,8 @@ impl CostTable {
 }
 
 /// The cost of entering each tile for one profile, indexed as `MapState` indexes tiles, and the
-/// profile's cost of one portal jump.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// profile's cost of one portal jump. Serialised when it is kept as state (WLD-08, T-012b).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CostLayer {
     profile: String,
     costs: Vec<u8>,
@@ -95,6 +97,11 @@ impl CostLayer {
 
     pub fn profile(&self) -> &str {
         &self.profile
+    }
+
+    /// Number of tiles the layer covers.
+    pub fn tiles(&self) -> usize {
+        self.costs.len()
     }
 
     /// Cost of one portal jump; `IMPASSABLE` if the profile cannot use portals.

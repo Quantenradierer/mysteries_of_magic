@@ -4,4 +4,4 @@ import type { FogLayer } from "./FogLayer";
 import type { LayerKey } from "./LayerKey";
 import type { TableKey } from "./TableKey";
 
-export type PatchOp = { "Create": { table: TableKey, key: Array<number>, row: Array<number>, } } | { "Delete": { table: TableKey, key: Array<number>, prev: Array<number>, } } | { "Set": { table: TableKey, key: Array<number>, field: FieldKey | null, value: Array<number>, prev: Array<number>, } } | { "Tile": { layer: LayerKey, index: number, value: number, prev: number, } } | { "Fog": { layer: FogLayer, seat: number, index: number, value: number, prev: number, } };
+export type PatchOp = { "Create": { table: TableKey, key: Array<number>, row: Array<number>, } } | { "Delete": { table: TableKey, key: Array<number>, prev: Array<number>, } } | { "Set": { table: TableKey, key: Array<number>, field: FieldKey | null, value: Array<number>, prev: Array<number>, } } | { "Tile": { layer: LayerKey, index: number, value: number, prev: number, } } | { "Fog": { layer: FogLayer, seat: number, index: number, value: number, prev: number, } } | { "MoveCost": { profile: string, prev: Array<number> | null, value: Array<number> | null, } };

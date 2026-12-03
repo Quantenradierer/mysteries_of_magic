@@ -19,3 +19,4 @@ Simulation core: state, commands, events, canonical bytes and hash (architecture
 - Boundary types derive `ts_rs::TS` behind the export-only `ts` feature (`pnpm types`). That feature drops `no_std`; the shipped and WASM builds never enable it. u64 fields on the boundary cross as decimal strings (ADR-0006).
 - Debug commands (`debug.rs`, `Command::Debug`) are refused unless the game was made with `GameState::new_debug` (`Meta.debug`, hashed and saved). Every op writes through `Tx`; each emits `debug.applied`. Gold crosses as a decimal string (ADR-0140).
 - `tests/golden.rs` replays a fixed log; the browser spike (`packages/client-web`) runs the same log and the hashes must match.
+- Stored movement-cost layers (WLD-08, T-012b): `Tx::set_move_costs(profile, Option<CostLayer>)` records one `PatchOp::MoveCost` with the encoded previous and new layer (ADR-0260).

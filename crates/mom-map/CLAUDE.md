@@ -10,3 +10,4 @@ Map planes and flat tile layers: `PlaneDef` and `MapState` (`map.rs`), `TileRef`
 - Plane sizes are checked at construction: 1..=240 × 1..=160. A plane's ID is its position in the list.
 - Each plane wraps by its own flags. `step` returns `None` when a non-wrapping edge would be crossed.
 - Search (`path.rs`) is pure over `MapState` and a `CostLayer`. Portals are `PortalLink`s passed in by the caller; `mom-map` never reads sites (ADR-0080). Portal cost is per profile in half points (ADR-0240).
+- Movement-cost layers kept as state (`MapState::move_costs`, WLD-08, T-012b) are serialised with the map and written only through `Tx::set_move_costs` (ADR-0260).

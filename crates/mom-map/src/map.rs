@@ -5,6 +5,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use serde::{Deserialize, Serialize};
 
+use crate::path::CostLayer;
 use crate::plane::{step_xy, PlaneDef, TileRef, MAX_HEIGHT, MAX_WIDTH};
 
 /// The core layers. Element widths are fixed: terrain and special `u8`, flags `u16`, site `u32`.
@@ -103,6 +104,9 @@ pub struct MapState {
     /// Mod layers by key (`seasons:snow`). Each has one element per tile; ordered by key, so the
     /// canonical bytes are fixed.
     pub ext: BTreeMap<String, Layer>,
+    /// Movement-cost layers kept as state (WLD-08, T-012b), one per profile key. Empty unless the
+    /// map keeps its costs; written only through `Tx::set_move_costs`.
+    pub move_costs: BTreeMap<String, CostLayer>,
 }
 
 impl MapState {
@@ -149,6 +153,7 @@ impl MapState {
             visible: alloc::vec![0; tiles],
             remembered: alloc::vec![alloc::vec![0; tiles]; usize::from(seats)],
             ext: BTreeMap::new(),
+            move_costs: BTreeMap::new(),
         })
     }
 
@@ -164,6 +169,33 @@ impl MapState {
         }
         self.ext.insert(String::from(key), layer);
         Ok(())
+    }
+
+    /// The stored cost layer of a movement profile, if the map keeps one.
+    pub fn move_cost(&self, profile: &str) -> Option<&CostLayer> {
+        self.move_costs.get(profile)
+    }
+
+    /// Store a profile's cost layer, or remove it with `None`, and return the layer it replaces.
+    /// A layer must have one cost per tile; otherwise nothing is written.
+    pub fn write_move_cost(
+        &mut self,
+        profile: &str,
+        layer: Option<CostLayer>,
+    ) -> Result<Option<CostLayer>, MapError> {
+        if let Some(layer) = &layer {
+            let expected = self.total_tiles();
+            if layer.tiles() != expected as usize {
+                return Err(MapError::LayerLength {
+                    expected,
+                    found: layer.tiles(),
+                });
+            }
+        }
+        Ok(match layer {
+            Some(layer) => self.move_costs.insert(String::from(profile), layer),
+            None => self.move_costs.remove(profile),
+        })
     }
 
     pub fn plane(&self, id: u8) -> Option<&PlaneDef> {
