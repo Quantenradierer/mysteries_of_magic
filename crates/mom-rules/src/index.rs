@@ -7,12 +7,13 @@
 //! Only the holder and scope decide who they reach.
 
 use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::effect::{Effect, Holder, Scope, TagId};
 use crate::expr::{EvalError, Expr, Value};
 use crate::hook::{self, ActionSink, RaiseError};
-use crate::{ContentId, HookId, Modifier, SourceRank, StatId};
+use crate::{ContentId, HookId, I18nKey, Modifier, SourceRank, StatId};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ProviderError {
@@ -39,6 +40,7 @@ pub struct EffectIndex {
     by_stat: BTreeMap<StatId, BTreeSet<(Holder, u32)>>,
     by_tag: BTreeMap<TagId, BTreeSet<(Holder, u32)>>,
     by_hook: BTreeMap<HookId, BTreeSet<(Holder, u32)>>,
+    by_command: BTreeMap<String, BTreeSet<(Holder, u32)>>,
 }
 
 impl EffectIndex {
@@ -68,6 +70,12 @@ impl EffectIndex {
             Effect::Trigger { on, .. } => {
                 self.by_hook.entry(*on).or_default().insert(key);
             }
+            Effect::Restrict { command, .. } => {
+                self.by_command
+                    .entry(command.clone())
+                    .or_default()
+                    .insert(key);
+            }
         }
         self.effects.insert(key, Live { source, effect });
         Ok(())
@@ -83,6 +91,7 @@ impl EffectIndex {
             Effect::Modifier { stat, .. } => unindex(&mut self.by_stat, stat, &key),
             Effect::Grant { tag, .. } => unindex(&mut self.by_tag, tag, &key),
             Effect::Trigger { on, .. } => unindex(&mut self.by_hook, on, &key),
+            Effect::Restrict { command, .. } => unindex(&mut self.by_command, command, &key),
         }
         true
     }
@@ -232,6 +241,40 @@ impl EffectIndex {
         Ok(())
     }
 
+    /// The reason key of the first live restriction on `command` whose `when` holds, or `None`.
+    /// "First" is the trigger order without priority: source rank, content ID, entity, holder,
+    /// slot. Only reads: the caller rejects the command before any write.
+    pub fn restriction(
+        &self,
+        command: &str,
+        values: &[Value<'_>],
+    ) -> Result<Option<I18nKey>, ProviderError> {
+        let Some(keys) = self.by_command.get(command) else {
+            return Ok(None);
+        };
+        let mut first: Option<(_, I18nKey)> = None;
+        for key in keys {
+            let live = &self.effects[key];
+            let Effect::Restrict {
+                key: content,
+                when,
+                reason,
+                ..
+            } = &live.effect
+            else {
+                continue;
+            };
+            if !condition(when, values)? {
+                continue;
+            }
+            let order = (live.source, *content, entity_number(key.0), key.0, key.1);
+            if first.as_ref().is_none_or(|(o, _)| order < *o) {
+                first = Some((order, reason.clone()));
+            }
+        }
+        Ok(first.map(|(_, reason)| reason))
+    }
+
     /// The content IDs and slots of every effect registered on `holder`, ignoring scope. Used by
     /// tests and content tooling to list what an entity provides.
     pub fn content_on(&self, holder: Holder) -> Vec<(ContentId, u32)> {
@@ -241,7 +284,8 @@ impl EffectIndex {
             .map(|((_, slot), live)| match &live.effect {
                 Effect::Modifier { key, .. }
                 | Effect::Grant { key, .. }
-                | Effect::Trigger { key, .. } => (*key, *slot),
+                | Effect::Trigger { key, .. }
+                | Effect::Restrict { key, .. } => (*key, *slot),
             })
             .collect()
     }
