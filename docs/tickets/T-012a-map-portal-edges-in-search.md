@@ -26,4 +26,4 @@ A portal is a search edge: standing on its `from` tile moves a unit to `to` for 
 - [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
-The portal cost value and the link input shape are a proposed ADR-0240 for the owner (provisional; written in place of the 0211 number in the first draft).
+The portal cost value and the link input shape are a proposed ADR-0240 (provisional) for the owner.
