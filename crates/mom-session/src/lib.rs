@@ -158,7 +158,7 @@ pub enum Admit {
 }
 
 /// u64 fields cross as decimal strings (ADR-0006), as in mom-core.
-mod u64_as_string {
+pub mod u64_as_string {
     use alloc::string::String;
     use serde::{Deserialize, Deserializer, Serializer};
 

@@ -169,7 +169,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-036](T-036-combat-grid-deploy-turns.md) | mom-combat: battlefield grid, deployment, movement and turn order | Vertical slice | T-035 | ready |
 | [T-037](T-037-combat-melee-rolls.md) | mom-combat: melee with seeded to-hit and to-block rolls | Vertical slice | T-036 | ready |
 | [T-038](T-038-combat-end-xp-results.md) | mom-combat: battle end, write-back, experience and results | Vertical slice | T-037 | ready |
-| [T-039](T-039-server-websocket-host.md) | mom-server: axum WebSocket host, game actor, seat tokens | Vertical slice | T-024a, T-024b, T-025 | ready |
+| [T-039](T-039-server-websocket-host.md) | mom-server: axum WebSocket host, game actor, seat tokens | Vertical slice | T-024a, T-024b, T-025 | done |
 | [T-040](T-040-online-sequential-no-leaks.md) | Online sequential turns and hidden-information tests | Vertical slice | T-039, T-031 | ready |
 | [T-041](T-041-online-replay-cross-check.md) | AT-MP-10: online game log replayed natively and in the browser | Vertical slice | T-040, T-028 | ready |
 | [T-042](T-042-client-store-i18n-skin-keys.md) | client-sdk store, i18n keys and skin asset-key layer | Vertical slice | T-028 | ready |
