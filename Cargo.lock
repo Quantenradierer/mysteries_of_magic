@@ -336,6 +336,7 @@ dependencies = [
  "mom-modhost",
  "mom-session",
  "mom-std",
+ "proptest",
  "rmp-serde",
  "serde",
 ]

@@ -143,6 +143,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | done |
 | [T-023a](T-023a-turn-pipeline-window-phases.md) | mom-session: window phases in the turn pipeline (AI turn) | Core foundations | T-023 | done |
 | [T-023b](T-023b-turn-pipeline-content.md) | mom-modhost: turn pipeline as a content record | Core foundations | T-023, T-019 | done |
+| [T-023c](T-023c-end-of-turn-logged-without-phases.md) | mom-session: log the end of turn when the pipeline has no phases | Core foundations | T-023 | ready |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view projection (state, visibility, redaction) | Core foundations | T-022, T-011, T-011a | done |
 | [T-024a](T-024a-session-view-patches.md) | mom-session: filtered patches per seat view | Core foundations | T-024 | done |
 | [T-024b](T-024b-session-event-filter.md) | mom-session: event filter per seat view | Core foundations | T-024a | done |
@@ -150,7 +151,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-025a](T-025a-persist-snapshots-compact.md) | mom-persist: snapshots and compact saves | Core foundations | T-025 | done |
 | [T-025b](T-025b-persist-wasm-byte-identity.md) | mom-persist in the browser build: byte-identical saves in WASM | Core foundations | T-025 | done |
 | [T-025c](T-025c-persist-wasm-in-shipped-build.md) | mom-persist in the shipped browser build within the size budget | Core foundations | T-025b | blocked (owner: ADR-0480) |
-| [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | ready |
+| [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | done |
 | [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | ready |
 | [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-022b, T-002 | ready |
 | [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | ready |

@@ -1,0 +1,19 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  # Long run of the determinism properties (architecture §13): the same tests as `cargo test`,
+  # with a higher proptest case count. A failure prints a seed; add it to the proptest regression file.
+  determinism:
+    runs-on: ubuntu-latest
+    env:
+      PROPTEST_CASES: 20000
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p mom-persist --test determinism --release
