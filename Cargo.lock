@@ -311,6 +311,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "mom-session"
+version = "0.0.1"
+dependencies = [
+ "mom-core",
+ "mom-std",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mom-std"
 version = "0.0.1"
 dependencies = [

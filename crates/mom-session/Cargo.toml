@@ -1,0 +1,18 @@
+[package]
+name = "mom-session"
+description = "Session host: seat-authenticated command log, controllers and the sequential turn scheduler (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mom-core.workspace = true
+mom-std.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

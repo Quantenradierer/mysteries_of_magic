@@ -1,0 +1,114 @@
+//! Session host: every input of a game is ordered into a log (architecture §3, §7).
+//!
+//! The host assigns `seq`, takes the seat from the transport (never from the payload), lets the
+//! turn scheduler admit or refuse it, then calls the core. Accepted inputs are appended to the
+//! log with the state hash they produced, so the log alone rebuilds the game.
+#![no_std]
+
+extern crate alloc;
+
+use alloc::vec::Vec;
+
+use mom_core::{Command, Event, Patch, Reject};
+use mom_std::ids::SeatId;
+use serde::{Deserialize, Serialize};
+
+pub mod host;
+pub mod scheduler;
+
+pub use host::{ReplayError, SessionHost};
+pub use scheduler::{Boundary, SequentialScheduler, TurnScheduler};
+
+/// The scheduler id that the sequential host reports (architecture §7).
+pub const SEQUENTIAL_ID: &str = "classic.sequential";
+
+/// What drives a seat in the session host. Scheduling only: rules read the wizard's
+/// `rule_profile`, never this (architecture §2). Changing it (AI takeover) changes no command.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ControllerKind {
+    /// A human at this host (hotseat or single-player).
+    Local,
+    /// A human on another client.
+    Remote,
+    /// Acts in the AI window of the turn pipeline (T-023), never through the scheduler.
+    Ai,
+    /// Never acts; its turn is over from the start, so it never blocks.
+    Passive,
+    /// No one sits here.
+    Empty,
+}
+
+/// One logged input. `TurnReady` is a host input, not a core command: it changes the scheduler,
+/// not the state.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "t")]
+pub enum Input {
+    Command {
+        cmd: Command,
+    },
+    /// The seat has finished its actions for this turn.
+    TurnReady,
+}
+
+/// One accepted input, as stored in the log.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LogEntry {
+    /// Decimal string (ADR-0006).
+    #[serde(with = "u64_as_string")]
+    pub seq: u64,
+    /// The authenticated seat that sent the input.
+    pub seat: SeatId,
+    pub input: Input,
+    /// The state hash after the input, as a decimal string.
+    #[serde(with = "u64_as_string")]
+    pub hash: u64,
+}
+
+/// The batch a client receives for one accepted input: its events, its patch and the hash after
+/// it. Filtering by seat view is T-024; for now every event goes to every client.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HostMsg {
+    #[serde(with = "u64_as_string")]
+    pub seq: u64,
+    pub events: Vec<Event>,
+    pub patch: Patch,
+    #[serde(with = "u64_as_string")]
+    pub hash: u64,
+}
+
+/// Why the host refused an input. Refused inputs change nothing and are not logged.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SessionError {
+    UnknownSeat(u32),
+    SeatEmpty(u32),
+    /// The seat is not the one the scheduler is waiting for.
+    NotYourTurn,
+    /// The seat has no wizard yet, so it cannot play.
+    NoWizard(u32),
+    /// The core refused the command.
+    Core(Reject),
+}
+
+/// The scheduler's decision on one command.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Admit {
+    Apply,
+    Reject(SessionError),
+}
+
+/// u64 fields cross as decimal strings (ADR-0006), as in mom-core.
+mod u64_as_string {
+    use alloc::string::String;
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    pub fn serialize<S: Serializer>(v: &u64, s: S) -> Result<S::Ok, S::Error> {
+        s.collect_str(v)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<u64, D::Error> {
+        let text = String::deserialize(d)?;
+        text.parse().map_err(serde::de::Error::custom)
+    }
+}

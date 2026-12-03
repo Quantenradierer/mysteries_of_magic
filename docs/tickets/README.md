@@ -129,13 +129,15 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-019](T-019-modhost-schemas-validation.md) | mom-modhost: content schemas, validation, interning, reference checks | Core foundations | T-018a, T-016 | ready |
 | [T-020](T-020-modhost-patches-conflicts.md) | mom-modhost: add, merge and JSON Patch with key selectors, conflict report | Core foundations | T-019 | ready |
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019 | ready |
-| [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | ready |
+| [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | done |
+| [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | ready |
+| [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | ready |
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view filter for state, patches and events | Core foundations | T-022, T-011, T-011a | ready |
 | [T-025](T-025-persist-save-format.md) | mom-persist: save = setup + lock + snapshots + log, MessagePack + deflate | Core foundations | T-022 | ready |
 | [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | ready |
 | [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | ready |
-| [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-002 | ready |
+| [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-022b, T-002 | ready |
 | [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | ready |
 | [T-030](T-030-new-game-capital-calendar.md) | New game: setup, seats, capital from data, calendar and turn start | Vertical slice | T-029 | ready |
 | [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012a, T-011a | ready |

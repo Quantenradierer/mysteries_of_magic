@@ -1,7 +1,7 @@
 # T-028: mom-wasm GameHandle, client-sdk CoreClient and core Worker
 Status: ready
 Epic: Core foundations
-Depends on: T-022, T-002
+Depends on: T-022, T-022b, T-002
 Architecture: §1 Layering ("The TypeScript ↔ WebAssembly boundary"), §11 Presentation ("Data flow")
 Requirements: LP-03
 Tests: Playwright golden replay through `GameHandle`
