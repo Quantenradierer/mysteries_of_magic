@@ -1,5 +1,5 @@
 [
   {"kind":"ruleConstants","id":"test:ruleConstants/core",
-   "values":{"startingCapital":3,"maxSiteLevel":3,"researchStep":10},
+   "values":{"startingCapital":3,"maxSiteLevel":3,"researchStep":10,"calendarStartYear":1400},
    "provenance":{"source":"test"}}
 ]

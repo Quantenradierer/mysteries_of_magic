@@ -160,9 +160,10 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | done |
 | [T-029a](T-029a-slice-mapgen-wasm-check.md) | Slice map hash in WASM, in its own build | Vertical slice | T-029 | ready |
 | [T-029b](T-029b-rule-function-registration.md) | mom-rules-classic: register stats, rule functions and phase bodies by name | Vertical slice | T-029 | ready |
-| [T-030](T-030-new-game-capital-calendar.md) | New game: setup, seats, capital from data, calendar and turn start | Vertical slice | T-029 | ready |
+| [T-030](T-030-new-game-capital-calendar.md) | Calendar and turn start: the turn-start phase and the date | Vertical slice | T-029 | done |
+| [T-030a](T-030a-new-game-setup-capitals.md) | New game: GameSetup, seats, capital from data | Vertical slice | T-030, T-029b | ready |
 | [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012a, T-011a | ready |
-| [T-032](T-032-city-stats-food-growth.md) | City stats I: food, maximum size and growth with explain | Vertical slice | T-030, T-015, T-016 | ready |
+| [T-032](T-032-city-stats-food-growth.md) | City stats I: food, maximum size and growth with explain | Vertical slice | T-030a, T-015, T-016 | ready |
 | [T-033](T-033-city-stats-production-gold.md) | City stats II: production and tax income with explain | Vertical slice | T-032 | ready |
 | [T-034](T-034-cities-gold-phases.md) | City build orders and the cities and gold phases | Vertical slice | T-033, T-023 | ready |
 | [T-035](T-035-attack-starts-battle.md) | Attack command and battle table | Vertical slice | T-031 | ready |
@@ -186,7 +187,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-053](T-053-lobby-online-setup.md) | Lobby and online game setup | Multiplayer v1 | T-047, T-049 | ready |
 | [T-054](T-054-save-slots-autosave-storage.md) | Save slots, autosave and browser storage | Persistence | T-047 | ready |
 | [T-055](T-055-save-migrations-corpus.md) | Save migrations and golden save corpus | Persistence | T-054 | ready |
-| [T-056](T-056-game-setup-options.md) | Game setup options: difficulty, opponents, land, magic, map size, banners | World and setup | T-030 | ready |
+| [T-056](T-056-game-setup-options.md) | Game setup options: difficulty, opponents, land, magic, map size, banners | World and setup | T-030a | ready |
 | [T-057](T-057-wizard-creation-rules.md) | Wizard creation: picks, books, retorts, starting skill, race availability | World and setup | T-056 | ready |
 | [T-058](T-058-mapgen-land-terrain.md) | Map generator I: landmasses, terrain, climate, both planes | World and setup | T-056, T-029 | ready |
 | [T-059](T-059-mapgen-nodes-towers-sites.md) | Map generator II: nodes, plane links, encounter sites | World and setup | T-058, T-011b | ready |

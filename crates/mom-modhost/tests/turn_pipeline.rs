@@ -18,6 +18,7 @@ use semver::Version;
 
 const NOOP: &str = "test:phase/noop";
 const COUNTER: &str = "test:phase/counter";
+const TURN_START: &str = "test:phase/turnStart";
 
 /// Read every file under `data/test-content` into a mod file map, keyed by relative path.
 fn read_mod_dir(dir: &Path) -> ModFiles {
@@ -131,9 +132,9 @@ fn the_test_pipeline_loads_as_a_content_record() {
     let content = load(vec![test_content()]);
     let input = turn_pipeline_phases(&content);
     let base: Vec<&str> = input.base.iter().map(|p| p.id.as_str()).collect();
-    assert_eq!(base, [NOOP, COUNTER]);
+    assert_eq!(base, [NOOP, COUNTER, TURN_START]);
     assert!(input.mods.is_empty());
-    assert_eq!(ids(&pipeline_from(&content)), [NOOP, COUNTER]);
+    assert_eq!(ids(&pipeline_from(&content)), [NOOP, COUNTER, TURN_START]);
 }
 
 #[test]
@@ -142,7 +143,13 @@ fn a_second_mod_phase_runs_in_its_anchored_position() {
     let pipeline = pipeline_from(&content);
     assert_eq!(
         ids(&pipeline),
-        [NOOP, "test:phase/mod-tally", "test:phase/mod-tail", COUNTER]
+        [
+            NOOP,
+            "test:phase/mod-tally",
+            "test:phase/mod-tail",
+            COUNTER,
+            TURN_START
+        ]
     );
 
     let mut host = game(pipeline);
@@ -161,7 +168,13 @@ fn a_second_mod_phase_runs_in_its_anchored_position() {
         .collect();
     assert_eq!(
         ran,
-        [NOOP, "test:phase/mod-tally", "test:phase/mod-tail", COUNTER]
+        [
+            NOOP,
+            "test:phase/mod-tally",
+            "test:phase/mod-tail",
+            COUNTER,
+            TURN_START
+        ]
     );
 }
 

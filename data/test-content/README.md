@@ -17,7 +17,7 @@ It loads through the public loader like any other mod (`crates/mom-modhost/tests
 | terrain | `test:terrain/mountain` | Move cost 3. |
 | terrain | `test:terrain/ocean` | Move cost 0. Placeholder: means "no land movement". Sea rules come with their own ticket. |
 | turnPipeline | `test:turnPipeline/classic` | The base end-of-turn phases (`test:phase/noop`, `test:phase/counter`), in order. Loaded into `mom-session` by the pipeline tests. |
-| ruleConstants | `test:ruleConstants/core` | Named integers the slice reads: `startingCapital`, `maxSiteLevel`, `researchStep`. |
+| ruleConstants | `test:ruleConstants/core` | Named integers the slice reads: `startingCapital`, `maxSiteLevel`, `researchStep`, `calendarStartYear` (the year of turn 1). |
 
 Every record carries `"provenance": {"source": "test"}`. The loader test checks this on all 12 records.
 The ID kind segment must match the record kind (`test:unit/…` for `unit`, and so on).

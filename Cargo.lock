@@ -652,6 +652,7 @@ dependencies = [
  "mom-core",
  "mom-map",
  "mom-modhost",
+ "mom-rules-classic",
  "mom-session",
  "mom-std",
  "semver",

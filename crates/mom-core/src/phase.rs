@@ -18,7 +18,11 @@ pub(crate) type PhaseRule = fn(&mut Tx) -> Result<(), Reject>;
 
 /// The registered rule functions, by name. Real phase bodies are added by the tickets that own
 /// them; until then only the test rules below are registered.
-const RULES: &[(&str, PhaseRule)] = &[("test:noop", noop), ("test:counter", counter)];
+const RULES: &[(&str, PhaseRule)] = &[
+    ("test:noop", noop),
+    ("test:counter", counter),
+    ("classic:turnStart", turn_start),
+];
 
 fn rule(name: &str) -> Option<PhaseRule> {
     RULES.iter().find(|(n, _)| *n == name).map(|(_, r)| *r)
@@ -40,6 +44,20 @@ fn counter(tx: &mut Tx) -> Result<(), Reject> {
             .ok_or(Reject::Overflow)?;
         MetaWriter::new(tx, ()).set_counter(next);
     }
+    Ok(())
+}
+
+/// The turn-start phase (TRN-01): the turn counter moves on by one. It is the last phase of the
+/// pipeline, so the next turn begins once it has run (T-030). The calendar date follows from the
+/// turn number (`mom-rules-classic::calendar`).
+fn turn_start(tx: &mut Tx) -> Result<(), Reject> {
+    let next = tx
+        .state()
+        .meta()
+        .turn
+        .checked_add(1)
+        .ok_or(Reject::Overflow)?;
+    MetaWriter::new(tx, ()).set_turn(next);
     Ok(())
 }
 
