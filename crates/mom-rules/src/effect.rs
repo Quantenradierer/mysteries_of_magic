@@ -7,8 +7,11 @@
 use mom_std::fixed::{Fx, Rounding};
 use mom_std::ids::{UnitId, WizardId};
 
+use alloc::string::String;
+use alloc::vec::Vec;
+
 use crate::expr::Expr;
-use crate::{ContentId, GroupId, Op, Phase, StatId};
+use crate::{ContentId, GroupId, HookId, Op, Phase, StatId};
 
 /// An ability or immunity tag, such as first strike. Numbers come from content, as stat IDs do.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -78,8 +81,45 @@ pub enum Effect {
         scope: Scope,
         when: Option<Expr>,
     },
-    /// Placeholder: hooks and triggers arrive with T-017. The index stores it and never lives it.
-    Trigger { key: ContentId },
-    /// Placeholder: restrictions arrive with T-017. The index stores it and never lives it.
-    Restrict { key: ContentId },
+    /// Runs `actions` when hook `on` is raised for a subject that `scope` reaches and `when`
+    /// holds (architecture §5, "Hooks"). Triggers on one hook run in the total order of
+    /// `EffectIndex::raise`. Actions act on the holder the trigger is attached to.
+    Trigger {
+        key: ContentId,
+        on: HookId,
+        scope: Scope,
+        priority: i16,
+        when: Option<Expr>,
+        actions: Vec<Action>,
+    },
+}
+
+/// A declarative action (architecture §5, "Hooks"). Amounts are expressions that must evaluate
+/// to integers; a rational is refused, never rounded. Content references are content IDs.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action {
+    Adjust {
+        resource: ContentId,
+        amount: Expr,
+    },
+    Damage {
+        amount: Expr,
+    },
+    Heal {
+        amount: Expr,
+    },
+    AddEnchantment(ContentId),
+    RemoveEnchantment(ContentId),
+    SpawnUnit(ContentId),
+    ChangeTerrain(ContentId),
+    EndCondition(ContentId),
+    Emit(String),
+    /// Draws one roll from the named stream with `percent` (an integer, clamped to 0..=100 by the
+    /// sink) and runs `then` or `otherwise`.
+    Chance {
+        stream: String,
+        percent: Expr,
+        then: Vec<Action>,
+        otherwise: Vec<Action>,
+    },
 }
