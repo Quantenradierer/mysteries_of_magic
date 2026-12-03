@@ -1,11 +1,13 @@
 import { test, expect } from "@playwright/test";
-import golden from "../../../fixtures/golden-replay.json" with { type: "json" };
+import session from "../../../fixtures/save-replay.json" with { type: "json" };
 
-// The WASM core in a real browser Worker must reproduce the native golden hashes.
-test("browser replay matches the golden hashes", async ({ page }) => {
+// The session host in a real browser Worker, driven through CoreClient, must reproduce the
+// recorded hash of fixtures/save-replay.json (T-028). The toy golden log is checked natively and
+// under Node (golden-node.mjs).
+test("browser replay through CoreClient matches the recorded hash", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#status")).toHaveText(/match|mismatch|error/, { timeout: 30_000 });
   const out = await page.locator("#out").textContent();
-  for (const h of golden.hashes) expect(out).toContain(h);
+  expect(out).toContain(session.hash);
   await expect(page.locator("#status")).toHaveText("match");
 });
