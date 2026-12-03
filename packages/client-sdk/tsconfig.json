@@ -11,13 +11,16 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true
   },
   "include": [
     "index.ts",
     "core-client.ts",
     "core-worker.ts",
     "protocol.ts",
+    "commands.ts",
+    "commands.test.ts",
     "generated"
   ]
 }

@@ -16,6 +16,8 @@ export type { HostMsg } from "./generated/HostMsg";
 export type { SessionError } from "./generated/SessionError";
 export type { SessionReply } from "./generated/SessionReply";
 export type { SeatViewWire } from "./generated/SeatView";
+export { builders } from "./commands";
+export type { CommandBuilders } from "./commands";
 export { CoreClient } from "./core-client";
 export type { CoreSetup } from "./core-client";
 export { serveCore } from "./core-worker";
