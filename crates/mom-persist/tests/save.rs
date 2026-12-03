@@ -5,9 +5,11 @@ use std::collections::BTreeMap;
 
 use mom_core::state::SeatController;
 use mom_core::Command;
+use mom_core::GameState;
 use mom_modhost::RulesetLock;
 use mom_persist::{
-    initial_state, load, open, read_header, save, seal, GameSetup, SaveError, SaveMeta,
+    initial_state, load, open, read_header, save, save_compact, seal, GameSetup, SaveError,
+    SaveMeta, FORMAT,
 };
 use mom_session::{ControllerKind, ReplayError, SessionHost};
 use mom_std::ids::SeatId;
@@ -138,10 +140,10 @@ fn a_save_with_the_wrong_magic_or_format_is_refused() {
     );
 
     header.magic = *b"MOMR";
-    header.format = 2;
+    header.format = FORMAT + 1;
     assert_eq!(
         read_header(&seal(&header, &body)).map(|_| ()),
-        Err(SaveError::UnsupportedFormat(2))
+        Err(SaveError::UnsupportedFormat(FORMAT + 1))
     );
 }
 
@@ -153,5 +155,94 @@ fn a_setup_that_does_not_build_the_saved_game_is_refused() {
     assert_eq!(
         load(&seal(&header, &body)).map(|_| ()),
         Err(SaveError::SetupMismatch)
+    );
+}
+
+/// The seq of the `CreateWizard` for seat 1: the last setup input, so the state after it is a
+/// snapshot point (no seat has ended its turn yet).
+const SETUP_END: u64 = 3;
+
+fn compact_game() -> SessionHost {
+    let mut host = played_game();
+    host.turn_ready(seat(0)).unwrap();
+    host
+}
+
+#[test]
+fn a_compact_save_loads_to_the_same_hash_as_the_full_save() {
+    let mut host = compact_game();
+    let full = load(&save(&host, SETUP, meta("full"))).expect("full loads");
+    let compact = save_compact(&host, SETUP, meta("compact"), SETUP_END).expect("compacts");
+    let mut loaded = load(&compact).expect("the compact save loads");
+    assert_eq!(loaded.state().hash(), full.state().hash());
+    assert_eq!(loaded.state().hash(), host.state().hash());
+
+    let (_, body) = open(&compact).expect("opens");
+    assert_eq!(body.snapshots.len(), 1);
+    assert_eq!(
+        body.hashes.len(),
+        SETUP_END as usize + 1,
+        "one checkpoint per trimmed entry"
+    );
+    assert_eq!(body.log.len(), host.log().len() - (SETUP_END as usize + 1));
+    assert_eq!(body.log[0].seq, SETUP_END + 1);
+
+    // The tail continues the game exactly as the full game does.
+    for _ in 0..2 {
+        let want = host.submit(seat(1), Command::Roll { sides: 6 }).unwrap();
+        let got = loaded.submit(seat(1), Command::Roll { sides: 6 }).unwrap();
+        assert_eq!(got.hash, want.hash);
+        assert_eq!(got.seq, want.seq);
+    }
+}
+
+#[test]
+fn a_snapshot_whose_bytes_do_not_match_its_hash_is_refused() {
+    let host = compact_game();
+    let bytes = save_compact(&host, SETUP, meta("bad snapshot"), SETUP_END).expect("compacts");
+    let (header, mut body) = open(&bytes).expect("opens");
+    let other = GameState::new(SETUP.seed + 1, SETUP.width, SETUP.height);
+    body.snapshots[0].1 = rmp_serde::to_vec_named(&other).unwrap();
+    assert_eq!(
+        load(&seal(&header, &body)).map(|_| ()),
+        Err(SaveError::SnapshotMismatch(SETUP_END))
+    );
+}
+
+#[test]
+fn a_snapshot_without_a_checkpoint_is_refused() {
+    let host = compact_game();
+    let bytes = save_compact(&host, SETUP, meta("no checkpoint"), SETUP_END).expect("compacts");
+    let (header, mut body) = open(&bytes).expect("opens");
+    body.hashes.clear();
+    assert_eq!(
+        load(&seal(&header, &body)).map(|_| ()),
+        Err(SaveError::MissingCheckpoint(SETUP_END))
+    );
+}
+
+#[test]
+fn a_tampered_log_tail_is_reported_on_load() {
+    let host = compact_game();
+    let bytes = save_compact(&host, SETUP, meta("tail"), SETUP_END).expect("compacts");
+    let (header, mut body) = open(&bytes).expect("opens");
+    body.log[0].hash ^= 1;
+    assert_eq!(
+        load(&seal(&header, &body)).map(|_| ()),
+        Err(SaveError::Replay(ReplayError::Diverged { index: 0 }))
+    );
+}
+
+#[test]
+fn a_snapshot_is_refused_where_a_seat_has_already_ended_its_turn() {
+    let mut host = played_game();
+    let ready = host.turn_ready(seat(0)).unwrap();
+    assert_eq!(
+        save_compact(&host, SETUP, meta("mid"), ready.seq).map(|_| ()),
+        Err(SaveError::NotSnapshotPoint(ready.seq))
+    );
+    assert_eq!(
+        save_compact(&host, SETUP, meta("missing"), 99).map(|_| ()),
+        Err(SaveError::NoSuchEntry(99))
     );
 }

@@ -1,5 +1,5 @@
 # T-025a: mom-persist: snapshots and compact saves
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-025
 Architecture: §12 Persistence
@@ -18,10 +18,10 @@ Saves that do not replay from turn 1: a snapshot in the save, and a compact save
 - The WASM build and its byte-identity test (T-025b). Storage (T-054), migrations (T-055).
 
 ## Acceptance criteria
-- [ ] A compact save loads to the same hash as the full save of the same game (test).
-- [ ] A snapshot whose bytes do not match its stored hash is refused on load (test).
-- [ ] Golden hashes unchanged
+- [x] A compact save loads to the same hash as the full save of the same game (test).
+- [x] A snapshot whose bytes do not match its stored hash is refused on load (test).
+- [x] Golden hashes unchanged
 - [ ] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
-Decide the snapshot seq rule (every N turns) in an ADR if the architecture does not.
+Decided in ADR-0460 (provisional): snapshots only where no seat has ended its turn; snapshot bytes are MessagePack because postcard cannot decode `SeatController`. The every-N-turns policy is T-054's.

@@ -56,7 +56,19 @@ impl SessionHost {
         controllers: BTreeMap<SeatId, ControllerKind>,
         log: &[LogEntry],
     ) -> Result<Self, ReplayError> {
+        Self::replay_from_seq(state, controllers, 0, log)
+    }
+
+    /// As `replay`, for a state that already holds every input before `next_seq` (a snapshot).
+    /// The first entry must carry seq `next_seq`; the state must be a snapshot point.
+    pub fn replay_from_seq(
+        state: GameState,
+        controllers: BTreeMap<SeatId, ControllerKind>,
+        next_seq: u64,
+        log: &[LogEntry],
+    ) -> Result<Self, ReplayError> {
         let mut host = Self::sequential(state, controllers);
+        host.next_seq = next_seq;
         for (index, entry) in log.iter().enumerate() {
             let step = match &entry.input {
                 Input::Command { cmd } => host.submit(entry.seat, cmd.clone()).map(drop),
@@ -140,6 +152,18 @@ impl SessionHost {
             }
         }
         self.close_timeout(seat)
+    }
+
+    /// True when no seat has ended its turn, so the scheduler holds only the turn's seat order and
+    /// a state taken now can be resumed with `replay_from_seq` (snapshot point).
+    pub fn is_snapshot_point(&self) -> bool {
+        let first = self
+            .controllers
+            .iter()
+            .filter(|(_, k)| matches!(k, ControllerKind::Local | ControllerKind::Remote))
+            .map(|(seat, _)| *seat)
+            .min();
+        self.scheduler.active() == first
     }
 
     pub fn state(&self) -> &GameState {
