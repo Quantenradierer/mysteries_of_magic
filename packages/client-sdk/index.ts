@@ -9,3 +9,8 @@ export type { Explanation } from "./generated/Explanation";
 export type { ExplainStep } from "./generated/ExplainStep";
 export type { SourceRef } from "./generated/SourceRef";
 export type { I18nKey } from "./generated/I18nKey";
+export type { ControllerKind } from "./generated/ControllerKind";
+export type { Input } from "./generated/Input";
+export type { LogEntry } from "./generated/LogEntry";
+export type { HostMsg } from "./generated/HostMsg";
+export type { SessionError } from "./generated/SessionError";

@@ -3,7 +3,8 @@
 //! The host assigns `seq`, takes the seat from the transport (never from the payload), lets the
 //! turn scheduler admit or refuse it, then calls the core. Accepted inputs are appended to the
 //! log with the state hash they produced, so the log alone rebuilds the game.
-#![no_std]
+// The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
+#![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
 
 extern crate alloc;
 
@@ -26,6 +27,11 @@ pub const SEQUENTIAL_ID: &str = "classic.sequential";
 /// `rule_profile`, never this (architecture §2). Changing it (AI takeover) changes no command.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "ControllerKind.d.ts")
+)]
 pub enum ControllerKind {
     /// A human at this host (hotseat or single-player).
     Local,
@@ -43,6 +49,11 @@ pub enum ControllerKind {
 /// not the state.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "t")]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "Input.d.ts")
+)]
 pub enum Input {
     Command {
         cmd: Command,
@@ -56,14 +67,22 @@ pub enum Input {
 
 /// One accepted input, as stored in the log.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "LogEntry.d.ts")
+)]
 pub struct LogEntry {
     /// Decimal string (ADR-0006).
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub seq: u64,
-    /// The authenticated seat that sent the input.
+    /// The authenticated seat that sent the input. Crosses as a plain number.
+    #[cfg_attr(feature = "ts", ts(type = "number"))]
     pub seat: SeatId,
     pub input: Input,
     /// The state hash after the input, as a decimal string.
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub hash: u64,
 }
@@ -71,11 +90,18 @@ pub struct LogEntry {
 /// The batch a client receives for one accepted input: its events, its patch and the hash after
 /// it. Filtering by seat view is T-024; for now every event goes to every client.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "HostMsg.d.ts")
+)]
 pub struct HostMsg {
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub seq: u64,
     pub events: Vec<Event>,
     pub patch: Patch,
+    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub hash: u64,
 }
@@ -83,6 +109,11 @@ pub struct HostMsg {
 /// Why the host refused an input. Refused inputs change nothing and are not logged.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[cfg_attr(
+    feature = "ts",
+    derive(ts_rs::TS),
+    ts(export, export_to = "SessionError.d.ts")
+)]
 pub enum SessionError {
     UnknownSeat(u32),
     SeatEmpty(u32),

@@ -133,7 +133,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019 | ready |
 | [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | done |
 | [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | done |
-| [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | ready |
+| [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | done |
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view filter for state, patches and events | Core foundations | T-022, T-011, T-011a | ready |
 | [T-025](T-025-persist-save-format.md) | mom-persist: save = setup + lock + snapshots + log, MessagePack + deflate | Core foundations | T-022 | ready |

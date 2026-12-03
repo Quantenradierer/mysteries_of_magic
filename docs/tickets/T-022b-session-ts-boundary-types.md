@@ -1,5 +1,5 @@
 # T-022b: mom-session: ts-rs export of session boundary types
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-022, T-002
 Architecture: §1 Layering ("Generated types"), §15 Project structure ("Tooling")
@@ -17,11 +17,11 @@ The session host's boundary types (`ControllerKind`, `Input`, `LogEntry`, `HostM
 - Typed command builders and `CoreClient` (T-028).
 
 ## Acceptance criteria
-- [ ] `pnpm types:check` passes with the session types generated and committed.
-- [ ] `seq` and `hash` are generated as `string` (ADR-0006).
-- [ ] mom-session builds without the `ts` feature, and the WASM build is unchanged in size and behaviour.
-- [ ] Golden hashes unchanged
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] `pnpm types:check` passes with the session types generated and committed.
+- [x] `seq` and `hash` are generated as `string` (ADR-0006).
+- [x] mom-session builds without the `ts` feature, and the WASM build is unchanged in size and behaviour.
+- [x] Golden hashes unchanged
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 If T-022a has landed, the generated `Input` also includes `Timeout`.

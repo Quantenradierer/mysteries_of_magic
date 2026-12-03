@@ -8,4 +8,4 @@ Session host: seats in, one ordered command log out (architecture §3, §7). Not
 - `TurnScheduler` admits by turn. `classic.sequential` orders the Local and Remote seats by seat ID. Passive seats are left out of the order (they never block). AI and Empty seats never act here. `SetSeat`, `CreateWizard` and `Decide` bypass turn order (the core checks setup and decision ownership).
 - Controller kinds are host state (`ControllerKind`), not `mom-core`'s `SeatController`, which is the setup record that fixes `rule_profile`. AI takeover changes the host's kind only. See ADR-0230 (provisional).
 - No clock. Rules never read a seat's kind; they read `rule_profile`.
-- u64 fields (`seq`, `hash`) serialise as decimal strings (ADR-0006). TS export of the boundary types is T-022b.
+- u64 fields (`seq`, `hash`) serialise as decimal strings (ADR-0006). The boundary types (`ControllerKind`, `Input`, `LogEntry`, `HostMsg`, `SessionError`) export to TypeScript behind the `ts` feature (`pnpm types`); keep that feature export-only, never in WASM.
