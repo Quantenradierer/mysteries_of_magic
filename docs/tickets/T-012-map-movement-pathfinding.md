@@ -18,7 +18,7 @@ Movement costs from rules data and a deterministic shortest-path search.
 ## Out of scope
 - HPA* and Dijkstra maps for large maps (T-117).
 - Portal edges in the search and in `path_cost`: split to T-012a.
-- Cost layers kept as state instead of derived (the quirk `classic.terrain-change-keeps-move-cost`): split to T-012b.
+- Cost layers kept as state instead of derived (the quirk `classic.terrain-change-keeps-move-cost`): split to T-012b (storage) and T-012c (quirk switch).
 
 ## Acceptance criteria
 - [x] AT-WLD-05 mechanic: with test terrains costing 1 / 2 / 3, a walking unit pays those; a profile with a forest discount pays 1 in forest.

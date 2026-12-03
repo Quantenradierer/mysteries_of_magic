@@ -4,6 +4,7 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
+use mom_map::path::CostLayer;
 use mom_map::{FogLayer, LayerKey, TileRef};
 use mom_std::ids::{DecisionId, UnitId, WizardId};
 use mom_std::rng::Rng;
@@ -203,6 +204,28 @@ impl<'a> Tx<'a> {
         Ok(())
     }
 
+    /// Store one profile's movement-cost layer, or remove it with `None`, recording the layer it
+    /// replaces. A layer must have one cost per tile; otherwise nothing is written. Map
+    /// generation, road building and city removal are the only callers (WLD-08).
+    pub fn set_move_costs(
+        &mut self,
+        profile: &str,
+        layer: Option<CostLayer>,
+    ) -> Result<(), Reject> {
+        let value = layer.as_ref().map(encode);
+        let prev = self
+            .state
+            .map
+            .write_move_cost(profile, layer)
+            .map_err(|_| Reject::OutOfBounds)?;
+        self.ops.push(PatchOp::MoveCost {
+            profile: String::from(profile),
+            prev: prev.as_ref().map(encode),
+            value,
+        });
+        Ok(())
+    }
+
     /// Roll a die on a named RNG stream. A stream that does not exist yet is created from
     /// `stream_seed(game seed, name, key)`, which is recorded like any other insert.
     pub fn draw_die(&mut self, name: &str, key: u64, sides: u32) -> u32 {
@@ -223,6 +246,8 @@ impl<'a> Tx<'a> {
 mod tests {
     use super::*;
     use crate::state::{Battle, FieldKey, MetaWriter, RuleProfile, UnitWriter};
+    use mom_map::path::{CostLayer, CostTable};
+    use mom_map::TileRef;
     use mom_std::ids::{BattleId, SeatId, WizardId};
     use mom_std::value::Value;
 
@@ -515,5 +540,119 @@ mod tests {
         let patch = tx.commit();
         patch.inverse().apply(&mut s);
         assert_eq!(s.hash(), before);
+    }
+
+    /// A walking layer for `s`'s map: grass costs 2 half points, every other terrain is closed.
+    fn walk_table() -> CostTable {
+        let mut table = CostTable::default();
+        table.set("walk", 0, 2);
+        table
+    }
+
+    fn walk_layer(s: &GameState) -> CostLayer {
+        CostLayer::build(&s.map, &walk_table(), "walk")
+    }
+
+    fn tile(x: u16, y: u16) -> TileRef {
+        TileRef { plane: 0, x, y }
+    }
+
+    #[test]
+    fn a_cost_layer_is_state_and_enters_the_hash() {
+        let mut s = GameState::new(7, 10, 10);
+        let layer = walk_layer(&s);
+        let before = s.hash();
+        {
+            let mut tx = Tx::new(&mut s);
+            tx.set_move_costs("walk", Some(layer.clone())).unwrap();
+            tx.commit();
+        }
+        assert_eq!(s.map.move_cost("walk"), Some(&layer));
+        assert_ne!(s.hash(), before);
+    }
+
+    #[test]
+    fn terrain_change_through_tx_keeps_the_stored_cost_layer() {
+        // Quirk on (WLD-08): the layer is stored, so a terrain write must not refresh it. The
+        // derived layer would now be closed at that tile, so the test tells the two apart.
+        let mut s = GameState::new(7, 10, 10);
+        let layer = walk_layer(&s);
+        {
+            let mut tx = Tx::new(&mut s);
+            tx.set_move_costs("walk", Some(layer.clone())).unwrap();
+            tx.commit();
+        }
+        let with_layer = s.hash();
+        {
+            let mut tx = Tx::new(&mut s);
+            tx.set_tile(tile(3, 3), LayerKey::Terrain, 1).unwrap();
+            tx.commit();
+        }
+        assert_eq!(s.map.terrain[33], 1, "the terrain did change");
+        assert_eq!(s.map.move_cost("walk"), Some(&layer));
+        assert_ne!(s.hash(), with_layer, "the terrain is hashed too");
+        assert_ne!(
+            CostLayer::build(&s.map, &walk_table(), "walk"),
+            layer,
+            "a derived layer would have changed"
+        );
+    }
+
+    #[test]
+    fn inverse_of_a_cost_write_restores_the_hash() {
+        let mut s = GameState::new(7, 10, 10);
+        let layer = walk_layer(&s);
+        let before = s.hash();
+        let patch = {
+            let mut tx = Tx::new(&mut s);
+            tx.set_move_costs("walk", Some(layer)).unwrap();
+            tx.commit()
+        };
+        patch.inverse().apply(&mut s);
+        assert_eq!(s.hash(), before);
+        assert_eq!(s.map.move_cost("walk"), None);
+    }
+
+    #[test]
+    fn rollback_of_a_cost_write_restores_the_hash() {
+        let mut s = GameState::new(7, 10, 10);
+        let layer = walk_layer(&s);
+        let before = s.hash();
+        let mut tx = Tx::new(&mut s);
+        tx.set_move_costs("walk", Some(layer)).unwrap();
+        tx.rollback();
+        assert_eq!(s.hash(), before);
+    }
+
+    #[test]
+    fn a_layer_of_the_wrong_size_is_refused_and_writes_nothing() {
+        let mut s = GameState::new(7, 10, 10);
+        let small = walk_layer(&GameState::new(7, 4, 4));
+        let before = s.hash();
+        {
+            let mut tx = Tx::new(&mut s);
+            assert_eq!(
+                tx.set_move_costs("walk", Some(small)),
+                Err(Reject::OutOfBounds)
+            );
+            assert!(tx.commit().ops.is_empty());
+        }
+        assert_eq!(s.hash(), before);
+        assert_eq!(s.map.move_cost("walk"), None);
+    }
+
+    #[test]
+    fn a_stored_cost_layer_survives_a_serialisation_round_trip() {
+        let mut s = GameState::new(7, 10, 10);
+        let layer = walk_layer(&s);
+        {
+            let mut tx = Tx::new(&mut s);
+            tx.set_move_costs("walk", Some(layer.clone())).unwrap();
+            tx.commit();
+        }
+        let bytes = postcard::to_allocvec(&s).unwrap();
+        let back: GameState = postcard::from_bytes(&bytes).unwrap();
+        assert_eq!(back.map.move_cost("walk"), Some(&layer));
+        assert_eq!(back.hash(), s.hash());
     }
 }
