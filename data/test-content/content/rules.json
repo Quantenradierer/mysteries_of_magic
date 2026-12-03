@@ -1,0 +1,5 @@
+[
+  {"kind":"ruleConstants","id":"test:ruleConstants/core",
+   "values":{"startingCapital":3,"maxSiteLevel":3,"researchStep":10},
+   "provenance":{"source":"test"}}
+]

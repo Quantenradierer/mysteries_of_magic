@@ -1,0 +1,8 @@
+[
+  {"kind":"race","id":"test:race/plainsfolk","hireCost":3,
+   "provenance":{"source":"test"}},
+  {"kind":"unit","id":"test:unit/spearman","cost":20,"moves":1,"race":"test:race/plainsfolk",
+   "provenance":{"source":"test"}},
+  {"kind":"unit","id":"test:unit/swordsman","cost":30,"moves":1,"race":"test:race/plainsfolk",
+   "provenance":{"source":"test"}}
+]

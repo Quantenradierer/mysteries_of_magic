@@ -1,0 +1,6 @@
+[
+  {"kind":"terrain","id":"test:terrain/plain","moveCost":1,"provenance":{"source":"test"}},
+  {"kind":"terrain","id":"test:terrain/forest","moveCost":2,"provenance":{"source":"test"}},
+  {"kind":"terrain","id":"test:terrain/mountain","moveCost":3,"provenance":{"source":"test"}},
+  {"kind":"terrain","id":"test:terrain/ocean","moveCost":0,"provenance":{"source":"test"}}
+]

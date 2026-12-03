@@ -10,11 +10,44 @@
     },
     "id": {
       "type": "string"
+    },
+    "provenance": {
+      "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "additionalProperties": false,
   "required": [
     "id",
     "hireCost"
-  ]
+  ],
+  "$defs": {
+    "Provenance": {
+      "description": "Where a record's values came from. Neutral test content says `source: \"test\"`.",
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ]
+    }
+  }
 }
