@@ -1,0 +1,212 @@
+//! Patch files (architecture §6, "Loading is one pipeline"; ADR-0410). A patch file is a JSON array
+//! of entries. An entry merges (RFC 7396), patches (RFC 6902 with selectors, ADR-0390) or adds a
+//! record with a new ID. Patches run after every mod's content is loaded and before interning
+//! (`build_content`), in load order.
+
+use alloc::collections::BTreeMap;
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+
+use serde_json::Value;
+
+use crate::error::ModError;
+use crate::patch::{json_patch, merge_patch};
+use crate::pipeline::{ContentFile, LoadedMod, PatchFile};
+
+/// Where a record sits: mod index, content file index, record index.
+type Slot = (usize, usize, usize);
+
+/// One parsed patch entry. `Merge` and `Patch` carry the target ID.
+enum Entry<'a> {
+    Add(&'a Value),
+    Merge(&'a str, &'a Value),
+    Patch(&'a str, &'a Value),
+}
+
+/// Who wrote a patch file, for error messages.
+struct Origin {
+    source: String,
+    mod_id: String,
+    file: String,
+}
+
+impl Origin {
+    /// An error on entry `entry`. A non-empty `target` leads the reason.
+    fn entry_error(&self, entry: usize, target: &str, reason: &str) -> ModError {
+        let reason = if target.is_empty() {
+            reason.to_string()
+        } else {
+            format!("{target}: {reason}")
+        };
+        ModError::Patch {
+            source: self.source.clone(),
+            mod_id: self.mod_id.clone(),
+            file: self.file.clone(),
+            entry,
+            reason,
+        }
+    }
+
+    fn file_error(&self, reason: &str) -> ModError {
+        ModError::PatchFile {
+            source: self.source.clone(),
+            mod_id: self.mod_id.clone(),
+            file: self.file.clone(),
+            reason: reason.to_string(),
+        }
+    }
+}
+
+/// Apply every mod's patch files to the content of `mods`, in load order. A patch may target any
+/// record of any mod. An added record goes into a new content file named after its patch file, so
+/// `build_content` validates it like the rest.
+pub fn apply_patches(mods: &mut [LoadedMod]) -> Result<(), ModError> {
+    let mut slots = index_records(mods);
+    for m in 0..mods.len() {
+        let patches = mods[m].patches.clone();
+        for patch in &patches {
+            apply_file(mods, m, patch, &mut slots)?;
+        }
+    }
+    Ok(())
+}
+
+/// The slot of every record by ID. A repeated ID keeps its first slot; `build_content` reports it.
+fn index_records(mods: &[LoadedMod]) -> BTreeMap<String, Slot> {
+    let mut slots = BTreeMap::new();
+    for (m, lm) in mods.iter().enumerate() {
+        for (f, file) in lm.content.iter().enumerate() {
+            let items: &[Value] = match file.value.as_array() {
+                Some(list) => list,
+                None => &[],
+            };
+            for (r, item) in items.iter().enumerate() {
+                if let Some(id) = item.get("id").and_then(Value::as_str) {
+                    slots.entry(id.to_string()).or_insert((m, f, r));
+                }
+            }
+        }
+    }
+    slots
+}
+
+/// Apply one patch file of mod `m`.
+fn apply_file(
+    mods: &mut [LoadedMod],
+    m: usize,
+    patch: &PatchFile,
+    slots: &mut BTreeMap<String, Slot>,
+) -> Result<(), ModError> {
+    let origin = Origin {
+        source: mods[m].source.clone(),
+        mod_id: mods[m].manifest.id.clone(),
+        file: patch.path.clone(),
+    };
+    let entries = parse_file(&origin, &patch.bytes)?;
+    // The content file that holds this patch file's added records, once there is one.
+    let mut added: Option<usize> = None;
+    for (i, item) in entries.iter().enumerate() {
+        let Some(entry) = parse_entry(item) else {
+            return Err(origin.entry_error(
+                i,
+                "",
+                "an entry is {\"add\": record}, {\"target\", \"merge\": object} or {\"target\", \"patch\": array}",
+            ));
+        };
+        match entry {
+            Entry::Add(record) => {
+                let Some(id) = record.get("id").and_then(Value::as_str) else {
+                    return Err(origin.entry_error(i, "", "an added record needs a string ID"));
+                };
+                if slots.contains_key(id) {
+                    return Err(origin.entry_error(i, id, "the ID is already defined"));
+                }
+                let file = match added {
+                    Some(file) => file,
+                    None => {
+                        mods[m].content.push(ContentFile {
+                            path: patch.path.clone(),
+                            value: Value::Array(Vec::new()),
+                        });
+                        let file = mods[m].content.len() - 1;
+                        added = Some(file);
+                        file
+                    }
+                };
+                if let Value::Array(list) = &mut mods[m].content[file].value {
+                    list.push(record.clone());
+                    slots.insert(id.to_string(), (m, file, list.len() - 1));
+                }
+            }
+            Entry::Merge(target, merge) => {
+                let rec = record_mut(mods, slots, target)
+                    .ok_or_else(|| origin.entry_error(i, target, "no record has this ID"))?;
+                merge_patch(rec, merge);
+                if !keeps_id(rec, target) {
+                    return Err(origin.entry_error(i, target, "a patch cannot change the ID"));
+                }
+            }
+            Entry::Patch(target, ops) => {
+                let rec = record_mut(mods, slots, target)
+                    .ok_or_else(|| origin.entry_error(i, target, "no record has this ID"))?;
+                json_patch(rec, ops).map_err(|e| origin.entry_error(i, target, &e.to_string()))?;
+                if !keeps_id(rec, target) {
+                    return Err(origin.entry_error(i, target, "a patch cannot change the ID"));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// The entries of a patch file, which must be a JSON array.
+fn parse_file(origin: &Origin, bytes: &[u8]) -> Result<Vec<Value>, ModError> {
+    let value: Value = serde_json::from_slice(bytes).map_err(|e| {
+        origin.file_error(&format!(
+            "not valid JSON at line {}, column {}: {}",
+            e.line(),
+            e.column(),
+            e
+        ))
+    })?;
+    match value {
+        Value::Array(list) => Ok(list),
+        _ => Err(origin.file_error("a patch file is a JSON array of entries")),
+    }
+}
+
+/// Classify one entry. An entry has exactly the members of one form.
+fn parse_entry(item: &Value) -> Option<Entry<'_>> {
+    let map = item.as_object()?;
+    if let Some(record) = map.get("add") {
+        return (map.len() == 1 && record.is_object()).then_some(Entry::Add(record));
+    }
+    if map.len() != 2 {
+        return None;
+    }
+    let target = map.get("target")?.as_str()?;
+    if let Some(merge) = map.get("merge") {
+        return merge.is_object().then_some(Entry::Merge(target, merge));
+    }
+    map.get("patch").map(|ops| Entry::Patch(target, ops))
+}
+
+/// The record with this ID, mutably.
+fn record_mut<'a>(
+    mods: &'a mut [LoadedMod],
+    slots: &BTreeMap<String, Slot>,
+    id: &str,
+) -> Option<&'a mut Value> {
+    let &(m, f, r) = slots.get(id)?;
+    mods.get_mut(m)?
+        .content
+        .get_mut(f)?
+        .value
+        .as_array_mut()?
+        .get_mut(r)
+}
+
+fn keeps_id(record: &Value, id: &str) -> bool {
+    record.get("id").and_then(Value::as_str) == Some(id)
+}

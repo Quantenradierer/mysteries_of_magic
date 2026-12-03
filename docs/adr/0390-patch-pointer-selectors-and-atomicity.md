@@ -18,5 +18,5 @@ Architecture §6 says mods patch precisely with JSON Patch (RFC 6902), "extended
 ## Consequences
 
 - The pointer grammar is small and is implemented once in `mom-modhost/src/patch.rs`. A later change, such as a selector on a non-string member, changes that file and this ADR.
-- Patch files (the `{target, patch}` and `{target, merge}` entries) and the conflict report use these paths. They are in T-020a.
+- Patch files (the `{target, patch}` and `{target, merge}` entries) and the conflict report use these paths. Patch files are in T-020a; the conflict report is in T-020c.
 - Escaping `[` in a name would need a new rule. No content name uses it today.

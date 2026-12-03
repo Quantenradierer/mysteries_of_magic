@@ -31,6 +31,23 @@ pub enum ModError {
         path: String,
         reason: String,
     },
+    /// A patch file is not valid JSON, or not a JSON array of entries. `file` is its path in the mod.
+    PatchFile {
+        source: String,
+        mod_id: String,
+        file: String,
+        reason: String,
+    },
+    /// A patch entry fails: its target is missing, its shape is wrong, an `add` reuses an ID, a patch
+    /// changes the ID, or a JSON Patch fails. `entry` is its index in the file. `reason` starts with
+    /// the target ID when the entry has one.
+    Patch {
+        source: String,
+        mod_id: String,
+        file: String,
+        entry: usize,
+        reason: String,
+    },
     /// More IDs than a `u16` index can hold.
     TooManyIds { count: usize },
     /// Two inputs carry the same mod ID.
@@ -138,6 +155,25 @@ impl fmt::Display for ModError {
             } => {
                 let from = source_label(source);
                 write!(f, "mod {mod_id}{from}: {file} at {path}: {reason}")
+            }
+            ModError::PatchFile {
+                source,
+                mod_id,
+                file,
+                reason,
+            } => {
+                let from = source_label(source);
+                write!(f, "mod {mod_id}{from}: {file}: {reason}")
+            }
+            ModError::Patch {
+                source,
+                mod_id,
+                file,
+                entry,
+                reason,
+            } => {
+                let from = source_label(source);
+                write!(f, "mod {mod_id}{from}: {file} entry {entry}: {reason}")
             }
             ModError::TooManyIds { count } => {
                 write!(f, "{count} content IDs; at most 65536 fit in a u16 index")
