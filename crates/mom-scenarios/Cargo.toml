@@ -1,0 +1,20 @@
+[package]
+name = "mom-scenarios"
+description = "AT-xxx scenario runner and acceptance-test coverage check (std, test-only: not in the shipped build)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mom-core.workspace = true
+mom-modhost.workspace = true
+mom-map.workspace = true
+mom-session.workspace = true
+mom-std.workspace = true
+semver.workspace = true
+serde.workspace = true
+toml = "0.9"
+
+[lints]
+workspace = true

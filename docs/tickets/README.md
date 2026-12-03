@@ -152,7 +152,8 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-025b](T-025b-persist-wasm-byte-identity.md) | mom-persist in the browser build: byte-identical saves in WASM | Core foundations | T-025 | done |
 | [T-025c](T-025c-persist-wasm-in-shipped-build.md) | mom-persist in the shipped browser build within the size budget | Core foundations | T-025b | blocked (owner: ADR-0480) |
 | [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | done |
-| [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | ready |
+| [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | done |
+| [T-027a](T-027a-scenario-stats-and-seeded-loops.md) | mom-scenarios: stat assertions, explain checks and seeded statistical loops | Core foundations | T-027, T-029 | ready |
 | [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-022b, T-002 | ready |
 | [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | ready |
 | [T-030](T-030-new-game-capital-calendar.md) | New game: setup, seats, capital from data, calendar and turn start | Vertical slice | T-029 | ready |
@@ -172,7 +173,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-044](T-044-ui-main-screen-slice.md) | ui: main screen for the slice | Vertical slice | T-043, T-034 | ready |
 | [T-045](T-045-battle-screen-slice.md) | Battle screen for the slice | Vertical slice | T-044, T-038 | ready |
 | [T-046](T-046-online-client-two-browsers.md) | Online client and two-browser end-to-end test | Vertical slice | T-045, T-040 | ready |
-| [T-047](T-047-slice-system-ats-gate.md) | Slice system tests and vertical slice gate report | Vertical slice | T-046, T-041, T-027, T-034, T-038 | ready |
+| [T-047](T-047-slice-system-ats-gate.md) | Slice system tests and vertical slice gate report | Vertical slice | T-046, T-041, T-027a, T-034, T-038 | ready |
 | [T-048](T-048-hotseat.md) | Hotseat: several local seats with handover | Multiplayer v1 | T-047 | ready |
 | [T-049](T-049-simultaneous-scheduler.md) | Simultaneous turns: scheduler, ready, turn timer | Multiplayer v1 | T-047 | ready |
 | [T-050](T-050-simultaneous-conflict-rules.md) | Simultaneous turns: conflict rules and until-contact mode | Multiplayer v1 | T-049 | ready |
