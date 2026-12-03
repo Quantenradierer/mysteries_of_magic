@@ -1,5 +1,5 @@
 {
-  "description": "Golden replay for the toolchain spike. Re-recorded for T-009a (Meta gained the debug flag, serialised with the state, so every hash moved; the replayed commands, their results and the runaway rejection are unchanged). Re-recorded for T-010a (MapState gained the mod-layer map `ext`, a BTreeMap that is empty in this replay; postcard is positional, so the empty map adds bytes to the canonical state and every hash moved; the replayed commands, results and the runaway rejection are unchanged). Re-recorded for T-011 (MapState gained seat slots and per-seat fog layers, all serialised, so every hash moved; the replayed commands, results and the runaway rejection are unchanged). Re-recorded 2026-12-02 for T-007a (Unit gained the component map `c`, so the canonical bytes of every unit changed and every hash after the first Spawn moved; the command log and the runaway hashes are unchanged). Re-recorded 2026-12-02 for T-008a (the state gained a seats table and the Wizard row gained seat and rule_profile, so the canonical bytes changed and every hash moved; the command log is unchanged). Re-recorded for T-010 (the map is now mom-map MapState: a plane list with key, size and wrap flags, plus the same flat layers; the hash covers the whole state, so every hash moved; the replayed commands and their results are unchanged). Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Re-recorded for T-012b (MapState gained move_costs, the stored movement-cost layers, an empty map in this replay; postcard is positional, so every hash moved; the replayed commands, their results and the runaway rejection are unchanged). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
+  "description": "Golden replay for the toolchain spike. Re-recorded for T-009a (Meta gained the debug flag, serialised with the state, so every hash moved; the replayed commands, their results and the runaway rejection are unchanged). Re-recorded for T-010a (MapState gained the mod-layer map `ext`, a BTreeMap that is empty in this replay; postcard is positional, so the empty map adds bytes to the canonical state and every hash moved; the replayed commands, results and the runaway rejection are unchanged). Re-recorded for T-011 (MapState gained seat slots and per-seat fog layers, all serialised, so every hash moved; the replayed commands, results and the runaway rejection are unchanged). Re-recorded 2026-12-02 for T-007a (Unit gained the component map `c`, so the canonical bytes of every unit changed and every hash after the first Spawn moved; the command log and the runaway hashes are unchanged). Re-recorded 2026-12-02 for T-008a (the state gained a seats table and the Wizard row gained seat and rule_profile, so the canonical bytes changed and every hash moved; the command log is unchanged). Re-recorded for T-010 (the map is now mom-map MapState: a plane list with key, size and wrap flags, plus the same flat layers; the hash covers the whole state, so every hash moved; the replayed commands and their results are unchanged). Re-recorded 2026-12-02 for T-006 (the state is now entity tables, RNG streams and meta behind Tx; the hash covers the whole state, so every hash moved; the core RNG stream keeps its seed). Re-recorded for T-012c (MapState gained no field; Meta gained game_options, the game-scoped option map that holds the terrain-change quirk, always non-empty from its registry default, so every hash moved; the replayed commands and their results are unchanged, and the runaway reject is unchanged). Re-recorded for T-012b (MapState gained move_costs, the stored movement-cost layers, an empty map in this replay; postcard is positional, so every hash moved; the replayed commands, their results and the runaway rejection are unchanged). Native (cargo test), WASM in the browser page must all produce these hashes. Re-recorded 2026-12-02 for T-003 (state gained counter and hook fields; the EndTurn step runs the Rhai hook). Re-record only on purpose, in the same PR as the rule change.",
   "seed": "7",
   "width": 60,
   "height": 40,
@@ -11,17 +11,17 @@
     { "t": "Roll", "sides": 512 }
   ],
   "hashes": [
-    "17566213564246120170",
-    "15557700550396212435",
-    "9999400281955811326",
-    "886573759431519891",
-    "10422623336694650902"
+    "2020003277163114220",
+    "14978475362753282544",
+    "2866687881992868313",
+    "1670678059408818860",
+    "10489564890536784887"
   ],
   "runaway": {
     "hook": "fn on_end_turn(counter, turn) { loop { } }",
     "log": [ { "t": "EndTurn" } ],
     "hashes": [
-    "14277400628191648954"
+    "116727875110925855"
   ],
     "reject": { "Script": "Limit" }
   }

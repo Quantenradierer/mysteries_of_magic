@@ -117,7 +117,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-012](T-012-map-movement-pathfinding.md) | mom-map: movement profiles, cost layers in half points, A* with wrap | Core foundations | T-011, T-011b | done |
 | [T-012a](T-012a-map-portal-edges-in-search.md) | mom-map: portal edges in A* and path_cost | Core foundations | T-012 | done |
 | [T-012b](T-012b-map-cost-layers-as-state.md) | mom-core: cost layers as state (storage and Tx writes) | Core foundations | T-012, T-009b | done |
-| [T-012c](T-012c-map-terrain-quirk-switch.md) | mom-core: terrain-change quirk switch and cost-layer refresh rules | Core foundations | T-012b, T-009b | ready |
+| [T-012c](T-012c-map-terrain-quirk-switch.md) | mom-core: terrain-change quirk switch and cost-layer refresh rules | Core foundations | T-012b, T-009b | done |
 | [T-013](T-013-rules-stats-modifiers.md) | mom-rules: stat registry, modifier phases, total order, clamp, rounding | Core foundations | T-008 | done |
 | [T-013a](T-013a-rules-modifier-groups.md) | mom-rules: modifier groups, sum and max aggregation | Core foundations | T-013 | done |
 | [T-014](T-014-rules-expression-language.md) | mom-rules: expression language: grammar, types, load errors | Core foundations | T-013 | done |

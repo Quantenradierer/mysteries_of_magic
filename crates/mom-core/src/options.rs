@@ -22,10 +22,12 @@ pub enum OptionValue {
     Int(i64),
 }
 
-/// Which entity an option is held by. Only wizards exist so far.
+/// Which entity an option is held by. `Wizard` values live in `Wizard::options` and change
+/// through `SetOption`; `Game` values live in `Meta::game_options` (architecture §9, WLD-08).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OptionScope {
     Wizard,
+    Game,
 }
 
 /// `deviation` marks remake behaviour 1.31 never had (architecture §6); `option` is any other
@@ -47,8 +49,20 @@ pub struct OptionDef {
     pub enabled_if: Option<&'static str>,
 }
 
-/// Test content (ADR-0004). The ids are neutral; no reference-tab name or value appears here.
+/// Game-scoped quirk: terrain changes keep the stored movement-cost layers (WLD-08, ADR-0310).
+/// Default off, so the layers stay derived from terrain. Its id is fixed by ADR-0260.
+pub const TERRAIN_CHANGE_KEEPS_MOVE_COST: &str = "classic.terrain-change-keeps-move-cost";
+
+/// Test content (ADR-0004) plus the one quirk row named by ADR-0260. The test ids are neutral;
+/// no reference-tab name or value appears here.
 pub const REGISTRY: &[OptionDef] = &[
+    OptionDef {
+        id: TERRAIN_CHANGE_KEEPS_MOVE_COST,
+        scope: OptionScope::Game,
+        kind: OptionKind::Option,
+        default: OptionValue::Bool(false),
+        enabled_if: None,
+    },
     OptionDef {
         id: "test:option/gate",
         scope: OptionScope::Wizard,
@@ -77,13 +91,28 @@ pub fn find(id: &str) -> Option<&'static OptionDef> {
     REGISTRY.iter().find(|def| def.id == id)
 }
 
-/// Every wizard-scoped option at its default: what a new wizard starts with.
-pub fn wizard_defaults() -> BTreeMap<String, OptionValue> {
+/// The registry row for `id` if it is wizard-scoped: the only ids `SetOption` may change.
+pub fn find_wizard(id: &str) -> Option<&'static OptionDef> {
+    find(id).filter(|def| def.scope == OptionScope::Wizard)
+}
+
+/// Every option of `scope` at its default: what a new wizard or a new game starts with.
+fn defaults_of(scope: OptionScope) -> BTreeMap<String, OptionValue> {
     REGISTRY
         .iter()
-        .filter(|def| def.scope == OptionScope::Wizard)
+        .filter(|def| def.scope == scope)
         .map(|def| (String::from(def.id), def.default.clone()))
         .collect()
+}
+
+/// Every wizard-scoped option at its default: what a new wizard starts with.
+pub fn wizard_defaults() -> BTreeMap<String, OptionValue> {
+    defaults_of(OptionScope::Wizard)
+}
+
+/// Every game-scoped option at its default: what a new game's `Meta` starts with.
+pub fn game_defaults() -> BTreeMap<String, OptionValue> {
+    defaults_of(OptionScope::Game)
 }
 
 /// A value has the kind of its default when both are the same variant.
