@@ -1,7 +1,7 @@
 # T-064: Neutral player: neutral cities, raiders, rampaging monsters
 Status: ready
 Epic: World and setup
-Depends on: T-060, T-063, T-034
+Depends on: T-060, T-063, T-034, T-023a
 Architecture: §8 AI architecture ("Neutral player"), §7 Turns and multiplayer (aiTurn window)
 Requirements: WLD-21, WLD-39, WLD-40, WLD-41, WLD-42, WLD-43, AI-04
 Tests: AT-WLD-24, AT-WLD-25

@@ -1,7 +1,7 @@
 # T-098: mom-ai: AiPlayer trait, budgets, what-if views, AI-only runner
 Status: ready
 Epic: Diplomacy and AI
-Depends on: T-047
+Depends on: T-047, T-023a
 Architecture: §8 AI architecture, §16 Roadmap
 Requirements: AI-02 (harness), NFR-04 (budgets)
 Tests: new unit tests

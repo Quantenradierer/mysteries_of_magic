@@ -25,6 +25,7 @@ pub mod handler;
 pub mod move_costs;
 pub mod options;
 pub mod patch;
+pub mod phase;
 pub mod portal;
 pub mod script;
 pub mod state;
@@ -81,6 +82,12 @@ pub enum Command {
         sides: u32,
     },
     EndTurn,
+    /// Runs one turn-pipeline phase: the rule registered under `rule` runs once and the phase
+    /// raises `phase.<phase>` (T-023). Host-issued only; a client cannot submit it.
+    SysPhase {
+        phase: String,
+        rule: String,
+    },
     /// Setup window only (turn 1): sets what drives a seat.
     SetSeat {
         #[cfg_attr(feature = "ts", ts(type = "number"))]
@@ -164,6 +171,10 @@ pub enum EventKind {
     DebugApplied {
         op: String,
     },
+    /// A turn-pipeline phase ran (`phase.<phase>`, T-023).
+    PhaseRaised {
+        phase: String,
+    },
 }
 
 /// Who may learn of an event. Every event carries one; the session host filters on it (T-024).
@@ -238,6 +249,8 @@ pub enum Reject {
     DebugDisabled,
     /// A gold change whose sum would overflow `i64`.
     Overflow,
+    /// A `SysPhase` names a rule no phase registry holds.
+    UnknownPhaseRule(String),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
