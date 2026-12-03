@@ -10,6 +10,7 @@ publish.workspace = true
 mom-core.workspace = true
 mom-modhost.workspace = true
 mom-map.workspace = true
+mom-rules-classic.workspace = true
 mom-session.workspace = true
 mom-std.workspace = true
 semver.workspace = true

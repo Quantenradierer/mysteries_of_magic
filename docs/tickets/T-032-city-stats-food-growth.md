@@ -1,7 +1,7 @@
 # T-032: City stats I: food, maximum size and growth with explain
 Status: ready
 Epic: Vertical slice
-Depends on: T-030, T-015, T-016
+Depends on: T-030a, T-015, T-016
 Architecture: §5 Rules engine ("Stats"), §11 Presentation ("Tooltips that show the maths")
 Requirements: ECO-05, CTY-03 (basic), CTY-04
 Tests: AT-ECO-05, AT-CTY-04 (mechanic form)

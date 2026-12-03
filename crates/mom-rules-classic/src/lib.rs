@@ -7,6 +7,7 @@
 
 extern crate alloc;
 
+pub mod calendar;
 pub mod mapgen;
 
 pub use mapgen::{map_hash, GenError, MapGenerator, SliceGenerator, SliceParams};

@@ -5,7 +5,8 @@
     "provenance": {"source": "test"},
     "phases": [
       {"id": "test:phase/noop", "rule": "test:noop"},
-      {"id": "test:phase/counter", "rule": "test:counter"}
+      {"id": "test:phase/counter", "rule": "test:counter"},
+      {"id": "test:phase/turnStart", "rule": "classic:turnStart"}
     ]
   }
 ]

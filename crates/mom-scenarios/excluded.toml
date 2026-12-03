@@ -6,7 +6,7 @@
 "AT-SET-08" = "exact portrait count is original content; blocked on the base content pack (ADR-0004, T-124)"
 
 [pending]
-"T-030" = ["AT-SET-17", "AT-TRN-01"]
+"T-030a" = ["AT-SET-17"]
 "T-031" = ["AT-UNT-07", "AT-WLD-02", "AT-WLD-04", "AT-WLD-05"]
 "T-032" = ["AT-CTY-04", "AT-ECO-05"]
 "T-033" = ["AT-CTY-09", "AT-ECO-01"]
