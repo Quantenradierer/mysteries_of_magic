@@ -157,7 +157,9 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-028](T-028-wasm-gamehandle-client-sdk.md) | mom-wasm GameHandle, client-sdk CoreClient and core Worker | Core foundations | T-022, T-022b, T-002 | done |
 | [T-028a](T-028a-session-explain.md) | GameHandle explain and CoreClient.explain | Core foundations | T-028, T-015 | blocked (owner: explain query shape, ADR-0531) |
 | [T-028b](T-028b-command-builders-panic-hook.md) | typed command builders and core panic hook | Core foundations | T-028 | ready |
-| [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | ready |
+| [T-029](T-029-base-rules-crate-slice-mapgen.md) | mom-rules-classic skeleton and slice map generator | Vertical slice | T-021, T-023, T-012 | done |
+| [T-029a](T-029a-slice-mapgen-wasm-check.md) | Slice map hash in WASM, in its own build | Vertical slice | T-029 | ready |
+| [T-029b](T-029b-rule-function-registration.md) | mom-rules-classic: register stats, rule functions and phase bodies by name | Vertical slice | T-029 | ready |
 | [T-030](T-030-new-game-capital-calendar.md) | New game: setup, seats, capital from data, calendar and turn start | Vertical slice | T-029 | ready |
 | [T-031](T-031-unit-move-commands.md) | Unit commands: Move, Go To, Wait, Done, Sentry, unit cycle, vision on move | Vertical slice | T-030, T-012a, T-011a | ready |
 | [T-032](T-032-city-stats-food-growth.md) | City stats I: food, maximum size and growth with explain | Vertical slice | T-030, T-015, T-016 | ready |

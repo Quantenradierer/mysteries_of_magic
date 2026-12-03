@@ -15,6 +15,7 @@ mom-derive = { path = "crates/mom-derive" }
 mom-map = { path = "crates/mom-map" }
 mom-modhost = { path = "crates/mom-modhost" }
 mom-persist = { path = "crates/mom-persist" }
+mom-rules = { path = "crates/mom-rules" }
 mom-session = { path = "crates/mom-session" }
 
 serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
