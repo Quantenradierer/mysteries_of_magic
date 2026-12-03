@@ -11,6 +11,7 @@ pub mod error;
 pub mod glob;
 pub mod lock;
 pub mod manifest;
+pub mod patch;
 pub mod pipeline;
 pub mod records;
 pub mod resolve;
