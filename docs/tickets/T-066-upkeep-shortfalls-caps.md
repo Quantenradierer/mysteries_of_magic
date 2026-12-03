@@ -1,7 +1,7 @@
 # T-066: Upkeep, food deficit, shortfalls and reserve caps
 Status: ready
 Epic: Economy and cities
-Depends on: T-034
+Depends on: T-034, T-016a
 Architecture: §5 Rules engine (worked example 5), §7 Turns and multiplayer (upkeep, caps phases)
 Requirements: ECO-03, ECO-06, ECO-13, ECO-15, SYS-06
 Tests: AT-ECO-03, AT-ECO-06, AT-ECO-13, AT-SYS-04
