@@ -1,7 +1,7 @@
 # T-047: Slice system tests and vertical slice gate report
 Status: ready
 Epic: Vertical slice
-Depends on: T-046, T-041, T-027, T-034, T-038
+Depends on: T-046, T-041, T-027a, T-034, T-038
 Architecture: §16 Roadmap ("Vertical slice gate"), §13 Testing
 Requirements: SYS-01 (save/load), NFR-02, NFR-03
 Tests: AT-SYS-01 (slice form), AT-NFR-02, AT-NFR-03, and all 21 gate tests
