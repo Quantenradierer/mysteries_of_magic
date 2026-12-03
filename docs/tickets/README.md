@@ -137,7 +137,8 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | done |
 | [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | done |
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
-| [T-024](T-024-session-view-filter.md) | mom-session: seat view filter for state, patches and events | Core foundations | T-022, T-011, T-011a | ready |
+| [T-024](T-024-session-view-filter.md) | mom-session: seat view projection (state, visibility, redaction) | Core foundations | T-022, T-011, T-011a | done |
+| [T-024a](T-024a-session-view-patches.md) | mom-session: filtered patches and events per seat view | Core foundations | T-024 | ready |
 | [T-025](T-025-persist-save-format.md) | mom-persist: save = setup + lock + snapshots + log, MessagePack + deflate | Core foundations | T-022 | ready |
 | [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | ready |
 | [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | ready |
@@ -152,7 +153,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-036](T-036-combat-grid-deploy-turns.md) | mom-combat: battlefield grid, deployment, movement and turn order | Vertical slice | T-035 | ready |
 | [T-037](T-037-combat-melee-rolls.md) | mom-combat: melee with seeded to-hit and to-block rolls | Vertical slice | T-036 | ready |
 | [T-038](T-038-combat-end-xp-results.md) | mom-combat: battle end, write-back, experience and results | Vertical slice | T-037 | ready |
-| [T-039](T-039-server-websocket-host.md) | mom-server: axum WebSocket host, game actor, seat tokens | Vertical slice | T-024, T-025 | ready |
+| [T-039](T-039-server-websocket-host.md) | mom-server: axum WebSocket host, game actor, seat tokens | Vertical slice | T-024a, T-025 | ready |
 | [T-040](T-040-online-sequential-no-leaks.md) | Online sequential turns and hidden-information tests | Vertical slice | T-039, T-031 | ready |
 | [T-041](T-041-online-replay-cross-check.md) | AT-MP-10: online game log replayed natively and in the browser | Vertical slice | T-040, T-028 | ready |
 | [T-042](T-042-client-store-i18n-skin-keys.md) | client-sdk store, i18n keys and skin asset-key layer | Vertical slice | T-028 | ready |

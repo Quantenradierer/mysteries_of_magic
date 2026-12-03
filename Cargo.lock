@@ -315,7 +315,9 @@ name = "mom-session"
 version = "0.0.1"
 dependencies = [
  "mom-core",
+ "mom-map",
  "mom-std",
+ "postcard",
  "serde",
  "serde_json",
  "ts-rs",

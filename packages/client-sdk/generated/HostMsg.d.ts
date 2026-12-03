@@ -3,7 +3,8 @@ import type { Event } from "./Event.d";
 import type { Patch } from "./Patch";
 
 /**
- * The batch a client receives for one accepted input: its events, its patch and the hash after
- * it. Filtering by seat view is T-024; for now every event goes to every client.
+ * The batch for one accepted input: its events, its patch and the hash after it. This is the
+ * unfiltered batch. `view` holds the per-seat projection (T-024); the filtered batch is T-024a,
+ * and the transport that sends it is T-039.
  */
 export type HostMsg = { seq: string, events: Array<Event>, patch: Patch, hash: string, };
