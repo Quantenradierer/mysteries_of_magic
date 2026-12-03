@@ -8,13 +8,16 @@ extern crate alloc;
 mod effect;
 mod explain;
 pub mod expr;
+mod hook;
 mod index;
 
-pub use effect::{Effect, Holder, Scope, TagId};
+pub use effect::{Action, Effect, Holder, Scope, TagId};
 pub use explain::{ExplainStep, Explanation, I18nKey, SourceRef};
+pub use hook::{ActionSink, Applied, RaiseError};
 pub use index::{EffectIndex, ProviderError};
 
 use alloc::collections::BTreeMap;
+use alloc::string::String;
 use alloc::vec::Vec;
 
 use explain::{key, BASE, CLAMP_MAX, CLAMP_MIN, ROUND, UNLABELLED};
@@ -34,6 +37,11 @@ pub struct ContentId(pub u32);
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct SourceRank(pub u32);
+
+/// A named moment that triggers run at (architecture §5, "Hooks"). Names are registered once with
+/// `Rules::define_hook`; IDs are numbers assigned in that order.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct HookId(pub u32);
 
 /// A modifier group. Defined once with `Rules::define_group`; members decide how they combine.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -151,6 +159,7 @@ pub struct Rules {
     groups: BTreeMap<GroupId, Aggregate>,
     /// Explain labels per content ID (ADR-0220). Unlabelled content falls back to a generic key.
     labels: BTreeMap<ContentId, I18nKey>,
+    hooks: BTreeMap<String, HookId>,
 }
 
 impl Rules {
@@ -196,6 +205,21 @@ impl Rules {
             steps,
             parts: Vec::new(),
         }
+    }
+
+    /// Register a hook name. Returns `None` if the name is already registered.
+    pub fn define_hook(&mut self, name: &str) -> Option<HookId> {
+        if self.hooks.contains_key(name) {
+            return None;
+        }
+        let id = HookId(self.hooks.len() as u32);
+        self.hooks.insert(name.into(), id);
+        Some(id)
+    }
+
+    /// The ID of a registered hook name.
+    pub fn hook(&self, name: &str) -> Option<HookId> {
+        self.hooks.get(name).copied()
     }
 
     /// Register the i18n key for a content ID's modifiers. Each content ID has at most one key.

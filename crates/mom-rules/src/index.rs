@@ -11,7 +11,8 @@ use alloc::vec::Vec;
 
 use crate::effect::{Effect, Holder, Scope, TagId};
 use crate::expr::{EvalError, Expr, Value};
-use crate::{ContentId, Modifier, SourceRank, StatId};
+use crate::hook::{self, ActionSink, RaiseError};
+use crate::{ContentId, HookId, Modifier, SourceRank, StatId};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ProviderError {
@@ -37,6 +38,7 @@ pub struct EffectIndex {
     effects: BTreeMap<(Holder, u32), Live>,
     by_stat: BTreeMap<StatId, BTreeSet<(Holder, u32)>>,
     by_tag: BTreeMap<TagId, BTreeSet<(Holder, u32)>>,
+    by_hook: BTreeMap<HookId, BTreeSet<(Holder, u32)>>,
 }
 
 impl EffectIndex {
@@ -63,7 +65,9 @@ impl EffectIndex {
             Effect::Grant { tag, .. } => {
                 self.by_tag.entry(*tag).or_default().insert(key);
             }
-            Effect::Trigger { .. } | Effect::Restrict { .. } => {}
+            Effect::Trigger { on, .. } => {
+                self.by_hook.entry(*on).or_default().insert(key);
+            }
         }
         self.effects.insert(key, Live { source, effect });
         Ok(())
@@ -78,7 +82,7 @@ impl EffectIndex {
         match &live.effect {
             Effect::Modifier { stat, .. } => unindex(&mut self.by_stat, stat, &key),
             Effect::Grant { tag, .. } => unindex(&mut self.by_tag, tag, &key),
-            Effect::Trigger { .. } | Effect::Restrict { .. } => {}
+            Effect::Trigger { on, .. } => unindex(&mut self.by_hook, on, &key),
         }
         true
     }
@@ -178,6 +182,56 @@ impl EffectIndex {
         Ok(false)
     }
 
+    /// Runs the triggers on `hook` that reach `subject` and whose `when` holds, in the total
+    /// order: priority, source rank, content ID, entity, then holder and slot (architecture §5).
+    /// Actions run through `sink` as they come up, so a later trigger sees an earlier one's writes.
+    pub fn raise<S: ActionSink>(
+        &self,
+        hook: HookId,
+        subject: Holder,
+        values: &[Value<'_>],
+        sink: &mut S,
+    ) -> Result<(), RaiseError<S::Error>> {
+        let Some(keys) = self.by_hook.get(&hook) else {
+            return Ok(());
+        };
+        let mut due = Vec::new();
+        for key in keys {
+            let live = &self.effects[key];
+            let Effect::Trigger {
+                key: content,
+                scope,
+                priority,
+                when,
+                actions,
+                ..
+            } = &live.effect
+            else {
+                continue;
+            };
+            let reached = reaches(*scope, key.0, subject)
+                .and_then(|r| Ok(r && condition(when, values)?))
+                .map_err(RaiseError::Provider)?;
+            if !reached {
+                continue;
+            }
+            let order = (
+                *priority,
+                live.source,
+                *content,
+                entity_number(key.0),
+                key.0,
+                key.1,
+            );
+            due.push((order, key.0, actions));
+        }
+        due.sort_by_key(|d| d.0);
+        for (_, holder, actions) in due {
+            hook::run(actions, holder, values, sink)?;
+        }
+        Ok(())
+    }
+
     /// The content IDs and slots of every effect registered on `holder`, ignoring scope. Used by
     /// tests and content tooling to list what an entity provides.
     pub fn content_on(&self, holder: Holder) -> Vec<(ContentId, u32)> {
@@ -187,18 +241,13 @@ impl EffectIndex {
             .map(|((_, slot), live)| match &live.effect {
                 Effect::Modifier { key, .. }
                 | Effect::Grant { key, .. }
-                | Effect::Trigger { key }
-                | Effect::Restrict { key } => (*key, *slot),
+                | Effect::Trigger { key, .. } => (*key, *slot),
             })
             .collect()
     }
 }
 
-fn unindex<K: Ord + Copy>(
-    map: &mut BTreeMap<K, BTreeSet<(Holder, u32)>>,
-    k: &K,
-    key: &(Holder, u32),
-) {
+fn unindex<K: Ord>(map: &mut BTreeMap<K, BTreeSet<(Holder, u32)>>, k: &K, key: &(Holder, u32)) {
     if let Some(set) = map.get_mut(k) {
         set.remove(key);
         if set.is_empty() {
