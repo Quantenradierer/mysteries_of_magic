@@ -1,5 +1,5 @@
 # T-021: data/test-content: neutral test data mod through the public loader
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-019a
 Architecture: §6 Mod system ("Data mods in detail"), §16 Roadmap ("Build first" item 7)
@@ -18,9 +18,9 @@ Neutral test content, loaded exactly like any mod, for engine tests and the vert
 - Anything transcribed from the spec's reference tabs (forbidden until ADR-0004 decides; see README).
 
 ## Acceptance criteria
-- [ ] Loads with zero errors and zero warnings.
-- [ ] Records carry a `provenance` field (`source: "test"`).
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Loads with zero errors and zero warnings.
+- [x] Records carry a `provenance` field (`source: "test"`).
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 Later tickets add test records they need (for example `test:unit/archer`, `test:retort/…`); keep names generic.

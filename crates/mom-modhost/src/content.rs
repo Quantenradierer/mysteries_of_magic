@@ -12,6 +12,15 @@ use alloc::vec::Vec;
 use schemars::JsonSchema;
 use serde::Deserialize;
 
+/// Where a record's values came from. Neutral test content says `source: "test"`.
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Provenance {
+    pub source: String,
+    #[serde(default)]
+    pub note: Option<String>,
+}
+
 /// One content record. The `kind` member selects the type.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, JsonSchema)]
 #[serde(tag = "kind", rename_all = "camelCase")]
@@ -51,6 +60,9 @@ impl Record {
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Unit {
     pub id: String,
+    /// Where the values came from (ADR-0360). Optional for old content; test content sets `"test"`.
+    #[serde(default)]
+    pub provenance: Option<Provenance>,
     pub cost: u32,
     pub moves: u16,
     /// A `race` ID.
@@ -61,6 +73,9 @@ pub struct Unit {
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Race {
     pub id: String,
+    /// Where the values came from (ADR-0360). Optional for old content; test content sets `"test"`.
+    #[serde(default)]
+    pub provenance: Option<Provenance>,
     pub hire_cost: u32,
 }
 
@@ -68,6 +83,9 @@ pub struct Race {
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Building {
     pub id: String,
+    /// Where the values came from (ADR-0360). Optional for old content; test content sets `"test"`.
+    #[serde(default)]
+    pub provenance: Option<Provenance>,
     pub cost: u32,
     /// `building` IDs that must exist first.
     #[serde(default)]
@@ -81,6 +99,9 @@ pub struct Building {
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Terrain {
     pub id: String,
+    /// Where the values came from (ADR-0360). Optional for old content; test content sets `"test"`.
+    #[serde(default)]
+    pub provenance: Option<Provenance>,
     pub move_cost: u16,
 }
 
@@ -89,6 +110,9 @@ pub struct Terrain {
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct RuleConstants {
     pub id: String,
+    /// Where the values came from (ADR-0360). Optional for old content; test content sets `"test"`.
+    #[serde(default)]
+    pub provenance: Option<Provenance>,
     pub values: BTreeMap<String, i64>,
 }
 

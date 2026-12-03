@@ -24,6 +24,17 @@
           "maximum": 65535,
           "minimum": 0
         },
+        "provenance": {
+          "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "race": {
           "description": "A `race` ID.",
           "type": "string"
@@ -52,6 +63,17 @@
         "kind": {
           "type": "string",
           "const": "race"
+        },
+        "provenance": {
+          "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
@@ -84,6 +106,17 @@
           "type": "string",
           "const": "building"
         },
+        "provenance": {
+          "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "requires": {
           "description": "`building` IDs that must exist first.",
           "type": "array",
@@ -115,6 +148,17 @@
           "format": "uint16",
           "maximum": 65535,
           "minimum": 0
+        },
+        "provenance": {
+          "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
@@ -135,6 +179,17 @@
           "type": "string",
           "const": "ruleConstants"
         },
+        "provenance": {
+          "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "values": {
           "type": "object",
           "additionalProperties": {
@@ -150,5 +205,27 @@
         "values"
       ]
     }
-  ]
+  ],
+  "$defs": {
+    "Provenance": {
+      "description": "Where a record's values came from. Neutral test content says `source: \"test\"`.",
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ]
+    }
+  }
 }

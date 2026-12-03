@@ -17,6 +17,17 @@
       "maximum": 65535,
       "minimum": 0
     },
+    "provenance": {
+      "description": "Where the values came from (ADR-0360). Optional for old content; test content sets `\"test\"`.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "race": {
       "description": "A `race` ID.",
       "type": "string"
@@ -28,5 +39,27 @@
     "cost",
     "moves",
     "race"
-  ]
+  ],
+  "$defs": {
+    "Provenance": {
+      "description": "Where a record's values came from. Neutral test content says `source: \"test\"`.",
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ]
+    }
+  }
 }

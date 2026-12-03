@@ -1,0 +1,10 @@
+[
+  {"kind":"building","id":"test:building/barracks","cost":5,"requires":[],
+   "condition":"site.level > 1 and site.ready",
+   "provenance":{"source":"test"}},
+  {"kind":"building","id":"test:building/granary","cost":4,"requires":[],
+   "provenance":{"source":"test"}},
+  {"kind":"building","id":"test:building/market","cost":9,"requires":["test:building/granary"],
+   "condition":"site.level >= 2",
+   "provenance":{"source":"test"}}
+]
