@@ -81,6 +81,7 @@ fn pipeline_from(content: &Content) -> TurnPipeline {
             .map(|p| PhaseDef {
                 id: p.id.clone(),
                 rule: p.rule.clone(),
+                window: false,
                 before: p.before.clone(),
                 after: p.after.clone(),
             })

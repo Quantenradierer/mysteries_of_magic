@@ -10,8 +10,6 @@ use mom_session::pipeline::{PhaseDef, PipelineError, TurnPipeline};
 use mom_session::{ControllerKind, Input, LogEntry, SessionError, SessionHost};
 use mom_std::ids::SeatId;
 
-const BASE: &str = include_str!("../../../data/test-content/pipeline/turn-pipeline.json");
-
 const NOOP: &str = "test:phase/noop";
 const COUNTER: &str = "test:phase/counter";
 const WINDOW: &str = "test:phase/ai-window";
@@ -36,8 +34,24 @@ fn controllers(with_ai: bool) -> BTreeMap<SeatId, ControllerKind> {
     kinds
 }
 
+/// The base list of the test content (`test:turnPipeline/classic`, data/test-content/content).
 fn base() -> Vec<PhaseDef> {
-    serde_json::from_str(BASE).expect("the test pipeline parses")
+    vec![
+        PhaseDef {
+            id: NOOP.into(),
+            rule: "test:noop".into(),
+            window: false,
+            before: None,
+            after: None,
+        },
+        PhaseDef {
+            id: COUNTER.into(),
+            rule: "test:counter".into(),
+            window: false,
+            before: None,
+            after: None,
+        },
+    ]
 }
 
 /// A window phase: no rule, just the window flag and its anchor.

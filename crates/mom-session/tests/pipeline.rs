@@ -28,12 +28,14 @@ fn base() -> Vec<PhaseDef> {
         PhaseDef {
             id: NOOP.into(),
             rule: "test:noop".into(),
+            window: false,
             before: None,
             after: None,
         },
         PhaseDef {
             id: COUNTER.into(),
             rule: "test:counter".into(),
+            window: false,
             before: None,
             after: None,
         },
