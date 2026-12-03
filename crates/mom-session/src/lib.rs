@@ -49,6 +49,9 @@ pub enum Input {
     },
     /// The seat has finished its actions for this turn.
     TurnReady,
+    /// The host gave up on the seat: its open decisions were answered with their defaults (each
+    /// logged as a `Command` before this entry), and the seat is ready. Host-only (T-022a).
+    Timeout,
 }
 
 /// One accepted input, as stored in the log.
@@ -89,6 +92,8 @@ pub enum SessionError {
     NoWizard(u32),
     /// The core refused the command.
     Core(Reject),
+    /// A `Timeout` entry was replayed while the seat still had a decision open (its ID).
+    OpenDecisions(u32),
 }
 
 /// The scheduler's decision on one command.

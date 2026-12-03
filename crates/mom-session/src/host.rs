@@ -61,6 +61,8 @@ impl SessionHost {
             let step = match &entry.input {
                 Input::Command { cmd } => host.submit(entry.seat, cmd.clone()).map(drop),
                 Input::TurnReady => host.turn_ready(entry.seat).map(drop),
+                // The decisions' `Decide` entries were replayed above; this entry only readies.
+                Input::Timeout => host.close_timeout(entry.seat).map(drop),
             };
             step.map_err(|error| ReplayError::Rejected { index, error })?;
             // A replayed step appends exactly the entry it was recorded as.
@@ -114,6 +116,32 @@ impl SessionHost {
         Ok(self.record_ready(seq, seat, Input::TurnReady))
     }
 
+    /// The host gives up on a seat: each of its open decisions is answered with its default (a
+    /// logged `Decide`, in decision-ID order), then a `Timeout` entry readies the seat. Refused
+    /// as a whole: if any answer is refused, the state, the log and the seq are left as they were.
+    pub fn timeout(&mut self, seat: SeatId) -> Result<HostMsg, SessionError> {
+        self.check_seat(seat)?;
+        let open: Vec<(u32, alloc::string::String)> = self
+            .state
+            .decisions
+            .iter()
+            .filter(|(_, d)| d.seat == seat)
+            .map(|(id, d)| (id.0, d.default.clone()))
+            .collect();
+        let saved_state = self.state.clone();
+        let saved_len = self.log.len();
+        let saved_seq = self.next_seq;
+        for (decision, option) in open {
+            if let Err(error) = self.submit(seat, Command::Decide { decision, option }) {
+                self.state = saved_state;
+                self.log.truncate(saved_len);
+                self.next_seq = saved_seq;
+                return Err(error);
+            }
+        }
+        self.close_timeout(seat)
+    }
+
     pub fn state(&self) -> &GameState {
         &self.state
     }
@@ -142,6 +170,17 @@ impl SessionHost {
             .iter()
             .find(|(_, w)| w.seat == seat)
             .map(|(id, _)| *id)
+    }
+
+    /// Readies a seat for a `Timeout` entry, once none of its decisions is still open.
+    fn close_timeout(&mut self, seat: SeatId) -> Result<HostMsg, SessionError> {
+        self.check_seat(seat)?;
+        if let Some(open) = self.state.decisions.iter().find(|(_, d)| d.seat == seat) {
+            return Err(SessionError::OpenDecisions(open.0 .0));
+        }
+        let seq = self.next_seq;
+        self.scheduler.timeout(seat);
+        Ok(self.record_ready(seq, seat, Input::Timeout))
     }
 
     fn check_seat(&self, seat: SeatId) -> Result<(), SessionError> {
