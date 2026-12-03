@@ -5,6 +5,11 @@ use mom_core::{Command, GameState};
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
+#[cfg(feature = "persist")]
+pub mod session;
+#[cfg(feature = "persist")]
+pub use session::SessionHandle;
+
 #[derive(Serialize)]
 #[cfg_attr(
     feature = "ts",
