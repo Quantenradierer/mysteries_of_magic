@@ -7,6 +7,7 @@
 extern crate alloc;
 
 pub mod checks;
+pub mod conflicts;
 pub mod content;
 pub mod error;
 pub mod glob;
@@ -24,6 +25,7 @@ pub use error::ModError;
 pub use glob::glob_match;
 pub use lock::{content_hash, LockedMod, RulesetLock};
 pub use manifest::{parse_manifest, Manifest, Tier};
+pub use conflicts::Conflict;
 pub use patch_files::apply_patches;
 pub use pipeline::{load_mods, ContentFile, LoadedMod, ModSource, PatchFile};
 pub use records::{build_content, Content, Entry};

@@ -1,5 +1,5 @@
 # T-020c: mom-modhost: conflict report
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-020a
 Architecture: §6 Mod system ("Patch semantics, load order and conflicts")
@@ -18,10 +18,10 @@ The loader reports who wrote what: two mods writing the same record path is a wa
 - Delete (T-020b).
 
 ## Acceptance criteria
-- [ ] Conflict report test with two mods writing the same path: names both mods, the path and the winner (test).
-- [ ] A path written by one mod, and paths that differ only in selector spelling, are not reported (test).
-- [ ] Permuted mod input gives the same report (test).
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] Conflict report test with two mods writing the same path: names both mods, the path and the winner (test).
+- [x] A path written by one mod, and paths that differ only in selector spelling, are not reported (test).
+- [x] Permuted mod input gives the same report (test).
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
 T-020a applies patches and the ID rule; this ticket adds the report on top of the same apply loop. An `add` by one mod followed by a merge by a later mod on the same leaf is a conflict on the added record.
