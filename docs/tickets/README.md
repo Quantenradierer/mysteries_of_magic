@@ -124,7 +124,8 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-014a](T-014a-rules-expression-evaluation.md) | mom-rules: expression evaluation | Core foundations | T-014 | done |
 | [T-014b](T-014b-rules-expression-lists.md) | mom-rules: expression list values and membership | Core foundations | T-014a | done |
 | [T-015](T-015-rules-explain-traces.md) | mom-rules: explain mode and Explanation boundary types | Core foundations | T-013 | done |
-| [T-016](T-016-rules-providers-grants-aggregates.md) | mom-rules: effect providers, per-stat index, grants, aggregate stats | Core foundations | T-014a, T-014b | ready |
+| [T-016](T-016-rules-providers-grants-aggregates.md) | mom-rules: effect providers, per-stat index, grants | Core foundations | T-014a, T-014b | done |
+| [T-016a](T-016a-rules-aggregate-stats.md) | mom-rules: aggregate stats (sum over a scope, then phases) | Core foundations | T-016 | ready |
 | [T-017](T-017-rules-hooks-triggers-actions.md) | mom-rules: hooks, triggers, declarative actions, restrictions | Core foundations | T-016, T-009 | ready |
 | [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, ruleset lock | Core foundations | T-005a | done |
 | [T-018a](T-018a-modhost-loading-pipeline.md) | mom-modhost: loading pipeline skeleton (discovery, globs, JSON hand-off) | Core foundations | T-018 | done |
@@ -177,7 +178,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-063](T-063-encounter-sites-guardians-treasure.md) | Encounter sites: guardians, confirmation, treasure | World and setup | T-059, T-038 | ready |
 | [T-064](T-064-neutral-player.md) | Neutral player: neutral cities, raiders, rampaging monsters | World and setup | T-060, T-063, T-034 | ready |
 | [T-065](T-065-tax-unrest-rebels.md) | Tax rate, unrest and rebels | Economy and cities | T-033 | ready |
-| [T-066](T-066-upkeep-shortfalls-caps.md) | Upkeep, food deficit, shortfalls and reserve caps | Economy and cities | T-034 | ready |
+| [T-066](T-066-upkeep-shortfalls-caps.md) | Upkeep, food deficit, shortfalls and reserve caps | Economy and cities | T-034, T-016a | ready |
 | [T-067](T-067-catchment-specials-farmers.md) | City catchment, terrain specials and farmer minimum | Economy and cities | T-033, T-060 | ready |
 | [T-068](T-068-founding-outposts.md) | Founding cities and outposts | Economy and cities | T-067 | ready |
 | [T-069](T-069-build-list-races.md) | Build list filtering and races as data | Economy and cities | T-034 | ready |

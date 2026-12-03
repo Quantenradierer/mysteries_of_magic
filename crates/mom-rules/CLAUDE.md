@@ -6,6 +6,7 @@ Rules engine: stats evaluated from a base plus ordered modifiers (architecture Â
 - Phases run in the order of `Phase::ALL`. Within a phase, modifiers apply in the order given by `Modifier`'s derived `Ord` (phase, priority, source, content ID, entity ID, then the rest). Keep that field order: it is the total order.
 - `Pct` operands are percentages in `Fx` (`from_int(10)` is 10%). `Pct` and `Mul` take their rounding from `Modifier.round` or else the stat's `round`. Never round implicitly (ADR-0100).
 - Clamp applies after rounding. Undefined stats panic: that is a load-time bug.
+- Effects (`src/effect.rs`) are data on a `Holder` in a caller-chosen slot. `EffectIndex` (`src/index.rs`) is the only path from effects to modifiers and tags: `insert`, `set`, `remove`, `remove_holder` keep the per-stat and per-tag indexes correct. Scopes that need battle, city or map data are refused (`UnsupportedScope`), never ignored. Decisions: ADR-0300, ADR-0301.
 - Modifier groups (`Rules::define_group`, `Modifier.group`) merge members of one group with the same phase and op at the position of the first member. `Sum` adds `Add` and `Pct` operands; `Max` keeps the largest of `Add`, `Pct` and `Mul`. `Cap`, `Floor` and `Set` never merge. The merge rule is ADR-0190.
 
 ## Expression language (T-014, ADR-0200, ADR-0201)

@@ -5,10 +5,14 @@
 
 extern crate alloc;
 
+mod effect;
 mod explain;
 pub mod expr;
+mod index;
 
+pub use effect::{Effect, Holder, Scope, TagId};
 pub use explain::{ExplainStep, Explanation, I18nKey, SourceRef};
+pub use index::{EffectIndex, ProviderError};
 
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
@@ -110,7 +114,8 @@ pub struct Modifier {
     pub group: Option<GroupId>,
 }
 
-/// The context a stat is evaluated in. Modifiers are a plain list until providers arrive (T-016).
+/// The context a stat is evaluated in. `modifiers` come from `EffectIndex::modifiers` (T-016), or a
+/// plain list in tests.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct StatCtx {
     pub unit: Option<UnitId>,

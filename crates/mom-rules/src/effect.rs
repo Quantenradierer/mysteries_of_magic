@@ -1,0 +1,85 @@
+//! Effects, the entities that hold them, and the scopes that decide who they reach (architecture
+//! §5, "Stats: every number is a query" and "Collecting and ordering modifiers").
+//!
+//! An effect is data. Content (T-019) builds these values; the index (`index.rs`) decides which
+//! are live for a subject and turns them into `Modifier`s for `Rules::stat` or tags for `has_tag`.
+
+use mom_std::fixed::{Fx, Rounding};
+use mom_std::ids::{UnitId, WizardId};
+
+use crate::expr::Expr;
+use crate::{ContentId, GroupId, Op, Phase, StatId};
+
+/// An ability or immunity tag, such as first strike. Numbers come from content, as stat IDs do.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TagId(pub u32);
+
+/// The entity an effect is attached to, or the subject a stat is queried for.
+///
+/// A unit's effects reach its owner through `Owner` and `OwnerUnits`, so a unit carries its owner.
+/// Cities, battles and sites have no holder yet; their scopes arrive with their tickets.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Holder {
+    World,
+    Wizard(WizardId),
+    Unit { id: UnitId, owner: WizardId },
+}
+
+/// Which subjects an effect reaches (architecture §5). The index refuses variants that need data
+/// the rules crate does not have yet (see `ProviderError::UnsupportedScope`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Scope {
+    /// The holder itself.
+    Self_,
+    /// The target of a battle or spell. Needs battle data.
+    Target,
+    /// The wizard who owns the subject (for a unit subject).
+    Owner,
+    /// Units of the holder's owner, including the holder when it is a unit.
+    OwnerUnits,
+    /// Cities of the owner. Needs city data.
+    OwnerCities,
+    /// Every wizard.
+    AllWizards,
+    /// Every wizard except the holder's wizard.
+    OtherWizards,
+    /// Every unit.
+    AllUnits,
+    /// Units in the same battle side. Needs battle data.
+    Side,
+    /// Units on the opposing battle side. Needs battle data.
+    EnemySide,
+    /// Units or cities near the holder. Needs map and battle data.
+    Aura,
+    /// Whatever the subject is: a world effect does not depend on its subject.
+    World,
+}
+
+/// One effect as content describes it. `key` is the content ID the effect came from; its label
+/// and source rank are registered with the index and rules (ADR-0220).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Effect {
+    Modifier {
+        key: ContentId,
+        stat: StatId,
+        scope: Scope,
+        /// A boolean condition over the caller's context. `None` is always true.
+        when: Option<Expr>,
+        phase: Phase,
+        priority: i16,
+        op: Op,
+        operand: Fx,
+        group: Option<GroupId>,
+        round: Option<Rounding>,
+    },
+    Grant {
+        key: ContentId,
+        tag: TagId,
+        scope: Scope,
+        when: Option<Expr>,
+    },
+    /// Placeholder: hooks and triggers arrive with T-017. The index stores it and never lives it.
+    Trigger { key: ContentId },
+    /// Placeholder: restrictions arrive with T-017. The index stores it and never lives it.
+    Restrict { key: ContentId },
+}
