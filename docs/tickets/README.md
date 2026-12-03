@@ -142,7 +142,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | ready |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view projection (state, visibility, redaction) | Core foundations | T-022, T-011, T-011a | done |
 | [T-024a](T-024a-session-view-patches.md) | mom-session: filtered patches per seat view | Core foundations | T-024 | done |
-| [T-024b](T-024b-session-event-filter.md) | mom-session: event filter per seat view | Core foundations | T-024a | ready |
+| [T-024b](T-024b-session-event-filter.md) | mom-session: event filter per seat view | Core foundations | T-024a | done |
 | [T-025](T-025-persist-save-format.md) | mom-persist: save = setup + lock + snapshots + log, MessagePack + deflate | Core foundations | T-022 | ready |
 | [T-026](T-026-determinism-properties.md) | proptest determinism properties | Core foundations | T-025 | ready |
 | [T-027](T-027-scenario-runner.md) | mom-scenarios: scenario runner and AT coverage report | Core foundations | T-022, T-021 | ready |
