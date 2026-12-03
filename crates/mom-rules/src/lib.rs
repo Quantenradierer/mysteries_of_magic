@@ -231,15 +231,41 @@ impl Rules {
         Ok(())
     }
 
-    /// The one evaluation loop behind `stat` and `explain`, so the two cannot drift apart.
-    fn run(&self, id: StatId, ctx: &StatCtx, mut trace: Option<&mut Vec<ExplainStep>>) -> Fx {
+    /// Evaluate an aggregate stat `id` over `entities` (ADR-0340). Each entity's `of` stat is
+    /// evaluated through [`Rules::stat`], the results are summed into the base, and then `id`'s
+    /// own base and modifiers from `ctx` apply to the total. An empty scope gives `id`'s base with
+    /// its modifiers. Undefined stats panic, as in [`Rules::stat`].
+    pub fn aggregate(&self, id: StatId, of: StatId, entities: &[StatCtx], ctx: &StatCtx) -> Fx {
         let def = self.stats.get(&id).expect("stat is not defined");
+        let sum = entities
+            .iter()
+            .fold(Fx::ZERO, |acc, entity| acc + self.stat(of, entity));
+        let base = (def.base)(ctx, self) + sum;
+        self.evaluate(def, id, ctx, base, None)
+    }
+
+    /// The one evaluation loop behind `stat` and `explain`, so the two cannot drift apart.
+    fn run(&self, id: StatId, ctx: &StatCtx, trace: Option<&mut Vec<ExplainStep>>) -> Fx {
+        let def = self.stats.get(&id).expect("stat is not defined");
+        let base = (def.base)(ctx, self);
+        self.evaluate(def, id, ctx, base, trace)
+    }
+
+    /// Applies the modifiers for `id` in `ctx` to `base`, phase by phase, then the clamp.
+    fn evaluate(
+        &self,
+        def: &StatDef,
+        id: StatId,
+        ctx: &StatCtx,
+        base: Fx,
+        mut trace: Option<&mut Vec<ExplainStep>>,
+    ) -> Fx {
         // The total order makes the result independent of the order of `ctx.modifiers`.
         let mut mods: Vec<&Modifier> = ctx.modifiers.iter().filter(|m| m.stat == id).collect();
         mods.sort();
         let steps = self.merge_groups(&mods);
 
-        let mut value = (def.base)(ctx, self);
+        let mut value = base;
         note(&mut trace, || ExplainStep {
             phase: Phase::Base,
             source: SourceRef::Stat,
