@@ -44,6 +44,7 @@ fn phase(id: &str, rule: &str, before: Option<&str>, after: Option<&str>) -> Pha
     PhaseDef {
         id: id.into(),
         rule: rule.into(),
+        window: false,
         before: before.map(Into::into),
         after: after.map(Into::into),
     }

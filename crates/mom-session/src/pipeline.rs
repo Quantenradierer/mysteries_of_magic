@@ -12,8 +12,13 @@ use serde::{Deserialize, Serialize};
 pub struct PhaseDef {
     /// The phase's ID. Its event is `phase.<id>`.
     pub id: String,
-    /// The rule function that runs it, by its registered name.
+    /// The rule function that runs it, by its registered name. A window phase has none.
+    #[serde(default)]
     pub rule: String,
+    /// A window (T-023a): the host opens it and waits for the AI seats (`ControllerKind::Ai`) to
+    /// act and finish, instead of running a `SysPhase`.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub window: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub before: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -29,6 +34,8 @@ pub enum PipelineError {
     AnchoredBase(String),
     /// A mod phase names no anchor, or both.
     BadAnchor(String),
+    /// A window phase names a rule; a window runs none.
+    WindowRule(String),
     /// A mod phase's anchor is not in the pipeline when it is inserted.
     UnknownAnchor { phase: String, anchor: String },
 }
@@ -48,9 +55,11 @@ impl TurnPipeline {
             if def.before.is_some() || def.after.is_some() {
                 return Err(PipelineError::AnchoredBase(def.id.clone()));
             }
+            check_window(def)?;
             push_unique(&mut phases, def)?;
         }
         for def in mods {
+            check_window(def)?;
             // Before the anchor, or just after it.
             let (offset, anchor) = match (&def.before, &def.after) {
                 (Some(anchor), None) => (0, anchor),
@@ -74,6 +83,17 @@ impl TurnPipeline {
     pub fn phases(&self) -> &[PhaseDef] {
         &self.phases
     }
+}
+
+fn check_window(def: &PhaseDef) -> Result<(), PipelineError> {
+    if def.window && !def.rule.is_empty() {
+        return Err(PipelineError::WindowRule(def.id.clone()));
+    }
+    Ok(())
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 fn push_unique(phases: &mut Vec<PhaseDef>, def: &PhaseDef) -> Result<(), PipelineError> {

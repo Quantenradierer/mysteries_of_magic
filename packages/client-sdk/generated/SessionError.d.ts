@@ -4,4 +4,4 @@ import type { Reject } from "./Reject.d";
 /**
  * Why the host refused an input. Refused inputs change nothing and are not logged.
  */
-export type SessionError = { "unknown_seat": number } | { "seat_empty": number } | "not_your_turn" | { "no_wizard": number } | { "core": Reject } | { "open_decisions": number } | "system_only" | "turn_open" | "not_next_phase" | "no_seats";
+export type SessionError = { "unknown_seat": number } | { "seat_empty": number } | "not_your_turn" | { "no_wizard": number } | { "core": Reject } | { "open_decisions": number } | "system_only" | "turn_open" | "not_next_phase" | "no_seats" | "not_in_window";

@@ -40,7 +40,7 @@ pub enum ControllerKind {
     Local,
     /// A human on another client.
     Remote,
-    /// Acts in the AI window of the turn pipeline (T-023), never through the scheduler.
+    /// Acts in the AI window of the turn pipeline (T-023a), never through the scheduler.
     Ai,
     /// Never acts; its turn is over from the start, so it never blocks.
     Passive,
@@ -66,6 +66,9 @@ pub enum Input {
     /// The host gave up on the seat: its open decisions were answered with their defaults (each
     /// logged as a `Command` before this entry), and the seat is ready. Host-only (T-022a).
     Timeout,
+    /// An AI seat has finished its actions in the window phase it waits in (T-023a). Its commands
+    /// are logged as `Command` entries before it. Changes no state; the entry's hash is the state's.
+    WindowDone,
 }
 
 /// One accepted input, as stored in the log.
@@ -137,6 +140,9 @@ pub enum SessionError {
     NotNextPhase,
     /// The end of turn needs a seat to record its phases under, and no seat has a controller.
     NoSeats,
+    /// The seat is not waiting in an open window: no window is open, or the seat is not an AI
+    /// seat there, or it has already finished (T-023a).
+    NotInWindow,
 }
 
 /// The scheduler's decision on one command.
