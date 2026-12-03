@@ -26,6 +26,9 @@ pub struct SessionHost {
     closing: Option<SeatId>,
     /// The acting seats of the turn, which the scheduler begins again when the pipeline ends.
     acting: Vec<SeatId>,
+    /// The AI seats that have finished in the open window (T-023a). Empty unless the cursor is at a
+    /// window phase, and cleared when the window closes.
+    window_done: Vec<SeatId>,
 }
 
 /// Why a log does not replay.
@@ -59,6 +62,7 @@ impl SessionHost {
             cursor: 0,
             closing: None,
             acting,
+            window_done: Vec::new(),
         }
     }
 
@@ -116,6 +120,7 @@ impl SessionHost {
                 } => host.run_phase(entry.seat, cmd.clone()).map(drop),
                 Input::Command { cmd } => host.submit(entry.seat, cmd.clone()).map(drop),
                 Input::TurnReady => host.turn_ready(entry.seat).map(drop),
+                Input::WindowDone => host.window_done(entry.seat).map(drop),
                 // The decisions' `Decide` entries were replayed above; this entry only readies.
                 Input::Timeout => host.close_timeout(entry.seat).map(drop),
             };
@@ -134,7 +139,7 @@ impl SessionHost {
         if matches!(cmd, Command::SysPhase { .. }) {
             return Err(SessionError::SystemOnly);
         }
-        if let Admit::Reject(error) = self.scheduler.admit(seat, &cmd) {
+        if let Admit::Reject(error) = self.admit(seat, &cmd) {
             return Err(error);
         }
         let is_setup = matches!(cmd, Command::SetSeat { .. } | Command::CreateWizard { .. });
@@ -183,21 +188,49 @@ impl SessionHost {
             return Err(SessionError::TurnOpen);
         }
         let seat = self.phase_seat()?;
-        // The last phase resets the cursor (`finish_turn`), so count the phases left, not the cursor.
-        let remaining = self.pipeline.phases().len() - self.cursor;
         let mut msgs = Vec::new();
-        for _ in 0..remaining {
-            let def = &self.pipeline.phases()[self.cursor];
+        // Stops at an open window (its seats act and finish first) or at the end of the pipeline.
+        // Nothing here resets the cursor, so the loop cannot start the next turn's pipeline.
+        loop {
+            self.skip_empty_windows();
+            let Some(def) = self.pipeline.phases().get(self.cursor) else {
+                break;
+            };
+            if def.window {
+                break;
+            }
             let cmd = Command::SysPhase {
                 phase: def.id.clone(),
                 rule: def.rule.clone(),
             };
-            msgs.push(self.run_phase(seat, cmd)?);
+            msgs.push(self.apply_phase(seat, cmd)?);
         }
-        if self.pipeline.phases().is_empty() {
-            self.finish_turn();
-        }
+        self.settle();
         Ok(msgs)
+    }
+
+    /// Whether a window phase is open: the end of turn is due, the cursor is at a window, and some
+    /// AI seat has not finished in it. Its seats' commands are admitted and `window_done` closes it.
+    pub fn window_open(&self) -> bool {
+        self.end_of_turn_due() && self.at_window() && !self.window_waiting().is_empty()
+    }
+
+    /// The AI seat has finished its actions in the open window (T-023a). The window closes when
+    /// its last seat finishes; the phases after it then wait for the next `run_end_of_turn`.
+    pub fn window_done(&mut self, seat: SeatId) -> Result<HostMsg, SessionError> {
+        self.check_seat(seat)?;
+        if !self.window_open() || !self.window_waiting().contains(&seat) {
+            return Err(SessionError::NotInWindow);
+        }
+        let seq = self.next_seq;
+        self.window_done.push(seat);
+        let msg = self.record_ready(seq, seat, Input::WindowDone);
+        if self.window_waiting().is_empty() {
+            self.window_done.clear();
+            self.cursor += 1;
+            self.settle();
+        }
+        Ok(msg)
     }
 
     /// The host gives up on a seat: each of its open decisions is answered with its default (a
@@ -273,16 +306,25 @@ impl SessionHost {
             .map(|(id, _)| *id)
     }
 
-    /// Runs the next phase of the pipeline. Used by `run_end_of_turn` and by replay, which must
-    /// see the same phase in the same order and under the same seat.
+    /// Runs the next phase of the pipeline, as replay does: the phase must be the next one, and the
+    /// pipeline is settled afterwards (empty windows skipped, the turn finished at its end).
     fn run_phase(&mut self, seat: SeatId, cmd: Command) -> Result<HostMsg, SessionError> {
+        let msg = self.apply_phase(seat, cmd)?;
+        self.settle();
+        Ok(msg)
+    }
+
+    /// Applies the next phase of the pipeline and moves the cursor past it. Used by
+    /// `run_end_of_turn` and `run_phase`; the phase must be the next one and must not be a window.
+    fn apply_phase(&mut self, seat: SeatId, cmd: Command) -> Result<HostMsg, SessionError> {
         self.check_seat(seat)?;
         if self.scheduler.next().is_none() {
             return Err(SessionError::TurnOpen);
         }
         let expected = matches!(
             (&cmd, self.pipeline.phases().get(self.cursor)),
-            (Command::SysPhase { phase, rule }, Some(def)) if *phase == def.id && *rule == def.rule
+            (Command::SysPhase { phase, rule }, Some(def))
+                if *phase == def.id && *rule == def.rule && !def.window
         );
         if !expected {
             return Err(SessionError::NotNextPhase);
@@ -301,15 +343,60 @@ impl SessionHost {
             .map_err(SessionError::Core)?;
         self.record(seq, seat, Input::Command { cmd }, out.hash);
         self.cursor += 1;
-        if self.cursor == self.pipeline.phases().len() {
-            self.finish_turn();
-        }
         Ok(HostMsg {
             seq,
             events: out.events,
             patch: out.patch,
             hash: out.hash,
         })
+    }
+
+    /// Admission during an open window: its AI seats that have not finished may act, whatever the
+    /// turn order. Setup and decisions keep their own rules, as in the scheduler.
+    fn admit(&self, seat: SeatId, cmd: &Command) -> Admit {
+        let bypasses_window = matches!(
+            cmd,
+            Command::SetSeat { .. } | Command::CreateWizard { .. } | Command::Decide { .. }
+        );
+        if self.window_open() && !bypasses_window {
+            return if self.window_waiting().contains(&seat) {
+                Admit::Apply
+            } else {
+                Admit::Reject(SessionError::NotYourTurn)
+            };
+        }
+        self.scheduler.admit(seat, cmd)
+    }
+
+    /// The AI seats the open window waits for: every AI seat that has not finished in it.
+    fn window_waiting(&self) -> Vec<SeatId> {
+        self.controllers
+            .iter()
+            .filter(|(seat, kind)| **kind == ControllerKind::Ai && !self.window_done.contains(seat))
+            .map(|(seat, _)| *seat)
+            .collect()
+    }
+
+    fn at_window(&self) -> bool {
+        self.pipeline
+            .phases()
+            .get(self.cursor)
+            .is_some_and(|def| def.window)
+    }
+
+    /// A window with no AI seat has nothing to wait for: the cursor moves past it, unlogged.
+    fn skip_empty_windows(&mut self) {
+        while self.at_window() && self.window_waiting().is_empty() {
+            self.cursor += 1;
+        }
+    }
+
+    /// After the cursor moved: skip empty windows, and finish the turn if the pipeline is over.
+    fn settle(&mut self) {
+        self.skip_empty_windows();
+        if self.cursor == self.pipeline.phases().len() {
+            self.finish_turn();
+        }
     }
 
     /// The seat that records the phases: the one that closed the turn, or else the first seat
@@ -362,7 +449,8 @@ impl SessionHost {
         self.next_seq = seq + 1;
     }
 
-    /// A scheduler input changes no state, so its batch has no events and an empty patch.
+    /// An input that changes no state (a scheduler input, or a window seat's done): its batch has no
+    /// events and an empty patch.
     fn record_ready(&mut self, seq: u64, seat: SeatId, input: Input) -> HostMsg {
         let hash = self.state.hash();
         self.record(seq, seat, input, hash);

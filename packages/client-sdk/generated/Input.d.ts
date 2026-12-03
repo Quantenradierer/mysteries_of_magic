@@ -5,4 +5,4 @@ import type { Command } from "./Command.d";
  * One logged input. `TurnReady` is a host input, not a core command: it changes the scheduler,
  * not the state.
  */
-export type Input = { "t": "Command", cmd: Command, } | { "t": "TurnReady" } | { "t": "Timeout" };
+export type Input = { "t": "Command", cmd: Command, } | { "t": "TurnReady" } | { "t": "Timeout" } | { "t": "WindowDone" };

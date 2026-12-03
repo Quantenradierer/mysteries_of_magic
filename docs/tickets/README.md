@@ -141,7 +141,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | done |
 | [T-022b](T-022b-session-ts-boundary-types.md) | mom-session: ts-rs export of session boundary types | Core foundations | T-022, T-002 | done |
 | [T-023](T-023-turn-pipeline-data.md) | mom-session: turn pipeline as data, SysPhase commands, phase hooks | Core foundations | T-022, T-017 | done |
-| [T-023a](T-023a-turn-pipeline-window-phases.md) | mom-session: window phases in the turn pipeline (AI turn) | Core foundations | T-023 | ready |
+| [T-023a](T-023a-turn-pipeline-window-phases.md) | mom-session: window phases in the turn pipeline (AI turn) | Core foundations | T-023 | done |
 | [T-023b](T-023b-turn-pipeline-content.md) | mom-modhost: turn pipeline as a content record | Core foundations | T-023, T-019 | done |
 | [T-024](T-024-session-view-filter.md) | mom-session: seat view projection (state, visibility, redaction) | Core foundations | T-022, T-011, T-011a | done |
 | [T-024a](T-024a-session-view-patches.md) | mom-session: filtered patches per seat view | Core foundations | T-024 | done |
