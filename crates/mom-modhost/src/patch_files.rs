@@ -11,6 +11,7 @@ use alloc::vec::Vec;
 use serde_json::Value;
 
 use crate::checks::references;
+use crate::conflicts::{leaves, patch_writes, Conflict, Writes};
 use crate::error::ModError;
 use crate::patch::{json_patch, merge_patch};
 use crate::pipeline::{ContentFile, LoadedMod, PatchFile};
@@ -44,6 +45,8 @@ struct State {
     deletes: Vec<Delete>,
     /// Every ID a delete has removed, so it cannot come back.
     deleted: BTreeSet<String>,
+    /// Who wrote which record path (ADR-0410 point 7).
+    writes: Writes,
 }
 
 /// Who wrote a patch file, for error messages.
@@ -83,8 +86,9 @@ impl Origin {
 
 /// Apply every mod's patch files to the content of `mods`, in load order. A patch may target any
 /// record of any mod. An added record goes into a new content file named after its patch file, so
-/// `build_content` validates it like the rest.
-pub fn apply_patches(mods: &mut [LoadedMod]) -> Result<(), ModError> {
+/// `build_content` validates it like the rest. Returns the conflict report; a conflict is a warning
+/// and does not stop the load.
+pub fn apply_patches(mods: &mut [LoadedMod]) -> Result<Vec<Conflict>, ModError> {
     let mut state = State {
         slots: index_records(mods),
         ..State::default()
@@ -95,7 +99,8 @@ pub fn apply_patches(mods: &mut [LoadedMod]) -> Result<(), ModError> {
             apply_file(mods, m, patch, &mut state)?;
         }
     }
-    apply_deletes(mods, &state)
+    apply_deletes(mods, &state)?;
+    Ok(state.writes.into_conflicts())
 }
 
 /// Check every delete against the patched content, then remove the records. A record is refused
@@ -217,6 +222,11 @@ fn apply_file(
                         .slots
                         .insert(id.to_string(), (m, file, list.len() - 1));
                 }
+                let mut paths = Vec::new();
+                leaves(record, "", &mut paths);
+                for path in paths {
+                    state.writes.write(id, path, &origin.mod_id);
+                }
             }
             Entry::Delete(target) => {
                 let slot = state
@@ -238,6 +248,11 @@ fn apply_file(
                 if !keeps_id(rec, target) {
                     return Err(origin.entry_error(i, target, "a patch cannot change the ID"));
                 }
+                let mut paths = Vec::new();
+                leaves(merge, "", &mut paths);
+                for path in paths {
+                    state.writes.write(target, path, &origin.mod_id);
+                }
             }
             Entry::Patch(target, ops) => {
                 let rec = record_mut(mods, &state.slots, target)
@@ -245,6 +260,11 @@ fn apply_file(
                 json_patch(rec, ops).map_err(|e| origin.entry_error(i, target, &e.to_string()))?;
                 if !keeps_id(rec, target) {
                     return Err(origin.entry_error(i, target, "a patch cannot change the ID"));
+                }
+                let mut paths = Vec::new();
+                patch_writes(ops, &mut paths);
+                for path in paths {
+                    state.writes.write(target, path, &origin.mod_id);
                 }
             }
         }
