@@ -150,6 +150,11 @@ impl SessionHost {
         &self.log
     }
 
+    /// What drives each seat (the host's controller kinds, saved with the game).
+    pub fn controllers(&self) -> &BTreeMap<SeatId, ControllerKind> {
+        &self.controllers
+    }
+
     pub fn active_seat(&self) -> Option<SeatId> {
         self.scheduler.active()
     }
