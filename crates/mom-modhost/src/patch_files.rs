@@ -1,18 +1,20 @@
 //! Patch files (architecture §6, "Loading is one pipeline"; ADR-0410). A patch file is a JSON array
-//! of entries. An entry merges (RFC 7396), patches (RFC 6902 with selectors, ADR-0390) or adds a
-//! record with a new ID. Patches run after every mod's content is loaded and before interning
-//! (`build_content`), in load order.
+//! of entries. An entry merges (RFC 7396), patches (RFC 6902 with selectors, ADR-0390), adds a
+//! record with a new ID, or deletes one (ADR-0450). Patches run after every mod's content is
+//! loaded and before interning (`build_content`), in load order.
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use serde_json::Value;
 
+use crate::checks::references;
 use crate::error::ModError;
 use crate::patch::{json_patch, merge_patch};
 use crate::pipeline::{ContentFile, LoadedMod, PatchFile};
+use crate::records::parse_record;
 
 /// Where a record sits: mod index, content file index, record index.
 type Slot = (usize, usize, usize);
@@ -22,9 +24,30 @@ enum Entry<'a> {
     Add(&'a Value),
     Merge(&'a str, &'a Value),
     Patch(&'a str, &'a Value),
+    Delete(&'a str),
+}
+
+/// A delete entry waiting for the reference check at the end of the patch set (ADR-0450).
+struct Delete {
+    target: String,
+    /// Where the record sits now; the record stays in place until every check has passed.
+    slot: Slot,
+    origin: Origin,
+    entry: usize,
+}
+
+/// What the patch files have touched so far.
+#[derive(Default)]
+struct State {
+    /// The live records by ID. A deleted ID is taken out.
+    slots: BTreeMap<String, Slot>,
+    deletes: Vec<Delete>,
+    /// Every ID a delete has removed, so it cannot come back.
+    deleted: BTreeSet<String>,
 }
 
 /// Who wrote a patch file, for error messages.
+#[derive(Clone)]
 struct Origin {
     source: String,
     mod_id: String,
@@ -62,14 +85,68 @@ impl Origin {
 /// record of any mod. An added record goes into a new content file named after its patch file, so
 /// `build_content` validates it like the rest.
 pub fn apply_patches(mods: &mut [LoadedMod]) -> Result<(), ModError> {
-    let mut slots = index_records(mods);
+    let mut state = State {
+        slots: index_records(mods),
+        ..State::default()
+    };
     for m in 0..mods.len() {
         let patches = mods[m].patches.clone();
         for patch in &patches {
-            apply_file(mods, m, patch, &mut slots)?;
+            apply_file(mods, m, patch, &mut state)?;
+        }
+    }
+    apply_deletes(mods, &state)
+}
+
+/// Check every delete against the patched content, then remove the records. A record is refused
+/// while a record that is not itself deleted still refers to it. The check runs once, after the
+/// whole patch set, so a reference removed by a later patch in the set counts (ADR-0450).
+fn apply_deletes(mods: &mut [LoadedMod], state: &State) -> Result<(), ModError> {
+    for delete in &state.deletes {
+        let referrers = referrers_of(mods, &state.deleted, &delete.target);
+        if !referrers.is_empty() {
+            let reason = format!("referenced by {}", referrers.join("; "));
+            return Err(delete
+                .origin
+                .entry_error(delete.entry, &delete.target, &reason));
+        }
+    }
+    // Remove from the back, so the slots that are left still point at their records.
+    let mut slots: Vec<Slot> = state.deletes.iter().map(|d| d.slot).collect();
+    slots.sort_unstable();
+    for (m, f, r) in slots.into_iter().rev() {
+        if let Some(list) = mods[m].content[f].value.as_array_mut() {
+            list.remove(r);
         }
     }
     Ok(())
+}
+
+/// Every record that is not deleted and refers to `target`, as `ID at file [i].field`, in load
+/// order. Records that do not parse are skipped: `build_content` reports them.
+fn referrers_of(mods: &[LoadedMod], deleted: &BTreeSet<String>, target: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for lm in mods {
+        for file in &lm.content {
+            let Some(items) = file.value.as_array() else {
+                continue;
+            };
+            for (i, item) in items.iter().enumerate() {
+                let Ok(record) = parse_record(item) else {
+                    continue;
+                };
+                if deleted.contains(record.id()) {
+                    continue;
+                }
+                for (field, id, _) in references(&record) {
+                    if id == target {
+                        out.push(format!("{} at {} [{i}].{field}", record.id(), file.path));
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 /// The slot of every record by ID. A repeated ID keeps its first slot; `build_content` reports it.
@@ -96,7 +173,7 @@ fn apply_file(
     mods: &mut [LoadedMod],
     m: usize,
     patch: &PatchFile,
-    slots: &mut BTreeMap<String, Slot>,
+    state: &mut State,
 ) -> Result<(), ModError> {
     let origin = Origin {
         source: mods[m].source.clone(),
@@ -119,7 +196,7 @@ fn apply_file(
                 let Some(id) = record.get("id").and_then(Value::as_str) else {
                     return Err(origin.entry_error(i, "", "an added record needs a string ID"));
                 };
-                if slots.contains_key(id) {
+                if state.slots.contains_key(id) || state.deleted.contains(id) {
                     return Err(origin.entry_error(i, id, "the ID is already defined"));
                 }
                 let file = match added {
@@ -136,11 +213,26 @@ fn apply_file(
                 };
                 if let Value::Array(list) = &mut mods[m].content[file].value {
                     list.push(record.clone());
-                    slots.insert(id.to_string(), (m, file, list.len() - 1));
+                    state
+                        .slots
+                        .insert(id.to_string(), (m, file, list.len() - 1));
                 }
             }
+            Entry::Delete(target) => {
+                let slot = state
+                    .slots
+                    .remove(target)
+                    .ok_or_else(|| origin.entry_error(i, target, "no record has this ID"))?;
+                state.deleted.insert(target.to_string());
+                state.deletes.push(Delete {
+                    target: target.to_string(),
+                    slot,
+                    origin: origin.clone(),
+                    entry: i,
+                });
+            }
             Entry::Merge(target, merge) => {
-                let rec = record_mut(mods, slots, target)
+                let rec = record_mut(mods, &state.slots, target)
                     .ok_or_else(|| origin.entry_error(i, target, "no record has this ID"))?;
                 merge_patch(rec, merge);
                 if !keeps_id(rec, target) {
@@ -148,7 +240,7 @@ fn apply_file(
                 }
             }
             Entry::Patch(target, ops) => {
-                let rec = record_mut(mods, slots, target)
+                let rec = record_mut(mods, &state.slots, target)
                     .ok_or_else(|| origin.entry_error(i, target, "no record has this ID"))?;
                 json_patch(rec, ops).map_err(|e| origin.entry_error(i, target, &e.to_string()))?;
                 if !keeps_id(rec, target) {
@@ -186,6 +278,9 @@ fn parse_entry(item: &Value) -> Option<Entry<'_>> {
         return None;
     }
     let target = map.get("target")?.as_str()?;
+    if let Some(flag) = map.get("delete") {
+        return (flag == &Value::Bool(true)).then_some(Entry::Delete(target));
+    }
     if let Some(merge) = map.get("merge") {
         return merge.is_object().then_some(Entry::Merge(target, merge));
     }

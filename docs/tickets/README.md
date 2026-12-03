@@ -135,7 +135,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-020](T-020-modhost-patches-conflicts.md) | mom-modhost: merge and JSON Patch with key selectors | Core foundations | T-019 | done |
 | [T-020a](T-020a-modhost-patch-files-conflicts.md) | mom-modhost: patch files and add | Core foundations | T-020, T-019 | done |
 | [T-020c](T-020c-modhost-conflict-report.md) | mom-modhost: conflict report (who wrote which path, warnings and winner) | Core foundations | T-020a | ready |
-| [T-020b](T-020b-modhost-patch-delete-unreferenced.md) | mom-modhost: delete records only when unreferenced | Core foundations | T-020a, T-019a | ready |
+| [T-020b](T-020b-modhost-patch-delete-unreferenced.md) | mom-modhost: delete records only when unreferenced | Core foundations | T-020a, T-019a | done |
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019a | done |
 | [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | done |
 | [T-022a](T-022a-session-timeouts.md) | mom-session: decision timeouts and the Timeout input | Core foundations | T-022, T-009 | done |
