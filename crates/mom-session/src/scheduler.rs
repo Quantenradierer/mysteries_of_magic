@@ -24,10 +24,6 @@ pub trait TurnScheduler {
     /// Called after a command was applied. The sequential order needs nothing from it.
     fn applied(&mut self, _seat: SeatId, _cmd: &Command) {}
     fn ready(&mut self, seat: SeatId);
-    /// The host has answered the seat's decisions; the seat is ready for the rest of the turn.
-    fn timeout(&mut self, seat: SeatId) {
-        self.ready(seat);
-    }
     fn next(&self) -> Option<Boundary>;
 }
 

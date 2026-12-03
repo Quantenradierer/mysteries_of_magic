@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use mom_core::debug::DebugOp;
 use mom_core::state::SeatController;
 use mom_core::{Command, EventKind, GameState, Reject};
-use mom_session::{ControllerKind, Input, ReplayError, SessionError, SessionHost};
+use mom_session::{ControllerKind, ReplayError, SessionError, SessionHost};
 use mom_std::ids::SeatId;
 
 fn seat(n: u32) -> SeatId {
@@ -227,34 +227,6 @@ fn a_decide_from_another_seat_is_admitted_but_the_core_checks_the_owner() {
 }
 
 #[test]
-fn timeout_answers_open_decisions_with_their_defaults_then_readies_the_seat() {
-    let mut host = two_humans();
-    host.turn_ready(seat(0)).unwrap();
-    host.submit(
-        seat(1),
-        Command::Debug {
-            op: DebugOp::OpenTestDecision { seat: 1 },
-        },
-    )
-    .unwrap();
-    let counter = host.state().meta().counter;
-    let msgs = host.timeout(seat(1)).unwrap();
-    assert!(!msgs.is_empty());
-    assert!(
-        host.state().decisions.is_empty(),
-        "the decision was answered"
-    );
-    assert_eq!(
-        host.state().meta().counter,
-        counter + 10,
-        "the default is option b"
-    );
-    assert_eq!(host.active_seat(), None);
-    assert!(host.end_of_turn_due());
-    assert!(matches!(host.log().last().unwrap().input, Input::Timeout));
-}
-
-#[test]
 fn replaying_the_log_on_a_fresh_host_gives_the_same_hash_after_every_command() {
     let kinds = || controllers(&[(0, ControllerKind::Local), (1, ControllerKind::Remote)]);
     let mut host = two_humans();
@@ -268,10 +240,7 @@ fn replaying_the_log_on_a_fresh_host_gives_the_same_hash_after_every_command() {
         },
     )
     .unwrap();
-    host.timeout(seat(1)).unwrap();
-
     let log = host.log().to_vec();
-    assert!(log.iter().any(|e| matches!(e.input, Input::Timeout)));
     // The setup goes through the same log, so a fresh host starts from the untouched state.
     let replayed = SessionHost::replay(fresh_state(), kinds(), &log).expect("the log replays");
     assert_eq!(replayed.log(), log.as_slice());

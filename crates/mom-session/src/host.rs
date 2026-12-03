@@ -61,7 +61,6 @@ impl SessionHost {
             let step = match &entry.input {
                 Input::Command { cmd } => host.submit(entry.seat, cmd.clone()).map(drop),
                 Input::TurnReady => host.turn_ready(entry.seat).map(drop),
-                Input::Timeout => host.timeout(entry.seat).map(drop),
             };
             step.map_err(|error| ReplayError::Rejected { index, error })?;
             // A replayed step appends exactly the entry it was recorded as.
@@ -113,27 +112,6 @@ impl SessionHost {
         let seq = self.next_seq;
         self.scheduler.ready(seat);
         Ok(self.record_ready(seq, seat, Input::TurnReady))
-    }
-
-    /// The host answers the seat's open decisions with their defaults (each one logged as a
-    /// `Decide`), then marks the seat ready. Returns the batch of each logged input.
-    pub fn timeout(&mut self, seat: SeatId) -> Result<Vec<HostMsg>, SessionError> {
-        self.check_seat(seat)?;
-        let open: Vec<(u32, alloc::string::String)> = self
-            .state
-            .decisions
-            .iter()
-            .filter(|(_, d)| d.seat == seat)
-            .map(|(id, d)| (id.0, d.default.clone()))
-            .collect();
-        let mut msgs = Vec::new();
-        for (decision, option) in open {
-            msgs.push(self.submit(seat, Command::Decide { decision, option })?);
-        }
-        let seq = self.next_seq;
-        self.scheduler.timeout(seat);
-        msgs.push(self.record_ready(seq, seat, Input::Timeout));
-        Ok(msgs)
     }
 
     pub fn state(&self) -> &GameState {

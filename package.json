@@ -9,7 +9,7 @@
     "dev": "pnpm wasm && pnpm --filter client-web dev",
     "build": "pnpm wasm && pnpm --filter client-web build",
     "typecheck": "pnpm -r typecheck",
-    "types": "rm -rf packages/client-sdk/generated && cargo test -p mom-core -p mom-wasm -p mom-rules -p mom-session --features mom-core/ts,mom-wasm/ts,mom-rules/ts,mom-session/ts export_bindings",
+    "types": "rm -rf packages/client-sdk/generated && cargo test -p mom-core -p mom-wasm -p mom-rules --features mom-core/ts,mom-wasm/ts,mom-rules/ts export_bindings",
     "types:check": "pnpm types && test -z \"$(git status --porcelain --untracked-files=all -- packages/client-sdk/generated)\"",
     "test:e2e": "pnpm wasm && pnpm --filter client-web test:e2e",
     "check": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && bash scripts/check-no-is-human.sh && cargo test --workspace && pnpm types:check && pnpm build && pnpm typecheck && pnpm --filter client-web test:node && pnpm --filter client-web size:wasm && pnpm --filter client-web test:e2e"

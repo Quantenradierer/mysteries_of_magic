@@ -3,8 +3,7 @@
 //! The host assigns `seq`, takes the seat from the transport (never from the payload), lets the
 //! turn scheduler admit or refuse it, then calls the core. Accepted inputs are appended to the
 //! log with the state hash they produced, so the log alone rebuilds the game.
-// The `ts` feature (export-only, never shipped to WASM) needs std for ts-rs's generated code.
-#![cfg_attr(all(not(test), not(feature = "ts")), no_std)]
+#![no_std]
 
 extern crate alloc;
 
@@ -26,11 +25,6 @@ pub const SEQUENTIAL_ID: &str = "classic.sequential";
 /// What drives a seat in the session host. Scheduling only: rules read the wizard's
 /// `rule_profile`, never this (architecture §2). Changing it (AI takeover) changes no command.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(
-    feature = "ts",
-    derive(ts_rs::TS),
-    ts(export, export_to = "ControllerKind.d.ts")
-)]
 #[serde(rename_all = "snake_case")]
 pub enum ControllerKind {
     /// A human at this host (hotseat or single-player).
@@ -45,14 +39,9 @@ pub enum ControllerKind {
     Empty,
 }
 
-/// One logged input. `TurnReady` and `Timeout` are host inputs, not core commands: they change
-/// the scheduler, not the state.
+/// One logged input. `TurnReady` is a host input, not a core command: it changes the scheduler,
+/// not the state.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(
-    feature = "ts",
-    derive(ts_rs::TS),
-    ts(export, export_to = "Input.d.ts")
-)]
 #[serde(tag = "t")]
 pub enum Input {
     Command {
@@ -60,29 +49,18 @@ pub enum Input {
     },
     /// The seat has finished its actions for this turn.
     TurnReady,
-    /// The host gave up on the seat: its open decisions were answered with their defaults
-    /// (logged just before this entry), then the seat was marked ready.
-    Timeout,
 }
 
 /// One accepted input, as stored in the log.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(
-    feature = "ts",
-    derive(ts_rs::TS),
-    ts(export, export_to = "LogEntry.d.ts")
-)]
 pub struct LogEntry {
     /// Decimal string (ADR-0006).
-    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub seq: u64,
     /// The authenticated seat that sent the input.
-    #[cfg_attr(feature = "ts", ts(type = "number"))]
     pub seat: SeatId,
     pub input: Input,
     /// The state hash after the input, as a decimal string.
-    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub hash: u64,
 }
@@ -90,37 +68,25 @@ pub struct LogEntry {
 /// The batch a client receives for one accepted input: its events, its patch and the hash after
 /// it. Filtering by seat view is T-024; for now every event goes to every client.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(
-    feature = "ts",
-    derive(ts_rs::TS),
-    ts(export, export_to = "HostMsg.d.ts")
-)]
 pub struct HostMsg {
-    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub seq: u64,
     pub events: Vec<Event>,
     pub patch: Patch,
-    #[cfg_attr(feature = "ts", ts(type = "string"))]
     #[serde(with = "u64_as_string")]
     pub hash: u64,
 }
 
 /// Why the host refused an input. Refused inputs change nothing and are not logged.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[cfg_attr(
-    feature = "ts",
-    derive(ts_rs::TS),
-    ts(export, export_to = "SessionError.d.ts")
-)]
 #[serde(rename_all = "snake_case")]
 pub enum SessionError {
-    UnknownSeat(#[cfg_attr(feature = "ts", ts(type = "number"))] u32),
-    SeatEmpty(#[cfg_attr(feature = "ts", ts(type = "number"))] u32),
+    UnknownSeat(u32),
+    SeatEmpty(u32),
     /// The seat is not the one the scheduler is waiting for.
     NotYourTurn,
     /// The seat has no wizard yet, so it cannot play.
-    NoWizard(#[cfg_attr(feature = "ts", ts(type = "number"))] u32),
+    NoWizard(u32),
     /// The core refused the command.
     Core(Reject),
 }
