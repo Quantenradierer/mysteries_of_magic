@@ -375,8 +375,13 @@ name = "mom-wasm"
 version = "0.0.1"
 dependencies = [
  "mom-core",
+ "mom-modhost",
+ "mom-persist",
+ "mom-session",
+ "mom-std",
  "rmp-serde",
  "serde",
+ "serde_json",
  "ts-rs",
  "wasm-bindgen",
 ]

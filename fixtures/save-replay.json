@@ -1,0 +1,72 @@
+{
+  "description": "One recorded game for T-025b: the native save bytes must equal the WASM save bytes (crates/mom-wasm/tests/save_bytes.rs, packages/client-web/scripts/save-node.mjs). Re-record with `cargo test -p mom-wasm --test save_bytes -- --ignored record_fixture` only on purpose, with the reason in the commit message.",
+  "seed": "7",
+  "width": 60,
+  "height": 40,
+  "debug": true,
+  "controllers": [
+    [
+      0,
+      "local"
+    ],
+    [
+      1,
+      "remote"
+    ]
+  ],
+  "title": "wasm save",
+  "saved_at": "2026-12-03T10:00:00Z",
+  "log": [
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "SetSeat",
+        "seat": 0,
+        "controller": {
+          "k": "LocalHuman"
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "cmd": {
+        "t": "SetSeat",
+        "seat": 1,
+        "controller": {
+          "k": "RemoteHuman"
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "CreateWizard",
+        "seat": 0
+      }
+    },
+    {
+      "seat": 1,
+      "cmd": {
+        "t": "CreateWizard",
+        "seat": 1
+      }
+    },
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "Spawn",
+        "x": 3,
+        "y": 0
+      }
+    },
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "Roll",
+        "sides": 20
+      }
+    }
+  ],
+  "hash": "1829453502841747763",
+  "save_hex": "8d00000088a56d61676963944d4f4d52a6666f726d617402a6656e67696e65a5302e302e31a46c6f636b83a6656e67696e65a5302e302e31a46d6f647390a76f7074696f6e7380a47475726e01a573656174738200a56c6f63616c01a672656d6f7465a57469746c65a97761736d2073617665a873617665645f6174b4323032362d31322d30335431303a30303a30305a8d90bd4ec3301485290cbc000fc168c7ff125b1706a6766044a6b11a8b3409b143810d2862a44880c418b529a27441f0063c00af845377000945485eaeeef177ceb9d79551b6c84653a354b8590d7568a39d59a4743fb2db55a80e8bfee74227da6a191f44d2445ff73727770feb4fb72f26919989526bc6b37aa1cc7812a7fdc7d1c4a8e31238a0b46b954eb2c25e96f6b99d0e06320927bd4178e5c6aeb25d27f0aa792f4d6c9ec6b1ca2fcaa3f95eda93f16ee1e4d31afcce0900011384438808470062ea4de0f27beb5f26addf26af1d3548adfae122206401aa1f4618232620f32e414315372edab95bab7d7d2ef3d04b3d90524e101102238819428402ee81a821f69fc0d612f8011d47d4011d9070c028a4ab88b8f9da553793c3a43cdd28cf7cb6370290109c0a0221212ee62a1969ae3aedb8f3554687ca6cf98e900702bb9620e01832cc1845df"
+}

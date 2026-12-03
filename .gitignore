@@ -3,6 +3,7 @@ node_modules/
 dist/
 pkg/
 packages/client-web/src/wasm/
+packages/client-web/src/wasm-persist/
 *.momr
 .env
 .claude/settings.local.json
