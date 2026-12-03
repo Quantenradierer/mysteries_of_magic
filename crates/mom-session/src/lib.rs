@@ -69,6 +69,10 @@ pub enum Input {
     /// An AI seat has finished its actions in the window phase it waits in (T-023a). Its commands
     /// are logged as `Command` entries before it. Changes no state; the entry's hash is the state's.
     WindowDone,
+    /// The end of turn began (host-only, ADR-0510). Logged once per end of turn, before its first
+    /// phase, so replay sees every turn change even when the pipeline has no phases. Changes no
+    /// state; the entry's hash is the state's.
+    TurnEnd,
 }
 
 /// One accepted input, as stored in the log.
@@ -136,7 +140,8 @@ pub enum SessionError {
     SystemOnly,
     /// The end of turn cannot run: a seat has not ended its turn yet.
     TurnOpen,
-    /// A phase is not the next one of the pipeline (or there is none).
+    /// A phase is not the next one of the pipeline (or there is none), or the end of turn is
+    /// already logged (`TurnEnd`).
     NotNextPhase,
     /// The end of turn needs a seat to record its phases under, and no seat has a controller.
     NoSeats,

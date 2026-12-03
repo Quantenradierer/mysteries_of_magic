@@ -10,8 +10,8 @@
 //! The generator draws `Step`s: seat-addressed commands, turn-ready, end of turn, timeout. The host
 //! admits or refuses each one; refused steps change nothing and are not logged, so every log the
 //! properties see is a legal game. A new command joins by adding an arm to `command()`.
-//! End-of-turn steps are not generated: an end of turn with no pipeline phases is not logged, so
-//! replay cannot reproduce it (ADR-0510, T-023c). Add an `EndOfTurn` step once that is fixed.
+//! An end of turn is logged (its `TurnEnd` entry, ADR-0510), so replay reproduces it even with no
+//! pipeline phases.
 
 use std::collections::BTreeMap;
 
@@ -52,9 +52,18 @@ fn meta() -> SaveMeta {
 /// One step of a random game. Seats 0 and 1 are humans; seat 2 is not in the game.
 #[derive(Clone, Debug)]
 enum Step {
-    Submit { seat: u32, cmd: Command },
-    TurnReady { seat: u32 },
-    Timeout { seat: u32 },
+    Submit {
+        seat: u32,
+        cmd: Command,
+    },
+    TurnReady {
+        seat: u32,
+    },
+    Timeout {
+        seat: u32,
+    },
+    /// Runs the end of turn; the host refuses it while a seat has not ended its turn.
+    EndOfTurn,
 }
 
 fn command() -> impl Strategy<Value = Command> {
@@ -81,6 +90,7 @@ fn step() -> impl Strategy<Value = Step> {
         8 => (seat.clone(), command()).prop_map(|(seat, cmd)| Step::Submit { seat, cmd }),
         2 => seat.clone().prop_map(|seat| Step::TurnReady { seat }),
         1 => seat.prop_map(|seat| Step::Timeout { seat }),
+        2 => Just(Step::EndOfTurn),
     ]
 }
 
@@ -121,6 +131,7 @@ fn apply(host: &mut SessionHost, step: &Step) {
         Step::Submit { seat: s, cmd } => host.submit(seat(*s), cmd.clone()).map(drop),
         Step::TurnReady { seat: s } => host.turn_ready(seat(*s)).map(drop),
         Step::Timeout { seat: s } => host.timeout(seat(*s)).map(drop),
+        Step::EndOfTurn => host.run_end_of_turn().map(drop),
     };
 }
 

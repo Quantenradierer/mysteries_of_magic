@@ -291,3 +291,19 @@ fn the_seq_and_hash_are_decimal_strings_on_the_wire() {
         "{json}"
     );
 }
+
+/// T-023c (ADR-0510): with no pipeline phases, an end of turn is still logged, so the log replays
+/// past it: the seat's next command is admitted in the new turn.
+#[test]
+fn an_end_of_turn_with_no_phases_is_logged_and_the_log_replays() {
+    let mut host = two_humans();
+    host.turn_ready(seat(0)).unwrap();
+    host.turn_ready(seat(1)).unwrap();
+    host.run_end_of_turn().unwrap();
+    host.submit(seat(0), spawn(3)).unwrap();
+
+    let replayed = SessionHost::replay(fresh_state(), host.controllers().clone(), host.log())
+        .expect("the log with its end of turn replays");
+    assert_eq!(replayed.log(), host.log());
+    assert_eq!(replayed.state().hash(), host.state().hash());
+}
