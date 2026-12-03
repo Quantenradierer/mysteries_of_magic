@@ -78,6 +78,17 @@ impl mom_rules::ActionSink for Sink {
         let rng = self.streams.get_mut(stream).ok_or(())?;
         Ok(rng.percent(percent.clamp(0, 100) as u32))
     }
+
+    fn open_decision(
+        &mut self,
+        holder: Holder,
+        kind: &str,
+        _options: &[String],
+        default: &str,
+    ) -> Result<(), ()> {
+        self.log.push((holder, format!("open:{kind}:{default}")));
+        Ok(())
+    }
 }
 
 fn trigger(
@@ -394,4 +405,50 @@ fn hook_names_are_registered_once() {
     assert_eq!(rules.hook("phase.events"), Some(h));
     assert_eq!(rules.hook("phase.missing"), None);
     assert_eq!(rules.define_hook("phase.events"), None);
+}
+
+#[test]
+fn an_opened_decision_pauses_only_its_own_rule() {
+    let mut rules = Rules::new();
+    let h = hook(&mut rules, "turn.end");
+    let mut index = EffectIndex::new();
+    let open = Action::OpenDecision {
+        kind: "test:decide".into(),
+        options: vec!["a".into(), "b".into()],
+        default: "b".into(),
+    };
+    index
+        .insert(
+            WIZ,
+            1,
+            SourceRank(0),
+            trigger(
+                10,
+                h,
+                Scope::Self_,
+                0,
+                None,
+                vec![open, Action::Emit("after".into())],
+            ),
+        )
+        .unwrap();
+    index
+        .insert(
+            WIZ,
+            2,
+            SourceRank(0),
+            trigger(
+                11,
+                h,
+                Scope::Self_,
+                1,
+                None,
+                vec![Action::Emit("other".into())],
+            ),
+        )
+        .unwrap();
+    let mut sink = Sink::new();
+    index.raise(h, WIZ, &[], &mut sink).unwrap();
+    let log: Vec<&str> = sink.log.iter().map(|(_, s)| s.as_str()).collect();
+    assert_eq!(log, ["open:test:decide:b", "Emit(\"other\")"]);
 }

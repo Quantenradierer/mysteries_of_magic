@@ -373,6 +373,9 @@ pub fn replay_from(mut s: GameState, log: &[Command]) -> Vec<u64> {
 }
 
 #[cfg(test)]
+mod hook_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::state::Unit;

@@ -11,7 +11,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use crate::expr::Expr;
-use crate::{ContentId, GroupId, HookId, Op, Phase, StatId};
+use crate::{ContentId, GroupId, HookId, I18nKey, Op, Phase, StatId};
 
 /// An ability or immunity tag, such as first strike. Numbers come from content, as stat IDs do.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -92,6 +92,15 @@ pub enum Effect {
         when: Option<Expr>,
         actions: Vec<Action>,
     },
+    /// Forbids the command named `command` with `reason` while `when` holds, whoever holds the
+    /// effect (architecture §5, "Restrict"). `EffectIndex::restriction` only reads; the caller
+    /// rejects the command before it writes. Restrictions are not scoped to a subject.
+    Restrict {
+        key: ContentId,
+        command: String,
+        when: Option<Expr>,
+        reason: I18nKey,
+    },
 }
 
 /// A declarative action (architecture §5, "Hooks"). Amounts are expressions that must evaluate
@@ -114,6 +123,13 @@ pub enum Action {
     ChangeTerrain(ContentId),
     EndCondition(ContentId),
     Emit(String),
+    /// Opens a decision for the seat of the holder's wizard (architecture §3, "Decisions inside a
+    /// command"). The rule pauses: later actions of the same trigger do not run until `Decide`.
+    OpenDecision {
+        kind: String,
+        options: Vec<String>,
+        default: String,
+    },
     /// Draws one roll from the named stream with `percent` (an integer, clamped to 0..=100 by the
     /// sink) and runs `then` or `otherwise`.
     Chance {

@@ -9,7 +9,7 @@ Rules engine: stats evaluated from a base plus ordered modifiers (architecture Â
 - Effects (`src/effect.rs`) are data on a `Holder` in a caller-chosen slot. `EffectIndex` (`src/index.rs`) is the only path from effects to modifiers and tags: `insert`, `set`, `remove`, `remove_holder` keep the per-stat and per-tag indexes correct. Scopes that need battle, city or map data are refused (`UnsupportedScope`), never ignored. Decisions: ADR-0300, ADR-0301.
 - Modifier groups (`Rules::define_group`, `Modifier.group`) merge members of one group with the same phase and op at the position of the first member. `Sum` adds `Add` and `Pct` operands; `Max` keeps the largest of `Add`, `Pct` and `Mul`. `Cap`, `Floor` and `Set` never merge. The merge rule is ADR-0190.
 - Aggregates (`Rules::aggregate`, ADR-0340): sum a per-entity stat over a scope, then apply the aggregate's own base and modifiers to the total. The caller passes the entities and the aggregate subject's `StatCtx`. Aggregates have no explain trace yet.
-- Hooks (`Rules::define_hook`, `src/hook.rs`, ADR-0330): `EffectIndex::raise` runs triggers on one hook in the order priority, source, content, entity, holder, slot. Actions reach state only through the caller's `ActionSink`; amounts must be integers. `Restrict` and decisions are T-017a.
+- Hooks (`Rules::define_hook`, `src/hook.rs`, ADR-0330): `EffectIndex::raise` runs triggers on one hook in the order priority, source, content, entity, holder, slot. Actions reach state only through the caller's `ActionSink`; amounts must be integers. `OpenDecision` pauses the rest of its trigger (ADR-0351). `Restrict` is matched by command name through `EffectIndex::restriction`, which only reads (ADR-0351).
 
 ## Expression language (T-014, ADR-0200, ADR-0201)
 

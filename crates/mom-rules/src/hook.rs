@@ -4,6 +4,8 @@
 //! (mom-core, through `Tx`), so this module stays free of I/O and of the core's types. Each
 //! applied action is handed over once, in the order the total order gives.
 
+use alloc::string::String;
+
 use crate::effect::{Action, Holder};
 use crate::expr::{EvalError, Expr, Value};
 use crate::index::ProviderError;
@@ -32,6 +34,23 @@ pub trait ActionSink {
     fn apply(&mut self, holder: Holder, act: Applied<'_>) -> Result<(), Self::Error>;
 
     fn roll(&mut self, stream: &str, percent: i64) -> Result<bool, Self::Error>;
+
+    /// Opens a decision for the seat of `holder`'s wizard. The sink checks the opening (seat,
+    /// kind, default) itself and may refuse it. The rule pauses after this action.
+    fn open_decision(
+        &mut self,
+        holder: Holder,
+        kind: &str,
+        options: &[String],
+        default: &str,
+    ) -> Result<(), Self::Error>;
+}
+
+/// Whether a run reached the end of its actions or paused on a decision.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Flow {
+    Done,
+    Paused,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -46,15 +65,25 @@ pub enum RaiseError<E> {
     Provider(ProviderError),
 }
 
-/// Runs `actions` in order for `holder`. Stops at the first error.
+/// Runs `actions` in order for `holder`. Stops at the first error, and at the first decision the
+/// rule opens: its remaining actions wait for `Decide` (ADR-0351).
 pub(crate) fn run<S: ActionSink>(
     actions: &[Action],
     holder: Holder,
     values: &[Value<'_>],
     sink: &mut S,
-) -> Result<(), RaiseError<S::Error>> {
+) -> Result<Flow, RaiseError<S::Error>> {
     for action in actions {
         match action {
+            Action::OpenDecision {
+                kind,
+                options,
+                default,
+            } => {
+                sink.open_decision(holder, kind, options, default)
+                    .map_err(RaiseError::Sink)?;
+                return Ok(Flow::Paused);
+            }
             Action::Adjust { resource, amount } => {
                 let amount = int(amount, values)?;
                 let act = Applied::Adjust {
@@ -88,11 +117,13 @@ pub(crate) fn run<S: ActionSink>(
                 let percent = int(percent, values)?;
                 let hit = sink.roll(stream, percent).map_err(RaiseError::Sink)?;
                 let branch: &[Action] = if hit { then } else { otherwise };
-                run(branch, holder, values, sink)?;
+                if run(branch, holder, values, sink)? == Flow::Paused {
+                    return Ok(Flow::Paused);
+                }
             }
         }
     }
-    Ok(())
+    Ok(Flow::Done)
 }
 
 fn apply<S: ActionSink>(
