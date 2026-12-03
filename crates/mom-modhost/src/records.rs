@@ -127,7 +127,7 @@ pub fn build_content(mods: &[LoadedMod]) -> Result<Content, ModError> {
 /// Parse one record. The `kind` member picks the struct; the struct is then read with path
 /// tracking. (Serde's internally tagged enums buffer their content, which drops the path, so the
 /// tag is taken out first.) Errors give the path inside the record and the reason.
-fn parse_record(item: &Value) -> Result<Record, (String, String)> {
+pub(crate) fn parse_record(item: &Value) -> Result<Record, (String, String)> {
     let at_root = |reason: &str| (String::new(), reason.to_string());
     let Some(object) = item.as_object() else {
         return Err(at_root("expected an object"));

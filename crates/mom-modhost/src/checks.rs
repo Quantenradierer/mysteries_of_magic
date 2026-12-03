@@ -79,7 +79,7 @@ pub fn freeze(content: Content) -> Result<Frozen, ModError> {
 }
 
 /// The IDs a record names: the field (relative to the record), the ID and the kind it must be.
-fn references(record: &Record) -> Vec<(String, &str, &'static str)> {
+pub(crate) fn references(record: &Record) -> Vec<(String, &str, &'static str)> {
     match record {
         Record::Unit(unit) => alloc::vec![("race".into(), unit.race.as_str(), "race")],
         Record::Building(building) => building
