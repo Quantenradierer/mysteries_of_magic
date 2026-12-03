@@ -1,9 +1,12 @@
 //! Evaluation of a checked tree (architecture §5, ADR-0200). Integers are `i64`, rationals are
 //! reduced `i128` fractions, and nothing rounds: `ceil` and `floor` name their rounding. Every
-//! overflow and division by zero is an error, never a panic. Scalar results do not allocate.
-//! List values and `in` arrive with T-014b; until then they are refused at evaluation.
+//! overflow and division by zero is an error, never a panic. Scalar results and membership tests
+//! (`in`) do not allocate.
 
 use core::cmp::Ordering;
+
+use alloc::rc::Rc;
+use alloc::vec::Vec;
 
 use super::{BinOp, Expr, Func, Node};
 
@@ -120,13 +123,17 @@ fn reduce(n: i128, d: i128) -> Result<Rat, EvalErrorKind> {
     ovf(Rat::new(n, d))
 }
 
-/// A scalar runtime value. Text borrows from the expression or the context.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// A runtime value. Text borrows from the expression or the context.
+///
+/// `List` is reference-counted, so cloning a context value never copies its elements. It must
+/// stay `Rc<[Value<'a>]>`: `Cow<'a, [Value<'a>]>` would make `Value` invariant in `'a`.
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Value<'a> {
     Int(i64),
     Rat(Rat),
     Bool(bool),
     Text(&'a str),
+    List(Rc<[Value<'a>]>),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -143,8 +150,6 @@ pub enum EvalErrorKind {
     EmptyClamp,
     /// The context has no value at this schema index.
     MissingField(usize),
-    /// A list literal or `in`, which T-014b adds.
-    Unsupported,
     /// A value of the wrong runtime type reached an operator (only possible with a context
     /// value that disagrees with its schema).
     TypeMismatch,
@@ -213,7 +218,13 @@ fn eval_node<'a>(node: &'a Node, ctx: &'a [Value<'a>]) -> Result<Value<'a>, Eval
         Node::Rat(r) => Ok(Value::Rat(Rat::from_ratio(*r))),
         Node::Bool(b) => Ok(Value::Bool(*b)),
         Node::Text(t) => Ok(Value::Text(t.as_str())),
-        Node::List(_) => Err(EvalErrorKind::Unsupported),
+        Node::List(items) => {
+            let values = items
+                .iter()
+                .map(|item| eval_node(item, ctx))
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok(Value::List(Rc::from(values)))
+        }
         Node::Field(index, _) => ctx
             .get(*index)
             .cloned()
@@ -237,13 +248,50 @@ fn eval_node<'a>(node: &'a Node, ctx: &'a [Value<'a>]) -> Result<Value<'a>, Eval
             }
             Ok(Value::Bool(as_bool(eval_node(b, ctx)?)?))
         }
-        Node::Bin(BinOp::In, _, _) => Err(EvalErrorKind::Unsupported),
+        Node::Bin(BinOp::In, needle, list) => {
+            let needle = eval_node(needle, ctx)?;
+            Ok(Value::Bool(member(&needle, list, ctx)?))
+        }
         Node::Bin(op, a, b) => {
             let x = eval_node(a, ctx)?;
             let y = eval_node(b, ctx)?;
             binary(*op, &x, &y)
         }
         Node::Call(func, args) => call(*func, args, ctx),
+    }
+}
+
+/// `needle in list`, without allocating. A literal list evaluates its items in order and stops at
+/// the first match, so an item after the match is never evaluated. A context list is searched
+/// where it sits in the context.
+fn member<'a>(
+    needle: &Value<'a>,
+    list: &'a Node,
+    ctx: &'a [Value<'a>],
+) -> Result<bool, EvalErrorKind> {
+    match list {
+        Node::List(items) => {
+            for item in items {
+                let value = eval_node(item, ctx)?;
+                if equal(needle, &value)? {
+                    return Ok(true);
+                }
+            }
+            Ok(false)
+        }
+        Node::Field(index, _) => match ctx.get(*index) {
+            Some(Value::List(items)) => {
+                for value in items.iter() {
+                    if equal(needle, value)? {
+                        return Ok(true);
+                    }
+                }
+                Ok(false)
+            }
+            Some(_) => Err(EvalErrorKind::TypeMismatch),
+            None => Err(EvalErrorKind::MissingField(*index)),
+        },
+        _ => Err(EvalErrorKind::TypeMismatch),
     }
 }
 
