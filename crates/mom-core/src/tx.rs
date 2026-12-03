@@ -14,6 +14,24 @@ use crate::patch::{encode, Patch, PatchOp};
 use crate::state::{City, Decision, FieldKey, GameState, MetaWriter, Row, StreamKey, Unit, Wizard};
 use crate::Reject;
 
+/// Run a rule function that is not a command, in one transaction: map generation at setup
+/// (T-029, ADR-0550). Every write goes through `Tx`, so the returned patch is the whole change.
+/// An error rolls back every write made before it. Command handlers write through `apply`
+/// instead; this is for the rules crates that drive a setup step.
+pub fn transact<T>(
+    s: &mut GameState,
+    f: impl FnOnce(&mut Tx) -> Result<T, Reject>,
+) -> Result<(T, Patch), Reject> {
+    let mut tx = Tx::new(s);
+    match f(&mut tx) {
+        Ok(value) => Ok((value, tx.commit())),
+        Err(reject) => {
+            tx.rollback();
+            Err(reject)
+        }
+    }
+}
+
 pub struct Tx<'a> {
     state: &'a mut GameState,
     ops: Vec<PatchOp>,
@@ -654,5 +672,44 @@ mod tests {
         let back: GameState = postcard::from_bytes(&bytes).unwrap();
         assert_eq!(back.map.move_cost("walk"), Some(&layer));
         assert_eq!(back.hash(), s.hash());
+    }
+}
+
+#[cfg(test)]
+mod transact_tests {
+    use super::*;
+    use mom_map::TileRef;
+
+    fn tile() -> TileRef {
+        TileRef {
+            plane: 0,
+            x: 1,
+            y: 1,
+        }
+    }
+
+    #[test]
+    fn a_refused_rule_rolls_back_every_write_it_made() {
+        let mut s = GameState::new(1, 4, 4);
+        let before = s.hash();
+        let result = transact(&mut s, |tx| {
+            tx.set_tile(tile(), LayerKey::Terrain, 5)?;
+            Err::<(), _>(Reject::OutOfBounds)
+        });
+        assert_eq!(result.unwrap_err(), Reject::OutOfBounds);
+        assert_eq!(s.hash(), before, "the refused write left no trace");
+    }
+
+    #[test]
+    fn an_accepted_rule_returns_a_patch_that_reproduces_its_hash() {
+        let mut s = GameState::new(1, 4, 4);
+        let before = s.clone();
+        let ((), patch) =
+            transact(&mut s, |tx| tx.set_tile(tile(), LayerKey::Terrain, 5)).expect("accepted");
+        let after = s.hash();
+        assert_ne!(after, before.hash());
+        let mut replay = before;
+        patch.apply(&mut replay);
+        assert_eq!(replay.hash(), after);
     }
 }

@@ -367,6 +367,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "mom-rules-classic"
+version = "0.0.1"
+dependencies = [
+ "mom-core",
+ "mom-map",
+ "mom-modhost",
+ "mom-rules",
+ "mom-std",
+ "postcard",
+ "schemars",
+ "semver",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mom-scenarios"
 version = "0.0.1"
 dependencies = [

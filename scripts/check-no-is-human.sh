@@ -7,7 +7,7 @@ set -euo pipefail
 root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 
 # Simulation crates. Add a crate here when it joins the simulation (mom-rules, T-013).
-sim_crates=(mom-core mom-std mom-rules)
+sim_crates=(mom-core mom-std mom-rules mom-rules-classic)
 
 pattern='is_human|is_ai\b|IsHuman\b|IsAi\b|isHuman\b'
 
