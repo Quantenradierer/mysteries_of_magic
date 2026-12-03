@@ -64,7 +64,8 @@ fn record_counts_by_kind() {
     assert_eq!(counts.get("building"), Some(&3));
     assert_eq!(counts.get("terrain"), Some(&4));
     assert_eq!(counts.get("ruleConstants"), Some(&1));
-    assert_eq!(content.names().len(), 11);
+    assert_eq!(counts.get("turnPipeline"), Some(&1));
+    assert_eq!(content.names().len(), 12);
 }
 
 #[test]
@@ -81,6 +82,7 @@ fn ids_are_the_generic_test_ids() {
         "test:terrain/mountain",
         "test:terrain/ocean",
         "test:terrain/plain",
+        "test:turnPipeline/classic",
         "test:unit/spearman",
         "test:unit/swordsman",
     ];
@@ -116,5 +118,5 @@ fn every_record_carries_test_provenance() {
             }
         }
     }
-    assert_eq!(seen, 11);
+    assert_eq!(seen, 12);
 }

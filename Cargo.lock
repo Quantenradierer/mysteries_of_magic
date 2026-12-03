@@ -315,7 +315,9 @@ dependencies = [
 name = "mom-modhost"
 version = "0.0.1"
 dependencies = [
+ "mom-core",
  "mom-rules",
+ "mom-session",
  "mom-std",
  "postcard",
  "schemars",

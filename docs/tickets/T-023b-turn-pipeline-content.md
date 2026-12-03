@@ -1,5 +1,5 @@
 # T-023b: mom-modhost: turn pipeline as a content record
-Status: ready
+Status: done
 Epic: Core foundations
 Depends on: T-023, T-019
 Architecture: §6 Mod system ("Data mods in detail"), §7 Turns and multiplayer ("Classic turn pipeline")
@@ -18,9 +18,10 @@ The turn pipeline is read from content, so mods insert phases through the public
 - The base Classic order (a content decision; architecture §7 lists the reference order).
 
 ## Acceptance criteria
-- [ ] The test content mod loads its pipeline through the public loader (test).
-- [ ] A test mod's inserted phase runs in its anchored position (test).
-- [ ] CI green: `pnpm check` and `cargo deny check` pass
+- [x] The test content mod loads its pipeline through the public loader (test).
+- [x] A test mod's inserted phase runs in its anchored position (test).
+- [x] CI green: `pnpm check` and `cargo deny check` pass
 
 ## Notes
+Decided in ADR-0500 (provisional): a `turnPipeline` record kind, base and mod phases split by anchor, mod order by record ID.
 `ruleConstants.values` is `i64` only and rejects unknown fields (mom-modhost), so the record needs a loader change. Owned by the modhost work (T-020a builder area); coordinate with the orchestrator before starting.

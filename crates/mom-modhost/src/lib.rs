@@ -21,12 +21,12 @@ pub mod resolve;
 
 pub use checks::{check, context_schema, freeze, Frozen, BUILDING_CONTEXT};
 pub use conflicts::Conflict;
-pub use content::{schema_files, Record};
+pub use content::{schema_files, Record, TurnPhase};
 pub use error::ModError;
 pub use glob::glob_match;
 pub use lock::{content_hash, LockedMod, RulesetLock};
 pub use manifest::{parse_manifest, Manifest, Tier};
 pub use patch_files::apply_patches;
 pub use pipeline::{load_mods, ContentFile, LoadedMod, ModSource, PatchFile};
-pub use records::{build_content, Content, Entry};
+pub use records::{build_content, turn_pipeline_phases, Content, Entry, TurnPipelineInput};
 pub use resolve::{resolve_order, ModFiles};

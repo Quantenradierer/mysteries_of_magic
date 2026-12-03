@@ -18,3 +18,7 @@ serde_path_to_error.workspace = true
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+mom-core = { path = "../mom-core" }
+mom-session = { path = "../mom-session" }
