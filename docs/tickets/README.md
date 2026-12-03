@@ -131,7 +131,7 @@ Until [ADR-0004](../adr/0004-base-content.md) is accepted, use only neutral test
 | [T-018](T-018-modhost-manifest-resolver-lock.md) | mom-modhost: manifests, load order, ruleset lock | Core foundations | T-005a | done |
 | [T-018a](T-018a-modhost-loading-pipeline.md) | mom-modhost: loading pipeline skeleton (discovery, globs, JSON hand-off) | Core foundations | T-018 | done |
 | [T-019](T-019-modhost-schemas-validation.md) | mom-modhost: content schemas, typed records, interning | Core foundations | T-018a, T-016 | done |
-| [T-019a](T-019a-modhost-reference-checks-freeze.md) | mom-modhost: reference checks, building cycles, expressions, freeze into Rules | Core foundations | T-019, T-014b, T-016 | ready |
+| [T-019a](T-019a-modhost-reference-checks-freeze.md) | mom-modhost: reference checks, building cycles, expressions, freeze into Rules | Core foundations | T-019, T-014b, T-016 | done |
 | [T-020](T-020-modhost-patches-conflicts.md) | mom-modhost: add, merge and JSON Patch with key selectors, conflict report | Core foundations | T-019 | ready |
 | [T-021](T-021-test-content-mod.md) | data/test-content: neutral test data mod through the public loader | Core foundations | T-019a | ready |
 | [T-022](T-022-session-host-sequential.md) | mom-session: game host, command log, controllers, sequential scheduler | Core foundations | T-008a, T-009 | done |

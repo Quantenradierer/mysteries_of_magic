@@ -72,6 +72,9 @@ pub struct Building {
     /// `building` IDs that must exist first.
     #[serde(default)]
     pub requires: Vec<String>,
+    /// A boolean expression over `BUILDING_CONTEXT` (ADR-0201). Absent means always true.
+    #[serde(default)]
+    pub condition: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, JsonSchema)]
