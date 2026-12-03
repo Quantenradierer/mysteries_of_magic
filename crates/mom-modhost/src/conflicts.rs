@@ -29,10 +29,7 @@ pub struct Writes {
 impl Writes {
     /// Record that `mod_id` wrote `path` of `record`.
     pub fn write(&mut self, record: &str, path: String, mod_id: &str) {
-        let mods = self
-            .by_path
-            .entry((record.to_string(), path))
-            .or_default();
+        let mods = self.by_path.entry((record.to_string(), path)).or_default();
         if mods.last().map(String::as_str) != Some(mod_id) {
             mods.push(mod_id.to_string());
         }

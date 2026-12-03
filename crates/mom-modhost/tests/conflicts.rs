@@ -61,12 +61,26 @@ fn conflict(record: &str, path: &str, mods: &[&str], winner: &str) -> Conflict {
 
 #[test]
 fn two_mods_writing_one_path_are_named_with_the_winner() {
-    let beta = after("beta", "alpha", r#"[{ "target": "test:unit/spear", "merge": { "cost": 12 } }]"#);
-    let gamma = after("gamma", "beta", r#"[{ "target": "test:unit/spear", "merge": { "cost": 13 } }]"#);
-    let conflicts = report(vec![alpha(), beta, gamma]).expect("a conflict is a warning, not an error");
+    let beta = after(
+        "beta",
+        "alpha",
+        r#"[{ "target": "test:unit/spear", "merge": { "cost": 12 } }]"#,
+    );
+    let gamma = after(
+        "gamma",
+        "beta",
+        r#"[{ "target": "test:unit/spear", "merge": { "cost": 13 } }]"#,
+    );
+    let conflicts =
+        report(vec![alpha(), beta, gamma]).expect("a conflict is a warning, not an error");
     assert_eq!(
         conflicts,
-        vec![conflict("test:unit/spear", "/cost", &["beta", "gamma"], "gamma")]
+        vec![conflict(
+            "test:unit/spear",
+            "/cost",
+            &["beta", "gamma"],
+            "gamma"
+        )]
     );
 }
 
@@ -99,11 +113,20 @@ fn an_add_followed_by_a_later_merge_on_the_same_leaf_conflicts_on_the_added_reco
         "alpha",
         r#"[{ "add": { "kind": "unit", "id": "test:unit/pike", "cost": 5, "moves": 1, "race": "test:race/folk" } }]"#,
     );
-    let gamma = after("gamma", "beta", r#"[{ "target": "test:unit/pike", "merge": { "cost": 6 } }]"#);
+    let gamma = after(
+        "gamma",
+        "beta",
+        r#"[{ "target": "test:unit/pike", "merge": { "cost": 6 } }]"#,
+    );
     let conflicts = report(vec![alpha(), beta, gamma]).expect("loads");
     assert_eq!(
         conflicts,
-        vec![conflict("test:unit/pike", "/cost", &["beta", "gamma"], "gamma")]
+        vec![conflict(
+            "test:unit/pike",
+            "/cost",
+            &["beta", "gamma"],
+            "gamma"
+        )]
     );
 }
 
@@ -124,7 +147,12 @@ fn nested_merges_write_leaves_and_escape_keys() {
     let conflicts = report(vec![alpha(), beta, gamma]).expect("loads");
     assert_eq!(
         conflicts,
-        vec![conflict("test:unit/spear", "/flags/x~1y", &["beta", "gamma"], "gamma")]
+        vec![conflict(
+            "test:unit/spear",
+            "/flags/x~1y",
+            &["beta", "gamma"],
+            "gamma"
+        )]
     );
 }
 
@@ -136,8 +164,16 @@ fn the_report_is_the_same_for_permuted_input() {
         "alpha",
         r#"[{ "target": "test:unit/spear", "merge": { "cost": 12, "moves": 2 } }]"#,
     );
-    let gamma = after("gamma", "beta", r#"[{ "target": "test:unit/spear", "merge": { "cost": 13 } }]"#);
-    let delta = after("delta", "alpha", r#"[{ "target": "test:unit/spear", "merge": { "moves": 3 } }]"#);
+    let gamma = after(
+        "gamma",
+        "beta",
+        r#"[{ "target": "test:unit/spear", "merge": { "cost": 13 } }]"#,
+    );
+    let delta = after(
+        "delta",
+        "alpha",
+        r#"[{ "target": "test:unit/spear", "merge": { "moves": 3 } }]"#,
+    );
     let base = vec![alpha(), beta, gamma, delta];
     let reference = report(base.clone()).expect("loads");
     assert_eq!(
@@ -151,8 +187,16 @@ fn the_report_is_the_same_for_permuted_input() {
     let mut rotated = base.clone();
     for shift in 0..base.len() {
         rotated.rotate_left(1);
-        assert_eq!(report(rotated.clone()).expect("loads"), reference, "rotation {shift}");
+        assert_eq!(
+            report(rotated.clone()).expect("loads"),
+            reference,
+            "rotation {shift}"
+        );
         rotated.reverse();
-        assert_eq!(report(rotated.clone()).expect("loads"), reference, "reversed {shift}");
+        assert_eq!(
+            report(rotated.clone()).expect("loads"),
+            reference,
+            "reversed {shift}"
+        );
     }
 }
