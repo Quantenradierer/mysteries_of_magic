@@ -10,8 +10,11 @@ use alloc::vec::Vec;
 
 use mom_std::fixed::Ratio;
 
+mod eval;
 mod lex;
 mod parse;
+
+pub use eval::{EvalError, EvalErrorKind, Rat, Value};
 
 /// A context field the expression may read. The schema is passed in explicitly; the field
 /// catalogue for each `CtxShape` belongs to the stat that declares it (ADR-0201, provisional).
