@@ -13,11 +13,15 @@ mom-std = { path = "crates/mom-std" }
 mom-core = { path = "crates/mom-core" }
 mom-derive = { path = "crates/mom-derive" }
 mom-map = { path = "crates/mom-map" }
+mom-modhost = { path = "crates/mom-modhost" }
+mom-session = { path = "crates/mom-session" }
 
 serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
 postcard = { version = "1", default-features = false, features = ["alloc"] }
 xxhash-rust = { version = "0.8", default-features = false, features = ["xxh3"] }
 rmp-serde = "1"
+# DEFLATE for save bodies (architecture §12). Pure Rust, no C.
+miniz_oxide = "0.8"
 serde_json = { version = "1", default-features = false, features = ["alloc"] }
 # Content schemas (architecture §5 "Content as data") and JSON paths in load errors. no_std: default features off.
 schemars = { version = "1", default-features = false, features = ["derive"] }
