@@ -182,6 +182,24 @@ fn a_settler_on_a_square_that_takes_no_city_says_why() {
 }
 
 #[test]
+fn a_zero_mp_settler_still_reports_founds_city() {
+    let mut s = game();
+    let settler = add_unit(&mut s, 10, 10, SETTLERS);
+    let spearmen = add_unit(&mut s, 10, 10, SPEARMEN);
+    transact(&mut s, |tx| {
+        tx.update::<Unit, _>(&mysteries_std::ids::UnitId(settler), |u| u.moves_left = 0);
+        Ok(())
+    })
+    .unwrap();
+    let summary = seat_summary_with_actions(&s, SeatId(0), 1);
+    let row = |id: u32| summary.units.iter().find(|u| u.id == id).unwrap();
+    assert!(row(settler).actions.is_empty());
+    assert_eq!(row(settler).build_blocker, None);
+    assert_eq!(row(settler).founds_city, Some(true));
+    assert_eq!(row(spearmen).founds_city, None);
+}
+
+#[test]
 fn at_ui_06_settlers_offer_build_and_a_spirit_on_a_cleared_node_offers_meld() {
     let mut s = game();
     add_node(&mut s, 5, 5, false);

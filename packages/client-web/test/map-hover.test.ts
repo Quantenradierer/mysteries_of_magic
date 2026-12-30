@@ -254,4 +254,25 @@ describe("the land of a town the chosen settlers could found", () => {
     demo.handle()!.letGo();
     await waitFor(() => expect(land().textContent).toBe(""));
   });
+
+  it("still previews the site when the settlers have zero moves left", async () => {
+    const ask = core.seatSummary.bind(core);
+    const id = mystMap().pieces().units.find((u) => u.mine && u.x === 3 && u.y === 0)!.id;
+    core.seatSummary = async (seat) => {
+      const summary = await ask(seat);
+      return {
+        ...summary,
+        units: summary.units.map((u) => (u.id === id ? { ...u, moves_left: 0, actions: [], build_blocker: undefined, founds_city: true } : u)),
+      } as typeof summary;
+    };
+    core.tileInfo = async (_seat, _plane, x) => site(x, {}) as unknown as Awaited<ReturnType<typeof core.tileInfo>>;
+    await demo.handle()!.refresh();
+
+    mouse("mouse");
+    await mystMap().pick(3, 0);
+    await waitFor(() => expect(land().querySelector('[data-site="true"]')?.textContent).toContain("+6%"));
+    expect(land().querySelectorAll(".town-land-outer")).toHaveLength(6);
+    demo.handle()!.letGo();
+    await waitFor(() => expect(land().textContent).toBe(""));
+  });
 });

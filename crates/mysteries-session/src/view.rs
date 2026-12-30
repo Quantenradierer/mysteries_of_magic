@@ -923,6 +923,10 @@ pub struct UnitSummary {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub build_blocker: Option<mysteries_core::Reject>,
+    /// Whether this unit's record can found cities, regardless of moves left or tile legality.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub founds_city: Option<bool>,
 }
 
 /// A context action of the unit panel (UI-07): the one extra button a unit's grants and tile allow.
@@ -987,6 +991,15 @@ fn build_blocker(s: &GameState, seat: SeatId, unit: UnitId) -> Option<mysteries_
     s.check_command(seat, &Command::UnitFoundCity { unit: unit.0 })
         .err()
         .filter(|r| matches!(r, FoundingBlocked(_) | NotLand(_) | TooCloseToCity(_)))
+}
+
+fn is_settler(s: &GameState, u: &mysteries_core::state::Unit) -> bool {
+    let ruleset = s.ruleset();
+    matches!(
+        u.c.get(ruleset.unit_type_key.as_str()),
+        Some(Value::Text(record))
+            if ruleset.builds.get(record.as_str()).is_some_and(|spec| spec.founds_city)
+    )
 }
 
 /// One of the seat's cities.
@@ -1090,6 +1103,7 @@ fn summary(
             standing_order: mysteries_core::units::standing_order(s, *id),
             actions,
             build_blocker,
+            founds_city: is_settler(s, u).then_some(true),
         })
         .collect();
     let cities = s

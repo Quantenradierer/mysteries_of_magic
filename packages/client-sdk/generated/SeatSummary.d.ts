@@ -56,4 +56,8 @@ actions: Array<UnitAction>,
  * Why a settler cannot found a city on this square (CTY-01), so the panel can say it on the
  * order itself. Absent for every other unit, and where founding is allowed.
  */
-build_blocker?: Reject, };
+build_blocker?: Reject, 
+/**
+ * Whether this unit's record can found cities, regardless of moves left or tile legality.
+ */
+founds_city?: boolean, };

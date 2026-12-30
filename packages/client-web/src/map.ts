@@ -458,7 +458,8 @@ export async function startMap(
 
   const showSite = (): void => {
     const { actors, buildBlocker } = stackOrders([...active], active, summary?.units ?? []);
-    if (!selected || selected.plane !== plane || (!buildBlocker && !actors?.Build)) return hooks.site?.(undefined);
+    const hasSettler = [...active].some((id) => summary?.units.find((u) => u.id === id)?.founds_city);
+    if (!selected || selected.plane !== plane || (!hasSettler && !buildBlocker && !actors?.Build)) return hooks.site?.(undefined);
     const { x, y } = hoverAt ?? target ?? selected;
     const on = (p: Piece): boolean => p.plane === plane && p.x === x && p.y === y;
     hooks.site?.({ plane, x, y, quiet: on(selected) || pieces.cities.some(on) });
