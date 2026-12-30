@@ -12,7 +12,7 @@
     "wasm:mods": "bash scripts/wasm-build.sh wasm-mods --features mods",
     "wasm:ai": "bash scripts/wasm-build.sh wasm-ai --features ai",
     "wasm:editor": "bash scripts/wasm-build.sh wasm-editor --features editor",
-    "wasm:all": "pnpm wasm && pnpm wasm:session && pnpm wasm:view && pnpm wasm:ai && pnpm wasm:mods && pnpm wasm:editor",
+    "wasm:all": "bash scripts/wasm-all.sh",
     "wasm:stale": "bash scripts/wasm-stale.sh",
     "dev": "pnpm wasm:all && pnpm --filter client-web dev",
     "build": "pnpm wasm:all && pnpm --filter client-web build",
