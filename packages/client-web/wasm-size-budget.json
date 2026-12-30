@@ -1,0 +1,25 @@
+{
+  "description": "Fixed gzip ceilings (level 9) for the .wasm builds made with `--profile wasm`: the size measured on 2026-12-05 plus about 10%. Checked at gates, not per ticket; a ceiling changes only by ADR.",
+  "budgets": [
+    {
+      "name": "core",
+      "file": "src/wasm/mysteries_wasm_bg.wasm",
+      "gzipBytes": 956000
+    },
+    {
+      "name": "game",
+      "file": "src/wasm-session/mysteries_wasm_bg.wasm",
+      "gzipBytes": 2880000
+    },
+    {
+      "name": "view",
+      "file": "src/wasm-view/mysteries_wasm_bg.wasm",
+      "gzipBytes": 266000
+    },
+    {
+      "name": "ai",
+      "file": "src/wasm-ai/mysteries_wasm_bg.wasm",
+      "gzipBytes": 1884000
+    }
+  ]
+}

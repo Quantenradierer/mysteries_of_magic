@@ -1,0 +1,19 @@
+[package]
+name = "mysteries-combat"
+description = "Tactical battle rules: field, deployment, battle moves and turn order (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Exports the battle command shapes to TypeScript through mysteries-core's `ts` feature. Off by default.
+ts = ["dep:ts-rs"]
+
+[dependencies]
+mysteries-map.workspace = true
+serde.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[lints]
+workspace = true

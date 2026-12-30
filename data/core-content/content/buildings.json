@@ -1,0 +1,862 @@
+[
+  {
+    "kind": "building",
+    "id": "core:building/barracks",
+    "nameKey": "core/building/barracks",
+    "descKey": "core/building/barracks/desc",
+    "cost": 30,
+    "upkeep": 1,
+    "requires": [],
+    "races": [],
+    "denyRaces": []
+  },
+  {
+    "kind": "building",
+    "id": "core:building/smithy",
+    "nameKey": "core/building/smithy",
+    "descKey": "core/building/smithy/desc",
+    "cost": 40,
+    "upkeep": 1,
+    "requires": [],
+    "races": [],
+    "denyRaces": []
+  },
+  {
+    "kind": "building",
+    "id": "core:building/masons-hall",
+    "nameKey": "core/building/masons-hall",
+    "descKey": "core/building/masons-hall/desc",
+    "cost": 60,
+    "upkeep": 1,
+    "requires": [],
+    "races": [],
+    "denyRaces": []
+  },
+  {
+    "kind": "building",
+    "id": "core:building/shipwrights-guild",
+    "nameKey": "core/building/shipwrights-guild",
+    "descKey": "core/building/shipwrights-guild/desc",
+    "cost": 100,
+    "upkeep": 1,
+    "requires": [],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/reptilians"
+    ],
+    "needsAdjacent": [
+      "core:terrain/shore",
+      "core:terrain/ocean"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/armory",
+    "nameKey": "core/building/armory",
+    "descKey": "core/building/armory/desc",
+    "cost": 80,
+    "upkeep": 2,
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ],
+    "races": [],
+    "denyRaces": []
+  },
+  {
+    "kind": "building",
+    "id": "core:building/fighters-guild",
+    "startLevel": 1,
+    "nameKey": "core/building/fighters-guild",
+    "descKey": "core/building/fighters-guild/desc",
+    "cost": 200,
+    "upkeep": 3,
+    "requires": [
+      "core:building/armory"
+    ],
+    "races": [],
+    "denyRaces": []
+  },
+  {
+    "kind": "building",
+    "id": "core:building/armorers-guild",
+    "nameKey": "core/building/armorers-guild",
+    "descKey": "core/building/armorers-guild/desc",
+    "cost": 350,
+    "upkeep": 4,
+    "requires": [
+      "core:building/fighters-guild"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/gnashers",
+      "core:race/halflings"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/war-college",
+    "startLevel": 2,
+    "nameKey": "core/building/war-college",
+    "descKey": "core/building/war-college/desc",
+    "cost": 500,
+    "upkeep": 5,
+    "requires": [
+      "core:building/armorers-guild",
+      "core:building/university"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/stables",
+    "nameKey": "core/building/stables",
+    "descKey": "core/building/stables/desc",
+    "cost": 80,
+    "upkeep": 2,
+    "requires": [
+      "core:building/smithy"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/gnashers",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/dwarves",
+      "core:race/halflings"
+    ],
+    "needsCatchment": [
+      "core:terrain/grassland"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/beastkeepers-guild",
+    "nameKey": "core/building/beastkeepers-guild",
+    "descKey": "core/building/beastkeepers-guild/desc",
+    "cost": 300,
+    "upkeep": 5,
+    "requires": [
+      "core:building/stables",
+      "core:building/temple"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/mantids",
+      "core:race/reptilians"
+    ],
+    "rebelRelief": 1,
+    "farmerFood": 3
+  },
+  {
+    "kind": "building",
+    "id": "core:building/sky-beast-stables",
+    "nameKey": "core/building/sky-beast-stables",
+    "descKey": "core/building/sky-beast-stables/desc",
+    "cost": 600,
+    "upkeep": 6,
+    "requires": [
+      "core:building/beastkeepers-guild",
+      "core:building/armorers-guild",
+      "core:building/stables"
+    ],
+    "races": [
+      "core:race/dark-elves",
+      "core:race/high-elves",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/sawmill",
+    "nameKey": "core/building/sawmill",
+    "descKey": "core/building/sawmill/desc",
+    "cost": 100,
+    "upkeep": 2,
+    "requires": [
+      "core:building/smithy"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/reptilians"
+    ],
+    "needsCatchment": [
+      "core:terrain/forest"
+    ],
+    "productionPct": 25
+  },
+  {
+    "kind": "building",
+    "id": "core:building/foresters-guild",
+    "nameKey": "core/building/foresters-guild",
+    "descKey": "core/building/foresters-guild/desc",
+    "cost": 200,
+    "upkeep": 2,
+    "requires": [
+      "core:building/sawmill"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/reptilians"
+    ],
+    "productionPct": 25
+  },
+  {
+    "kind": "building",
+    "id": "core:building/shipyard",
+    "nameKey": "core/building/shipyard",
+    "descKey": "core/building/shipyard/desc",
+    "cost": 200,
+    "upkeep": 2,
+    "requires": [
+      "core:building/sawmill",
+      "core:building/shipwrights-guild"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/gnashers",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/beastborn",
+      "core:race/dwarves",
+      "core:race/halflings",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/maritime-guild",
+    "nameKey": "core/building/maritime-guild",
+    "descKey": "core/building/maritime-guild/desc",
+    "cost": 400,
+    "upkeep": 4,
+    "requires": [
+      "core:building/armory",
+      "core:building/shipyard"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/human",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/trolls"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "core:building/miners-guild",
+    "nameKey": "core/building/miners-guild",
+    "descKey": "core/building/miners-guild/desc",
+    "cost": 300,
+    "upkeep": 3,
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "needsCatchment": [
+      "core:terrain/hills",
+      "core:terrain/mountains"
+    ],
+    "productionPct": 50,
+    "specialPct": 50
+  },
+  {
+    "kind": "building",
+    "id": "core:building/engineers-guild",
+    "nameKey": "core/building/engineers-guild",
+    "descKey": "core/building/engineers-guild/desc",
+    "cost": 600,
+    "upkeep": 5,
+    "requires": [
+      "core:building/miners-guild",
+      "core:building/university"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "productionPct": 50
+  },
+  {
+    "kind": "building",
+    "id": "core:building/granary",
+    "nameKey": "core/building/granary",
+    "descKey": "core/building/granary/desc",
+    "cost": 40,
+    "upkeep": 1,
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "growth": 20
+  },
+  {
+    "kind": "building",
+    "id": "core:building/farmers-market",
+    "nameKey": "core/building/farmers-market",
+    "descKey": "core/building/farmers-market/desc",
+    "cost": 100,
+    "upkeep": 2,
+    "requires": [
+      "core:building/granary",
+      "core:building/marketplace"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "growth": 30
+  },
+  {
+    "kind": "building",
+    "id": "core:building/marketplace",
+    "nameKey": "core/building/marketplace",
+    "descKey": "core/building/marketplace/desc",
+    "cost": 100,
+    "upkeep": 1,
+    "requires": [
+      "core:building/smithy"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "goldPct": 50
+  },
+  {
+    "kind": "building",
+    "id": "core:building/bank",
+    "nameKey": "core/building/bank",
+    "descKey": "core/building/bank/desc",
+    "cost": 250,
+    "upkeep": 3,
+    "requires": [
+      "core:building/marketplace",
+      "core:building/university"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "goldPct": 50
+  },
+  {
+    "kind": "building",
+    "id": "core:building/merchants-guild",
+    "nameKey": "core/building/merchants-guild",
+    "descKey": "core/building/merchants-guild/desc",
+    "cost": 600,
+    "upkeep": 5,
+    "requires": [
+      "core:building/bank",
+      "core:building/shipyard"
+    ],
+    "races": [
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "goldPct": 100
+  },
+  {
+    "kind": "building",
+    "id": "core:building/library",
+    "nameKey": "core/building/library",
+    "descKey": "core/building/library/desc",
+    "cost": 60,
+    "upkeep": 1,
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "research": 2
+  },
+  {
+    "kind": "building",
+    "id": "core:building/scholars-guild",
+    "nameKey": "core/building/scholars-guild",
+    "descKey": "core/building/scholars-guild/desc",
+    "cost": 120,
+    "upkeep": 2,
+    "requires": [
+      "core:building/library"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/gnashers",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "research": 3
+  },
+  {
+    "kind": "building",
+    "id": "core:building/university",
+    "nameKey": "core/building/university",
+    "descKey": "core/building/university/desc",
+    "cost": 300,
+    "upkeep": 3,
+    "requires": [
+      "core:building/scholars-guild"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "research": 5
+  },
+  {
+    "kind": "building",
+    "id": "core:building/alchemists-guild",
+    "nameKey": "core/building/alchemists-guild",
+    "descKey": "core/building/alchemists-guild/desc",
+    "cost": 250,
+    "upkeep": 3,
+    "requires": [
+      "core:building/scholars-guild"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/gnashers",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "power": 3,
+    "weaponGrade": 1
+  },
+  {
+    "kind": "building",
+    "id": "core:building/wizards-guild",
+    "nameKey": "core/building/wizards-guild",
+    "descKey": "core/building/wizards-guild/desc",
+    "cost": 1000,
+    "upkeep": 5,
+    "requires": [
+      "core:building/alchemists-guild",
+      "core:building/university"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/mantids",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/trolls"
+    ],
+    "research": 8,
+    "power": 3
+  },
+  {
+    "kind": "building",
+    "id": "core:building/shrine",
+    "nameKey": "core/building/shrine",
+    "descKey": "core/building/shrine/desc",
+    "cost": 100,
+    "upkeep": 1,
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "power": 1,
+    "rebelRelief": 1
+  },
+  {
+    "kind": "building",
+    "id": "core:building/temple",
+    "nameKey": "core/building/temple",
+    "descKey": "core/building/temple/desc",
+    "cost": 200,
+    "upkeep": 2,
+    "requires": [
+      "core:building/shrine"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/human",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/mantids"
+    ],
+    "power": 2,
+    "rebelRelief": 1
+  },
+  {
+    "kind": "building",
+    "id": "core:building/parthenon",
+    "nameKey": "core/building/parthenon",
+    "descKey": "core/building/parthenon/desc",
+    "cost": 400,
+    "upkeep": 3,
+    "requires": [
+      "core:building/temple"
+    ],
+    "races": [
+      "core:race/clansfolk",
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/halflings",
+      "core:race/human",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/high-elves",
+      "core:race/mantids"
+    ],
+    "power": 3,
+    "rebelRelief": 1
+  },
+  {
+    "kind": "building",
+    "id": "core:building/cathedral",
+    "nameKey": "core/building/cathedral",
+    "descKey": "core/building/cathedral/desc",
+    "cost": 800,
+    "upkeep": 4,
+    "requires": [
+      "core:building/parthenon"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/drakes",
+      "core:race/halflings",
+      "core:race/human",
+      "core:race/reptilians",
+      "core:race/steppefolk",
+      "core:race/orcs",
+      "core:race/trolls"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dark-elves",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/high-elves",
+      "core:race/mantids"
+    ],
+    "power": 4,
+    "rebelRelief": 1
+  },
+  {
+    "kind": "building",
+    "id": "core:building/oracle",
+    "visionRadius": 4,
+    "nameKey": "core/building/oracle",
+    "descKey": "core/building/oracle/desc",
+    "cost": 500,
+    "upkeep": 4,
+    "requires": [
+      "core:building/parthenon",
+      "core:building/university"
+    ],
+    "races": [
+      "core:race/beastborn",
+      "core:race/dark-elves",
+      "core:race/drakes",
+      "core:race/human",
+      "core:race/steppefolk",
+      "core:race/orcs"
+    ],
+    "denyRaces": [
+      "core:race/clansfolk",
+      "core:race/dwarves",
+      "core:race/gnashers",
+      "core:race/halflings",
+      "core:race/high-elves",
+      "core:race/mantids",
+      "core:race/reptilians",
+      "core:race/trolls"
+    ],
+    "rebelRelief": 2
+  },
+  {
+    "kind": "building",
+    "id": "core:building/city-walls",
+    "visionRadius": 3,
+    "nameKey": "core/building/city-walls",
+    "descKey": "core/building/city-walls/desc",
+    "cost": 150,
+    "upkeep": 2,
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "sellDivisor": 6
+  },
+  {
+    "kind": "building",
+    "id": "core:building/housing",
+    "nameKey": "core/building/housing",
+    "descKey": "core/building/housing/desc",
+    "cost": 0,
+    "upkeep": 0,
+    "growth": 50,
+    "housing": true,
+    "unsellable": true,
+    "requires": [],
+    "races": [],
+    "denyRaces": []
+  },
+  {
+    "kind": "building",
+    "id": "core:building/trade-goods",
+    "nameKey": "core/building/trade-goods",
+    "descKey": "core/building/trade-goods/desc",
+    "cost": 0,
+    "upkeep": 0,
+    "tradeGoods": true,
+    "unsellable": true,
+    "requires": [],
+    "races": [],
+    "denyRaces": []
+  }
+]

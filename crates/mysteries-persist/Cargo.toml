@@ -1,0 +1,34 @@
+[package]
+name = "mysteries-persist"
+description = "Save files: header, deflated MessagePack body, load by replaying the log (architecture §12)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+[dependencies]
+mysteries-core.workspace = true
+mysteries-map.workspace = true
+mysteries-modhost.workspace = true
+mysteries-rules.workspace = true
+mysteries-rules-core.workspace = true
+mysteries-script.workspace = true
+mysteries-session.workspace = true
+mysteries-std.workspace = true
+miniz_oxide.workspace = true
+rmp-serde.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+semver = "1"
+
+[lints]
+workspace = true
+
+[[test]]
+name = "mysteries_persist"
+path = "tests/main.rs"

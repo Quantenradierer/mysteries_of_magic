@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Site",
+  "description": "A kind of map site (content kind `site`; WLD-11, WLD-24 to WLD-26, WLD-32; design).\nNodes give `perPlane` (one entry per plane, in plane order); towers and lairs give `count`\nover the whole map. `relaxEvery` relaxes the kind's own spacing by one square per that many\nfailed tries (WLD-26).",
+  "type": "object",
+  "properties": {
+    "count": {
+      "description": "Sites of this kind over the map (towers, lairs). Absent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "edgeMin": {
+      "description": "Squares from the top and bottom edge a site must keep (nodes).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "guardians": {
+      "description": "The site's guardians and treasure (T-063a). Absent means the kind has none.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Guardians"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "lairTypes": {
+      "description": "A lair's types: each lair draws one, uniformly (a d7 over seven), when the map\nis made; the type gives its guardian realm and book realm. Empty on other roles.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LairType"
+      }
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "perPlane": {
+      "description": "Per-plane counts and power ranges (nodes).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PlaneSites"
+      }
+    },
+    "relaxEvery": {
+      "description": "Failed tries per square of relaxation of the kind's own spacing. Absent means none.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "role": {
+      "$ref": "#/$defs/SiteRole"
+    },
+    "spacing": {
+      "description": "Minimum distances to sites of each role.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SiteSpacing"
+      }
+    },
+    "terrain": {
+      "description": "Configured terrain of the site's tile (towers: grassland, WLD-26). Absent means none.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "types": {
+      "description": "Node types, first type first (WLD-25); empty for other roles.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SiteType"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "role"
+  ],
+  "$defs": {
+    "GuardianBudget": {
+      "description": "A guardian budget formula: `base + step × 1d{sides}`.",
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "sides": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "step": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "step",
+        "sides"
+      ]
+    },
+    "Guardians": {
+      "description": "A site kind's guardians (T-063a; WLD-33 to WLD-37): the budget roll, the realm draw, and the\nweighted treasure table. Absent on a kind that holds no guardians.",
+      "type": "object",
+      "properties": {
+        "bookRealm": {
+          "description": "Where a book reward's realm comes from: a realm ID for a fixed realm (dungeon,\nkeep, ruins: Death; temple: Life), or `uniform` for a uniform colour realm (cave). Absent\nmeans the realm the guardians were drawn from (a node).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "budget": {
+          "description": "The budget roll `base + step × 1d{sides}`, before the difficulty factor (WLD-33).",
+          "$ref": "#/$defs/GuardianBudget"
+        },
+        "firstSpell": {
+          "description": "The rarity of the spell a site always gives first (towers, WLD-37). Absent means none.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "firstSpellDie": {
+          "description": "Sides of the die that draws the rarity of that first spell (towers: 1d4, WLD-37), used\nwhen `firstSpell` is absent. Absent means no die.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "lunariusBudget": {
+          "description": "The budget roll on Lunarius, when it differs from `budget` (strong and weak lairs, WLD-33).\nAbsent means `budget` on every plane.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GuardianBudget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "realms": {
+          "description": "The realm draw: realm IDs with their weights.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RealmWeight"
+          }
+        },
+        "treasure": {
+          "description": "The d15 treasure table: kinds with their weights (WLD-36).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreasureWeight"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "budget",
+        "realms",
+        "treasure"
+      ]
+    },
+    "LairType": {
+      "description": "A lair type (design; WLD-34, WLD-37): the guardian realm draw and the book realm of a lair\nof this type. Each type is equally likely (a d7 over the lair's types).",
+      "type": "object",
+      "properties": {
+        "bookRealm": {
+          "description": "The book realm: a realm ID, or `uniform`.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "realms": {
+          "description": "The guardian realm draw for this type, with its weights.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RealmWeight"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "realms"
+      ]
+    },
+    "PlaneSites": {
+      "description": "One plane's share of a site kind: how many, the power range, and the type rebalance (WLD-24,\nWLD-25). `typeCap` is the most sites of the first type the plane may hold before converting\n(WLD-25); `typeFloor` is what each other type is raised to by the conversion.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "powerMax": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "powerMin": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "typeCap": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "typeFloor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "powerMin",
+        "powerMax"
+      ]
+    },
+    "RealmWeight": {
+      "description": "A realm with its draw weight.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "weight"
+      ]
+    },
+    "SiteRole": {
+      "description": "The role of a map site (architecture §9, WLD-24 to WLD-26, WLD-32). A node is a magic node,\na tower a Planar Tower (a portal pair), a lair an encounter record.",
+      "type": "string",
+      "enum": [
+        "node",
+        "tower",
+        "lair"
+      ]
+    },
+    "SiteSpacing": {
+      "description": "The minimum distance, in squares, from a site of `of` to a site of this kind.",
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "of": {
+          "$ref": "#/$defs/SiteRole"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "of",
+        "min"
+      ]
+    },
+    "SiteType": {
+      "description": "A node type with its roll weight (WLD-25): the die it is rolled on.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "weight"
+      ]
+    },
+    "TreasureKind": {
+      "description": "The kinds of treasure a site may give (WLD-36).",
+      "type": "string",
+      "enum": [
+        "gold",
+        "mana",
+        "item",
+        "prisoner",
+        "spell",
+        "book"
+      ]
+    },
+    "TreasureWeight": {
+      "description": "A treasure kind with its weight in the d15 table (WLD-36).",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/TreasureKind"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "weight"
+      ]
+    }
+  }
+}

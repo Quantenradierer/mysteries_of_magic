@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unit",
+  "type": "object",
+  "properties": {
+    "abilities": {
+      "description": "Ability IDs the unit has (UNT-06). Each names an ability in the core ability registry,\nwhich grants it through the same effect path as an item's or an enchantment's. Absent: none.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "class": {
+      "description": "What kind of unit this is. Only `normal` units are disbanded on a gold shortfall (ECO-13).",
+      "$ref": "#/$defs/UnitClass"
+    },
+    "combat": {
+      "description": "The unit's combat profile (T-047a, AT-NFR-02). Absent: the unit has no profile in battle.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Combat"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cost": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "costsPopulation": {
+      "description": "Population the city loses when it completes this unit (CTY-05, design). Absent: none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "foundsCity": {
+      "description": "Whether its Build Outpost order founds a city, the founds-city grant (CTY-01, design).\nAbsent: the unit founds nothing.",
+      "type": "boolean",
+      "default": false
+    },
+    "id": {
+      "type": "string"
+    },
+    "movement": {
+      "description": "The movement profile of the unit (UNT-09, design). Absent: walking.",
+      "$ref": "#/$defs/Movement"
+    },
+    "moves": {
+      "type": "integer",
+      "format": "uint16",
+      "maximum": 65535,
+      "minimum": 0
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "race": {
+      "description": "A `race` ID.",
+      "type": "string"
+    },
+    "ranged": {
+      "description": "The unit's ranged attack (UNT-01). Absent: no ranged attack.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Ranged"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "realm": {
+      "description": "The realm a guardian creature belongs to (WLD-34). Absent: the unit is never a guardian.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "requires": {
+      "description": "`building` IDs a city must have built before it can build this unit (design, UNT-01).\nAbsent: none. Checked as references and copied into the unit's build requirements.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "resistance": {
+      "description": "Resistance, the base of the unit's resistance stat (UNT-01). Absent: 0.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "toDefend": {
+      "description": "Bonus points added to each defence point's to-block chance (UNT-01, design). Absent: 0.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "toHit": {
+      "description": "Bonus points added to each attack point's to-hit chance (UNT-01, design). Absent: 0.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "transport": {
+      "description": "Land units a ship carries (UNT-09, design). Absent: none. Ships are sailing units.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "upkeepFood": {
+      "description": "Food upkeep per turn (UNT-01, design). Absent: none.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "upkeepGold": {
+      "description": "Gold upkeep per turn, set by the record instead of the cost formula (ECO-15). Absent:\ncost / `upkeepGoldDivisor`, rounded up.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "upkeepMana": {
+      "description": "Mana upkeep per turn, paid from the owner's reserve in the upkeep phase (ECO-09, T-071a).\nAbsent: none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "cost",
+    "moves",
+    "race"
+  ],
+  "$defs": {
+    "Combat": {
+      "description": "A unit's combat profile: figures in the stack, hit points per figure, and melee and defence\npoints per figure. Each absent field takes the value its doc names.",
+      "type": "object",
+      "properties": {
+        "defence": {
+          "description": "Defence per figure (default 0).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "figures": {
+          "description": "Figures in the stack (at least 1; default 1).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 1,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "hits": {
+          "description": "Hit points per figure (default 1).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 1,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "melee": {
+          "description": "Melee attacks per figure (default 0).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Movement": {
+      "description": "A unit's movement profile (UNT-09, design). Walking and sailing move the stack; swimming and\nflying units survive their ship's loss.",
+      "type": "string",
+      "enum": [
+        "walking",
+        "sailing",
+        "swimming",
+        "flying"
+      ]
+    },
+    "Ranged": {
+      "description": "A unit's ranged attack (UNT-01): its kind, strength per figure and ammunition.",
+      "type": "object",
+      "properties": {
+        "ammo": {
+          "description": "Shots each figure has per battle. `0` means none, as for magic attacks.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "kind": {
+          "$ref": "#/$defs/RangedKind"
+        },
+        "strength": {
+          "description": "Strength of one attack, per figure.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "strength"
+      ]
+    },
+    "RangedKind": {
+      "description": "The kind of a ranged attack (UNT-01): missile, magic or boulder.",
+      "type": "string",
+      "enum": [
+        "missile",
+        "magic",
+        "boulder"
+      ]
+    },
+    "UnitClass": {
+      "description": "The kind of a unit record (ECO-13). Heroes, summons and ships are never disbanded for gold.",
+      "type": "string",
+      "enum": [
+        "normal",
+        "hero",
+        "summon",
+        "ship"
+      ]
+    }
+  }
+}

@@ -1,0 +1,255 @@
+[
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/alchemy",
+    "effects": {
+      "goldPerMana": 1,
+      "magicWeapons": 1
+    },
+    "nameKey": "core/wizard-trait/alchemy",
+    "descKey": "core/wizard-trait/alchemy/desc",
+    "picks": 1
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/grand-magus",
+    "effects": {
+      "skillPointsPct": 150,
+      "dispelFactorPct": 200
+    },
+    "nameKey": "core/wizard-trait/grand-magus",
+    "descKey": "core/wizard-trait/grand-magus/desc",
+    "picks": 1,
+    "requires": "maxBooks >= 4",
+    "skillBonus": 10
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/artificer",
+    "effects": {
+      "itemCostPct": -50
+    },
+    "startSpells": [
+      "core:spell/enchant-item",
+      "core:spell/forge-relic"
+    ],
+    "nameKey": "core/wizard-trait/artificer",
+    "descKey": "core/wizard-trait/artificer/desc",
+    "picks": 1
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/ley-weaver",
+    "effects": {
+      "combatDistanceMax": 1,
+      "enchantUpkeepPct": -50,
+      "summonUpkeepPct": -50
+    },
+    "nameKey": "core/wizard-trait/ley-weaver",
+    "descKey": "core/wizard-trait/ley-weaver/desc",
+    "picks": 2
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/charismatic",
+    "effects": {
+      "hirePricePct": -50,
+      "betterDiplomacy": 1
+    },
+    "nameKey": "core/wizard-trait/charismatic",
+    "descKey": "core/wizard-trait/charismatic/desc",
+    "picks": 1
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/summoner",
+    "effects": {
+      "summonResearchPct": 25,
+      "summonUpkeepPct": -25,
+      "summonUpkeepRoundUp": 1,
+      "excludesHeroSummons": 1
+    },
+    "nameKey": "core/wizard-trait/summoner",
+    "descKey": "core/wizard-trait/summoner/desc",
+    "picks": 1,
+    "castCost": [
+      {
+        "percent": 25,
+        "scope": "summon"
+      }
+    ]
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/sacred-boon",
+    "effects": {
+      "religiousPowerPct": 50,
+      "religiousUnrestPct": 50
+    },
+    "nameKey": "core/wizard-trait/sacred-boon",
+    "descKey": "core/wizard-trait/sacred-boon/desc",
+    "picks": 2,
+    "requires": "books.life >= 4"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/dark-pact",
+    "effects": {
+      "religiousPowerPct": 50,
+      "religiousUnrestPct": 50
+    },
+    "nameKey": "core/wizard-trait/dark-pact",
+    "descKey": "core/wizard-trait/dark-pact/desc",
+    "picks": 2,
+    "requires": "books.death >= 4"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/renowned",
+    "effects": {
+      "startFame": 10,
+      "offerChanceMult": 2,
+      "offerChanceCapPct": 10
+    },
+    "nameKey": "core/wizard-trait/renowned",
+    "descKey": "core/wizard-trait/renowned/desc",
+    "picks": 2
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/mana-well",
+    "effects": {
+      "manaPct": 25
+    },
+    "nameKey": "core/wizard-trait/mana-well",
+    "descKey": "core/wizard-trait/mana-well/desc",
+    "picks": 1,
+    "requires": "maxBooks >= 4"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/lunarias",
+    "effects": {
+      "startsOnLunarius": 1
+    },
+    "nameKey": "core/wizard-trait/lunarias",
+    "descKey": "core/wizard-trait/lunarias/desc",
+    "picks": 3
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/nexus-mastery",
+    "effects": {
+      "nodePowerMult": 2,
+      "nodeDispelImmune": 1
+    },
+    "nameKey": "core/wizard-trait/nexus-mastery",
+    "descKey": "core/wizard-trait/nexus-mastery/desc",
+    "picks": 1,
+    "requires": "books.chaos >= 1 and books.nature >= 1 and books.sorcery >= 1"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/runemaster",
+    "effects": {
+      "arcaneResearchPct": 25,
+      "dispelStrengthPct": 200
+    },
+    "nameKey": "core/wizard-trait/runemaster",
+    "descKey": "core/wizard-trait/runemaster/desc",
+    "picks": 1,
+    "requires": "realmsWithTwo >= 3",
+    "castCost": [
+      {
+        "percent": 25,
+        "scope": {
+          "realm": "core:realm/arcane"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/loremaster",
+    "effects": {
+      "researchPct": 25
+    },
+    "nameKey": "core/wizard-trait/loremaster",
+    "descKey": "core/wizard-trait/loremaster/desc",
+    "picks": 1,
+    "requires": "realmsHeld >= 2"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/tactician",
+    "effects": {
+      "unitLevels": 1
+    },
+    "nameKey": "core/wizard-trait/tactician",
+    "descKey": "core/wizard-trait/tactician/desc",
+    "picks": 2
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/chaos-mastery",
+    "effects": {
+      "realmResearchPct": 15,
+      "dispelResistPct": 200,
+      "nodePowerMult": 2
+    },
+    "nameKey": "core/wizard-trait/chaos-mastery",
+    "descKey": "core/wizard-trait/chaos-mastery/desc",
+    "picks": 1,
+    "requires": "books.chaos >= 4",
+    "castCost": [
+      {
+        "percent": 15,
+        "scope": {
+          "realm": "core:realm/chaos"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/nature-mastery",
+    "effects": {
+      "realmResearchPct": 15,
+      "dispelResistPct": 200,
+      "nodePowerMult": 2
+    },
+    "nameKey": "core/wizard-trait/nature-mastery",
+    "descKey": "core/wizard-trait/nature-mastery/desc",
+    "picks": 1,
+    "requires": "books.nature >= 4",
+    "castCost": [
+      {
+        "percent": 15,
+        "scope": {
+          "realm": "core:realm/nature"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "core:wizardTrait/sorcery-mastery",
+    "effects": {
+      "realmResearchPct": 15,
+      "dispelResistPct": 200,
+      "nodePowerMult": 2
+    },
+    "nameKey": "core/wizard-trait/sorcery-mastery",
+    "descKey": "core/wizard-trait/sorcery-mastery/desc",
+    "picks": 1,
+    "requires": "books.sorcery >= 4",
+    "castCost": [
+      {
+        "percent": 15,
+        "scope": {
+          "realm": "core:realm/sorcery"
+        }
+      }
+    ]
+  }
+]

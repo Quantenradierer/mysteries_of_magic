@@ -1,0 +1,7 @@
+{
+  "regionClass": "toast-region",
+  "live": "polite",
+  "panelLive": "polite",
+  "toastClass": "toast",
+  "rejectedClass": "toast-rejected"
+}

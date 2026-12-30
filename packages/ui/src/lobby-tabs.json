@@ -1,0 +1,4 @@
+{
+  "tabs": ["lobby-tab-signin", "lobby-tab-games", "lobby-tab-create"],
+  "panels": ["lobby-tab-signin-panel", "lobby-tab-games-panel", "lobby-tab-create-panel"]
+}

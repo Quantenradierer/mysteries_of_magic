@@ -1,0 +1,29 @@
+{
+  "sliders": [
+    { "id": "mana", "label": "ui/magic/mana" },
+    { "id": "research", "label": "ui/magic/research" },
+    { "id": "skill", "label": "ui/magic/skill" }
+  ],
+  "gold": "gold",
+  "terms": { "mana": "mana", "research": "research", "skill": "skill" },
+  "treaty": ["ui/magic/treaty/none", "ui/magic/treaty/pact", "ui/magic/treaty/alliance", "ui/magic/treaty/war"],
+  "mood": ["ui/mood/hostile", "ui/mood/wary", "ui/mood/neutral", "ui/mood/friendly", "ui/mood/devoted"],
+  "rarity": ["ui/rarity/common", "ui/rarity/uncommon", "ui/rarity/rare", "ui/rarity/very-rare"],
+  "plusSpells": [
+    "core:spell/dispel-magic",
+    "core:spell/dispel-magic-true",
+    "core:spell/disenchant-area",
+    "core:spell/disenchant-true",
+    "core:spell/sever-magic",
+    "core:spell/sever-magic-true",
+    "core:spell/spell-blast",
+    "core:spell/cracks-call",
+    "core:spell/fireball",
+    "core:spell/fire-bolt",
+    "core:spell/lightning-bolt",
+    "core:spell/ice-bolt",
+    "core:spell/doom-bolt",
+    "core:spell/star-fires",
+    "core:spell/psionic-blast"
+  ]
+}

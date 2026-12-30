@@ -1,0 +1,541 @@
+[
+  {
+    "target": "core:building/masons-hall",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 20
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "target": "core:building/shipwrights-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "target": "core:building/maritime-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 370
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "target": "core:building/sawmill",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 68
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 4
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": []
+      }
+    ]
+  },
+  {
+    "target": "core:building/foresters-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 130
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:building/miners-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 120
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:building/engineers-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 200
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:building/granary",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 80
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": []
+      }
+    ]
+  },
+  {
+    "target": "core:building/marketplace",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 80
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 0
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": []
+      }
+    ]
+  },
+  {
+    "target": "core:building/library",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": []
+      },
+      {
+        "op": "replace",
+        "path": "/research",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:building/scholars-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 300
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 4
+      },
+      {
+        "op": "replace",
+        "path": "/research",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "target": "core:building/university",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 120
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": [
+          "core:building/masons-hall"
+        ]
+      },
+      {
+        "op": "replace",
+        "path": "/research",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:building/wizards-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 600
+      },
+      {
+        "op": "replace",
+        "path": "/research",
+        "value": 3
+      },
+      {
+        "op": "replace",
+        "path": "/power",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "target": "core:building/shrine",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 120
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": []
+      },
+      {
+        "op": "replace",
+        "path": "/power",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:building/parthenon",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 200
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:building/cathedral",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 400
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:building/barracks",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "target": "core:building/city-walls",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 75
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:building/bank",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 200
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:building/merchants-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 400
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:building/fighters-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 330
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "target": "core:building/armorers-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 400
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:building/war-college",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 450
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": [
+          "core:building/barracks"
+        ]
+      }
+    ]
+  },
+  {
+    "target": "core:building/beastkeepers-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 240
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:building/sky-beast-stables",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 500
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "target": "core:building/oracle",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 300
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": [
+          "core:building/masons-hall",
+          "core:building/temple"
+        ]
+      }
+    ]
+  },
+  {
+    "target": "core:building/stables",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 60
+      }
+    ]
+  },
+  {
+    "target": "core:building/alchemists-guild",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 100
+      },
+      {
+        "op": "replace",
+        "path": "/requires",
+        "value": [
+          "core:building/library"
+        ]
+      }
+    ]
+  },
+  {
+    "target": "core:ruleConstants/casting-skill",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/skillPerBook",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:ruleConstants/buy-price",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/buyEmptyMultiplier",
+        "value": 2
+      },
+      {
+        "op": "replace",
+        "path": "/values/buyLowMultiplier",
+        "value": 2
+      },
+      {
+        "op": "replace",
+        "path": "/values/buyHighMultiplier",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:ruleConstants/production",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/mechanicianProductionPct",
+        "value": 35
+      },
+      {
+        "op": "replace",
+        "path": "/values/coalUnitCostPct",
+        "value": -20
+      },
+      {
+        "op": "replace",
+        "path": "/values/ironUnitCostPct",
+        "value": -10
+      }
+    ]
+  },
+  {
+    "target": "core:ruleConstants/growth",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/growthFarmersMarketPct",
+        "value": 50
+      }
+    ]
+  },
+  {
+    "target": "core:ruleConstants/maximum-population",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/granaryPopulation",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "target": "core:ruleConstants/time-stop",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/timeStopManaPerTurn",
+        "value": 30
+      }
+    ]
+  }
+]

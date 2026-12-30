@@ -1,0 +1,13 @@
+{
+  "kinds": [
+    "core:decision/hero",
+    "core:decision/mercenary",
+    "core:decision/merchant",
+    "conquest.razeOrOccupy",
+    "core:decision/treaty",
+    "core:decision/item-vault",
+    "encounter.enter",
+    "spell.target",
+    "test:probe"
+  ]
+}

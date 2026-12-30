@@ -1,0 +1,6 @@
+[
+  {
+    "target": "core:difficulty/intro",
+    "patch": [{ "op": "replace", "path": "/startingGold", "value": 321 }]
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/save",
+    "nameKey": "core/rule-constants/save",
+    "descKey": "core/rule-constants/save/desc",
+    "values": {
+      "saveSlots": 8,
+      "autosaveInterval": 4
+    }
+  }
+]

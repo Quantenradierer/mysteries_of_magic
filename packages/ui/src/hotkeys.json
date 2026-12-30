@@ -1,0 +1,11 @@
+{
+  "escape": "Escape",
+  "typing": [
+    "INPUT",
+    "TEXTAREA",
+    "SELECT"
+  ],
+  "hidden": "[hidden]",
+  "selector": "[aria-keyshortcuts]",
+  "attribute": "aria-keyshortcuts"
+}

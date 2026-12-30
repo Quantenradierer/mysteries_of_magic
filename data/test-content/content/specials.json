@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "special",
+    "id": "test:special/gems",
+    "nameKey": "test/special/gems",
+    "descKey": "test/special/gems/desc",
+    "gold": 5
+  },
+  {
+    "kind": "special",
+    "id": "test:special/wild-game",
+    "nameKey": "test/special/wild-game",
+    "descKey": "test/special/wild-game/desc",
+    "maxSize": 2
+  }
+]

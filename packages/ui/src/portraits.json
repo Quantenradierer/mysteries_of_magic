@@ -1,0 +1,16 @@
+{
+  "hueStep": 47,
+  "hats": [
+    "pointed",
+    "hood",
+    "crown"
+  ],
+  "beardEvery": 3,
+  "crests": [
+    "circle",
+    "diamond",
+    "star",
+    "chevron",
+    "crescent"
+  ]
+}

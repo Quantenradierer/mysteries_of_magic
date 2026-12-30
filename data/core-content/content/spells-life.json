@@ -1,0 +1,676 @@
+[
+  {
+    "kind": "spell",
+    "id": "core:spell/bless",
+    "nameKey": "core/spell/bless",
+    "descKey": "core/spell/bless/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 8,
+    "overlandCost": 40,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "resistance": [
+      {
+        "bonus": 3,
+        "against": [
+          "core:realm/chaos",
+          "core:realm/death"
+        ]
+      }
+    ],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/endurance",
+    "nameKey": "core/spell/endurance",
+    "descKey": "core/spell/endurance/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "overlandCost": 30,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "unit:movePoints=2",
+      "unit:healHits=1"
+    ],
+    "researchCost": 60
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/guardian-spirit",
+    "nameKey": "core/spell/guardian-spirit",
+    "descKey": "core/spell/guardian-spirit/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 80,
+    "upkeep": 1,
+    "effects": [
+      "summon:core:unit/guardian-spirit"
+    ],
+    "researchCost": 220
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/healing",
+    "nameKey": "core/spell/healing",
+    "descKey": "core/spell/healing/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 15,
+    "targets": "own-unit",
+    "effects": [
+      "combat:heal=5"
+    ],
+    "researchCost": 100
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/heroism",
+    "nameKey": "core/spell/heroism",
+    "descKey": "core/spell/heroism/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 20,
+    "overlandCost": 100,
+    "upkeep": 2,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "researchCost": 250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/holy-armor",
+    "nameKey": "core/spell/holy-armor",
+    "descKey": "core/spell/holy-armor/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 18,
+    "overlandCost": 90,
+    "upkeep": 2,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=unitDefence,2"
+    ],
+    "researchCost": 130
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/holy-weapon",
+    "nameKey": "core/spell/holy-weapon",
+    "descKey": "core/spell/holy-weapon/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 10,
+    "overlandCost": 50,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=toHit,1"
+    ],
+    "researchCost": 80
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/noble-cause",
+    "nameKey": "core/spell/noble-cause",
+    "descKey": "core/spell/noble-cause/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "global enchantment",
+    "overlandCost": 150,
+    "upkeep": 3,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:fame=10",
+      "global:rebelsOwn=-1"
+    ],
+    "researchCost": 160
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/star-fires",
+    "nameKey": "core/spell/star-fires",
+    "descKey": "core/spell/star-fires/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 5,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=15,single,fantastic,only=core:realm/death|core:realm/chaos"
+    ],
+    "researchCost": 40
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/true-light",
+    "nameKey": "core/spell/true-light",
+    "descKey": "core/spell/true-light/desc",
+    "realm": "core:realm/life",
+    "rarity": "common",
+    "category": "combat enchantment",
+    "combatCost": 20,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 190
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/dispel-evil",
+    "nameKey": "core/spell/dispel-evil",
+    "descKey": "core/spell/dispel-evil/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 25,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:resist=kill,-4,fantastic,undead=-5,only=core:realm/death|core:realm/chaos"
+    ],
+    "researchCost": 450
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/heavenly-light",
+    "nameKey": "core/spell/heavenly-light",
+    "descKey": "core/spell/heavenly-light/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "city enchantment",
+    "overlandCost": 150,
+    "upkeep": 2,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:trueLight"
+    ],
+    "researchCost": 740
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/planar-seal",
+    "nameKey": "core/spell/planar-seal",
+    "descKey": "core/spell/planar-seal/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "global enchantment",
+    "overlandCost": 500,
+    "upkeep": 5,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:planarSeal"
+    ],
+    "researchCost": 500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/planar-travel",
+    "nameKey": "core/spell/planar-travel",
+    "descKey": "core/spell/planar-travel/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "overlandCost": 150,
+    "upkeep": 5,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "unit:planarTravel"
+    ],
+    "researchCost": 680
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/plane-shift",
+    "nameKey": "core/spell/plane-shift",
+    "descKey": "core/spell/plane-shift/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 100,
+    "targets": "own-unit",
+    "effects": [
+      "overland:planeShift"
+    ],
+    "researchCost": 350
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/prayer",
+    "nameKey": "core/spell/prayer",
+    "descKey": "core/spell/prayer/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "combat enchantment",
+    "combatCost": 30,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 800
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/raise-dead",
+    "nameKey": "core/spell/raise-dead",
+    "descKey": "core/spell/raise-dead/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 35,
+    "effects": [
+      "combat:raise=dead"
+    ],
+    "researchCost": 620
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/resurrection",
+    "nameKey": "core/spell/resurrection",
+    "descKey": "core/spell/resurrection/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 250,
+    "effects": [
+      "overland:resurrect"
+    ],
+    "researchCost": 400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/true-sight",
+    "nameKey": "core/spell/true-sight",
+    "descKey": "core/spell/true-sight/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "combatCost": 20,
+    "overlandCost": 100,
+    "upkeep": 2,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:ability=core:ability/true-sight",
+      "combat:ability=core:ability/illusion-immunity"
+    ],
+    "researchCost": 300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/unicorns",
+    "nameKey": "core/spell/unicorns",
+    "descKey": "core/spell/unicorns/desc",
+    "realm": "core:realm/life",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 250,
+    "upkeep": 5,
+    "effects": [
+      "summon:core:unit/unicorns"
+    ],
+    "researchCost": 560
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/altar-of-battle",
+    "startLevel": 3,
+    "nameKey": "core/spell/altar-of-battle",
+    "descKey": "core/spell/altar-of-battle/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "city enchantment",
+    "overlandCost": 300,
+    "upkeep": 5,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:altarOfBattle"
+    ],
+    "researchCost": 1300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/angel",
+    "nameKey": "core/spell/angel",
+    "descKey": "core/spell/angel/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 550,
+    "upkeep": 15,
+    "effects": [
+      "summon:core:unit/angel"
+    ],
+    "researchCost": 1400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/holy-word",
+    "nameKey": "core/spell/holy-word",
+    "descKey": "core/spell/holy-word/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 60,
+    "effects": [
+      "combat:resist=kill,-2,all,fantastic,only=core:realm/death|core:realm/chaos"
+    ],
+    "researchCost": 1700
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/incarnation",
+    "nameKey": "core/spell/incarnation",
+    "descKey": "core/spell/incarnation/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "summoning (gabriel)",
+    "overlandCost": 500,
+    "effects": [
+      "overland:summonUnit=core:unit/gabriel"
+    ],
+    "researchCost": 960
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/invulnerability",
+    "nameKey": "core/spell/invulnerability",
+    "descKey": "core/spell/invulnerability/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 40,
+    "overlandCost": 200,
+    "upkeep": 5,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:ability=core:ability/weapon-immunity"
+    ],
+    "researchCost": 1040
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/lion-heart",
+    "nameKey": "core/spell/lion-heart",
+    "descKey": "core/spell/lion-heart/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 40,
+    "overlandCost": 200,
+    "upkeep": 4,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=unitMelee,3",
+      "combat:modifier=unitRanged,3",
+      "combat:modifier=resistance,3"
+    ],
+    "researchCost": 880
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/mass-healing",
+    "nameKey": "core/spell/mass-healing",
+    "descKey": "core/spell/mass-healing/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 50,
+    "effects": [
+      "combat:special=mass-healing"
+    ],
+    "researchCost": 1600
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/prosperity",
+    "nameKey": "core/spell/prosperity",
+    "descKey": "core/spell/prosperity/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "city enchantment",
+    "overlandCost": 250,
+    "upkeep": 2,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:goldPct=100"
+    ],
+    "researchCost": 1200
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/righteousness",
+    "nameKey": "core/spell/righteousness",
+    "descKey": "core/spell/righteousness/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 40,
+    "overlandCost": 200,
+    "upkeep": 2,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "resistance": [
+      {
+        "bonus": 30,
+        "against": [
+          "core:realm/chaos",
+          "core:realm/death"
+        ]
+      }
+    ],
+    "researchCost": 1120
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/spring-of-life",
+    "nameKey": "core/spell/spring-of-life",
+    "descKey": "core/spell/spring-of-life/desc",
+    "realm": "core:realm/life",
+    "rarity": "rare",
+    "category": "city enchantment",
+    "overlandCost": 300,
+    "upkeep": 8,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:growthMulPct=200",
+      "city:heal",
+      "city:outpostStream",
+      "city:noUnrest"
+    ],
+    "researchCost": 1500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/seraph",
+    "nameKey": "core/spell/seraph",
+    "descKey": "core/spell/seraph/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 950,
+    "upkeep": 20,
+    "effects": [
+      "summon:core:unit/seraph"
+    ],
+    "researchCost": 5000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/astral-gate",
+    "nameKey": "core/spell/astral-gate",
+    "descKey": "core/spell/astral-gate/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "city enchantment",
+    "overlandCost": 350,
+    "upkeep": 5,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:astralGate"
+    ],
+    "researchCost": 2250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/charm-of-life",
+    "nameKey": "core/spell/charm-of-life",
+    "descKey": "core/spell/charm-of-life/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1250,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:charmOfLife=25"
+    ],
+    "researchCost": 6000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/consecration",
+    "nameKey": "core/spell/consecration",
+    "descKey": "core/spell/consecration/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "city enchantment",
+    "overlandCost": 400,
+    "upkeep": 8,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:cleanse",
+      "city:immuneMask=6"
+    ],
+    "researchCost": 3000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/crusade",
+    "nameKey": "core/spell/crusade",
+    "descKey": "core/spell/crusade/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1100,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [],
+    "researchCost": 4500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/high-prayer",
+    "nameKey": "core/spell/high-prayer",
+    "descKey": "core/spell/high-prayer/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "combat enchantment",
+    "combatCost": 60,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 1850
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/holy-arms",
+    "nameKey": "core/spell/holy-arms",
+    "descKey": "core/spell/holy-arms/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 900,
+    "upkeep": 30,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:holyArms"
+    ],
+    "researchCost": 2500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/inspirations",
+    "nameKey": "core/spell/inspirations",
+    "descKey": "core/spell/inspirations/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "city enchantment",
+    "overlandCost": 350,
+    "upkeep": 2,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:productionPct=100"
+    ],
+    "researchCost": 2000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/life-force",
+    "nameKey": "core/spell/life-force",
+    "descKey": "core/spell/life-force/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1000,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:lifeForce"
+    ],
+    "researchCost": 3500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/tranquility",
+    "nameKey": "core/spell/tranquility",
+    "descKey": "core/spell/tranquility/desc",
+    "realm": "core:realm/life",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1100,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:tranquility"
+    ],
+    "researchCost": 4000
+  }
+]

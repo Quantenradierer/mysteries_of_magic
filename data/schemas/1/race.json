@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Race",
+  "type": "object",
+  "properties": {
+    "availability": {
+      "description": "A boolean expression over the wizard context: the race is offered only when it\nholds, for example `has.voyager` (SET-13). A wizard trait key with `-` is named with `_`:\n`core:wizardTrait/chaos-mastery` is `has.chaos_mastery`. Absent means always offered.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "doubleGold": {
+      "description": "Dwarves' trait: the tax term and the mineral gold of the city double before the percentages\n(ECO-01). Absent means false.",
+      "type": "boolean",
+      "default": false
+    },
+    "food": {
+      "description": "Food trait: added to a city's food surplus per citizen (CTY-17, design). Absent means\nnone. Read once the food stat takes race traits.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "growth": {
+      "description": "Added to the city growth bonus sum. Absent means no bonus.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "hireCost": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "outpostGrowth": {
+      "description": "The race's outpost growth in percent (CTY-02), such as Halfling +15. Absent means none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "power": {
+      "description": "Whole power per citizen (CTY-17, design). Absent means none. Read by the economy once\npower is built (T-071); the record only carries the number.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "production": {
+      "description": "Production per worker (design, CTY-10). Absent means the default worker rate from\n`ruleConstants`.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": null
+    },
+    "standard": {
+      "description": "A standard race: each of its units is in every race's roster, not only its\nown race's. Absent means not standard.",
+      "type": "boolean",
+      "default": false
+    },
+    "tradeGold": {
+      "description": "Trade gold of the race in percent (ECO-01): Steppefolk +50, counted in the trade cap. Absent\nmeans none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "hireCost"
+  ],
+  "$defs": {}
+}

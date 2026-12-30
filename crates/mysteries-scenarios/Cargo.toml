@@ -1,0 +1,51 @@
+[package]
+name = "mysteries-scenarios"
+description = "AT-xxx scenario runner and acceptance-test coverage check (std, test-only: not in the shipped build)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+[dependencies]
+mysteries-combat.workspace = true
+mysteries-core.workspace = true
+mysteries-modhost.workspace = true
+mysteries-persist.workspace = true
+mysteries-rules.workspace = true
+mysteries-map.workspace = true
+mysteries-rules-core.workspace = true
+mysteries-session.workspace = true
+mysteries-std.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_path_to_error.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3.80"
+js-sys = "0.3"
+
+[[test]]
+name = "mysteries_scenarios"
+path = "tests/main.rs"
+
+# Native benchmarks with budgets (T-116, architecture §14). Dev-only: never in a WASM build.
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false }
+
+[[bench]]
+name = "budgets"
+path = "benches/budgets.rs"
+harness = false
+test = false
+
+[[bench]]
+name = "large_map"
+path = "benches/large_map.rs"
+harness = false
+test = false

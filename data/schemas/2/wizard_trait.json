@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WizardTrait",
+  "description": "A wizard wizard_trait (SET-08, SET-12, T-057). It costs `picks`; `requires` is a boolean expression\nover the wizard's book counts and wizard_traits, absent when it has no prerequisite. A key\nwith `-` is named with `_`: `books.death_magic` is `core:realm/death-magic`.\n`skillBonus` is added to the starting casting skill (SET-16, Grand Magus).",
+  "type": "object",
+  "properties": {
+    "castCost": {
+      "description": "Percentages the wizard_trait takes off the mana cost of matching casts (MAG-12, design). Empty\nwhen it takes none.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CastReduction"
+      }
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "effects": {
+      "description": "Numeric effects beyond `castCost` and `skillBonus` (SET-08, T-825), by effect name (see\nthe wizard_trait table of the spec): percentages are whole numbers (`-50` is a halving), a flag\nis 1. Empty when there are none. The rule that reads a key is named in the spec's\nrequirement; the record only carries the number.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "int64"
+      },
+      "default": {}
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "picks": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "requires": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "skillBonus": {
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "startSpells": {
+      "description": "`spell` IDs the wizard starts knowing with the wizard_trait (Artificer). Empty: none.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "picks"
+  ],
+  "$defs": {
+    "CastReduction": {
+      "description": "One percentage a wizard_trait takes off the casting cost of the casts its scope names (MAG-12).\n`percent` is positive: 15 takes 15% off.",
+      "type": "object",
+      "properties": {
+        "percent": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "scope": {
+          "$ref": "#/$defs/CastScope"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "percent",
+        "scope"
+      ]
+    },
+    "CastScope": {
+      "description": "Which casts a cast-cost reduction applies to (MAG-12): every spell of one realm (a realm\nmastery, Runemaster for Arcane), every summoning spell (Summoner) or every item spell (Artificer).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "summon",
+            "item"
+          ]
+        },
+        {
+          "description": "A `realm` ID.",
+          "type": "object",
+          "properties": {
+            "realm": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "realm"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuleConstants",
+  "description": "A table of named integer constants, such as step tables or option flags (0 or 1).",
+  "type": "object",
+  "properties": {
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "int64"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "values"
+  ]
+}

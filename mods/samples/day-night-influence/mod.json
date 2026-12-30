@@ -1,0 +1,34 @@
+{
+  "id": "day-night-influence",
+  "version": "1.0.0",
+  "tier": "script",
+  "engine": "^1.0.0",
+  "schemaVersion": 1,
+  "affectsSim": true,
+  "scripts": {
+    "files": ["scripts/day_night.rhai"],
+    "hooks": { "turn.end": "on_turn_end" },
+    "around": {
+      "day_night.combatBonus": "combat_bonus",
+      "day_night.cityPower": "city_power"
+    },
+    "commands": {
+      "inspect": "inspect",
+      "race_bonus": "race_bonus",
+      "unit_favor": "unit_favor",
+      "spell_favor": "spell_favor"
+    },
+    "ai": { "day_night.score": "score" },
+    "fields": [
+      "phase",
+      "was_arc_day",
+      "was_myr_day",
+      "solar_blessing",
+      "astral_bloom",
+      "night_surge",
+      "omen_count",
+      "last_favor"
+    ],
+    "budget": { "perCall": 2000, "perTurn": 6000 }
+  }
+}

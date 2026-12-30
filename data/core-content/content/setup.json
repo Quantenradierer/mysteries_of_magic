@@ -1,0 +1,427 @@
+[
+  {
+    "kind": "difficulty",
+    "id": "core:difficulty/intro",
+    "nameKey": "core/difficulty/intro",
+    "descKey": "core/difficulty/intro/desc",
+    "index": 0,
+    "startingGold": 125,
+    "outpostPct": 100,
+    "aiCity": {
+      "popGrowthPercent": 100,
+      "productionPercent": 100,
+      "goldPercent": 100,
+      "manaPercent": 100,
+      "researchPercent": 100,
+      "foodPercent": 100,
+      "buildingUpkeepPercent": 100,
+      "unitGoldUpkeepPercent": 100
+    },
+    "aiStart": {
+      "picks": 11,
+      "fillRealms": [
+        "core:realm/life",
+        "core:realm/death",
+        "core:realm/nature",
+        "core:realm/sorcery",
+        "core:realm/chaos"
+      ]
+    }
+  },
+  {
+    "kind": "difficulty",
+    "id": "core:difficulty/easy",
+    "nameKey": "core/difficulty/easy",
+    "descKey": "core/difficulty/easy/desc",
+    "index": 1,
+    "startingGold": 100,
+    "outpostPct": 100,
+    "aiCity": {
+      "popGrowthPercent": 100,
+      "productionPercent": 125,
+      "goldPercent": 125,
+      "manaPercent": 125,
+      "researchPercent": 100,
+      "foodPercent": 125,
+      "buildingUpkeepPercent": 90,
+      "unitGoldUpkeepPercent": 100
+    },
+    "aiStart": {
+      "picks": 11,
+      "fillRealms": [
+        "core:realm/life",
+        "core:realm/death",
+        "core:realm/nature",
+        "core:realm/sorcery",
+        "core:realm/chaos"
+      ]
+    }
+  },
+  {
+    "kind": "difficulty",
+    "id": "core:difficulty/normal",
+    "nameKey": "core/difficulty/normal",
+    "descKey": "core/difficulty/normal/desc",
+    "index": 2,
+    "startingGold": 75,
+    "outpostPct": 150,
+    "aiCity": {
+      "popGrowthPercent": 150,
+      "productionPercent": 150,
+      "goldPercent": 150,
+      "manaPercent": 150,
+      "researchPercent": 100,
+      "foodPercent": 150,
+      "buildingUpkeepPercent": 75,
+      "unitGoldUpkeepPercent": 100
+    },
+    "aiStart": {
+      "picks": 11,
+      "fillRealms": [
+        "core:realm/life",
+        "core:realm/death",
+        "core:realm/nature",
+        "core:realm/sorcery",
+        "core:realm/chaos"
+      ]
+    }
+  },
+  {
+    "kind": "difficulty",
+    "id": "core:difficulty/hard",
+    "nameKey": "core/difficulty/hard",
+    "descKey": "core/difficulty/hard/desc",
+    "index": 3,
+    "startingGold": 50,
+    "outpostPct": 200,
+    "aiCity": {
+      "popGrowthPercent": 200,
+      "productionPercent": 200,
+      "goldPercent": 200,
+      "manaPercent": 200,
+      "researchPercent": 110,
+      "foodPercent": 200,
+      "buildingUpkeepPercent": 60,
+      "unitGoldUpkeepPercent": 75
+    },
+    "aiStart": {
+      "picks": 13,
+      "races": [
+        "core:race/mantids",
+        "core:race/high-elves",
+        "core:race/halflings",
+        "core:race/human",
+        "core:race/steppefolk"
+      ],
+      "targetBonus": 5,
+      "fillRealms": [
+        "core:realm/life",
+        "core:realm/death",
+        "core:realm/nature",
+        "core:realm/sorcery",
+        "core:realm/chaos"
+      ]
+    }
+  },
+  {
+    "kind": "difficulty",
+    "id": "core:difficulty/impossible",
+    "nameKey": "core/difficulty/impossible",
+    "descKey": "core/difficulty/impossible/desc",
+    "index": 4,
+    "startingGold": 25,
+    "outpostPct": 400,
+    "aiCity": {
+      "popGrowthPercent": 400,
+      "productionPercent": 400,
+      "goldPercent": 400,
+      "manaPercent": 400,
+      "researchPercent": 150,
+      "foodPercent": 400,
+      "buildingUpkeepPercent": 30,
+      "unitGoldUpkeepPercent": 50
+    },
+    "aiStart": {
+      "picks": 15,
+      "races": [
+        "core:race/mantids",
+        "core:race/high-elves",
+        "core:race/halflings",
+        "core:race/human",
+        "core:race/steppefolk"
+      ],
+      "targetBonus": 10,
+      "fillRealms": [
+        "core:realm/life",
+        "core:realm/death",
+        "core:realm/nature",
+        "core:realm/sorcery",
+        "core:realm/chaos"
+      ]
+    }
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/blue",
+    "nameKey": "core/banner/blue",
+    "descKey": "core/banner/blue/desc",
+    "index": 0,
+    "colour": "#1f5fbf"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/green",
+    "nameKey": "core/banner/green",
+    "descKey": "core/banner/green/desc",
+    "index": 1,
+    "colour": "#2e9e44"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/purple",
+    "nameKey": "core/banner/purple",
+    "descKey": "core/banner/purple/desc",
+    "index": 2,
+    "colour": "#7b3fb0"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/red",
+    "nameKey": "core/banner/red",
+    "descKey": "core/banner/red/desc",
+    "index": 3,
+    "colour": "#d7261e"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/yellow",
+    "nameKey": "core/banner/yellow",
+    "descKey": "core/banner/yellow/desc",
+    "index": 4,
+    "colour": "#f2c12e"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/orange",
+    "nameKey": "core/banner/orange",
+    "descKey": "core/banner/orange/desc",
+    "index": 5,
+    "colour": "#e8772e"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/teal",
+    "nameKey": "core/banner/teal",
+    "descKey": "core/banner/teal/desc",
+    "index": 6,
+    "colour": "#15877d"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/pink",
+    "nameKey": "core/banner/pink",
+    "descKey": "core/banner/pink/desc",
+    "index": 7,
+    "colour": "#e88fb8"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/white",
+    "nameKey": "core/banner/white",
+    "descKey": "core/banner/white/desc",
+    "index": 8,
+    "colour": "#f4f4f0"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/black",
+    "nameKey": "core/banner/black",
+    "descKey": "core/banner/black/desc",
+    "index": 9,
+    "colour": "#1d1d1d"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/brown",
+    "nameKey": "core/banner/brown",
+    "descKey": "core/banner/brown/desc",
+    "index": 10,
+    "colour": "#8a5a2b"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/grey",
+    "nameKey": "core/banner/grey",
+    "descKey": "core/banner/grey/desc",
+    "index": 11,
+    "colour": "#8c8c8c"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/cyan",
+    "nameKey": "core/banner/cyan",
+    "descKey": "core/banner/cyan/desc",
+    "index": 12,
+    "colour": "#6fd0e6"
+  },
+  {
+    "kind": "banner",
+    "id": "core:banner/lime",
+    "nameKey": "core/banner/lime",
+    "descKey": "core/banner/lime/desc",
+    "index": 13,
+    "colour": "#a6d854"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/setup",
+    "nameKey": "core/rule-constants/setup",
+    "descKey": "core/rule-constants/setup/desc",
+    "values": {
+      "minWizards": 2,
+      "maxWizards": 14,
+      "maxMapWidth": 240,
+      "maxMapHeight": 160,
+      "capitalSpacing": 10,
+      "defaultMapWidth": 60,
+      "defaultMapHeight": 40,
+      "aiStartingGold": 150,
+      "playerBanners": 5,
+      "magicWeakPct": 50,
+      "magicNormalPct": 100,
+      "magicPowerfulPct": 150
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/land",
+    "nameKey": "core/rule-constants/land",
+    "descKey": "core/rule-constants/land/desc",
+    "values": {
+      "landSmallPct": 20,
+      "landMediumPct": 30,
+      "landLargePct": 40
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/climate",
+    "nameKey": "core/rule-constants/climate",
+    "descKey": "core/rule-constants/climate/desc",
+    "values": {
+      "polarRows": 7,
+      "majorDesertMax": 8,
+      "majorSwampMax": 8
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/mapgen",
+    "nameKey": "core/rule-constants/mapgen",
+    "descKey": "core/rule-constants/mapgen/desc",
+    "values": {
+      "landBandPts": 2,
+      "polarPct": 50
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/nodes",
+    "nameKey": "core/rule-constants/nodes",
+    "descKey": "core/rule-constants/nodes/desc",
+    "values": {
+      "warpDrain": 5,
+      "guardianMeldSides": 4,
+      "nodeFizzleStrength": 50
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/wizard",
+    "nameKey": "core/rule-constants/wizard",
+    "descKey": "core/rule-constants/wizard/desc",
+    "values": {
+      "wizardPicks": 11,
+      "maxWizardTraits": 6,
+      "maxNameLength": 10,
+      "portraitCount": 14,
+      "baseSkill": 5,
+      "skillPerBook": 2,
+      "maxBooksPerRealm": 10,
+      "customWizardMinIndex": 1
+    }
+  },
+  {
+    "kind": "startingCity",
+    "id": "core:startingCity/capital",
+    "nameKey": "core/starting-city/capital",
+    "descKey": "core/starting-city/capital/desc",
+    "population": 4,
+    "farmers": 3,
+    "fortress": true,
+    "buildings": [
+      "core:building/barracks",
+      "core:building/smithy",
+      "core:building/masons-hall"
+    ],
+    "units": [],
+    "unitsByRace": {
+      "core:race/clansfolk": [
+        "core:unit/clansfolk-spearmen",
+        "core:unit/clansfolk-swordsmen"
+      ],
+      "core:race/beastborn": [
+        "core:unit/beastborn-spearmen",
+        "core:unit/beastborn-swordsmen"
+      ],
+      "core:race/dark-elves": [
+        "core:unit/dark-elves-spearmen",
+        "core:unit/dark-elves-swordsmen"
+      ],
+      "core:race/drakes": [
+        "core:unit/drakes-spearmen",
+        "core:unit/drakes-swordsmen"
+      ],
+      "core:race/dwarves": [
+        "core:unit/dwarves-swordsmen",
+        "core:unit/dwarves-swordsmen"
+      ],
+      "core:race/gnashers": [
+        "core:unit/gnashers-spearmen",
+        "core:unit/gnashers-swordsmen"
+      ],
+      "core:race/halflings": [
+        "core:unit/halflings-spearmen",
+        "core:unit/halflings-swordsmen"
+      ],
+      "core:race/high-elves": [
+        "core:unit/high-elves-spearmen",
+        "core:unit/high-elves-swordsmen"
+      ],
+      "core:race/human": [
+        "core:unit/human-spearmen",
+        "core:unit/human-swordsmen"
+      ],
+      "core:race/mantids": [
+        "core:unit/mantids-spearmen",
+        "core:unit/mantids-swordsmen"
+      ],
+      "core:race/reptilians": [
+        "core:unit/reptilians-spearmen",
+        "core:unit/reptilians-swordsmen"
+      ],
+      "core:race/steppefolk": [
+        "core:unit/steppefolk-spearmen",
+        "core:unit/steppefolk-swordsmen"
+      ],
+      "core:race/orcs": [
+        "core:unit/orcs-spearmen",
+        "core:unit/orcs-swordsmen"
+      ],
+      "core:race/trolls": [
+        "core:unit/trolls-spearmen",
+        "core:unit/trolls-swordsmen"
+      ]
+    }
+  }
+]

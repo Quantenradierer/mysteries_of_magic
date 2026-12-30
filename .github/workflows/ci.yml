@@ -1,0 +1,124 @@
+# T-834 (G-34): pull-request and main-push CI. Mirrors the local gates:
+# `pnpm check` (check:base + WASM size budget + browser group) plus `cargo deny check`.
+# Local reproduction of every step is documented in docs/ci.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  # One run per ref; a newer push supersedes the older one.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  rust:
+    name: Rust workspace (build, clippy, fmt, tests, deny)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1" # rust-toolchain.toml; pinned for determinism (architecture §15)
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ runner.os }}-${{ github.sha }}
+      # Deterministic golden replay (fixtures/golden-replay.json): native hashes must match the fixture.
+      - name: Golden replay verification
+        run: cargo test -p mysteries-core --test golden
+      - name: Workspace build
+        run: cargo build --workspace --all-targets
+      - name: Format check
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Workspace tests
+        run: bash scripts/cargo-test.sh --workspace
+      - name: cargo deny check
+        uses: EmbarkStudios/cargo-deny-action@v1
+
+  wasm-and-typescript:
+    name: WASM build, size budget, typecheck, i18n lint, Vitest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1" # rust-toolchain.toml; pinned for determinism (architecture §15)
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # The size budget is checked against the `--profile wasm` builds, so build every
+      # module first; the mapgen build feeds client-web's Node tests.
+      - name: WASM builds
+        run: pnpm wasm:all && pnpm wasm:mapgen
+      - name: WASM size budget (wasm-size-budget.json)
+        run: pnpm --filter client-web size:wasm
+      - name: TypeScript typecheck (all packages)
+        run: pnpm typecheck
+      - name: i18n lint (hardcoded UI strings) and i18n tests
+        run: pnpm --filter i18n test
+      # The 5 non-WASM TS suites plus packages/editor (T-834, G-34). client-web's Vitest runs in
+      # its Node lane below; its browser tests are the Playwright job.
+      - name: Vitest (client-sdk)
+        run: pnpm --filter client-sdk test
+      - name: Vitest (skins-placeholder)
+        run: pnpm --filter skins-placeholder test
+      - name: Vitest (renderer)
+        run: pnpm --filter renderer test
+      - name: Vitest (ui)
+        run: pnpm --filter ui test
+      - name: Vitest (editor)
+        run: pnpm --filter editor test
+      - name: client-web Node tests and Vitest
+        run: pnpm --filter client-web test:node
+
+  playwright-e2e:
+    name: Playwright E2E (smoke + save, traces on failure)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1" # rust-toolchain.toml; pinned for determinism (architecture §15)
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      # The e2e suite serves the built dist and two mysteries-server instances (playwright.config.ts),
+      # so build the WASM modules and the web app first.
+      - name: Build WASM modules and web app
+        run: pnpm build
+      - name: Install Playwright browsers
+        run: pnpm --filter client-web exec playwright install --with-deps chromium firefox webkit
+      - name: Playwright E2E (smoke + save suites)
+        run: pnpm --filter client-web test:e2e
+      # Always upload: on a green run the directory is empty and the artifact is skipped; on a
+      # failure it carries the traces recorded by playwright.config.ts (CI => on-first-retry).
+      - name: Upload trace artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-${{ github.run_id }}
+          path: packages/client-web/test-results/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,37 @@
+{
+  "terrains": [
+    "core/terrain/desert",
+    "core/terrain/forest",
+    "core/terrain/grassland",
+    "core/terrain/hills",
+    "core/terrain/mountains",
+    "core/terrain/ocean",
+    "core/terrain/river",
+    "core/terrain/shore",
+    "core/terrain/swamp",
+    "core/terrain/tundra",
+    "core/terrain/volcano"
+  ],
+  "specials": [
+    null,
+    "core/special/adamantium",
+    "core/special/coal",
+    "core/special/starquartz",
+    "core/special/gems",
+    "core/special/gold",
+    "core/special/iron-ore",
+    "core/special/mithril",
+    "core/special/nightshade",
+    "core/special/moonstone",
+    "core/special/silver",
+    "core/special/wild-game"
+  ],
+  "realms": [
+    "core/realm/arcane",
+    "core/realm/chaos",
+    "core/realm/death",
+    "core/realm/life",
+    "core/realm/nature",
+    "core/realm/sorcery"
+  ]
+}

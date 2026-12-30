@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Difficulty",
+  "description": "A new-game difficulty (SET-02, T-056). `index` orders the levels from the easiest; the starting\ngold is the human wizard's. Later fields hold the AI modifiers (T-097).",
+  "type": "object",
+  "properties": {
+    "aiCity": {
+      "description": "The multipliers an AI wizard's cities take at this difficulty (AI-09, T-097b). Absent: all\n100 percent.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiCityPercents"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "aiStart": {
+      "description": "What an AI wizard starts with at this difficulty (AI-10, WLD-31, T-097b1). Absent: 11\npicks, no extra spells, any race.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiStart"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "id": {
+      "type": "string"
+    },
+    "index": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "outpostPercent": {
+      "description": "The outpost growth percentage of AI outposts (and the human's with the core flag), 100\nfor none (AI-03, design). Absent means 100.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": null
+    },
+    "startingGold": {
+      "type": "integer",
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "index",
+    "startingGold"
+  ],
+  "$defs": {
+    "AiCityPercents": {
+      "description": "The percentages an AI wizard's cities take at one difficulty (AI-03, AI-09; the spec tab \"AI &\ndiplomacy\", \"Difficulty multipliers\"). Each is a whole percent; 100 or absent means no change.\nNeutral cities never take them. The outpost growth percentage is `outpostPercent` on the record.",
+      "type": "object",
+      "properties": {
+        "buildingUpkeepPercent": {
+          "description": "Building gold upkeep.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "foodPercent": {
+          "description": "City food produced.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "goldPercent": {
+          "description": "City gold.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "manaPercent": {
+          "description": "Mana (magic power): nodes and the cities' power.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "popGrowthPercent": {
+          "description": "Population growth.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "productionPercent": {
+          "description": "City production.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "researchPercent": {
+          "description": "Research the buildings give.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "unitGoldUpkeepPercent": {
+          "description": "Unit gold upkeep.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiStart": {
+      "description": "What AI wizards start with at one difficulty (AI-10, WLD-31).",
+      "type": "object",
+      "properties": {
+        "extraSpells": {
+          "description": "Spells added to an AI wizard's known spells by its primary realm ID (Hard and Impossible).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {}
+        },
+        "fillRealms": {
+          "description": "The realms the extra picks may add books to; with none, extra picks are not spent.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "picks": {
+          "description": "The picks an AI wizard spends: 11 up to Normal, 13 on Hard, 15 on Impossible. Absent: 11.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "races": {
+          "description": "The races AI wizards that are not Lunarias may start as. Empty: any.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "targetBonus": {
+          "description": "Added to the target value of the human's cities when the AI picks what to attack (+5 Hard,\n+10 Impossible). Absent: 0.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

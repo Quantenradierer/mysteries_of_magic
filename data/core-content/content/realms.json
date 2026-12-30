@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "realm",
+    "id": "core:realm/life",
+    "nameKey": "core/realm/life",
+    "descKey": "core/realm/life/desc",
+    "exclusiveWith": [
+      "core:realm/death"
+    ]
+  },
+  {
+    "kind": "realm",
+    "id": "core:realm/death",
+    "nameKey": "core/realm/death",
+    "descKey": "core/realm/death/desc",
+    "exclusiveWith": [
+      "core:realm/life"
+    ]
+  },
+  {
+    "kind": "realm",
+    "id": "core:realm/chaos",
+    "nameKey": "core/realm/chaos",
+    "descKey": "core/realm/chaos/desc"
+  },
+  {
+    "kind": "realm",
+    "id": "core:realm/nature",
+    "nameKey": "core/realm/nature",
+    "descKey": "core/realm/nature/desc"
+  },
+  {
+    "kind": "realm",
+    "id": "core:realm/sorcery",
+    "nameKey": "core/realm/sorcery",
+    "descKey": "core/realm/sorcery/desc"
+  },
+  {
+    "kind": "realm",
+    "id": "core:realm/arcane",
+    "nameKey": "core/realm/arcane",
+    "descKey": "core/realm/arcane/desc"
+  }
+]

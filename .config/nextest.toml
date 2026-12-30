@@ -1,0 +1,38 @@
+# cargo-nextest settings for scripts/cargo-test.sh. Passing tests print no line; a
+# failing test's output is printed when it fails and again in the summary at the end, so a log
+# shows it without scrolling. A test still running after 10 s prints a SLOW line, so a new slow
+# test shows up in every log (T-440: the workspace run is about as long as its slowest test).
+[profile.default]
+status-level = "slow"
+final-status-level = "fail"
+failure-output = "immediate-final"
+slow-timeout = { period = "10s" }
+
+# The longest tests start first, so none of them is left running alone at the end of the run
+# (T-440, measured 2026-12-06). Statistical sweeps over many seeded games and the server tests
+# that wait for quiet sockets. A renamed test only loses its head start.
+[[profile.default.overrides]]
+priority = 100
+filter = """
+test(=commands::a_rejected_command_leaves_the_hash_unchanged_for_every_kind)
+| test(=nodes::a_rival_meld_against_a_guardian_succeeds_about_a_quarter_of_the_time)
+| test(=battlefields::a_breach_clears_about_half_the_walls_it_attacks)
+| test(/^world_mapgen::at_wld_1[467]_/)
+| test(/^(reconnect|takeover)::/)
+| test(/^determinism::/)
+| test(/^(founding|unit_capacity)::/)
+| test(=suite::every_registered_scenario_passes)
+| test(=the_settler_weighted_profile_builds_clearly_more_settlers_in_24_games)
+| test(=settler_expands_search_beyond_settle_radius)
+| test(=the_shared_fields_replace_the_n_by_m_path_queries_on_a_large_map)
+| test(=two_runs_of_a_fourteen_wizard_ai_game_are_bit_identical)
+| test(=at_ai_02_core_content_hundred_turn_observer_runs_cleanly)
+| test(=at_ai_02_the_ais_found_cities_research_hire_heroes_clear_sites_and_attack)
+| test(=core_ai_vs_ai_52_turns_adjusts_economy_explores_and_keeps_mana_reserve)
+| test(=core::core_ai_wizard_moves_settlers_and_expands)
+| test(=core::great_wasting_server_adds_rival_rebels_and_corrupts_tiles)
+| test(=tests::repro_round_3_seed_1)
+| test(/^worldgen_reachability::/)
+| test(=at_cmb_29_a_hundred_ai_battles_finish_and_the_stronger_side_wins_most)
+| test(=the_same_seed_plays_the_same_game)
+"""

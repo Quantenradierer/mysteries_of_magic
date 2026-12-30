@@ -1,0 +1,34 @@
+[package]
+name = "mysteries-session"
+description = "Session host: seat-authenticated command log, controllers and the sequential turn scheduler (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+# Exports the boundary types to TypeScript (`pnpm types`). Off by default; drops `no_std`.
+[features]
+ts = ["mysteries-core/ts", "mysteries-combat/ts", "mysteries-rules/ts", "dep:ts-rs"]
+
+[dependencies]
+mysteries-combat.workspace = true
+mysteries-core.workspace = true
+mysteries-map.workspace = true
+mysteries-rules-core.workspace = true
+mysteries-rules.workspace = true
+mysteries-std.workspace = true
+postcard.workspace = true
+serde.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
+
+[[test]]
+name = "mysteries_session"
+path = "tests/main.rs"

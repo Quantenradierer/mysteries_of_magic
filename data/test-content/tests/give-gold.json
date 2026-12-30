@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "test:scenario/give-gold",
+  "setup": { "seed": 7, "seats": 2 },
+  "steps": [
+    { "seat": 0, "command": { "t": "Debug", "op": { "op": "GiveGold", "wizard": 1, "amount": "100" } } },
+    { "seat": 0, "command": { "t": "Debug", "op": { "op": "GiveGold", "wizard": 2, "amount": "25" } } },
+    { "seat": 0, "command": { "t": "Debug", "op": { "op": "GiveGold", "wizard": 999, "amount": "1" } }, "expect": "refused" }
+  ]
+}

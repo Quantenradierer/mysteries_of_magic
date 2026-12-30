@@ -1,0 +1,130 @@
+{
+  "terrains": [
+    {
+      "moveCost": 1,
+      "foodTenths": 0,
+      "productionPct": 3,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/desert/desc"
+    },
+    {
+      "moveCost": 2,
+      "foodTenths": 5,
+      "productionPct": 3,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/forest/desc"
+    },
+    {
+      "moveCost": 1,
+      "foodTenths": 15,
+      "productionPct": 0,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/grassland/desc"
+    },
+    {
+      "moveCost": 2,
+      "foodTenths": 5,
+      "productionPct": 3,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/hills/desc"
+    },
+    {
+      "moveCost": 3,
+      "foodTenths": 0,
+      "productionPct": 5,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/mountains/desc"
+    },
+    {
+      "moveCost": 0,
+      "sailing": true,
+      "foodTenths": 0,
+      "productionPct": 0,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/ocean/desc"
+    },
+    {
+      "moveCost": 2,
+      "foodTenths": 20,
+      "productionPct": 0,
+      "goldPct": 20,
+      "power": 0,
+      "descKey": "core/terrain/river/desc"
+    },
+    {
+      "moveCost": 0,
+      "sailing": true,
+      "foodTenths": 5,
+      "productionPct": 0,
+      "goldPct": 10,
+      "power": 0,
+      "descKey": "core/terrain/shore/desc"
+    },
+    {
+      "moveCost": 3,
+      "foodTenths": 0,
+      "productionPct": 0,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/swamp/desc"
+    },
+    {
+      "moveCost": 2,
+      "foodTenths": 0,
+      "productionPct": 0,
+      "goldPct": 0,
+      "power": 0,
+      "descKey": "core/terrain/tundra/desc"
+    },
+    {
+      "moveCost": 0,
+      "foodTenths": 0,
+      "productionPct": 0,
+      "goldPct": 0,
+      "power": 1,
+      "descKey": "core/terrain/volcano/desc"
+    }
+  ],
+  "specials": [
+    null,
+    {
+      "descKey": "core/special/adamantium/desc"
+    },
+    {
+      "descKey": "core/special/coal/desc"
+    },
+    {
+      "descKey": "core/special/starquartz/desc"
+    },
+    {
+      "descKey": "core/special/gems/desc"
+    },
+    {
+      "descKey": "core/special/gold/desc"
+    },
+    {
+      "descKey": "core/special/iron-ore/desc"
+    },
+    {
+      "descKey": "core/special/mithril/desc"
+    },
+    {
+      "descKey": "core/special/nightshade/desc"
+    },
+    {
+      "descKey": "core/special/moonstone/desc"
+    },
+    {
+      "descKey": "core/special/silver/desc"
+    },
+    {
+      "descKey": "core/special/wild-game/desc"
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+/* The town window: the town in the main screen's side scroll (`town-scroll.tsx`) and the building book, a large scroll beside
+   it (`town-book.tsx`). The map stays in view and in reach wherever neither of them is. The `--dock-*` values are where the
+   side scroll has room (`city-panel.tsx`); without a side scroll, on a phone, both take the whole screen. */
+.overlay-host:not([hidden]):has(:is(section, [role], h2, button, p)):has(> .town) { padding: 0; overflow: hidden; place-items: stretch; background: none; pointer-events: none; }
+.overlay-host:not([hidden]):has(:is(section, [role], h2, button, p)) > .town { position: absolute; inset: 0; width: 100%; max-height: none; padding: 0; overflow: hidden; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.town > :not(.town-land) { pointer-events: auto; }
+
+/* The side scroll shows the minimap, the town (when open), and the regular unit list in one shared scroll. */
+.town-dock:empty { display: none; }
+.sidebar .scroll-body:has(.town-dock:not(:empty)) .stack-slots { max-height: none; overflow-y: visible; }
+.town-dock .town-scroll {
+  --heading: #432909;
+  --ink: #2b1c0b;
+  --ink-soft: #54401f;
+  --line-paper: rgba(107, 74, 28, 0.35);
+  --good: #285a14;
+  --bad: #8c2016;
+  position: static;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  padding: 0.35rem 0.1rem 0.55rem;
+  border-bottom: 1px solid var(--line-paper);
+}
+
+.town-scroll, .town-book {
+  --heading: #432909;
+  --ink: #2b1c0b;
+  --ink-soft: #54401f;
+  --line-paper: rgba(107, 74, 28, 0.35);
+  --good: #285a14;
+  --bad: #7d150b;
+  position: absolute;
+  box-sizing: border-box;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.25;
+}
+:is(.town-scroll, .town-book) *, :is(.town-scroll, .town-book) *::before { box-sizing: border-box; }
+:is(.town-scroll, .town-book) :is(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
+:is(.town-scroll, .town-book) :is(ul, ol) { list-style: none; }
+:is(.town-scroll, .town-book) :is(h2, h3) { color: var(--heading); text-shadow: none; font-family: var(--font-display, "Palatino Linotype", Georgia, serif); letter-spacing: 0; line-height: 1.15; }
+:is(.town-scroll, .town-book) h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; font-size: 16px; }
+:is(.town-scroll, .town-book) small { font: 400 13px/1.2 var(--font-body, "Noto Sans", sans-serif); color: var(--ink-soft); }
+:is(.town-scroll, .town-book) em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* The game's buttons are light text on slate, also under the pointer. Here a button takes its looks from these values, which
+   hold in every state. */
+:is(.town-scroll, .town-book) button, :is(.town-scroll, .town-book) button:is(:hover, :active, [aria-pressed]):not(:disabled) { background: var(--face, none); border-color: var(--edge, transparent); box-shadow: var(--lift, none); color: var(--tone, inherit); transform: none; }
+:is(.town-scroll, .town-book) button { min-width: 0; min-height: 0; padding: 0; border: 0 solid var(--edge, transparent); border-radius: 8px; font: inherit; text-align: inherit; text-shadow: none; cursor: pointer; }
+:is(.town-scroll, .town-book) button:disabled { cursor: default; opacity: 1; filter: none; }
+:is(.town-scroll, .town-book) button:focus-visible { outline: 2px solid #7a3d00; outline-offset: 1px; }
+:is(.town-scroll, .town-book) .town-square { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-width: 1px; border-style: solid; --edge: #a9844a; --face: #fbf2dc; --lift: 0 1px 2px rgba(80, 50, 10, 0.3); font-size: 18px; line-height: 1; }
+:is(.town-scroll, .town-book) .town-square:hover:not(:disabled) { --face: #fffaf0; --edge: #7a5212; }
+:is(.town-scroll, .town-book) .town-square:disabled { opacity: 0.45; }
+:is(.town-scroll, .town-book) .town-square[hidden] { display: none; }
+.town-scroll .town-go { border-width: 1px; border-style: solid; --edge: #7a5212; --face: linear-gradient(180deg, #f6da94, #d3a244); --lift: 0 2px 4px rgba(80, 50, 10, 0.35); font-weight: 700; text-align: center; }
+.town-scroll .town-go:hover { --face: linear-gradient(180deg, #fbe6b0, #dfb055); }
+
+/* What is cut off at the end of a list fades out until the list is at its end. */
+@property --town-cut { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes town-cut { 0%, 94% { --town-cut: 26px; } 100% { --town-cut: 0px; } }
+@supports (animation-timeline: scroll()) {
+  .town[data-docked] .town-scroll, .town-fade:not(.town-scroll) { mask-image: linear-gradient(#000 calc(100% - var(--town-cut)), transparent); animation: town-cut linear; animation-timeline: scroll(self block); }
+}
+
+/* The small scroll. */
+.town-scroll { left: var(--dock-x, 0); top: var(--dock-y, 0); width: var(--dock-w, 100%); max-height: var(--dock-h, none); padding: 0 4px; display: flex; flex-direction: column; gap: 5px; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #9e7634 transparent; container: town-side / inline-size; }
+.town-scroll > * { flex: none; }
+.town-scroll > header { display: flex; align-items: center; gap: 4px; }
+.town-scroll > header > div { order: 1; flex: 1; min-width: 0; text-align: center; }
+.town-scroll > header > div ~ button { order: 3; }
+.town-scroll > header > button:nth-child(2) { order: 2; }
+.town-scroll h2 { font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; }
+.town-scroll .town-rename { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 4px; }
+.town-scroll .town-rename:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+.town-rename-form { display: flex; gap: 4px; }
+.town-rename-form input { flex: 1; width: 100%; min-width: 0; min-height: 28px; padding: 2px 6px; color: var(--ink); background: #fffaf0; border: 1px solid #a9844a; }
+.town-scroll .town-rename-form button { padding: 0 6px; border-width: 1px; border-style: solid; --edge: #a9844a; --face: #fbf2dc; font-size: 13px; font-weight: 600; }
+.town-growth { display: flex; flex-wrap: wrap; gap: 0 5px; font-size: 13px; }
+.town-growth button:hover, .town-numbers button:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+.town-scroll [data-bad] { --tone: var(--bad); color: var(--bad); }
+.town-scroll .town-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 8px; padding: 4px 0; border-block: 1px solid var(--line-paper); }
+.town-scroll .town-numbers button { display: flex; align-items: center; gap: 6px; width: 100%; }
+.town-numbers strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+/* A low screen needs the room for the units. */
+.town[data-docked="whole"]:not(:has(#city-size)) #city-owner { display: none; }
+.town-share { display: flex; align-items: center; gap: 8px; }
+.town-scroll .town-share .town-square { height: 24px; }
+.town-share input[type="range"] { flex: 1; min-width: 0; width: 100%; height: 22px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; appearance: none; cursor: pointer; }
+.town-share input::-webkit-slider-runnable-track { height: 7px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #b57f22 var(--fill), rgba(74, 47, 14, 0.35) var(--fill)); }
+.town-share input::-moz-range-track { height: 7px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #b57f22 var(--fill), rgba(74, 47, 14, 0.35) var(--fill)); }
+.town-share input::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; margin-top: -6px; border-radius: 50%; background: #fff3d3; border: 2px solid #6d4710; box-shadow: none; }
+.town-share input::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #fff3d3; border: 2px solid #6d4710; }
+.town-people > p { display: flex; justify-content: space-between; gap: 4px; font-size: 13px; }
+.town-work { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; padding: 6px 8px; border: 1.5px solid #8a6320; border-radius: 9px; background: #f7dfa4; }
+.town-work:not([data-idle]) { cursor: pointer; }
+.town-work[data-idle] { display: grid; padding: 0; border: 0; background: none; }
+.town-scroll .town-work .town-go { padding: 5px 8px; }
+.town-scroll .town-work-item { flex: 1 1 calc(100% - 70px); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.town-work-item:hover strong,
+.town-work:not([data-idle]):hover:not(:has(.town-buy:hover)) .town-work-item strong { text-decoration: underline dotted; text-underline-offset: 3px; }
+.town-work img { border-radius: 6px; }
+.town-work-item > span, .town-work-item small, .town-work-item strong { display: block; min-width: 0; }
+.town-work-item small { white-space: nowrap; }
+.town-work-item strong { hyphens: auto; overflow-wrap: anywhere; font-size: 15px; line-height: 1.15; }
+.town-work > em { text-align: center; font-size: 20px; line-height: 1; }
+.town-work > em small { display: block; }
+.town-bar { height: 7px; border-radius: 4px; background: rgba(74, 47, 14, 0.28); overflow: hidden; }
+.town-bar i { display: block; height: 100%; min-width: 3px; background: #b57f22; }
+.town-progress { flex: 1 1 60px; display: grid; gap: 3px; }
+.town-progress small { font-variant-numeric: tabular-nums; }
+.town-work .town-paid { color: var(--good); text-align: right; max-width: 6.5rem; }
+.town-scroll .town-buy { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-width: 1px; border-style: solid; --edge: #a9844a; border-radius: 6px; --face: #fbf2dc; font-size: 13px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.town-scroll .town-buy:hover:not(:disabled) { --face: #fffaf0; --edge: #7a5212; }
+.town-scroll .town-buy:disabled { --face: none; --tone: var(--ink-soft); --edge: var(--line-paper); }
+.town-spells ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 3px; margin-top: 2px; }
+.town-spells li button { width: 100%; min-height: 28px; display: flex; align-items: center; gap: 5px; padding: 2px 4px 2px 2px; border-width: 1px; border-style: solid; --edge: var(--line-paper); --face: rgba(255, 250, 235, 0.72); }
+.town-spells li button:hover:not(:disabled) { --face: #fffaf0; --edge: #7a5212; }
+.town-spells li span { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; line-height: 13px; hyphens: auto; overflow-wrap: anywhere; }
+.town-spells li b { color: #6d4710; }
+.town-spells img { display: block; border-radius: 5px; }
+
+@container town-side (max-width: 215px) {
+  .town-work-item img { width: 30px; height: 30px; }
+  .town-scroll h2 { font-size: 16px; }
+}
+
+/* The land of the town on the live map, under both scrolls. The map gives page points, so the page's scale is taken back. */
+.town-land { zoom: calc(1 / var(--ui-scale, 1)); }
+.town-land, .town-land > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.town-land polyline { fill: none; stroke: rgba(243, 214, 146, 0.42); stroke-width: 1.3; }
+.town-land .town-land-outer { stroke: var(--gold-bright); stroke-width: 3.5; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--bezel-gold)); }
+.town-land-square { position: absolute; left: 0; top: 0; }
+.town-land-pill { display: flex; gap: 0.3rem; align-items: center; width: max-content; padding: 1px 8px 1px 3px; border: 1px solid var(--line); border-radius: 20px; background: rgba(20, 16, 25, 0.84); font-size: 0.76rem; font-weight: 700; transform: translate(-50%, -50%); }
+/* The land of a town that settlers could found, over the map and under everything else; an open town shows its own. */
+.site-land { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+body:has(#city-modal) .site-land { display: none; }
+.town-land-label { z-index: 1; }
+.town-land-label > .town-land-pill { padding: 3px 10px; border-color: var(--gold-bright); font-size: 0.84rem; line-height: 1.5; }
+.town-land-label > [data-site="false"] { border-color: var(--danger-crimson); }
+.town-land-pill > span { display: flex; align-items: center; gap: 2px; }
+.town-land-pill > b { color: var(--gold-bright); padding-left: 4px; }
+
+/* What the core refused, or what the window itself cannot show. */
+#city-message { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 2; max-width: min(30rem, 90%); margin: 0; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55); }
+
+/* The building list, in the middle of the map: the room left of the side scroll. */
+.town-book { --roller: 48px; top: var(--dock-top); bottom: calc(100% - var(--dock-bottom)); left: 0; right: calc(100% - var(--dock-side)); margin: auto; width: min(620px, var(--dock-side)); max-height: 980px; display: flex; flex-direction: column; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7)); container-type: inline-size; }
+.town-roller { flex: none; height: var(--roller); position: relative; z-index: 1; background: url("/scroll-top.png") center / 100% 100% no-repeat; }
+.town-roller-foot { background-image: url("/scroll-bot.png"); }
+.town-sheet { position: relative; flex: 1; min-height: 0; margin: -1px 0; padding: 8px 40px 8px 42px; display: flex; flex-direction: column; gap: 8px; }
+/* The torn edges keep their width on a slim scroll. */
+.town-sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; border: solid transparent; border-width: 0 40px; border-image: url("/scroll-mid.png") 0 62 fill / 0 40px stretch; }
+.town-book .town-close { position: absolute; right: 40px; top: 6px; z-index: 1; width: 34px; height: 30px; }
+.town-book .town-time { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px; white-space: nowrap; }
+.town-time .icon { width: 0.9em; height: 0.9em; opacity: 0.72; }
+.town-book .icon { flex: none; color: inherit; }
+.town-book img { flex: none; border-radius: 6px; object-fit: contain; }
+
+/* The work and the queue. Both keep their height without an item, so that an order moves nothing below them. */
+.town-head { flex: none; display: grid; gap: 7px; }
+.town-now { position: relative; display: flex; align-items: center; gap: 12px; height: 60px; padding-right: 46px; }
+.town-now[data-idle]::before { content: ""; width: 56px; height: 56px; border: 2px dashed rgba(107, 74, 28, 0.45); border-radius: 9px; }
+.town-book .town-now-item { flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 3px 12px; align-items: center; }
+.town-now-item > :is(img, .icon) { grid-row: 1 / 3; }
+.town-now-item strong { grid-column: 2 / 4; align-self: end; font-size: 18px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.town-now-item .town-bar { grid-column: 2; height: 9px; }
+.town-now-item .town-time { grid-column: 3; min-width: 40px; font-size: 17px; }
+.town-book .town-pay { display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 13px; border-width: 1px; border-style: solid; --edge: #7a5212; --face: linear-gradient(180deg, #f6da94, #d3a244); --lift: 0 2px 4px rgba(80, 50, 10, 0.35); font-size: 16px; font-weight: 700; }
+.town-book .town-pay:hover:not(:disabled) { --face: linear-gradient(180deg, #fbe6b0, #dfb055); }
+.town-book .town-pay:disabled { --face: none; --lift: none; --edge: var(--line-paper); --tone: var(--ink-soft); }
+.town-book .town-strip { position: relative; display: flex; gap: 6px; height: 60px; padding: 6px 8px; overflow: auto hidden; border-radius: 10px; background: rgba(110, 74, 24, 0.16); scrollbar-width: thin; scrollbar-color: #9e7634 transparent; }
+.town-strip li { position: relative; flex: none; display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 7px 0 3px; border: 1px solid transparent; border-radius: 9px; cursor: grab; }
+.town-strip li:hover { background: rgba(255, 246, 224, 0.6); border-color: var(--line-paper); }
+.town-strip li[data-new] { border: 2px dashed #8a5a10; background: #ffe9ae; cursor: default; }
+.town-strip li[data-dragged] { opacity: 0.5; }
+.town-strip li[data-drop]::before { content: ""; position: absolute; inset: 0 auto 0 -5px; width: 4px; border-radius: 2px; background: #7a3d00; }
+.town-strip li[data-drop="after"]::before { inset: 0 -5px 0 auto; }
+.town-strip .town-chip { display: flex; align-items: center; gap: 4px; cursor: inherit; }
+.town-strip .town-time { font-size: 14px; }
+.town-book .town-remove { position: absolute; left: -4px; top: -3px; width: 18px; height: 18px; display: grid; place-items: center; border-width: 1px; border-style: solid; border-radius: 50%; --edge: #a9844a; --face: #fbf2dc; --tone: #6d4710; font-size: 13px; font-weight: 700; line-height: 1; }
+.town-book .town-remove:hover { --tone: #fff; --face: var(--bad); --edge: var(--bad); }
+
+/* The list. */
+.town-list { flex: 1; min-height: 0; overflow: hidden auto; padding: 0 3px 4px; scrollbar-width: thin; scrollbar-color: #9e7634 transparent; }
+.town-list h3 { border-bottom: 1.5px solid rgba(107, 74, 28, 0.55); }
+.town-list > ul + h3 { margin-top: 7px; }
+.town-list .town-part { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.town-list .town-part::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px 0 2px; border: solid #6b3d00; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.town-list .town-part[aria-expanded="false"]::before { transform: rotate(-45deg); }
+.town-part > span { flex: 1; min-width: 0; height: 28px; display: flex; flex-wrap: wrap; gap: 2px 4px; overflow: hidden; }
+.town-part img { filter: saturate(0.5); opacity: 0.8; }
+.town-list .town-part:hover { --tone: #7a3d00; }
+.town-item { scroll-margin-block: 6px 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 6px; padding-right: 5px; border-bottom: 1px solid rgba(107, 74, 28, 0.2); }
+.town-item:hover:not([data-open]) { background: rgba(255, 246, 224, 0.5); }
+.town-item[data-open] { margin: 3px 0; border: 0; border-radius: 10px; background: #fff3cf; box-shadow: 0 0 0 2px #7a5212, 0 2px 8px rgba(80, 50, 10, 0.35); }
+.town-item[data-open]:first-child { margin-top: 5px; }
+.town-book .town-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto 56px; align-items: center; gap: 0 10px; min-height: 43px; padding: 2px 0 2px 5px; }
+.town-book .town-row > :is(img, .icon) { grid-column: 1; }
+.town-book .town-row > strong { grid-column: 2; }
+.town-book .town-row > .town-effects { grid-column: 3; }
+.town-book .town-row > .town-time { grid-column: 4; }
+.town-row strong { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.15; }
+.town-row .town-time { font-size: 17px; }
+.town-effects { display: flex; align-items: center; gap: 11px; }
+.town-fact { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.town-fact b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.town-fact .icon { width: 1.1em; height: 1.1em; }
+.town-advice { flex: none; margin-block: -5px; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #d9a441; border-radius: 50%; background: #8f2418; color: #ffe9b0; font-size: 12px; }
+.town-advice .icon { width: 1.1em; height: 1.1em; }
+.town-book .town-add { width: 34px; height: 32px; border-width: 1px; border-style: solid; --edge: #7a5212; --face: linear-gradient(180deg, #f6da94, #d3a244); --lift: 0 1px 3px rgba(80, 50, 10, 0.35); text-align: center; font-size: 17px; font-weight: 700; line-height: 1; }
+.town-book .town-add:hover { --face: linear-gradient(180deg, #fbe6b0, #dfb055); }
+.town-book .town-add[data-ordered] { --face: #7a4a00; --edge: #7a4a00; --tone: #fff; --lift: none; border-radius: 50%; width: 28px; height: 28px; margin: 0 3px; font-size: 14px; cursor: default; }
+.town-item:is([data-state="built"], [data-state="never"]) > .town-row { grid-template-columns: 38px minmax(0, 1fr) auto; }
+.town-item[data-state="never"] .town-row > img { filter: grayscale(1); opacity: 0.6; }
+
+/* What a row unfolds to. */
+.town-detail { grid-column: 1 / -1; display: grid; gap: 10px; padding: 4px 6px 11px 53px; }
+.town-facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.town-book .town-why { color: var(--bad); font-weight: 600; }
+.town-way { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 6px; }
+.town-way ol { display: flex; flex-wrap: wrap; gap: 8px 4px; }
+.town-way > b { line-height: 40px; font-size: 19px; color: #7a5212; }
+.town-way li { min-width: 62px; max-width: 112px; display: grid; justify-items: center; gap: 3px; font-size: 13px; font-weight: 600; line-height: 1.15; text-align: center; overflow-wrap: break-word; }
+.town-step-picture { position: relative; }
+.town-step-picture img { display: block; }
+.town-step-picture i { position: absolute; right: -7px; top: -5px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #2f6a18; color: #fff; font: 800 11px/1 var(--font-body, sans-serif); }
+.town-way li[data-goal] img { outline: 2.5px solid #7a5212; outline-offset: 1px; }
+.town-orders { display: flex; flex-wrap: wrap; gap: 7px; }
+.town-book .town-orders button { min-height: 32px; padding: 4px 13px; border-width: 1px; border-style: solid; --edge: #a9844a; --face: #fbf2dc; font-weight: 700; }
+.town-book .town-orders button:hover { --face: #fffaf0; --edge: #7a5212; }
+.town-detail .unit-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 22px; }
+.town-detail .unit-number { min-width: 0; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; }
+.town-detail .unit-number .icon { width: 16px; height: 16px; color: var(--ink); }
+.town-detail .unit-number-label { flex: 1; min-width: 0; font-size: 13px; color: var(--ink); }
+.town-detail .unit-number-value { font-size: 14px; color: var(--ink); }
+.town-detail .unit-number-note { display: none; }
+.town-detail .unit-ability { border-color: var(--line-paper); background: rgba(255, 250, 235, 0.72); color: var(--ink); font-size: 13px; }
+
+/* Little height: smaller rows, so that all that can be built now is in view. */
+@media (max-height: 800px) {
+  .town-book { --roller: 34px; }
+  .town-book .town-row { min-height: 34px; }
+  .town-book .town-row > :is(img, .icon) { width: 30px; height: 30px; }
+  .town-book .town-add { height: 27px; }
+  .town-book .town-add[data-ordered] { width: 26px; height: 26px; margin: 0 4px; }
+  .town-row strong { font-size: 15px; }
+  .town-list .town-part { min-height: 28px; }
+  .town-now { height: 50px; }
+  .town-book .town-now-item > img { width: 48px; height: 48px; }
+  .town-now[data-idle]::before { width: 48px; height: 48px; }
+  .town-book .town-strip { height: 54px; padding-block: 3px; }
+}
+/* A phone: what an item does stands below its name. */
+@container (max-width: 480px) {
+  .town-book .town-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 1px 9px; padding-block: 4px; }
+  .town-row > :is(img, .icon) { grid-row: 1 / 3; }
+  .town-row strong { grid-area: 1 / 2; }
+  .town-effects { grid-area: 2 / 2; }
+  .town-effects img { max-height: 24px; }
+  .town-row .town-time { grid-area: 1 / 3 / 3; }
+  .town-row strong:has(+ .town-effects:empty) { grid-row: 1 / 3; }
+  .town-detail { padding-left: 8px; }
+  .town-way, .town-way ol { column-gap: 3px; }
+}
+
+/* Without the main screen's side scroll each of the two is a scroll over the whole screen. */
+.town:not([data-docked]) :is(.town-scroll, .town-book) { inset: 0; width: 100%; height: 100%; max-height: none; }
+/* The sheet of the chosen units stays in reach below the town. */
+.town:not([data-docked]) .town-scroll { bottom: var(--sheet, 0px); height: auto; padding: 14px max(24px, 5.5vw) 18px; gap: 9px; background: url("/scroll-mid.png") center / 100% 100% no-repeat, #d9bf8c; }
+.town:not([data-docked]) .town-book { --roller: 20px; background: #d9bf8c; }
+.town:not([data-docked]) .town-sheet { padding-inline: 20px; }
+.town:not([data-docked]) .town-sheet::before { border-width: 0 20px; border-image-width: 0 20px; }
+.town:not([data-docked]) .town-book .town-close { right: 14px; width: 40px; height: 40px; }
+.town:not([data-docked]) :is(.town-scroll, .town-book) .town-square { width: 40px; height: 40px; }
+.town:not([data-docked]) .town-work-item { min-height: 40px; }
+.town:not([data-docked]) :is(.town-buy, .town-growth button, .town-numbers button, .town-rename, .town-spells li button) { min-height: 40px; }
+.town:not([data-docked]) :is(.town-go, .town-orders button) { min-height: 40px; }
+.town:not([data-docked]) .town-row { min-height: 48px; }
+.town:not([data-docked]) .town-add { width: 42px; height: 40px; }
+.town:not([data-docked]) .town-add[data-ordered] { width: 30px; height: 30px; margin: 0 6px; }
+.town:not([data-docked]) .town-part { min-height: 40px; }
+.town:not([data-docked]) .town-strip { gap: 14px; }
+.town:not([data-docked]) .town-remove { width: 22px; height: 22px; left: -9px; top: -4px; }
+.town:not([data-docked]) .town-remove::after { content: ""; position: absolute; inset: -9px -5px -5px -9px; }
+.town:not([data-docked]) .town-share input { height: 36px; }
+.town:not([data-docked]) .town-rename { margin-block: -7px; }
+.town:not([data-docked]) .town-rename-form input,
+.town:not([data-docked]) .town-rename-form button { min-height: 40px; }
+/* A phone on its side: the six numbers in one line, and no roller to take height from the list. */
+@media (max-height: 500px) {
+  /* The rail with Next turn stays in reach. */
+  .town:not([data-docked]) .town-scroll { right: calc(114px + env(safe-area-inset-right)); width: auto; }
+  .town:not([data-docked]) .town-scroll { padding-top: 8px; gap: 6px; }
+  .town:not([data-docked]) .town-numbers { grid-template-columns: repeat(6, 1fr); }
+  .town:not([data-docked]) .town-book { --roller: 8px; }
+  .town:not([data-docked]) .town-sheet { padding-block: 4px; }
+}

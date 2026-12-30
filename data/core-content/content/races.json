@@ -1,0 +1,223 @@
+[
+  {
+    "kind": "race",
+    "id": "core:race/clansfolk",
+    "plane": "solarius",
+    "unitBonuses": {
+      "resistance": 1
+    },
+    "nameKey": "core/race/clansfolk",
+    "descKey": "core/race/clansfolk/desc",
+    "hireCost": 0,
+    "growth": 20,
+    "outpostGrowth": 15
+  },
+  {
+    "kind": "race",
+    "id": "core:race/beastborn",
+    "plane": "lunarius",
+    "unitBonuses": {
+      "melee": 1,
+      "resistance": 1,
+      "hits": 1
+    },
+    "powerFraction": 5,
+    "nameKey": "core/race/beastborn",
+    "descKey": "core/race/beastborn/desc",
+    "hireCost": 0,
+    "growth": 0,
+    "outpostGrowth": 5,
+    "power": 0,
+    "availability": "has.lunarias",
+    "lunarias": true
+  },
+  {
+    "kind": "race",
+    "id": "core:race/dark-elves",
+    "plane": "lunarius",
+    "unitBonuses": {
+      "resistance": 3
+    },
+    "nameKey": "core/race/dark-elves",
+    "descKey": "core/race/dark-elves/desc",
+    "hireCost": 0,
+    "growth": -20,
+    "outpostGrowth": 2,
+    "power": 1,
+    "availability": "has.lunarias",
+    "lunarias": true
+  },
+  {
+    "kind": "race",
+    "id": "core:race/drakes",
+    "plane": "lunarius",
+    "unitBonuses": {
+      "resistance": 2,
+      "defence": 1
+    },
+    "unitAbilities": [
+      "core:ability/swimming-sailing-flying"
+    ],
+    "powerFraction": 5,
+    "nameKey": "core/race/drakes",
+    "descKey": "core/race/drakes/desc",
+    "hireCost": 0,
+    "growth": -10,
+    "outpostGrowth": 5,
+    "power": 0,
+    "availability": "has.lunarias",
+    "lunarias": true
+  },
+  {
+    "kind": "race",
+    "id": "core:race/dwarves",
+    "plane": "lunarius",
+    "unitBonuses": {
+      "resistance": 4
+    },
+    "unitAbilities": [
+      "core:ability/mountaineer"
+    ],
+    "nameKey": "core/race/dwarves",
+    "descKey": "core/race/dwarves/desc",
+    "hireCost": 0,
+    "growth": -20,
+    "outpostGrowth": 7,
+    "power": 0,
+    "production": 3,
+    "doubleGold": true,
+    "availability": "has.lunarias",
+    "lunarias": true
+  },
+  {
+    "kind": "race",
+    "id": "core:race/gnashers",
+    "plane": "solarius",
+    "unitBonuses": {
+      "melee": 2
+    },
+    "nameKey": "core/race/gnashers",
+    "descKey": "core/race/gnashers/desc",
+    "hireCost": 0,
+    "growth": -10,
+    "outpostGrowth": 5
+  },
+  {
+    "kind": "race",
+    "id": "core:race/halflings",
+    "plane": "solarius",
+    "unitBonuses": {
+      "resistance": 2,
+      "defence": 1
+    },
+    "unitAbilities": [
+      "core:ability/lucky"
+    ],
+    "farmerFood": 3,
+    "nameKey": "core/race/halflings",
+    "descKey": "core/race/halflings/desc",
+    "hireCost": 0,
+    "growth": 0,
+    "outpostGrowth": 15,
+    "food": 0
+  },
+  {
+    "kind": "race",
+    "id": "core:race/high-elves",
+    "plane": "solarius",
+    "unitBonuses": {
+      "toHit": 1,
+      "resistance": 2
+    },
+    "unitAbilities": [
+      "core:ability/forester"
+    ],
+    "powerFraction": 5,
+    "nameKey": "core/race/high-elves",
+    "descKey": "core/race/high-elves/desc",
+    "hireCost": 0,
+    "growth": -20,
+    "outpostGrowth": 5,
+    "power": 0
+  },
+  {
+    "kind": "race",
+    "id": "core:race/human",
+    "plane": "solarius",
+    "nameKey": "core/race/human",
+    "descKey": "core/race/human/desc",
+    "hireCost": 0,
+    "growth": 0,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "race",
+    "id": "core:race/mantids",
+    "plane": "solarius",
+    "unitBonuses": {
+      "resistance": 1
+    },
+    "nameKey": "core/race/mantids",
+    "descKey": "core/race/mantids/desc",
+    "hireCost": 0,
+    "growth": -10,
+    "outpostGrowth": 5,
+    "production": 3
+  },
+  {
+    "kind": "race",
+    "id": "core:race/reptilians",
+    "plane": "solarius",
+    "unitBonuses": {
+      "defence": 1
+    },
+    "unitAbilities": [
+      "core:ability/swimming-sailing-flying"
+    ],
+    "nameKey": "core/race/reptilians",
+    "descKey": "core/race/reptilians/desc",
+    "hireCost": 0,
+    "growth": 10,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "race",
+    "id": "core:race/steppefolk",
+    "plane": "solarius",
+    "nameKey": "core/race/steppefolk",
+    "descKey": "core/race/steppefolk/desc",
+    "hireCost": 0,
+    "growth": -10,
+    "outpostGrowth": 10,
+    "tradeGold": 50
+  },
+  {
+    "kind": "race",
+    "id": "core:race/orcs",
+    "plane": "solarius",
+    "nameKey": "core/race/orcs",
+    "descKey": "core/race/orcs/desc",
+    "hireCost": 0,
+    "growth": 0,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "race",
+    "id": "core:race/trolls",
+    "plane": "lunarius",
+    "unitBonuses": {
+      "melee": 2,
+      "resistance": 3
+    },
+    "unitAbilities": [
+      "core:ability/regeneration"
+    ],
+    "nameKey": "core/race/trolls",
+    "descKey": "core/race/trolls/desc",
+    "hireCost": 0,
+    "growth": -20,
+    "outpostGrowth": 3,
+    "availability": "has.lunarias",
+    "lunarias": true
+  }
+]

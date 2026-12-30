@@ -1,0 +1,147 @@
+[
+  {
+    "kind": "experienceTable",
+    "id": "core:experienceTable/normal",
+    "levels": [
+      {
+        "name": "Recruit",
+        "xp": 0
+      },
+      {
+        "name": "Regular",
+        "xp": 20,
+        "melee": 1,
+        "resistance": 1
+      },
+      {
+        "name": "Veteran",
+        "xp": 60,
+        "melee": 1,
+        "defence": 1,
+        "resistance": 2
+      },
+      {
+        "name": "Elite",
+        "xp": 120,
+        "melee": 2,
+        "toHit": 1,
+        "defence": 1,
+        "resistance": 3,
+        "hits": 1
+      },
+      {
+        "name": "Ultra-Elite (Tactician or Crusade)",
+        "melee": 2,
+        "toHit": 2,
+        "defence": 2,
+        "resistance": 4,
+        "hits": 1
+      },
+      {
+        "name": "Champion (Tactician and Crusade)",
+        "melee": 3,
+        "toHit": 3,
+        "defence": 2,
+        "resistance": 5,
+        "hits": 2
+      }
+    ]
+  },
+  {
+    "kind": "experienceTable",
+    "id": "core:experienceTable/hero",
+    "levels": [
+      {
+        "name": "Wanderer",
+        "xp": 0
+      },
+      {
+        "name": "Adventurer",
+        "xp": 20,
+        "melee": 1,
+        "resistance": 1
+      },
+      {
+        "name": "Warden",
+        "xp": 60,
+        "melee": 1,
+        "defence": 1,
+        "resistance": 2
+      },
+      {
+        "name": "Strategist",
+        "xp": 120,
+        "melee": 2,
+        "toHit": 1,
+        "defence": 1,
+        "resistance": 3,
+        "hits": 1
+      },
+      {
+        "name": "Champion",
+        "xp": 200,
+        "melee": 4,
+        "toHit": 1,
+        "defence": 2,
+        "resistance": 4,
+        "hits": 4
+      },
+      {
+        "name": "Paragon",
+        "xp": 300,
+        "melee": 5,
+        "toHit": 2,
+        "defence": 3,
+        "resistance": 5,
+        "hits": 5
+      },
+      {
+        "name": "Legend",
+        "xp": 450,
+        "melee": 6,
+        "toHit": 2,
+        "defence": 3,
+        "resistance": 6,
+        "hits": 6
+      },
+      {
+        "name": "Hero",
+        "xp": 600,
+        "melee": 7,
+        "toHit": 3,
+        "defence": 4,
+        "resistance": 7,
+        "hits": 7
+      },
+      {
+        "name": "Demigod",
+        "xp": 1000,
+        "melee": 8,
+        "toHit": 3,
+        "defence": 4,
+        "resistance": 8,
+        "hits": 8
+      }
+    ]
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/experience",
+    "nameKey": "core/rule-constants/experience",
+    "descKey": "core/rule-constants/experience/desc",
+    "values": {
+      "xpRegular": 20,
+      "xpVeteran": 60,
+      "xpElite": 120,
+      "xpNormalCap": 120,
+      "xpHero1": 20,
+      "xpHero2": 60,
+      "xpHero3": 120,
+      "xpHero4": 200,
+      "xpHero5": 300,
+      "xpHero6": 450,
+      "xpHero7": 600,
+      "xpHero8": 1000
+    }
+  }
+]

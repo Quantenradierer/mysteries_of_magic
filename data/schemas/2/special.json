@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Special",
+  "description": "A terrain special (WLD-09): a mineral or wild game square. The map generator places it in a\nlayer code (its content index plus one, so 0 means none) and the city catchment reads its yields\n(T-067).",
+  "type": "object",
+  "properties": {
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "dispelsCursesWith": {
+      "description": "`building` IDs that make the square auto-dispel the curses on its city (WLD-09, Nightshade):\nthe city must have one of them. Empty: the square dispels nothing.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "gold": {
+      "description": "Gold the city gets from the square each turn (WLD-09: Silver 2, Gold 3, Gems 5). Absent means\nnone.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "maxSize": {
+      "description": "Maximum population the square adds to its city (WLD-09: Wild Game 2). Absent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "outpostGrowth": {
+      "description": "Outpost growth the square adds to a city's outpost when it is a mineral, in percent\n(CTY-02): Iron and Silver 5, other minerals 10. Absent: 0, none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "power": {
+      "description": "Power the square adds to its city's output (WLD-09: Mithril 1, Adamantium 2, Moonstone 3,\nStarquartz 5). Absent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "unitCostPct": {
+      "description": "Percent the square changes the cost of a city's units (WLD-09: Iron ore −5, Coal −10).\nNegative is a reduction. Absent means none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "weaponGrade": {
+      "description": "The weapon grade the square gives a city's units when the city's building gives one\n(UNT-03, design): 2 Mithril, 3 Adamantium. Absent: 0, none.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id"
+  ]
+}

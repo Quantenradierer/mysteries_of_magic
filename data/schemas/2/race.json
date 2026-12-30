@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Race",
+  "type": "object",
+  "properties": {
+    "availability": {
+      "description": "A boolean expression over the wizard context: the race is offered only when it\nholds, for example `has.voyager` (SET-13). A wizard_trait key with `-` is named with `_`:\n`core:wizardTrait/chaos-mastery` is `has.chaos_mastery`. Absent means always offered.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "doubleGold": {
+      "description": "Dwarves' trait: the tax term and the mineral gold of the city double before the percentages\n(ECO-01). Absent means false.",
+      "type": "boolean",
+      "default": false
+    },
+    "farmerFood": {
+      "description": "Food per farmer, replacing the city's farmer food: Halflings 3. Absent: none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "food": {
+      "description": "Food trait: added to a city's food surplus per citizen (CTY-17, design). Absent means\nnone. Read once the food stat takes race traits.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "growth": {
+      "description": "Added to the city growth bonus sum. Absent means no bonus.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "hireCost": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "lunarias": {
+      "description": "A Lunarias race (UNT-13): its mercenaries are offered only to a wizard with a unit or city\non Lunarius, or an owned tower. Absent: an Solarius race.",
+      "type": "boolean",
+      "default": false
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "outpostGrowth": {
+      "description": "The race's outpost growth in percent (CTY-02), such as Halfling +15. Absent means none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "plane": {
+      "description": "The plane the race's capital and cities are on at the start. Absent: Solarius.\nA Lunarius race is also `lunarias` (T-825: the two are checked to agree).",
+      "$ref": "#/$defs/RacePlane"
+    },
+    "power": {
+      "description": "Whole power per citizen (CTY-17, design). Absent means none. Read by the economy once\npower is built (T-071); the record only carries the number.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "powerFraction": {
+      "description": "Tenths of a power per citizen added to `power`: 5 is the half power of\nBeastborn, Drakes and High Elves. Absent means none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "production": {
+      "description": "Production per worker (design, CTY-10). Absent means the default worker rate from\n`ruleConstants`.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": null
+    },
+    "standard": {
+      "description": "A standard race: each of its units is in every race's roster, not only its\nown race's. Absent means not standard.",
+      "type": "boolean",
+      "default": false
+    },
+    "tradeGold": {
+      "description": "Trade gold of the race in percent (ECO-01): Steppefolk +50, counted in the trade cap. Absent\nmeans none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "unitAbilities": {
+      "description": "`ability` IDs every unit of the race has, such as Halflings' Lucky. Empty: none.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "unitBonuses": {
+      "description": "Stat bonuses every unit of the race gets, keyed by stat (`melee`, `defence`,\n`resistance`, `toHit`, `hits`). Empty: none. Race-only units carry their own stats\n, so absolute values such as Trolls' 4 hits are not here.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "int64"
+      },
+      "default": {}
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "hireCost"
+  ],
+  "$defs": {
+    "RacePlane": {
+      "description": "The plane a race starts on (design, SET-13).",
+      "type": "string",
+      "enum": [
+        "solarius",
+        "lunarius"
+      ]
+    }
+  }
+}

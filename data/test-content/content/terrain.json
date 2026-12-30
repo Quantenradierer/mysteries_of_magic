@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "terrain",
+    "id": "test:terrain/plain",
+    "nameKey": "test/terrain/plain",
+    "descKey": "test/terrain/plain/desc",
+    "moveCost": 1,
+    "foodTenths": 15
+  },
+  {
+    "kind": "terrain",
+    "id": "test:terrain/forest",
+    "nameKey": "test/terrain/forest",
+    "descKey": "test/terrain/forest/desc",
+    "moveCost": 2,
+    "foodTenths": 5,
+    "moveCosts": {
+      "forester": 1
+    },
+    "productionPct": 3
+  },
+  {
+    "kind": "terrain",
+    "id": "test:terrain/mountain",
+    "nameKey": "test/terrain/mountain",
+    "descKey": "test/terrain/mountain/desc",
+    "moveCost": 3,
+    "productionPct": 5
+  },
+  {
+    "kind": "terrain",
+    "id": "test:terrain/ocean",
+    "nameKey": "test/terrain/ocean",
+    "descKey": "test/terrain/ocean/desc",
+    "moveCost": 0,
+    "sailable": true
+  }
+]

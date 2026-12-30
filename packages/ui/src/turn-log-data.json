@@ -1,0 +1,91 @@
+{
+  "owner": "Owner",
+  "turnStart": "turnStart",
+  "coreTurnStart": "core:phase/turnStart",
+  "looks": {
+    "ui/report/build-completed": {
+      "icon": "cities",
+      "tone": "good"
+    },
+    "ui/report/city-grew": {
+      "icon": "cities",
+      "tone": "good"
+    },
+    "ui/report/city-shrank": {
+      "icon": "cities",
+      "tone": "bad"
+    },
+    "ui/report/outpost-founded": {
+      "icon": "cities",
+      "tone": "good"
+    },
+    "ui/report/outpost-lost": {
+      "icon": "cities",
+      "tone": "bad"
+    },
+    "ui/report/city-neutral": {
+      "icon": "cities",
+      "tone": "bad"
+    },
+    "ui/report/unit-disbanded": {
+      "icon": "unit",
+      "tone": "plain"
+    },
+    "ui/report/unit-shortfall": {
+      "icon": "unit",
+      "tone": "bad"
+    },
+    "ui/report/event": {
+      "icon": "special",
+      "tone": "plain"
+    },
+    "ui/report/new-spell": {
+      "icon": "spells",
+      "tone": "good"
+    },
+    "ui/report/spell-cast": {
+      "icon": "magic",
+      "tone": "good"
+    },
+    "ui/report/global-cast": {
+      "icon": "magic",
+      "tone": "plain"
+    },
+    "ui/report/enchantment-ended": {
+      "icon": "magic",
+      "tone": "bad"
+    },
+    "ui/report/hero-level-up": {
+      "icon": "unit",
+      "tone": "good"
+    },
+    "ui/report/city-captured": {
+      "icon": "armies",
+      "tone": "good"
+    },
+    "ui/report/site-looted": {
+      "icon": "armies",
+      "tone": "good"
+    },
+    "ui/report/city-taken": {
+      "icon": "armies",
+      "tone": "bad"
+    },
+    "ui/report/war": {
+      "icon": "armies",
+      "tone": "bad"
+    },
+    "ui/report/game-won": {
+      "icon": "game",
+      "tone": "good"
+    },
+    "ui/report/game-lost": {
+      "icon": "game",
+      "tone": "bad"
+    },
+    "ui/report/victory-magic": {
+      "icon": "magic",
+      "tone": "plain"
+    }
+  }
+}

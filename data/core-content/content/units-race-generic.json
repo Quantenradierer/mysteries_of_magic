@@ -1,0 +1,2041 @@
+[
+  {
+    "kind": "unit",
+    "id": "core:unit/clansfolk-spearmen",
+    "race": "core:race/clansfolk",
+    "cost": 15,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/thrown"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 1
+    },
+    "ranged": {
+      "kind": "thrown",
+      "strength": 1,
+      "ammo": 0
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/clansfolk-swordsmen",
+    "race": "core:race/clansfolk",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/large-shield",
+      "core:ability/thrown"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 1
+    },
+    "ranged": {
+      "kind": "thrown",
+      "strength": 1,
+      "ammo": 0
+    },
+    "requires": [
+      "core:building/smithy",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/clansfolk-bowmen",
+    "race": "core:race/clansfolk",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/clansfolk-cavalry",
+    "race": "core:race/clansfolk",
+    "cost": 60,
+    "moves": 2,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/first-strike",
+      "core:ability/thrown"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 1
+    },
+    "ranged": {
+      "kind": "thrown",
+      "strength": 1,
+      "ammo": 0
+    },
+    "requires": [
+      "core:building/stables",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/clansfolk-shaman",
+    "race": "core:race/clansfolk",
+    "cost": 50,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 2,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 2,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/shrine"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/clansfolk-settlers",
+    "race": "core:race/clansfolk",
+    "cost": 60,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-spearmen",
+    "race": "core:race/beastborn",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 2,
+      "melee": 2,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-swordsmen",
+    "race": "core:race/beastborn",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 4,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-halberdiers",
+    "race": "core:race/beastborn",
+    "cost": 80,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 5,
+      "defence": 3
+    },
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-bowmen",
+    "race": "core:race/beastborn",
+    "cost": 60,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 2,
+      "defence": 1
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-priests",
+    "race": "core:race/beastborn",
+    "cost": 150,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 2,
+      "melee": 4,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 4,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/healing",
+    "requires": [
+      "core:building/parthenon"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-magicians",
+    "race": "core:race/beastborn",
+    "cost": 180,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 2,
+      "melee": 2,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/missile-immunity"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/fireball",
+    "requires": [
+      "core:building/wizards-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-engineers",
+    "race": "core:race/beastborn",
+    "cost": 60,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 2,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/construction",
+      "core:ability/wall-crusher"
+    ],
+    "requires": [
+      "core:building/masons-hall"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/beastborn-settlers",
+    "race": "core:race/beastborn",
+    "cost": 120,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 1,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dwarves-swordsmen",
+    "race": "core:race/dwarves",
+    "cost": 50,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 6,
+      "hits": 3,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/mountaineer",
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dwarves-halberdiers",
+    "race": "core:race/dwarves",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 3,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/mountaineer"
+    ],
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dwarves-engineers",
+    "race": "core:race/dwarves",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 3,
+      "melee": 1,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/construction",
+      "core:ability/mountaineer",
+      "core:ability/wall-crusher"
+    ],
+    "requires": [
+      "core:building/masons-hall"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dwarves-settlers",
+    "race": "core:race/dwarves",
+    "cost": 150,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 30,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gnashers-spearmen",
+    "race": "core:race/gnashers",
+    "cost": 10,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gnashers-swordsmen",
+    "race": "core:race/gnashers",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 5,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gnashers-halberdiers",
+    "race": "core:race/gnashers",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 6,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/negate-first-strike"
+    ],
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gnashers-bowmen",
+    "race": "core:race/gnashers",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 1
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gnashers-settlers",
+    "race": "core:race/gnashers",
+    "cost": 60,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 2,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/halflings-spearmen",
+    "race": "core:race/halflings",
+    "cost": 15,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/lucky"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/halflings-swordsmen",
+    "race": "core:race/halflings",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 2,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/lucky",
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/halflings-bowmen",
+    "race": "core:race/halflings",
+    "cost": 45,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/lucky"
+    ],
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/halflings-shaman",
+    "race": "core:race/halflings",
+    "cost": 75,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/lucky",
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 2,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/shrine"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/halflings-settlers",
+    "race": "core:race/halflings",
+    "cost": 90,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/lucky",
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dark-elves-spearmen",
+    "race": "core:race/dark-elves",
+    "cost": 25,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 1,
+      "ammo": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dark-elves-swordsmen",
+    "race": "core:race/dark-elves",
+    "cost": 50,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 1,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dark-elves-halberdiers",
+    "race": "core:race/dark-elves",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "defence": 3
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 1,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dark-elves-cavalry",
+    "race": "core:race/dark-elves",
+    "cost": 100,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/first-strike"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 1,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/barracks",
+      "core:building/stables"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dark-elves-priests",
+    "race": "core:race/dark-elves",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 10,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 3,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 6,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/healing",
+    "requires": [
+      "core:building/parthenon"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dark-elves-settlers",
+    "race": "core:race/dark-elves",
+    "cost": 150,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-spearmen",
+    "race": "core:race/drakes",
+    "cost": 25,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "movement": "flying",
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 3
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 1,
+      "ammo": 0
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-swordsmen",
+    "race": "core:race/drakes",
+    "cost": 50,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/large-shield",
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 1
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 1,
+      "ammo": 0
+    },
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-halberdiers",
+    "race": "core:race/drakes",
+    "cost": 100,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 1,
+      "ammo": 0
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 1
+    },
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-bowmen",
+    "race": "core:race/drakes",
+    "cost": 45,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-shaman",
+    "race": "core:race/drakes",
+    "cost": 75,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 2,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 2,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/shrine"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-magicians",
+    "race": "core:race/drakes",
+    "cost": 180,
+    "moves": 2,
+    "resistance": 10,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/missile-immunity"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/fireball",
+    "requires": [
+      "core:building/wizards-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-engineers",
+    "noOffer": true,
+    "race": "core:race/drakes",
+    "cost": 100,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/construction",
+      "core:ability/wall-crusher",
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 1
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 1,
+      "ammo": 0
+    },
+    "requires": [
+      "core:building/beastkeepers-guild",
+      "core:building/engineers-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/drakes-settlers",
+    "race": "core:race/drakes",
+    "cost": 150,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/high-elves-spearmen",
+    "race": "core:race/high-elves",
+    "cost": 15,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "toHit": 1,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/forester"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/high-elves-swordsmen",
+    "race": "core:race/high-elves",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "toHit": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/forester",
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/high-elves-halberdiers",
+    "race": "core:race/high-elves",
+    "cost": 60,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "toHit": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/forester"
+    ],
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/high-elves-cavalry",
+    "race": "core:race/high-elves",
+    "cost": 60,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "toHit": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/forester",
+      "core:ability/first-strike"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/stables"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/high-elves-magicians",
+    "race": "core:race/high-elves",
+    "cost": 180,
+    "moves": 2,
+    "resistance": 10,
+    "upkeepFood": 1,
+    "toHit": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/forester",
+      "core:ability/missile-immunity"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/fireball",
+    "requires": [
+      "core:building/wizards-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/high-elves-settlers",
+    "race": "core:race/high-elves",
+    "cost": 90,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "toHit": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/forester",
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-spearmen",
+    "race": "core:race/human",
+    "cost": 10,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-swordsmen",
+    "race": "core:race/human",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-bowmen",
+    "race": "core:race/human",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-cavalry",
+    "race": "core:race/human",
+    "cost": 40,
+    "moves": 2,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/first-strike"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/stables"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-priests",
+    "race": "core:race/human",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 3,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 4,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/healing",
+    "requires": [
+      "core:building/parthenon"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-magicians",
+    "race": "core:race/human",
+    "cost": 120,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/missile-immunity"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/fireball",
+    "requires": [
+      "core:building/wizards-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-engineers",
+    "race": "core:race/human",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/construction",
+      "core:ability/wall-crusher"
+    ],
+    "requires": [
+      "core:building/masons-hall"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-settlers",
+    "race": "core:race/human",
+    "cost": 60,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/human-pikemen",
+    "race": "core:race/human",
+    "cost": 80,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 5,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/negate-first-strike",
+      "core:ability/armour-piercing"
+    ],
+    "requires": [
+      "core:building/fighters-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mantids-spearmen",
+    "race": "core:race/mantids",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mantids-swordsmen",
+    "race": "core:race/mantids",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mantids-halberdiers",
+    "race": "core:race/mantids",
+    "cost": 80,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "defence": 5
+    },
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mantids-engineers",
+    "race": "core:race/mantids",
+    "cost": 80,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/construction",
+      "core:ability/wall-crusher"
+    ],
+    "requires": [
+      "core:building/masons-hall"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mantids-settlers",
+    "race": "core:race/mantids",
+    "cost": 120,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/reptilians-spearmen",
+    "race": "core:race/reptilians",
+    "cost": 10,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "movement": "swimming",
+    "combat": {
+      "figures": 8,
+      "hits": 2,
+      "melee": 1,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/reptilians-swordsmen",
+    "race": "core:race/reptilians",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "movement": "swimming",
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 3,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/reptilians-halberdiers",
+    "race": "core:race/reptilians",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "movement": "swimming",
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 4,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/negate-first-strike"
+    ],
+    "requires": [
+      "core:building/armory"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/reptilians-shaman",
+    "race": "core:race/reptilians",
+    "cost": 60,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "swimming",
+    "combat": {
+      "figures": 4,
+      "hits": 2,
+      "melee": 2,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 2,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/shrine"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/reptilians-settlers",
+    "race": "core:race/reptilians",
+    "cost": 120,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "movement": "swimming",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 0,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-spearmen",
+    "race": "core:race/steppefolk",
+    "cost": 10,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-swordsmen",
+    "race": "core:race/steppefolk",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-bowmen",
+    "race": "core:race/steppefolk",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-priests",
+    "race": "core:race/steppefolk",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 3,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 4,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/healing",
+    "requires": [
+      "core:building/parthenon"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-magicians",
+    "noOffer": true,
+    "race": "core:race/steppefolk",
+    "cost": 120,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/missile-immunity"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/fireball",
+    "requires": [
+      "core:building/wizards-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-settlers",
+    "race": "core:race/steppefolk",
+    "cost": 60,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/create-outpost"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/steppefolk-pikemen",
+    "race": "core:race/steppefolk",
+    "cost": 80,
+    "moves": 1,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 5,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/negate-first-strike",
+      "core:ability/armour-piercing"
+    ],
+    "requires": [
+      "core:building/fighters-guild"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-spearmen",
+    "race": "core:race/orcs",
+    "cost": 10,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-swordsmen",
+    "race": "core:race/orcs",
+    "cost": 20,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/large-shield"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-halberdiers",
+    "race": "core:race/orcs",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/armory"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-bowmen",
+    "race": "core:race/orcs",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "ranged": {
+      "kind": "missile",
+      "strength": 1,
+      "ammo": 8
+    },
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-cavalry",
+    "race": "core:race/orcs",
+    "cost": 40,
+    "moves": 2,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/barracks",
+      "core:building/stables"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-shaman",
+    "race": "core:race/orcs",
+    "cost": 60,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 2,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/shrine"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 2,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-magicians",
+    "race": "core:race/orcs",
+    "cost": 120,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/missile-immunity"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "battleSpell": "core:spell/fireball",
+    "requires": [
+      "core:building/wizards-guild"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-engineers",
+    "race": "core:race/orcs",
+    "cost": 40,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/construction",
+      "core:ability/wall-crusher"
+    ],
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/orcs-settlers",
+    "race": "core:race/orcs",
+    "cost": 60,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/create-outpost"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 0,
+      "defence": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/trolls-spearmen",
+    "race": "core:race/trolls",
+    "cost": 30,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "upkeepGold": 0,
+    "abilities": [
+      "core:ability/regeneration"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 3,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/trolls-swordsmen",
+    "race": "core:race/trolls",
+    "cost": 60,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/large-shield",
+      "core:ability/regeneration"
+    ],
+    "requires": [
+      "core:building/barracks",
+      "core:building/smithy"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 5,
+      "defence": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/trolls-halberdiers",
+    "race": "core:race/trolls",
+    "cost": 120,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/regeneration",
+      "core:ability/negate-first-strike"
+    ],
+    "requires": [
+      "core:building/armory"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 6,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/trolls-shaman",
+    "race": "core:race/trolls",
+    "cost": 180,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/regeneration",
+      "core:ability/purify"
+    ],
+    "ranged": {
+      "kind": "magic",
+      "strength": 2,
+      "ammo": 4
+    },
+    "requires": [
+      "core:building/shrine"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 4,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/trolls-settlers",
+    "race": "core:race/trolls",
+    "cost": 180,
+    "foundsCity": true,
+    "costsPopulation": 1,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "abilities": [
+      "core:ability/create-outpost",
+      "core:ability/regeneration"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 40,
+      "melee": 0,
+      "defence": 1
+    }
+  }
+]

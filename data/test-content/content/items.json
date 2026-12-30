@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "itemType",
+    "id": "test:itemType/sword",
+    "nameKey": "test/item-type/sword",
+    "descKey": "test/item-type/sword/desc",
+    "slot": "test:slot/hand",
+    "baseCost": 30
+  },
+  {
+    "kind": "itemType",
+    "id": "test:itemType/helm",
+    "nameKey": "test/item-type/helm",
+    "descKey": "test/item-type/helm/desc",
+    "slot": "test:slot/head",
+    "baseCost": 20
+  },
+  {
+    "kind": "itemPower",
+    "id": "test:itemPower/might",
+    "nameKey": "test/item-power/might",
+    "descKey": "test/item-power/might/desc",
+    "cost": 40,
+    "realm": "test:realm/life",
+    "minBooks": 1,
+    "stats": [
+      {
+        "stat": "unitMelee",
+        "bonus": 2
+      }
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "test:itemPower/warding",
+    "nameKey": "test/item-power/warding",
+    "descKey": "test/item-power/warding/desc",
+    "cost": 25,
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 1
+      }
+    ]
+  }
+]

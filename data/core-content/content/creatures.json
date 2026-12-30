@@ -1,0 +1,1100 @@
+[
+  {
+    "kind": "race",
+    "id": "core:race/summoned",
+    "hireCost": 0,
+    "availability": "false"
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/guardian-spirit",
+    "race": "core:race/summoned",
+    "realm": "core:realm/life",
+    "cost": 0,
+    "guardianCost": 50,
+    "moves": 1,
+    "resistance": 10,
+    "upkeepMana": 1,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 10,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/bind-to-nexus",
+      "core:ability/resistance-to-all"
+    ],
+    "abilityValues": {
+      "core:ability/resistance-to-all": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/unicorns",
+    "race": "core:race/summoned",
+    "realm": "core:realm/life",
+    "cost": 0,
+    "guardianCost": 250,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepMana": 5,
+    "toHit": 1,
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 6,
+      "melee": 5,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/teleporting",
+      "core:ability/poison-immunity",
+      "core:ability/resistance-to-all"
+    ],
+    "abilityValues": {
+      "core:ability/resistance-to-all": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/angel",
+    "race": "core:race/summoned",
+    "realm": "core:realm/life",
+    "cost": 0,
+    "guardianCost": 550,
+    "moves": 3,
+    "resistance": 8,
+    "upkeepMana": 15,
+    "toHit": 2,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 15,
+      "melee": 13,
+      "defence": 7
+    },
+    "abilities": [
+      "core:ability/holy-bonus",
+      "core:ability/illusion-immunity"
+    ],
+    "abilityValues": {
+      "core:ability/holy-bonus": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/seraph",
+    "race": "core:race/summoned",
+    "realm": "core:realm/life",
+    "cost": 0,
+    "guardianCost": 950,
+    "moves": 4,
+    "resistance": 12,
+    "upkeepMana": 20,
+    "toHit": 3,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 18,
+      "melee": 15,
+      "defence": 10
+    },
+    "abilities": [
+      "core:ability/holy-bonus",
+      "core:ability/illusion-immunity"
+    ],
+    "abilityValues": {
+      "core:ability/holy-bonus": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/skeletons",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 25,
+    "moves": 1,
+    "resistance": 5,
+    "class": "summon",
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/missile-immunity",
+      "core:ability/undead"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/ghouls",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 80,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepMana": 1,
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/poison",
+      "core:ability/create-undead"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/shadow-stalker",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 250,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepMana": 1,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 7,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/death-gaze",
+      "core:ability/invisibility"
+    ],
+    "abilityValues": {
+      "core:ability/death-gaze": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/werewolves",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 250,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepMana": 5,
+    "class": "summon",
+    "combat": {
+      "figures": 6,
+      "hits": 5,
+      "melee": 5,
+      "defence": 1
+    },
+    "abilities": [
+      "core:ability/weapon-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/shadow-demons",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 325,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepMana": 7,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 5,
+      "melee": 5,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 4,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/non-corporeal",
+      "core:ability/plane-shift-planar-travel",
+      "core:ability/regeneration"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/wraiths",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 500,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepMana": 5,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 8,
+      "melee": 7,
+      "defence": 6
+    },
+    "abilities": [
+      "core:ability/life-steal",
+      "core:ability/non-corporeal",
+      "core:ability/weapon-immunity"
+    ],
+    "abilityValues": {
+      "core:ability/life-steal": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/death-knights",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 600,
+    "moves": 3,
+    "resistance": 9,
+    "upkeepMana": 8,
+    "toHit": 2,
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 8,
+      "melee": 9,
+      "defence": 8
+    },
+    "abilities": [
+      "core:ability/armour-piercing",
+      "core:ability/first-strike",
+      "core:ability/life-steal"
+    ],
+    "abilityValues": {
+      "core:ability/life-steal": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/demon-lord",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 900,
+    "moves": 2,
+    "resistance": 12,
+    "upkeepMana": 15,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 20,
+      "defence": 10
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 10,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/life-steal",
+      "core:ability/cause-fear",
+      "core:ability/creature-summoning"
+    ],
+    "abilityValues": {
+      "core:ability/life-steal": 5,
+      "core:ability/creature-summoning": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/demon",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 80,
+    "moves": 2,
+    "resistance": 7,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 12,
+      "melee": 14,
+      "defence": 5
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/zombies",
+    "race": "core:race/summoned",
+    "realm": "core:realm/death",
+    "cost": 0,
+    "guardianCost": 30,
+    "moves": 1,
+    "resistance": 3,
+    "class": "summon",
+    "combat": {
+      "figures": 6,
+      "hits": 3,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/undead"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/hell-hounds",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 40,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepMana": 1,
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 3,
+      "defence": 2
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/fire-elemental",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 12,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/poison-immunity",
+      "core:ability/stoning-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/fire-giant",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 150,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepMana": 3,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 15,
+      "melee": 10,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 10,
+      "ammo": 10
+    },
+    "abilities": [
+      "core:ability/fire-immunity",
+      "core:ability/mountaineer",
+      "core:ability/wall-crusher"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gargoyles",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 200,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepMana": 5,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 4,
+      "defence": 8
+    },
+    "abilities": [
+      "core:ability/poison-immunity",
+      "core:ability/stoning-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dread-bat",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 300,
+    "moves": 4,
+    "resistance": 7,
+    "upkeepMana": 8,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 10,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/fire-immunity",
+      "core:ability/immolation"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/chimeras",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 350,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepMana": 10,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 8,
+      "melee": 7,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/rift-fiend",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 400,
+    "moves": 1,
+    "resistance": 10,
+    "upkeepMana": 12,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 15,
+      "melee": 1,
+      "defence": 6
+    },
+    "abilities": [
+      "core:ability/death-gaze",
+      "core:ability/doom-gaze",
+      "core:ability/stoning-gaze-touch",
+      "core:ability/poison"
+    ],
+    "abilityValues": {
+      "core:ability/death-gaze": 4,
+      "core:ability/doom-gaze": 4,
+      "core:ability/stoning-gaze-touch": 4,
+      "core:ability/poison": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/efreet",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 550,
+    "moves": 3,
+    "resistance": 10,
+    "upkeepMana": 15,
+    "toHit": 2,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 12,
+      "melee": 9,
+      "defence": 7
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 9,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/fire-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/hydra",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 650,
+    "moves": 1,
+    "resistance": 11,
+    "upkeepMana": 14,
+    "class": "summon",
+    "combat": {
+      "figures": 9,
+      "hits": 10,
+      "melee": 6,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/regeneration",
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 5
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/elder-wyrm",
+    "race": "core:race/summoned",
+    "realm": "core:realm/chaos",
+    "cost": 0,
+    "guardianCost": 900,
+    "moves": 2,
+    "resistance": 12,
+    "upkeepMana": 30,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 30,
+      "melee": 30,
+      "defence": 10
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 30
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/battle-bears",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 70,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepMana": 2,
+    "class": "summon",
+    "combat": {
+      "figures": 2,
+      "hits": 8,
+      "melee": 7,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/sprites",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 100,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepMana": 3,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 2,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 3,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/forester"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/giant-spiders",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 200,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepMana": 4,
+    "class": "summon",
+    "combat": {
+      "figures": 2,
+      "hits": 10,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/web",
+      "core:ability/poison"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/cockatrices",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 275,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepMana": 8,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/stoning-gaze-touch"
+    ],
+    "abilityValues": {
+      "core:ability/stoning-gaze-touch": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/basilisk",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 325,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepMana": 7,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 30,
+      "melee": 15,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/stoning-gaze-touch"
+    ],
+    "abilityValues": {
+      "core:ability/stoning-gaze-touch": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/earth-elemental",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 160,
+    "moves": 1,
+    "resistance": 8,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 30,
+      "melee": 25,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/poison-immunity",
+      "core:ability/stoning-immunity",
+      "core:ability/wall-crusher"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/stone-giant",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 450,
+    "moves": 2,
+    "resistance": 9,
+    "upkeepMana": 9,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 15,
+      "defence": 8
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 15,
+      "ammo": 10
+    },
+    "abilities": [
+      "core:ability/mountaineer",
+      "core:ability/poison-immunity",
+      "core:ability/stoning-immunity",
+      "core:ability/wall-crusher"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gorgons",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 599,
+    "moves": 2,
+    "resistance": 9,
+    "upkeepMana": 15,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 4,
+      "hits": 9,
+      "melee": 8,
+      "defence": 6
+    },
+    "abilities": [
+      "core:ability/stoning-gaze-touch"
+    ],
+    "abilityValues": {
+      "core:ability/stoning-gaze-touch": 2
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/behemoth",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 700,
+    "moves": 2,
+    "resistance": 10,
+    "upkeepMana": 15,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 45,
+      "melee": 25,
+      "defence": 9
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/colossus",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 800,
+    "moves": 2,
+    "resistance": 15,
+    "upkeepMana": 17,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 30,
+      "melee": 20,
+      "defence": 10
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 20,
+      "ammo": 10
+    },
+    "abilities": [
+      "core:ability/first-strike",
+      "core:ability/poison-immunity",
+      "core:ability/stoning-immunity",
+      "core:ability/wall-crusher"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/earth-wyrm",
+    "race": "core:race/summoned",
+    "realm": "core:realm/nature",
+    "cost": 0,
+    "guardianCost": 1000,
+    "moves": 3,
+    "resistance": 12,
+    "upkeepMana": 20,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 45,
+      "melee": 25,
+      "defence": 12
+    },
+    "abilities": [
+      "core:ability/poison",
+      "core:ability/teleporting"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 15
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/nagas",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 120,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepMana": 2,
+    "toHit": 1,
+    "movement": "swimming",
+    "class": "summon",
+    "combat": {
+      "figures": 2,
+      "hits": 6,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/poison",
+      "core:ability/first-strike"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/sky-isle",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 50,
+    "moves": 2,
+    "resistance": 10,
+    "upkeepMana": 5,
+    "movement": "sailing",
+    "transport": 8,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 45,
+      "defence": 0
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/phantom-warriors",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 20,
+    "moves": 1,
+    "resistance": 6,
+    "class": "summon",
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "defence": 0
+    },
+    "abilities": [
+      "core:ability/illusion",
+      "core:ability/non-corporeal",
+      "core:ability/death-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/phantom-beast",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 225,
+    "moves": 2,
+    "resistance": 8,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 18,
+      "defence": 0
+    },
+    "abilities": [
+      "core:ability/illusion",
+      "core:ability/non-corporeal",
+      "core:ability/death-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/air-elemental",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 170,
+    "moves": 5,
+    "resistance": 9,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 15,
+      "defence": 6
+    },
+    "abilities": [
+      "core:ability/invisibility",
+      "core:ability/death-immunity",
+      "core:ability/poison-immunity",
+      "core:ability/stoning-immunity",
+      "core:ability/weapon-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/storm-giant",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 500,
+    "moves": 2,
+    "resistance": 9,
+    "upkeepMana": 10,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 12,
+      "defence": 7
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 10,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/armour-piercing",
+      "core:ability/wall-crusher"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/djinn",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 650,
+    "moves": 3,
+    "resistance": 10,
+    "upkeepMana": 17,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 15,
+      "defence": 8
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 8,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/teleporting",
+      "core:ability/wind-walking",
+      "core:ability/weapon-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/storm-drake",
+    "race": "core:race/summoned",
+    "realm": "core:realm/sorcery",
+    "cost": 0,
+    "guardianCost": 1000,
+    "moves": 4,
+    "resistance": 14,
+    "upkeepMana": 25,
+    "movement": "flying",
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 25,
+      "melee": 20,
+      "defence": 10
+    },
+    "abilities": [
+      "core:ability/illusion-immunity",
+      "core:ability/magic-immunity",
+      "core:ability/lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/lightning-breath": 20
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/magic-spirit",
+    "race": "core:race/summoned",
+    "realm": "core:realm/arcane",
+    "cost": 0,
+    "guardianCost": 30,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepMana": 1,
+    "class": "summon",
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/bind-to-nexus",
+      "core:ability/non-corporeal"
+    ]
+  }
+]

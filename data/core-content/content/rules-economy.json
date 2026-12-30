@@ -1,0 +1,712 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/tax-unrest",
+    "values": {
+      "defaultTaxHalfGold": 2,
+      "taxUnrest0": 0,
+      "taxUnrest1": 10,
+      "taxUnrest2": 20,
+      "taxUnrest3": 30,
+      "taxUnrest4": 45,
+      "taxUnrest5": 60,
+      "taxUnrest6": 75
+    },
+    "nameKey": "core/rules/tax-unrest",
+    "descKey": "core/rules/tax-unrest/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/maximum-population",
+    "values": {
+      "gaiasBlessingPopPct": 150,
+      "famineMaxPopPct": 50,
+      "granaryPopulation": 2,
+      "farmersMarketPopulation": 3,
+      "wildGamePopulation": 2,
+      "wildGameSharedPopulation": 1,
+      "maxCitySize": 25
+    },
+    "nameKey": "core/rules/maximum-population",
+    "descKey": "core/rules/maximum-population/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/city-sizes",
+    "values": {
+      "citySizeVillage": 5,
+      "citySizeTown": 9,
+      "citySizeCity": 13,
+      "citySizeCapital": 17
+    },
+    "nameKey": "core/rules/city-sizes",
+    "descKey": "core/rules/city-sizes/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/outposts",
+    "values": {
+      "outpostStartHouses": 3,
+      "outpostCityHouses": 10,
+      "outpostGrowthDie": 3,
+      "outpostShrinkChance": 5,
+      "outpostShrinkDie": 2
+    },
+    "nameKey": "core/rules/outposts",
+    "descKey": "core/rules/outposts/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/growth",
+    "values": {
+      "growthGranaryPct": 20,
+      "growthFarmersMarketPct": 30,
+      "growthPopulationBoomPct": 200
+    },
+    "nameKey": "core/rules/growth",
+    "descKey": "core/rules/growth/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/food",
+    "values": {
+      "farmerFood": 2,
+      "farmerFoodSpecial": 3,
+      "foresterFood": 2,
+      "granaryFood": 2,
+      "farmersMarketFood": 3,
+      "wildGameFood": 2,
+      "citizenFood": 1,
+      "unitFood": 1
+    },
+    "nameKey": "core/rules/food",
+    "descKey": "core/rules/food/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/food-surplus",
+    "values": {
+      "foodSurplusPerGold": 2
+    },
+    "nameKey": "core/rules/food-surplus",
+    "descKey": "core/rules/food-surplus/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/production",
+    "values": {
+      "workerProduction": 2,
+      "workerProductionSpecial": 3,
+      "farmerProductionTenths": 5,
+      "sawmillPct": 25,
+      "foresterProductionPct": 25,
+      "minersProductionPct": 50,
+      "mechanicianProductionPct": 50,
+      "coalUnitCostPct": -10,
+      "ironUnitCostPct": -5
+    },
+    "nameKey": "core/rules/production",
+    "descKey": "core/rules/production/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/gold",
+    "values": {
+      "tradeGoodsGoldPct": 50,
+      "marketplacePct": 50,
+      "bankPct": 50,
+      "merchantsGuildPct": 100,
+      "roadTradeSamePerMille": 5,
+      "roadTradeOtherPerMille": 10,
+      "prosperityPct": 100,
+      "dwarfTaxMultiplier": 2,
+      "cityGoldCap": 255
+    },
+    "nameKey": "core/rules/gold",
+    "descKey": "core/rules/gold/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/trade-cap",
+    "values": {
+      "tradeCapPerCitizenPct": 3,
+      "riverTradePct": 20,
+      "riverMouthTradePct": 30,
+      "shoreTradePct": 10,
+      "steppefolkTradePct": 50
+    },
+    "nameKey": "core/rules/trade-cap",
+    "descKey": "core/rules/trade-cap/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/unit-gold-upkeep",
+    "values": {
+      "upkeepGoldDivisor": 50,
+      "fameUpkeepGold": 1,
+      "aiUpkeepHardPct": 75,
+      "aiUpkeepImpossiblePct": 50
+    },
+    "nameKey": "core/rules/unit-gold-upkeep",
+    "descKey": "core/rules/unit-gold-upkeep/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/buy-price",
+    "values": {
+      "buyEmptyMultiplier": 4,
+      "buyLowMultiplier": 3,
+      "buyHighMultiplier": 2,
+      "buyHighShareNum": 1,
+      "buyHighShareDen": 3
+    },
+    "nameKey": "core/rules/buy-price",
+    "descKey": "core/rules/buy-price/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/alchemy",
+    "values": {
+      "alchemyGoldPerMana": 2,
+      "alchemyWizardTraitGoldPerMana": 1
+    },
+    "nameKey": "core/rules/alchemy",
+    "descKey": "core/rules/alchemy/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/fortress-power",
+    "values": {
+      "fortressPowerPerBook": 1,
+      "fortressLunariusPower": 5
+    },
+    "nameKey": "core/rules/fortress-power",
+    "descKey": "core/rules/fortress-power/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/casting-skill",
+    "values": {
+      "skillPerBook": 2,
+      "grandMagusSkill": 10,
+      "grandMagusPointsPct": 150
+    },
+    "nameKey": "core/rules/casting-skill",
+    "descKey": "core/rules/casting-skill/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/mana-well",
+    "values": {
+      "manaWellPct": 125
+    },
+    "nameKey": "core/rules/mana-well",
+    "descKey": "core/rules/mana-well/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/research",
+    "values": {
+      "researchSageBonusPerLevel": 3,
+      "nobleGoldPerTurn": 10,
+      "researchLoremasterPct": 25,
+      "researchMasteryPct": 15,
+      "researchBooksFrom": 8,
+      "researchBookReductionPct": 10,
+      "researchBookFreeCount": 7
+    },
+    "nameKey": "core/rules/research",
+    "descKey": "core/rules/research/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/combat-spell-range",
+    "values": {
+      "spellRangeFortressPct": 50,
+      "spellRangeTiles1Pct": 100,
+      "spellRangeTiles6Pct": 150,
+      "spellRangeTiles11Pct": 200,
+      "spellRangeTiles16Pct": 250,
+      "spellRangeTiles21Pct": 300,
+      "spellRangeLeyWeaverMaxPct": 100,
+      "spellRangeBand1Tiles": 5,
+      "spellRangeBand2Tiles": 10,
+      "spellRangeBand3Tiles": 15,
+      "spellRangeBand4Tiles": 20
+    },
+    "nameKey": "core/rules/combat-spell-range",
+    "descKey": "core/rules/combat-spell-range/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/dispel",
+    "values": {
+      "dispelRunemasterPct": 200,
+      "dispelTrueSpellPct": 300,
+      "dispelCostFactorBase": 1,
+      "dispelCostFactorGrandMagus": 1,
+      "dispelCostFactorMastery": 1
+    },
+    "nameKey": "core/rules/dispel",
+    "descKey": "core/rules/dispel/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/node-fizzle",
+    "values": {
+      "nodeFizzleDispelMana": 50,
+      "nodeAuraRealmBonus": 2
+    },
+    "nameKey": "core/rules/node-fizzle",
+    "descKey": "core/rules/node-fizzle/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/to-hit-and-block",
+    "values": {
+      "toHitPctPerPoint": 30,
+      "toHitBonusPct": 10,
+      "luckyToHitPct": 10
+    },
+    "nameKey": "core/rules/to-hit-and-block",
+    "descKey": "core/rules/to-hit-and-block/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/resistance",
+    "values": {
+      "resistDieSides": 10,
+      "resistPenaltyPctPerPoint": 10
+    },
+    "nameKey": "core/rules/resistance",
+    "descKey": "core/rules/resistance/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/ranged-distance",
+    "values": {
+      "rangedNearTiles": 2,
+      "rangedNearPct": 30,
+      "rangedMidTiles": 5,
+      "rangedMidPct": 20,
+      "rangedFarPct": 10,
+      "longRangeMaxPenaltyPct": 10
+    },
+    "nameKey": "core/rules/ranged-distance",
+    "descKey": "core/rules/ranged-distance/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/immunities",
+    "values": {
+      "magicImmunityShields": 50,
+      "weaponImmunityMinShields": 10,
+      "missileImmunityShields": 50,
+      "fireImmunityShields": 50,
+      "coldImmunityShields": 50,
+      "poisonImmunityShields": 50,
+      "illusionImmunityShields": 50,
+      "invulnerabilityIgnoredHits": 2,
+      "immolationDamage": 4
+    },
+    "nameKey": "core/rules/immunities",
+    "descKey": "core/rules/immunities/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/walls",
+    "values": {
+      "wallsDefenceBonus": 3,
+      "wallsFlyerBonus": 1,
+      "wallsBreachedBonus": 1,
+      "wallCrusherAdjacentPct": 50,
+      "wallCrusherRangedPct": 25
+    },
+    "nameKey": "core/rules/walls",
+    "descKey": "core/rules/walls/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/battle-limits",
+    "values": {
+      "battleMaxTurns": 50,
+      "battleMaxUnitsPerSide": 9,
+      "summonUnitCountBelow": 9
+    },
+    "nameKey": "core/rules/battle-limits",
+    "descKey": "core/rules/battle-limits/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/fleeing",
+    "values": {
+      "fleeUnitLossPct": 50,
+      "fleeHeroLossPct": 25,
+      "fleeHumanEasyIntroHeroLossPct": 0
+    },
+    "nameKey": "core/rules/fleeing",
+    "descKey": "core/rules/fleeing/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/healing",
+    "values": {
+      "healFieldParts": 3,
+      "healCityParts": 6,
+      "healGuildParts": 10,
+      "healHealerParts": 12
+    },
+    "nameKey": "core/rules/healing",
+    "descKey": "core/rules/healing/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/fame-gains",
+    "values": {
+      "fameConquestTown": 1,
+      "fameConquestCity": 2,
+      "fameConquestCapital": 3,
+      "fameKillUnitsMin": 4,
+      "fameKillUnits": 1,
+      "fameKillVeryRare": 1,
+      "fameBanishWizard": 5,
+      "fameJustCause": 10,
+      "fameLegendaryPerHeroLevel": 3
+    },
+    "nameKey": "core/rules/fame-gains",
+    "descKey": "core/rules/fame-gains/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/offer-chances-per-turn",
+    "values": {
+      "heroOfferBasePct": 3,
+      "heroOfferFameStep": 25,
+      "heroOfferFameBonusPct": 1,
+      "heroOfferOwnedOffset": 1,
+      "heroOfferOwnedDivisor": 2,
+      "heroOfferOwnedAdd": 1,
+      "aiOfferBonusPoints": 10,
+      "mercenaryFirstTurn": 30,
+      "mercenaryBasePct": 1,
+      "mercenaryFameStep": 20,
+      "mercenaryFameBonusPct": 1,
+      "merchantBasePct": 2,
+      "merchantFameStep": 25,
+      "merchantFameBonusPct": 1,
+      "merchantMaxPct": 10,
+      "mercenaryMaxPct": 10,
+      "heroOfferMaxPct": 10,
+      "renownedOfferMultiplier": 2,
+      "offerUnitLimit": 947,
+      "offerUnitTableLimit": 1000,
+      "aiMercenaryMinTurn": 50,
+      "aiMercenaryGoldDivisor": 2
+    },
+    "nameKey": "core/rules/offer-chances-per-turn",
+    "descKey": "core/rules/offer-chances-per-turn/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/mercenary-quality",
+    "values": {
+      "mercenaryRollDice": 2,
+      "mercenaryRollSides": 100,
+      "mercenaryLowMax": 60,
+      "mercenaryMidMax": 90,
+      "mercenaryLowUnits": 1,
+      "mercenaryMidUnits": 2,
+      "mercenaryHighUnits": 3,
+      "mercenaryLowXp": 20,
+      "mercenaryMidXp": 60,
+      "mercenaryHighXp": 120
+    },
+    "nameKey": "core/rules/mercenary-quality",
+    "descKey": "core/rules/mercenary-quality/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/fortress-capture",
+    "values": {
+      "captureManaSharePct": 50,
+      "captureGoldSharePct": 50,
+      "captureMaxSpells": 2,
+      "captureFame": 5
+    },
+    "nameKey": "core/rules/fortress-capture",
+    "descKey": "core/rules/fortress-capture/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/score",
+    "values": {
+      "scoreFameMultiplier": 2,
+      "scoreSpell": 1,
+      "scoreCityPopDivisor": 2,
+      "scoreWizardDefeated": 50,
+      "scoreMastery": 250,
+      "scoreBase": 2000,
+      "scoreTurnPenalty": 2,
+      "scoreShownOfMax": 8000,
+      "scoreDifficultyPct0": 50,
+      "scoreDifficultyPct1": 75,
+      "scoreDifficultyPct2": 100,
+      "scoreDifficultyPct3": 200,
+      "scoreDifficultyPct4": 300
+    },
+    "nameKey": "core/rules/score",
+    "descKey": "core/rules/score/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/autosave-and-stacks",
+    "values": {
+      "vaultItemSlots": 4
+    },
+    "nameKey": "core/rules/autosave-and-stacks",
+    "descKey": "core/rules/autosave-and-stacks/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/city-growth",
+    "values": {
+      "growthSizeOffset": 1,
+      "growthSizeDivisor": 2,
+      "growthPopulationUnit": 10,
+      "growthStreamOfLifePct": 200,
+      "growthDarkRitualsPct": 25
+    },
+    "nameKey": "core/rules/city-growth",
+    "descKey": "core/rules/city-growth/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/housing-bonus",
+    "values": {
+      "housingSinglePopPct": 50,
+      "housingSawmillPct": 10,
+      "housingBuildersHallPct": 15
+    },
+    "nameKey": "core/rules/housing-bonus",
+    "descKey": "core/rules/housing-bonus/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/starvation",
+    "values": {
+      "starvationGrowthMult": 5
+    },
+    "nameKey": "core/rules/starvation",
+    "descKey": "core/rules/starvation/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-and-ai-growth",
+    "values": {
+      "neutralGrowthDivisor": 2,
+      "neutralGrowthCapMult": 2,
+      "neutralGrowthCapOffset": 1
+    },
+    "nameKey": "core/rules/neutral-and-ai-growth",
+    "descKey": "core/rules/neutral-and-ai-growth/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/casting-cost",
+    "values": {
+      "castingOverlandEnchantMult": 5,
+      "castingEvilOmensLifeNaturePct": 150,
+      "castingBookFreeCount": 7,
+      "castingBookReductionPct": 10,
+      "castingMasteryPct": 15,
+      "castingSummonPct": 25,
+      "castingArcanePct": 25,
+      "castingItemSpellPct": 50
+    },
+    "nameKey": "core/rules/casting-cost",
+    "descKey": "core/rules/casting-cost/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/item-cost",
+    "values": {
+      "itemCostBasic": 100,
+      "itemCostStaffPlate": 300,
+      "itemCostWand": 200,
+      "itemCostJewelry": 50,
+      "itemJewelryPowerMult": 2,
+      "itemSpellChargeMult": 20
+    },
+    "nameKey": "core/rules/item-cost",
+    "descKey": "core/rules/item-cost/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/battle-xp",
+    "values": {
+      "battleXpPerKill": 2
+    },
+    "nameKey": "core/rules/battle-xp",
+    "descKey": "core/rules/battle-xp/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/experience-caps",
+    "values": {
+      "unitExperienceCap": 120,
+      "heroExperienceCap": 1000,
+      "tacticianLevelBonus": 1,
+      "crusadeLevelBonus": 1,
+      "maxLevelIndex": 8
+    },
+    "nameKey": "core/rules/experience-caps",
+    "descKey": "core/rules/experience-caps/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/hero-hiring-fee",
+    "values": {
+      "heroHireLevelDivisor": 4,
+      "heroHireCharismaticPct": 50,
+      "heroFameCostBase": 100,
+      "heroFameCostStep": 10,
+      "heroOfferMaxLevel": 4,
+      "aiHeroGoldPct": 90
+    },
+    "nameKey": "core/rules/hero-hiring-fee",
+    "descKey": "core/rules/hero-hiring-fee/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/mercenary-price",
+    "values": {
+      "mercenaryPriceLevelOffset": 3,
+      "mercenaryPriceDivisor": 2,
+      "mercenaryCharismaticPct": 50
+    },
+    "nameKey": "core/rules/mercenary-price",
+    "descKey": "core/rules/mercenary-price/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/merchant-price",
+    "values": {
+      "merchantPriceMult": 3,
+      "merchantCharismaticPct": 50
+    },
+    "nameKey": "core/rules/merchant-price",
+    "descKey": "core/rules/merchant-price/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/random-events",
+    "values": {
+      "eventDieSides": 512,
+      "eventChancePct0": 50,
+      "eventChancePct1": 67,
+      "eventChancePct2": 75,
+      "eventChancePct3": 80,
+      "eventChancePct4": 100,
+      "eventPiracyMinPct": 30,
+      "eventPiracyMaxPct": 50,
+      "eventDonationMin": 105,
+      "eventDonationMax": 600
+    },
+    "nameKey": "core/rules/random-events",
+    "descKey": "core/rules/random-events/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/reserves",
+    "values": {
+      "goldCap": 30000,
+      "reserveManaCap": 30000
+    },
+    "nameKey": "core/rules/reserves",
+    "descKey": "core/rules/reserves/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/time-stop",
+    "values": {
+      "timeStopManaPerTurn": 200
+    },
+    "nameKey": "core/rules/time-stop",
+    "descKey": "core/rules/time-stop/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/suppress-magic",
+    "values": {
+      "suppressMagicStrength": 500
+    },
+    "nameKey": "core/rules/suppress-magic",
+    "descKey": "core/rules/suppress-magic/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/conquest-loot",
+    "values": {
+      "loot.manaSharePct": 50,
+      "loot.goldSharePct": 50,
+      "loot.spellsMax": 2,
+      "loot.fame": 5
+    },
+    "nameKey": "core/rules/conquest-loot",
+    "descKey": "core/rules/conquest-loot/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/node-production",
+    "values": {
+      "chaosNodeProductionPct": 5,
+      "natureNodeProductionPct": 3
+    },
+    "nameKey": "core/rules/node-production",
+    "descKey": "core/rules/node-production/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/economy-defaults",
+    "values": {
+      "rebelRounding": 0,
+      "sellDivisor": 3,
+      "sellMinimum": 1,
+      "citySpacing": 4
+    },
+    "nameKey": "core/rules/economy-defaults",
+    "descKey": "core/rules/economy-defaults/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/battle-basics",
+    "values": {
+      "battlefieldWidth": 21,
+      "battlefieldHeight": 22,
+      "combatBaseChance": 30,
+      "combatMinChance": 10,
+      "combatTurnLimit": 50,
+      "xpPerKill": 2,
+      "unitVision": 1,
+      "unitMovePoints": 2
+    },
+    "nameKey": "core/rules/battle-basics",
+    "descKey": "core/rules/battle-basics/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/engine-limits",
+    "values": {
+      "growthThreshold": 1000,
+      "starvationScale": 50,
+      "catchmentRadius": 2,
+      "catchmentCornersCut": 1,
+      "catchmentExcludedFlags": 4,
+      "unitTableLimit": 1000,
+      "unitRefuseHuman": 980,
+      "unitRefuseAi": 950
+    },
+    "nameKey": "core/rules/engine-limits",
+    "descKey": "core/rules/engine-limits/desc"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terrain",
+  "type": "object",
+  "properties": {
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "foodTenths": {
+      "description": "Food the square gives its city's catchment, in tenths: grassland 1.5 is 15 (WLD-06, CTY-03).\nAbsent means none.",
+      "type": "integer",
+      "format": "uint16",
+      "default": 0,
+      "maximum": 65535,
+      "minimum": 0
+    },
+    "goldPct": {
+      "description": "Percent of gold a city on the square gains (ECO-01, standard): River 20,\nShore 10; a river by the shore gives `riverMouthTradePct`. Absent means none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "id": {
+      "type": "string"
+    },
+    "moveCost": {
+      "type": "integer",
+      "format": "uint16",
+      "maximum": 65535,
+      "minimum": 0
+    },
+    "moveCosts": {
+      "description": "Per-profile movement costs in full points that replace `move_cost` for those profiles\n(T-031). Profiles not listed pay `move_cost`.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint16",
+        "maximum": 65535,
+        "minimum": 0
+      },
+      "default": {}
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "productionPct": {
+      "description": "Percent the square adds to its city's production (CTY-10, ECO-01 terrain bonus): Mountain\nand Hills 5 and 3, Forest 3, Desert 3 in the rules. Absent means none. Shared squares halve\nit (WLD-10); the catchment reads it.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "sailable": {
+      "description": "Sailable water (ECO-01, standard): a square next to it is shore, which\ngives its city trade. Absent means false.",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "moveCost"
+  ]
+}

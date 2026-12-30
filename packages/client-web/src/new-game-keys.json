@@ -1,0 +1,44 @@
+{
+  "setupRecord": "/setup",
+  "landRecord": "/land",
+  "land": [
+    [
+      "landSmallPct",
+      "ui/new-game/land/small"
+    ],
+    [
+      "landMediumPct",
+      "ui/new-game/land/medium"
+    ],
+    [
+      "landLargePct",
+      "ui/new-game/land/large"
+    ]
+  ],
+  "magic": [
+    [
+      "magicWeakPct",
+      "ui/new-game/magic/weak"
+    ],
+    [
+      "magicNormalPct",
+      "ui/new-game/magic/normal"
+    ],
+    [
+      "magicPowerfulPct",
+      "ui/new-game/magic/powerful"
+    ]
+  ],
+  "wizardRecord": "/wizard",
+  "walkProfile": "walking",
+  "combatModifier": "combat:modifier=",
+  "combatAbility": "combat:ability=",
+  "humanRace": "core:race/human",
+  "aiRaces": [
+    "core:race/mantids",
+    "core:race/high-elves",
+    "core:race/halflings",
+    "core:race/human",
+    "core:race/steppefolk"
+  ]
+}

@@ -1,0 +1,1 @@
+{ "button": "help/button/", "term": "help/term/", "desc": "/desc", "titleId": "help-title", "detailsId": "help-details", "selector": "[data-help]", "attribute": "data-help", "walkKeys": ["Tab", "Shift", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"] }

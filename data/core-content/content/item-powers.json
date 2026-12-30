@@ -1,0 +1,1184 @@
+[
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/bless",
+    "nameKey": "core/item-power/bless",
+    "descKey": "core/item-power/bless/desc",
+    "cost": 200,
+    "realm": "core:realm/life",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/endurance",
+    "nameKey": "core/item-power/endurance",
+    "descKey": "core/item-power/endurance/desc",
+    "cost": 200,
+    "realm": "core:realm/life",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/sunforged",
+    "nameKey": "core/item-power/sunforged",
+    "descKey": "core/item-power/sunforged/desc",
+    "cost": 500,
+    "realm": "core:realm/life",
+    "minBooks": 3,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/righteousness",
+    "nameKey": "core/item-power/righteousness",
+    "descKey": "core/item-power/righteousness/desc",
+    "cost": 500,
+    "realm": "core:realm/life",
+    "minBooks": 4,
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/invulnerability",
+    "nameKey": "core/item-power/invulnerability",
+    "descKey": "core/item-power/invulnerability/desc",
+    "cost": 1200,
+    "realm": "core:realm/life",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/planar-travel",
+    "nameKey": "core/item-power/planar-travel",
+    "descKey": "core/item-power/planar-travel/desc",
+    "cost": 500,
+    "realm": "core:realm/life",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/true-sight",
+    "nameKey": "core/item-power/true-sight",
+    "descKey": "core/item-power/true-sight/desc",
+    "cost": 500,
+    "realm": "core:realm/life",
+    "minBooks": 6,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/lion-heart",
+    "nameKey": "core/item-power/lion-heart",
+    "descKey": "core/item-power/lion-heart/desc",
+    "cost": 1000,
+    "realm": "core:realm/life",
+    "minBooks": 6,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/cloak-of-fear",
+    "nameKey": "core/item-power/cloak-of-fear",
+    "descKey": "core/item-power/cloak-of-fear/desc",
+    "cost": 200,
+    "realm": "core:realm/death",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/death",
+    "nameKey": "core/item-power/death",
+    "descKey": "core/item-power/death/desc",
+    "cost": 400,
+    "realm": "core:realm/death",
+    "minBooks": 3,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/mana-siphon",
+    "nameKey": "core/item-power/mana-siphon",
+    "descKey": "core/item-power/mana-siphon/desc",
+    "cost": 500,
+    "realm": "core:realm/death",
+    "minBooks": 4,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/wraithform",
+    "nameKey": "core/item-power/wraithform",
+    "descKey": "core/item-power/wraithform/desc",
+    "cost": 1200,
+    "realm": "core:realm/death",
+    "minBooks": 4,
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/vampiric",
+    "nameKey": "core/item-power/vampiric",
+    "descKey": "core/item-power/vampiric/desc",
+    "cost": 800,
+    "realm": "core:realm/death",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/flaming",
+    "nameKey": "core/item-power/flaming",
+    "descKey": "core/item-power/flaming/desc",
+    "cost": 300,
+    "realm": "core:realm/chaos",
+    "minBooks": 2,
+    "stats": [
+      {
+        "stat": "unitMelee",
+        "bonus": 3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/destruction",
+    "nameKey": "core/item-power/destruction",
+    "descKey": "core/item-power/destruction/desc",
+    "cost": 1000,
+    "realm": "core:realm/chaos",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/lightning",
+    "nameKey": "core/item-power/lightning",
+    "descKey": "core/item-power/lightning/desc",
+    "cost": 800,
+    "realm": "core:realm/chaos",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/chaos",
+    "nameKey": "core/item-power/chaos",
+    "descKey": "core/item-power/chaos/desc",
+    "cost": 2000,
+    "realm": "core:realm/chaos",
+    "minBooks": 6,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/stoning",
+    "nameKey": "core/item-power/stoning",
+    "descKey": "core/item-power/stoning/desc",
+    "cost": 150,
+    "realm": "core:realm/nature",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resist-elements",
+    "nameKey": "core/item-power/resist-elements",
+    "descKey": "core/item-power/resist-elements/desc",
+    "cost": 100,
+    "realm": "core:realm/nature",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/water-walking",
+    "nameKey": "core/item-power/water-walking",
+    "descKey": "core/item-power/water-walking/desc",
+    "cost": 100,
+    "realm": "core:realm/nature",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/giant-strength",
+    "nameKey": "core/item-power/giant-strength",
+    "descKey": "core/item-power/giant-strength/desc",
+    "cost": 300,
+    "realm": "core:realm/nature",
+    "minBooks": 3,
+    "stats": [
+      {
+        "stat": "unitMelee",
+        "bonus": 2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/pathfinding",
+    "nameKey": "core/item-power/pathfinding",
+    "descKey": "core/item-power/pathfinding/desc",
+    "cost": 200,
+    "realm": "core:realm/nature",
+    "minBooks": 3,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/meld",
+    "nameKey": "core/item-power/meld",
+    "descKey": "core/item-power/meld/desc",
+    "cost": 300,
+    "realm": "core:realm/nature",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/elemental-armour",
+    "nameKey": "core/item-power/elemental-armour",
+    "descKey": "core/item-power/elemental-armour/desc",
+    "cost": 500,
+    "realm": "core:realm/nature",
+    "minBooks": 4,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/regeneration",
+    "nameKey": "core/item-power/regeneration",
+    "descKey": "core/item-power/regeneration/desc",
+    "cost": 1500,
+    "realm": "core:realm/nature",
+    "minBooks": 6,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resist-magic",
+    "nameKey": "core/item-power/resist-magic",
+    "descKey": "core/item-power/resist-magic/desc",
+    "cost": 200,
+    "realm": "core:realm/sorcery",
+    "minBooks": 2,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/flight",
+    "nameKey": "core/item-power/flight",
+    "descKey": "core/item-power/flight/desc",
+    "cost": 200,
+    "realm": "core:realm/sorcery",
+    "minBooks": 3,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/guardian-wind",
+    "nameKey": "core/item-power/guardian-wind",
+    "descKey": "core/item-power/guardian-wind/desc",
+    "cost": 400,
+    "realm": "core:realm/sorcery",
+    "minBooks": 3,
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/invisibility",
+    "nameKey": "core/item-power/invisibility",
+    "descKey": "core/item-power/invisibility/desc",
+    "cost": 1000,
+    "realm": "core:realm/sorcery",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/magic-immunity",
+    "nameKey": "core/item-power/magic-immunity",
+    "descKey": "core/item-power/magic-immunity/desc",
+    "cost": 700,
+    "realm": "core:realm/sorcery",
+    "minBooks": 5,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/mirage",
+    "nameKey": "core/item-power/mirage",
+    "descKey": "core/item-power/mirage/desc",
+    "cost": 1500,
+    "realm": "core:realm/sorcery",
+    "minBooks": 6,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/haste",
+    "nameKey": "core/item-power/haste",
+    "descKey": "core/item-power/haste/desc",
+    "cost": 2000,
+    "realm": "core:realm/sorcery",
+    "minBooks": 7,
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/attack-1",
+    "nameKey": "core/item-power/attack-1",
+    "descKey": "core/item-power/attack-1/desc",
+    "cost": 50,
+    "group": "attack",
+    "stats": [
+      {
+        "stat": "attack",
+        "bonus": 1
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/attack-2",
+    "nameKey": "core/item-power/attack-2",
+    "descKey": "core/item-power/attack-2/desc",
+    "cost": 100,
+    "group": "attack",
+    "stats": [
+      {
+        "stat": "attack",
+        "bonus": 2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/attack-3",
+    "nameKey": "core/item-power/attack-3",
+    "descKey": "core/item-power/attack-3/desc",
+    "cost": 200,
+    "group": "attack",
+    "stats": [
+      {
+        "stat": "attack",
+        "bonus": 3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/attack-4",
+    "nameKey": "core/item-power/attack-4",
+    "descKey": "core/item-power/attack-4/desc",
+    "cost": 350,
+    "group": "attack",
+    "stats": [
+      {
+        "stat": "attack",
+        "bonus": 4
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/attack-5",
+    "nameKey": "core/item-power/attack-5",
+    "descKey": "core/item-power/attack-5/desc",
+    "cost": 550,
+    "group": "attack",
+    "stats": [
+      {
+        "stat": "attack",
+        "bonus": 5
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/attack-6",
+    "nameKey": "core/item-power/attack-6",
+    "descKey": "core/item-power/attack-6/desc",
+    "cost": 800,
+    "group": "attack",
+    "stats": [
+      {
+        "stat": "attack",
+        "bonus": 6
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/defence-1",
+    "nameKey": "core/item-power/defence-1",
+    "descKey": "core/item-power/defence-1/desc",
+    "cost": 50,
+    "group": "defence",
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 1
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/defence-2",
+    "nameKey": "core/item-power/defence-2",
+    "descKey": "core/item-power/defence-2/desc",
+    "cost": 100,
+    "group": "defence",
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/defence-3",
+    "nameKey": "core/item-power/defence-3",
+    "descKey": "core/item-power/defence-3/desc",
+    "cost": 200,
+    "group": "defence",
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/defence-4",
+    "nameKey": "core/item-power/defence-4",
+    "descKey": "core/item-power/defence-4/desc",
+    "cost": 350,
+    "group": "defence",
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 4
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/defence-5",
+    "nameKey": "core/item-power/defence-5",
+    "descKey": "core/item-power/defence-5/desc",
+    "cost": 550,
+    "group": "defence",
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 5
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/defence-6",
+    "nameKey": "core/item-power/defence-6",
+    "descKey": "core/item-power/defence-6/desc",
+    "cost": 800,
+    "group": "defence",
+    "stats": [
+      {
+        "stat": "unitDefence",
+        "bonus": 6
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/to-hit-1",
+    "nameKey": "core/item-power/to-hit-1",
+    "descKey": "core/item-power/to-hit-1/desc",
+    "cost": 400,
+    "group": "to-hit",
+    "stats": [
+      {
+        "stat": "toHit",
+        "bonus": 1
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/to-hit-2",
+    "nameKey": "core/item-power/to-hit-2",
+    "descKey": "core/item-power/to-hit-2/desc",
+    "cost": 800,
+    "group": "to-hit",
+    "stats": [
+      {
+        "stat": "toHit",
+        "bonus": 2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/to-hit-3",
+    "nameKey": "core/item-power/to-hit-3",
+    "descKey": "core/item-power/to-hit-3/desc",
+    "cost": 1200,
+    "group": "to-hit",
+    "stats": [
+      {
+        "stat": "toHit",
+        "bonus": 3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/bow",
+      "core:itemType/staff"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/moves-1",
+    "nameKey": "core/item-power/moves-1",
+    "descKey": "core/item-power/moves-1/desc",
+    "cost": 100,
+    "group": "moves",
+    "stats": [
+      {
+        "stat": "unitMoves",
+        "bonus": 1
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/moves-2",
+    "nameKey": "core/item-power/moves-2",
+    "descKey": "core/item-power/moves-2/desc",
+    "cost": 200,
+    "group": "moves",
+    "stats": [
+      {
+        "stat": "unitMoves",
+        "bonus": 2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/moves-3",
+    "nameKey": "core/item-power/moves-3",
+    "descKey": "core/item-power/moves-3/desc",
+    "cost": 400,
+    "group": "moves",
+    "stats": [
+      {
+        "stat": "unitMoves",
+        "bonus": 3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/moves-4",
+    "nameKey": "core/item-power/moves-4",
+    "descKey": "core/item-power/moves-4/desc",
+    "cost": 800,
+    "group": "moves",
+    "stats": [
+      {
+        "stat": "unitMoves",
+        "bonus": 4
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resistance-1",
+    "nameKey": "core/item-power/resistance-1",
+    "descKey": "core/item-power/resistance-1/desc",
+    "cost": 50,
+    "group": "resistance",
+    "stats": [
+      {
+        "stat": "unitResistance",
+        "bonus": 1
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resistance-2",
+    "nameKey": "core/item-power/resistance-2",
+    "descKey": "core/item-power/resistance-2/desc",
+    "cost": 100,
+    "group": "resistance",
+    "stats": [
+      {
+        "stat": "unitResistance",
+        "bonus": 2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resistance-3",
+    "nameKey": "core/item-power/resistance-3",
+    "descKey": "core/item-power/resistance-3/desc",
+    "cost": 200,
+    "group": "resistance",
+    "stats": [
+      {
+        "stat": "unitResistance",
+        "bonus": 3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resistance-4",
+    "nameKey": "core/item-power/resistance-4",
+    "descKey": "core/item-power/resistance-4/desc",
+    "cost": 350,
+    "group": "resistance",
+    "stats": [
+      {
+        "stat": "unitResistance",
+        "bonus": 4
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resistance-5",
+    "nameKey": "core/item-power/resistance-5",
+    "descKey": "core/item-power/resistance-5/desc",
+    "cost": 550,
+    "group": "resistance",
+    "stats": [
+      {
+        "stat": "unitResistance",
+        "bonus": 5
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/resistance-6",
+    "nameKey": "core/item-power/resistance-6",
+    "descKey": "core/item-power/resistance-6/desc",
+    "cost": 800,
+    "group": "resistance",
+    "stats": [
+      {
+        "stat": "unitResistance",
+        "bonus": 6
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/jewelry",
+      "core:itemType/shield",
+      "core:itemType/chain-mail",
+      "core:itemType/plate-mail"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-skill-5",
+    "nameKey": "core/item-power/spell-skill-5",
+    "descKey": "core/item-power/spell-skill-5/desc",
+    "cost": 200,
+    "group": "spell-skill",
+    "stats": [
+      {
+        "stat": "spellSkill",
+        "bonus": 5
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-skill-10",
+    "nameKey": "core/item-power/spell-skill-10",
+    "descKey": "core/item-power/spell-skill-10/desc",
+    "cost": 400,
+    "group": "spell-skill",
+    "stats": [
+      {
+        "stat": "spellSkill",
+        "bonus": 10
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/sword",
+      "core:itemType/mace",
+      "core:itemType/axe",
+      "core:itemType/bow",
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-skill-15",
+    "nameKey": "core/item-power/spell-skill-15",
+    "descKey": "core/item-power/spell-skill-15/desc",
+    "cost": 800,
+    "group": "spell-skill",
+    "stats": [
+      {
+        "stat": "spellSkill",
+        "bonus": 15
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-skill-20",
+    "nameKey": "core/item-power/spell-skill-20",
+    "descKey": "core/item-power/spell-skill-20/desc",
+    "cost": 1600,
+    "group": "spell-skill",
+    "stats": [
+      {
+        "stat": "spellSkill",
+        "bonus": 20
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/staff"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-save-1",
+    "nameKey": "core/item-power/spell-save-1",
+    "descKey": "core/item-power/spell-save-1/desc",
+    "cost": 100,
+    "group": "spell-save",
+    "stats": [
+      {
+        "stat": "spellSave",
+        "bonus": -1
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-save-2",
+    "nameKey": "core/item-power/spell-save-2",
+    "descKey": "core/item-power/spell-save-2/desc",
+    "cost": 200,
+    "group": "spell-save",
+    "stats": [
+      {
+        "stat": "spellSave",
+        "bonus": -2
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/wand",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-save-3",
+    "nameKey": "core/item-power/spell-save-3",
+    "descKey": "core/item-power/spell-save-3/desc",
+    "cost": 400,
+    "group": "spell-save",
+    "stats": [
+      {
+        "stat": "spellSave",
+        "bonus": -3
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/jewelry"
+    ]
+  },
+  {
+    "kind": "itemPower",
+    "id": "core:itemPower/spell-save-4",
+    "nameKey": "core/item-power/spell-save-4",
+    "descKey": "core/item-power/spell-save-4/desc",
+    "cost": 800,
+    "group": "spell-save",
+    "stats": [
+      {
+        "stat": "spellSave",
+        "bonus": -4
+      }
+    ],
+    "allowedOn": [
+      "core:itemType/staff",
+      "core:itemType/jewelry"
+    ]
+  }
+]

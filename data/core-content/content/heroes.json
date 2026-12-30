@@ -1,0 +1,1387 @@
+[
+  {
+    "kind": "race",
+    "id": "core:race/heroes",
+    "nameKey": "core/race/heroes",
+    "descKey": "core/race/heroes/desc",
+    "hireCost": 0,
+    "availability": "false"
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dain",
+    "nameKey": "core/unit/dain",
+    "descKey": "core/unit/dain/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 10,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/constitution",
+      "core:ability/mountaineer"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/torvald",
+    "nameKey": "core/unit/torvald",
+    "descKey": "core/unit/torvald/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/might",
+      "core:ability/thrown"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 3
+    },
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/vaelen",
+    "nameKey": "core/unit/vaelen",
+    "descKey": "core/unit/vaelen/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 6,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/sage",
+      "core:ability/caster-spell-caster"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/riven",
+    "nameKey": "core/unit/riven",
+    "descKey": "core/unit/riven/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 6,
+      "melee": 4,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 4,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/noble"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/fenris",
+    "nameKey": "core/unit/fenris",
+    "descKey": "core/unit/fenris/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 5,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster",
+      "core:ability/scouting",
+      "core:ability/forester"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/elara",
+    "nameKey": "core/unit/elara",
+    "descKey": "core/unit/elara/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 6,
+      "melee": 4,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster",
+      "core:ability/leadership"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/urgok",
+    "nameKey": "core/unit/urgok",
+    "descKey": "core/unit/urgok/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 5,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/mountaineer",
+      "core:ability/thrown"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 3
+    },
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/aurea",
+    "nameKey": "core/unit/aurea",
+    "descKey": "core/unit/aurea/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 3,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 6,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster",
+      "core:ability/healer"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/kiri",
+    "nameKey": "core/unit/kiri",
+    "descKey": "core/unit/kiri/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 5,
+      "defence": 3
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 4,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/swordmaster",
+      "core:ability/pathfinding"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/sylvi",
+    "nameKey": "core/unit/sylvi",
+    "descKey": "core/unit/sylvi/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 5,
+      "defence": 6
+    },
+    "abilities": [
+      "core:ability/agility",
+      "core:ability/charmed"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/thorne",
+    "nameKey": "core/unit/thorne",
+    "descKey": "core/unit/thorne/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 150,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 3,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 1,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 8,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster",
+      "core:ability/scouting",
+      "core:ability/purify"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/ren",
+    "nameKey": "core/unit/ren",
+    "descKey": "core/unit/ren/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 150,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 3,
+    "combat": {
+      "figures": 1,
+      "hits": 6,
+      "melee": 6,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/agility"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/zephyr",
+    "nameKey": "core/unit/zephyr",
+    "descKey": "core/unit/zephyr/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 150,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 3,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 4,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 4,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility",
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/cinder",
+    "nameKey": "core/unit/cinder",
+    "descKey": "core/unit/cinder/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 150,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepGold": 3,
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 7,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/spellcraft",
+      "core:ability/caster-spell-caster",
+      "core:ability/inherent-spell-knowledge"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/taro",
+    "nameKey": "core/unit/taro",
+    "descKey": "core/unit/taro/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 150,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 3,
+    "combat": {
+      "figures": 1,
+      "hits": 6,
+      "melee": 3,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/swordmaster",
+      "core:ability/poison"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 5
+    },
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/pip",
+    "nameKey": "core/unit/pip",
+    "descKey": "core/unit/pip/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 4,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 1,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 6,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster",
+      "core:ability/wind-walking"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/titus",
+    "nameKey": "core/unit/titus",
+    "descKey": "core/unit/titus/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 4,
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 6,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 5,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/scouting",
+      "core:ability/pathfinding",
+      "core:ability/might",
+      "core:ability/caster-spell-caster"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/claw",
+    "nameKey": "core/unit/claw",
+    "descKey": "core/unit/claw/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 200,
+    "moves": 3,
+    "movement": "flying",
+    "resistance": 6,
+    "upkeepGold": 4,
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 7,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/swimming-sailing-flying",
+      "core:ability/fire-breath-lightning-breath",
+      "core:ability/might"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 5
+    },
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/lilith",
+    "nameKey": "core/unit/lilith",
+    "descKey": "core/unit/lilith/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 4,
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 8,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/charmed",
+      "core:ability/caster-spell-caster"
+    ],
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gideon",
+    "nameKey": "core/unit/gideon",
+    "descKey": "core/unit/gideon/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 4,
+    "combat": {
+      "figures": 1,
+      "hits": 6,
+      "melee": 6,
+      "defence": 7
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 6,
+      "ammo": 4
+    },
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility",
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/jin",
+    "nameKey": "core/unit/jin",
+    "descKey": "core/unit/jin/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 300,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 6,
+    "combat": {
+      "figures": 1,
+      "hits": 7,
+      "melee": 6,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/invisibility",
+      "core:ability/swordmaster"
+    ],
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/shade",
+    "nameKey": "core/unit/shade",
+    "descKey": "core/unit/shade/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 300,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 6,
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 7,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/leadership",
+      "core:ability/legendary"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/astrid",
+    "nameKey": "core/unit/astrid",
+    "descKey": "core/unit/astrid/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 300,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 6,
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 7,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/charmed",
+      "core:ability/thrown",
+      "core:ability/might",
+      "core:ability/swordmaster"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 4
+    },
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/vane",
+    "nameKey": "core/unit/vane",
+    "descKey": "core/unit/vane/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 300,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepGold": 6,
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 8,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/enigma",
+    "nameKey": "core/unit/enigma",
+    "descKey": "core/unit/enigma/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 300,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepGold": 6,
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 5,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster"
+    ],
+    "randomPicks": 5,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility",
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/celestia",
+    "nameKey": "core/unit/celestia",
+    "descKey": "core/unit/celestia/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/sorcery": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 6,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/illusion",
+      "core:ability/caster-spell-caster"
+    ],
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/shadowfang",
+    "nameKey": "core/unit/shadowfang",
+    "descKey": "core/unit/shadowfang/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/marshal",
+      "core:ability/constitution",
+      "core:ability/might",
+      "core:ability/leadership",
+      "core:ability/legendary"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/swordmaster",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/seraphina",
+    "nameKey": "core/unit/seraphina",
+    "descKey": "core/unit/seraphina/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/life": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 2,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 7,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/healer",
+      "core:ability/purify",
+      "core:ability/caster-spell-caster",
+      "core:ability/devout",
+      "core:ability/charmed",
+      "core:ability/noble",
+      "core:ability/spellcraft"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/godfrey",
+    "nameKey": "core/unit/godfrey",
+    "descKey": "core/unit/godfrey/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/life": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 9,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/magic-immunity",
+      "core:ability/armour-piercing",
+      "core:ability/first-strike",
+      "core:ability/healer",
+      "core:ability/legendary",
+      "core:ability/devout",
+      "core:ability/might"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/morte",
+    "nameKey": "core/unit/morte",
+    "descKey": "core/unit/morte/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/death": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 9,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/magic-immunity",
+      "core:ability/armour-piercing",
+      "core:ability/first-strike",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/swordmaster"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/noble",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/thalindra",
+    "nameKey": "core/unit/thalindra",
+    "descKey": "core/unit/thalindra/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/nature": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 6,
+      "melee": 5,
+      "defence": 6
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 8,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/forester",
+      "core:ability/marshal",
+      "core:ability/charmed",
+      "core:ability/swordmaster",
+      "core:ability/caster-spell-caster"
+    ],
+    "randomPicks": 3,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/lucky",
+      "core:ability/agility",
+      "core:ability/spellcraft",
+      "core:ability/devout",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/sir-gawain",
+    "nameKey": "core/unit/sir-gawain",
+    "descKey": "core/unit/sir-gawain/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 8,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/constitution",
+      "core:ability/noble"
+    ],
+    "randomPicks": 1,
+    "randomTable": [
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mordecai",
+    "nameKey": "core/unit/mordecai",
+    "descKey": "core/unit/mordecai/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/death": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 8,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/spellcraft",
+      "core:ability/caster-spell-caster",
+      "core:ability/life-steal"
+    ],
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/devout",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/grom",
+    "nameKey": "core/unit/grom",
+    "descKey": "core/unit/grom/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 500,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepGold": 10,
+    "requiresBooks": {
+      "core:realm/chaos": 1
+    },
+    "combat": {
+      "figures": 1,
+      "hits": 8,
+      "melee": 8,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 8,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/armour-piercing",
+      "core:ability/caster-spell-caster",
+      "core:ability/spellcraft",
+      "core:ability/devout"
+    ],
+    "randomPicks": 3,
+    "randomTable": [
+      "core:ability/leadership",
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/noble",
+      "core:ability/charmed",
+      "core:ability/lucky",
+      "core:ability/agility",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/magic-weapon",
+      "core:slot/jewelry",
+      "core:slot/jewelry"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/gabriel",
+    "nameKey": "core/unit/gabriel",
+    "descKey": "core/unit/gabriel/desc",
+    "race": "core:race/heroes",
+    "class": "hero",
+    "cost": 600,
+    "moves": 1,
+    "resistance": 12,
+    "upkeepGold": 0,
+    "upkeepMana": 10,
+    "noOffer": true,
+    "combat": {
+      "figures": 1,
+      "hits": 12,
+      "melee": 12,
+      "defence": 7
+    },
+    "abilities": [
+      "core:ability/caster-spell-caster",
+      "core:ability/magic-immunity",
+      "core:ability/devout",
+      "core:ability/might",
+      "core:ability/constitution",
+      "core:ability/leadership"
+    ],
+    "randomPicks": 2,
+    "randomTable": [
+      "core:ability/legendary",
+      "core:ability/marshal",
+      "core:ability/swordmaster",
+      "core:ability/lucky",
+      "core:ability/agility",
+      "core:ability/spellcraft",
+      "core:ability/sage"
+    ],
+    "itemSlots": [
+      "core:slot/weapon",
+      "core:slot/armour",
+      "core:slot/jewelry"
+    ]
+  }
+]

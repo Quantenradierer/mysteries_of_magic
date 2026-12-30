@@ -1,0 +1,33 @@
+# T-834 (G-34): the nightly AI soak (T-118b, architecture §14) — 50 AI-only games of 300 turns,
+# natively in release mode: no panic, no stuck turn, budgets kept. `scripts/nightly-soak.sh`
+# prints the failing seed on failure; the log (with the seed) is archived as an artifact so the
+# game can be replayed alone with MYSTERIES_SOAK_FIRST_SEED=<seed> MYSTERIES_SOAK_GAMES=1.
+name: Nightly AI soak
+
+on:
+  schedule:
+    # 03:30 UTC nightly, matching the cron example in scripts/nightly-soak.sh.
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  soak:
+    name: 50 games x 300 turns (release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1" # rust-toolchain.toml; pinned for determinism (architecture §15)
+      - uses: Swatinem/rust-cache@v2
+      - name: Run the nightly soak
+        run: |
+          set -o pipefail
+          bash scripts/nightly-soak.sh 2>&1 | tee soak.log
+      - name: Archive soak log (contains the failing seed)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-soak-${{ github.run_id }}
+          path: soak.log
+          retention-days: 30

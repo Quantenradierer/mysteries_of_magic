@@ -1,0 +1,85 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/battle-city-block",
+    "values": {
+      "battleCityX": 8,
+      "battleCityY": 5,
+      "battleCitySize": 6,
+      "battleWallDefence": 3,
+      "battleCityDefence": 3,
+      "battleWallBreachPct": 50,
+      "battleWallBreachRangedPct": 25
+    },
+    "nameKey": "core/rules/battle-city-block",
+    "descKey": "core/rules/battle-city-block/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/strategic-combat",
+    "values": {
+      "strategicHitScale": 3,
+      "strategicDefencePct0": 50,
+      "strategicDefencePct1": 60,
+      "strategicDefencePct2": 70,
+      "strategicDefencePct3": 80,
+      "strategicDefenceOffset": 2,
+      "strategicDefenceSquarePct": 50,
+      "strategicStrengthNum1": 40,
+      "strategicStrengthDen1": 7,
+      "strategicStrengthNum2": 40,
+      "strategicStrengthDen2": 3,
+      "strategicStrengthNum3": 80,
+      "strategicStrengthDen3": 3,
+      "strategicStrengthPerPoint": 20,
+      "strategicStrengthOffset": 2,
+      "strategicRangedRounds": 3,
+      "strategicThreshold": 10,
+      "strategicAiBonusPct": 50,
+      "strategicSpellPct": 100,
+      "strategicMeleeRounds": 200,
+      "strategicHealPct": 20,
+      "strategicBookSpellPct": 10,
+      "strategicWallDefence": 3,
+      "strategicLevelPct": 5,
+      "strategicGradePct": 5,
+      "strategicItemPct": 10,
+      "strategicEnchantPct": 10,
+      "strategicManaCapPct": 25,
+      "strategicThrownPct": 150,
+      "strategicGaze.core:ability/doom-gaze": 600,
+      "strategicGaze.core:ability/death-gaze": 300,
+      "strategicGaze.core:ability/stoning-gaze-touch": 300,
+      "strategicMelee.core:ability/death-touch": 3,
+      "strategicMelee.core:ability/immolation": 2,
+      "strategicMelee.core:ability/creature-summoning": 5,
+      "strategicMelee.core:ability/life-steal": 3,
+      "strategicRanged.core:ability/creature-summoning": 2
+    },
+    "nameKey": "core/rules/strategic-combat",
+    "descKey": "core/rules/strategic-combat/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/battle-fame",
+    "values": {
+      "fameLoserAbove": 20,
+      "fameExpensiveCost": 600
+    },
+    "nameKey": "core/rules/battle-fame",
+    "descKey": "core/rules/battle-fame/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/enchant-battle",
+    "values": {
+      "enchantBattleLightBonus": 1,
+      "enchantBattleLightPenalty": 1,
+      "enchantBattleFireWallStrength": 5,
+      "natureWrathKillPct": 15,
+      "natureWrathBuildingPct": 5
+    },
+    "nameKey": "core/rules/enchant-battle",
+    "descKey": "core/rules/enchant-battle/desc"
+  }
+]

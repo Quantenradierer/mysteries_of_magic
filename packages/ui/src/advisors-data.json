@@ -1,0 +1,35 @@
+{
+  "planes": [
+    "ui/plane/0",
+    "ui/plane/1"
+  ],
+  "colours": [
+    "#e6c229",
+    "#d1495b",
+    "#3b8ea5",
+    "#6a994e",
+    "#9d4edd",
+    "#f4845f",
+    "#8d99ae",
+    "#2ec4b6"
+  ],
+  "stats": {
+    "food": 203,
+    "gold": 208
+  },
+  "noFill": "none",
+  "food": "food",
+  "markers": [
+    "circle",
+    "square",
+    "triangle",
+    "diamond"
+  ],
+  "objectives": [
+    "expansionist",
+    "militarist",
+    "perfectionist",
+    "theurgist",
+    "pragmatist"
+  ]
+}

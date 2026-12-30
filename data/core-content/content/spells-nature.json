@@ -1,0 +1,653 @@
+[
+  {
+    "kind": "spell",
+    "id": "core:spell/earth-lore",
+    "nameKey": "core/spell/earth-lore",
+    "descKey": "core/spell/earth-lore/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "overland instant (reveal map)",
+    "overlandCost": 20,
+    "targets": "tile",
+    "effects": [
+      "overland:reveal=5"
+    ],
+    "researchCost": 250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/earth-to-mud",
+    "nameKey": "core/spell/earth-to-mud",
+    "descKey": "core/spell/earth-to-mud/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 15,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:mud"
+    ],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/giant-strength",
+    "nameKey": "core/spell/giant-strength",
+    "descKey": "core/spell/giant-strength/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 8,
+    "overlandCost": 40,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=unitMelee,1"
+    ],
+    "researchCost": 80
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/resist-elements",
+    "nameKey": "core/spell/resist-elements",
+    "descKey": "core/spell/resist-elements/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 5,
+    "overlandCost": 25,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "resistance": [
+      {
+        "bonus": 3,
+        "against": [
+          "core:realm/chaos",
+          "core:realm/nature"
+        ]
+      }
+    ],
+    "researchCost": 40
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/sprites",
+    "nameKey": "core/spell/sprites",
+    "descKey": "core/spell/sprites/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 100,
+    "upkeep": 3,
+    "effects": [
+      "summon:core:unit/sprites"
+    ],
+    "researchCost": 220
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/stone-skin",
+    "nameKey": "core/spell/stone-skin",
+    "descKey": "core/spell/stone-skin/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 10,
+    "overlandCost": 50,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=unitDefence,1"
+    ],
+    "researchCost": 160
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wall-of-stone",
+    "nameKey": "core/spell/wall-of-stone",
+    "descKey": "core/spell/wall-of-stone/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "city enchantment (permanent)",
+    "overlandCost": 50,
+    "targets": "own-city",
+    "effects": [
+      "overland:addBuilding=core:building/city-walls"
+    ],
+    "researchCost": 60
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/battle-bears",
+    "nameKey": "core/spell/battle-bears",
+    "descKey": "core/spell/battle-bears/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 70,
+    "upkeep": 2,
+    "effects": [
+      "summon:core:unit/battle-bears"
+    ],
+    "researchCost": 130
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/water-walking",
+    "nameKey": "core/spell/water-walking",
+    "descKey": "core/spell/water-walking/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "overlandCost": 50,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "unit:swimming"
+    ],
+    "researchCost": 190
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/web",
+    "nameKey": "core/spell/web",
+    "descKey": "core/spell/web/desc",
+    "realm": "core:realm/nature",
+    "rarity": "common",
+    "category": "combat unit curse",
+    "combatCost": 10,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=none",
+      "combat:status=hold"
+    ],
+    "researchCost": 100
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/basilisk",
+    "nameKey": "core/spell/basilisk",
+    "descKey": "core/spell/basilisk/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 325,
+    "upkeep": 7,
+    "effects": [
+      "summon:core:unit/basilisk"
+    ],
+    "researchCost": 800
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/change-terrain",
+    "nameKey": "core/spell/change-terrain",
+    "descKey": "core/spell/change-terrain/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "overland instant (terrain)",
+    "overlandCost": 50,
+    "targets": "tile",
+    "effects": [
+      "overland:changeTerrain=core:terrain/desert|core:terrain/grassland,core:terrain/forest|core:terrain/grassland,core:terrain/hills|core:terrain/grassland,core:terrain/mountains|core:terrain/hills,core:terrain/swamp|core:terrain/grassland,core:terrain/tundra|core:terrain/grassland,core:terrain/volcano|core:terrain/mountains"
+    ],
+    "researchCost": 500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/cockatrices",
+    "nameKey": "core/spell/cockatrices",
+    "descKey": "core/spell/cockatrices/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 275,
+    "upkeep": 8,
+    "effects": [
+      "summon:core:unit/cockatrices"
+    ],
+    "researchCost": 620
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/cracks-call",
+    "nameKey": "core/spell/cracks-call",
+    "descKey": "core/spell/cracks-call/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 20,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:resist=kill,0,no-flying"
+    ],
+    "researchCost": 300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/giant-spiders",
+    "nameKey": "core/spell/giant-spiders",
+    "descKey": "core/spell/giant-spiders/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 200,
+    "upkeep": 4,
+    "effects": [
+      "summon:core:unit/giant-spiders"
+    ],
+    "researchCost": 450
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/ice-bolt",
+    "nameKey": "core/spell/ice-bolt",
+    "descKey": "core/spell/ice-bolt/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 10,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=10,single,mana=1"
+    ],
+    "researchCost": 400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/natures-cures",
+    "nameKey": "core/spell/natures-cures",
+    "descKey": "core/spell/natures-cures/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 50,
+    "effects": [
+      "overland:healAll"
+    ],
+    "researchCost": 740
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/natures-eye",
+    "visionRadius": 5,
+    "nameKey": "core/spell/natures-eye",
+    "descKey": "core/spell/natures-eye/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "city enchantment",
+    "overlandCost": 75,
+    "upkeep": 1,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:vision=5"
+    ],
+    "researchCost": 350
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/pathfinding",
+    "nameKey": "core/spell/pathfinding",
+    "descKey": "core/spell/pathfinding/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "overlandCost": 50,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "unit:pathfinding"
+    ],
+    "researchCost": 560
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/transmute",
+    "nameKey": "core/spell/transmute",
+    "descKey": "core/spell/transmute/desc",
+    "realm": "core:realm/nature",
+    "rarity": "uncommon",
+    "category": "overland instant (minerals)",
+    "overlandCost": 60,
+    "targets": "tile",
+    "effects": [
+      "overland:transmute=core:special/coal|core:special/gems,core:special/iron-ore|core:special/gold,core:special/silver|core:special/mithril"
+    ],
+    "researchCost": 680
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/earth-elemental",
+    "nameKey": "core/spell/earth-elemental",
+    "descKey": "core/spell/earth-elemental/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "combat summoning",
+    "combatCost": 60,
+    "effects": [
+      "combat:summon=core:unit/earth-elemental"
+    ],
+    "researchCost": 1700
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/earthquake",
+    "nameKey": "core/spell/earthquake",
+    "descKey": "core/spell/earthquake/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "overland instant",
+    "overlandCost": 200,
+    "targets": "enemy-city",
+    "effects": [
+      "overland:cityStrike=0,15,0,0,25"
+    ],
+    "researchCost": 1300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/elemental-armor",
+    "nameKey": "core/spell/elemental-armor",
+    "descKey": "core/spell/elemental-armor/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 35,
+    "overlandCost": 175,
+    "upkeep": 5,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "resistance": [
+      {
+        "bonus": 10,
+        "against": [
+          "core:realm/chaos",
+          "core:realm/nature"
+        ]
+      }
+    ],
+    "researchCost": 880
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/gaias-blessing",
+    "nameKey": "core/spell/gaias-blessing",
+    "descKey": "core/spell/gaias-blessing/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "city enchantment",
+    "overlandCost": 300,
+    "upkeep": 3,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:terrainFoodPct=50",
+      "city:outpostGaia"
+    ],
+    "researchCost": 1600
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/gorgons",
+    "nameKey": "core/spell/gorgons",
+    "descKey": "core/spell/gorgons/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 600,
+    "upkeep": 15,
+    "effects": [
+      "summon:core:unit/gorgons"
+    ],
+    "researchCost": 1400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/ice-storm",
+    "nameKey": "core/spell/ice-storm",
+    "descKey": "core/spell/ice-storm/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "overland instant",
+    "overlandCost": 200,
+    "targets": "enemy-unit",
+    "effects": [
+      "overland:stackDamage=10"
+    ],
+    "researchCost": 1200
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/iron-skin",
+    "nameKey": "core/spell/iron-skin",
+    "descKey": "core/spell/iron-skin/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 40,
+    "overlandCost": 200,
+    "upkeep": 5,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=unitDefence,5"
+    ],
+    "researchCost": 1120
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/move-fortress",
+    "nameKey": "core/spell/move-fortress",
+    "descKey": "core/spell/move-fortress/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "overland instant",
+    "overlandCost": 200,
+    "targets": "own-city",
+    "effects": [
+      "overland:moveFortress"
+    ],
+    "researchCost": 1500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/petrify",
+    "nameKey": "core/spell/petrify",
+    "descKey": "core/spell/petrify/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 35,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:resist=kill,0,immune=stoning"
+    ],
+    "researchCost": 960
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/stone-giant",
+    "nameKey": "core/spell/stone-giant",
+    "descKey": "core/spell/stone-giant/desc",
+    "realm": "core:realm/nature",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 450,
+    "upkeep": 9,
+    "effects": [
+      "summon:core:unit/stone-giant"
+    ],
+    "researchCost": 1040
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/behemoth",
+    "nameKey": "core/spell/behemoth",
+    "descKey": "core/spell/behemoth/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 700,
+    "upkeep": 15,
+    "effects": [
+      "summon:core:unit/behemoth"
+    ],
+    "researchCost": 2000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/call-lightning",
+    "nameKey": "core/spell/call-lightning",
+    "descKey": "core/spell/call-lightning/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "combat enchantment",
+    "combatCost": 60,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 3000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/colossus",
+    "nameKey": "core/spell/colossus",
+    "descKey": "core/spell/colossus/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 800,
+    "upkeep": 17,
+    "effects": [
+      "summon:core:unit/colossus"
+    ],
+    "researchCost": 3500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/earth-gate",
+    "nameKey": "core/spell/earth-gate",
+    "descKey": "core/spell/earth-gate/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "city enchantment",
+    "overlandCost": 250,
+    "upkeep": 5,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:earthGate"
+    ],
+    "researchCost": 4000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/entangle",
+    "nameKey": "core/spell/entangle",
+    "descKey": "core/spell/entangle/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "combat enchantment",
+    "combatCost": 50,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 2250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/earth-wyrm",
+    "nameKey": "core/spell/earth-wyrm",
+    "descKey": "core/spell/earth-wyrm/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 1000,
+    "upkeep": 20,
+    "effects": [
+      "summon:core:unit/earth-wyrm"
+    ],
+    "researchCost": 5000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/herb-mastery",
+    "nameKey": "core/spell/herb-mastery",
+    "descKey": "core/spell/herb-mastery/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1000,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:healAll"
+    ],
+    "researchCost": 4500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/natures-all-seeing",
+    "nameKey": "core/spell/natures-all-seeing",
+    "descKey": "core/spell/natures-all-seeing/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 800,
+    "upkeep": 7,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:revealMap"
+    ],
+    "researchCost": 2500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/natures-wrath",
+    "nameKey": "core/spell/natures-wrath",
+    "descKey": "core/spell/natures-wrath/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1250,
+    "upkeep": 20,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:natureWrath"
+    ],
+    "researchCost": 6000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/regeneration",
+    "nameKey": "core/spell/regeneration",
+    "descKey": "core/spell/regeneration/desc",
+    "realm": "core:realm/nature",
+    "rarity": "veryRare",
+    "category": "unit enchantment",
+    "combatCost": 60,
+    "overlandCost": 300,
+    "upkeep": 10,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:ability=core:ability/regeneration"
+    ],
+    "researchCost": 1850
+  }
+]

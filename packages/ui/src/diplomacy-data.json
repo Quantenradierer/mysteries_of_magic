@@ -1,0 +1,143 @@
+{
+  "offers": [
+    {
+      "offer": "Pact",
+      "label": "ui/diplo/propose-pact",
+      "when": [
+        0
+      ],
+      "group": "agree"
+    },
+    {
+      "offer": "Alliance",
+      "label": "ui/diplo/propose-alliance",
+      "when": [
+        0,
+        1
+      ],
+      "group": "agree"
+    },
+    {
+      "offer": "Peace",
+      "label": "ui/diplo/propose-peace",
+      "when": [
+        3
+      ],
+      "group": "agree"
+    },
+    {
+      "offer": "Tribute",
+      "label": "ui/diplo/offer-tribute",
+      "when": [
+        0,
+        1,
+        2
+      ],
+      "group": "trade"
+    },
+    {
+      "offer": "ExchangeSpells",
+      "label": "ui/diplo/exchange-spells",
+      "when": [
+        0,
+        1,
+        2
+      ],
+      "group": "trade"
+    },
+    {
+      "offer": "Threat",
+      "label": "ui/diplo/threaten",
+      "when": [
+        0,
+        1,
+        2
+      ],
+      "group": "threaten"
+    },
+    {
+      "offer": "BreakAlliance",
+      "label": "ui/diplo/break-treaty",
+      "when": [
+        1,
+        2
+      ],
+      "group": "threaten"
+    },
+    {
+      "offer": "War",
+      "label": "ui/diplo/declare-war",
+      "when": [
+        0,
+        1,
+        2
+      ],
+      "group": "threaten"
+    }
+  ],
+  "greeting": [
+    "ui/diplo/greet/0",
+    "ui/diplo/greet/1",
+    "ui/diplo/greet/2",
+    "ui/diplo/greet/3",
+    "ui/diplo/greet/4"
+  ],
+  "said": {
+    "Pact": [
+      "ui/diplo/said/pact-no",
+      "ui/diplo/said/pact-yes"
+    ],
+    "Alliance": [
+      "ui/diplo/said/alliance-no",
+      "ui/diplo/said/alliance-yes"
+    ],
+    "Peace": [
+      "ui/diplo/said/peace-no",
+      "ui/diplo/said/peace-yes"
+    ],
+    "Threat": [
+      "ui/diplo/said/threat",
+      "ui/diplo/said/threat-yield"
+    ],
+    "War": [
+      "ui/diplo/said/war",
+      "ui/diplo/said/war"
+    ],
+    "Tribute": [
+      "ui/diplo/said/tribute-no",
+      "ui/diplo/said/tribute-yes"
+    ],
+    "ExchangeSpells": [
+      "ui/diplo/said/exchange-no",
+      "ui/diplo/said/exchange-yes"
+    ],
+    "BreakAlliance": [
+      "ui/diplo/said/break",
+      "ui/diplo/said/break"
+    ]
+  },
+  "treaty": [
+    "ui/magic/treaty/none",
+    "ui/magic/treaty/pact",
+    "ui/magic/treaty/alliance",
+    "ui/magic/treaty/war"
+  ],
+  "groups": [
+    {
+      "id": "agree",
+      "label": "ui/diplo/group/agree"
+    },
+    {
+      "id": "trade",
+      "label": "ui/diplo/group/trade"
+    },
+    {
+      "id": "threaten",
+      "label": "ui/diplo/group/threaten"
+    }
+  ],
+  "danger": [
+    "War",
+    "BreakAlliance"
+  ]
+}

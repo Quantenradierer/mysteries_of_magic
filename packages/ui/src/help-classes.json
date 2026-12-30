@@ -1,0 +1,7 @@
+{
+  "longPress": "help-long-press",
+  "tooltip": "help-tooltip",
+  "infoIcon": "info-icon",
+  "role": "tooltip",
+  "lengthUnit": "px"
+}

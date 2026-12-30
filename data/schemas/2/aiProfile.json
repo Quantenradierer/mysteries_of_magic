@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AiProfile",
+  "description": "An AI profile (T-350, design): the profile an AI seat plays with, named by ID. T-097 adds the\npersonalities and objectives the setup rolls from (AI-01, AI-05, AI-06; design). A profile\nwith neither list keeps its wizards without a personality or objective.",
+  "type": "object",
+  "properties": {
+    "build": {
+      "description": "What the AI's city production planner reads (AI-02, AI-06, T-099). Absent: the AI builds\nnothing by itself.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiBuild"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "combat": {
+      "description": "What the AI's combat spell scoring reads (CMB-29, T-094a1). Absent: it casts no spell.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiCombat"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "descKey": {
+      "description": "Catalogue key of the description.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "id": {
+      "type": "string"
+    },
+    "initiative": {
+      "description": "What the AI's hire decisions and treaty proposals read (AI-02, DIP-04, T-101a). Absent: it\ndeclines offers and proposes nothing.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiInitiative"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "magic": {
+      "description": "What the AI's research and overland casting read (AI-02, DIP-06, T-101). Absent: it picks\nthe cheapest offered spell and casts nothing.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiMagic"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "military": {
+      "description": "What the AI's military planner reads (AI-08, DIP-06, T-822a). Absent: default zeroes.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AiMilitary"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "objectives": {
+      "description": "The objectives, in roll order. Empty: no objective is rolled.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AiObjective"
+      }
+    },
+    "personalities": {
+      "description": "The personalities, in roll order. Empty: no personality is rolled.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AiPersonality"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id"
+  ],
+  "$defs": {
+    "AiBuild": {
+      "description": "The build data of an AI profile (AI-02, AI-06, T-099; standard `core rules`). Category names are\n`projects`, `gold`, `religion`, `research`, `military`, `production`, `food` and `navy` for\nbuildings; objectives' `buildBumps` also take `combatUnit` and `builder`.",
+      "type": "object",
+      "properties": {
+        "base": {
+          "description": "The base weight of a building category.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "categories": {
+          "description": "The category of a building, by building ID. A building not listed is a `projects` building.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "cityWalls": {
+          "description": "The City Walls build item (prioritized by AI cities once prerequisites are met).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "forced": {
+          "description": "Buildings picked outright by garrison: the item at position `i` once more than `i` units\nstand in the city and the building is not built (Barracks, Builders' Hall, Shrine, Smithy,\nGranary).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "housing": {
+          "description": "The Housing build item (weighs double in a city of fewer than 5 citizens).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "settle": {
+          "description": "Where settlers found cities. Absent: the AI's settlers stay where they are.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiSettle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tax": {
+          "description": "The tax an AI wizard sets by its gold reserve. Absent: it keeps its tax.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiTax"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tradeGoods": {
+          "description": "The Trade Goods build item.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiCombat": {
+      "description": "The weights of the AI's combat spell scoring (CMB-29, T-094a1): each castable spell is scored\nfrom its effects against the battle, the best score above `minScore` is cast, at most one a\nturn. All values are whole numbers; a missing weight is 0.",
+      "type": "object",
+      "properties": {
+        "ability": {
+          "description": "For an ability or a plain enchantment on a friendly unit, times its figures.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "battlefield": {
+          "description": "For a battlefield enchantment.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "buff": {
+          "description": "Per point of a friendly unit's stat buff, times the unit's figures.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "damage": {
+          "description": "Per hit of direct damage that lands on the target (capped by the target's hits left).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "damagedPct": {
+          "description": "Percent added to damage scores for each enemy unit already hurt, as a share of its hits.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "debuff": {
+          "description": "Per point of an enemy unit's stat debuff, times the unit's figures.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "defendingPct": {
+          "description": "Percent added to buff scores while the AI's side defends.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "kill": {
+          "description": "Extra for each enemy unit the damage kills, times the unit's strength (figures x hits).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "mana": {
+          "description": "Taken off the score per mana the spell costs.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "minScore": {
+          "description": "No spell is cast when the best score is not above this.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "summon": {
+          "description": "Per 10 points of cost of a summoned unit.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiInitiative": {
+      "description": "The AI's hire decisions for offers it is asked about, and when it proposes treaties (AI-02,\nDIP-04, T-101a). Numbers mirror the offers phase's own AI branch (`aiHeroGoldPct` and the\nmercenary rule), so a seat the AI takes over decides as an AI wizard would.",
+      "type": "object",
+      "properties": {
+        "heroGoldPct": {
+          "description": "A hero is hired when its fee is at most this percent of the AI's gold.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "mercenaryGoldDivisor": {
+          "description": "...while the AI's gold divided by this covers the price. 0 never hires them.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "mercenaryMinTurn": {
+          "description": "Mercenaries are hired from this turn on...",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "merchantGoldPct": {
+          "description": "A merchant item offer is bought when its price is at most this percent of gold (0 declines).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "proposalCooldown": {
+          "description": "Turns between two treaty proposals to the same human. 0 proposes nothing.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "proposalMargin": {
+          "description": "Added to the treaty's minimum DP before the AI proposes it.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiMagic": {
+      "description": "The AI's research and overland casting priority lists (AI-02, DIP-06, T-101): each list holds\nspell categories (a record's `category`, also matching `<category> (...)`), best first.",
+      "type": "object",
+      "properties": {
+        "cast": {
+          "description": "The categories the AI casts overland, best first. Unlisted categories are never cast.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "curse": {
+          "description": "The categories of spells cast against a hostile wizard (curses), best first. They are cast\nbefore the `cast` list while a wizard at or above `curseHostility` has a city in sight.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "curseHostility": {
+          "description": "The lowest hostility level (2 Annoyed, 3 Warlike, 4 Jihad) at which the AI curses a wizard.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "maxCastTurns": {
+          "description": "Maximum turns an overland cast may take against current mana + skill (0 defaults to 10).",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "once": {
+          "description": "Categories cast at most once (enchantments the AI keeps up): a finished cast is not repeated.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "research": {
+          "description": "The categories the AI researches first, best first. Offered spells of unlisted categories\ncome last, the cheapest first.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiMilitary": {
+      "description": "The AI's military thresholds and raze scoring (AI-08, DIP-06, T-100..T-100b, T-822a).",
+      "type": "object",
+      "properties": {
+        "annoyedCityPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "annoyedUnitPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "capitalGarrisonMin": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "garrisonMin": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "jihadPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "maxStack": {
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "raze": {
+          "$ref": "#/$defs/AiRaze"
+        },
+        "retreatChancePct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "retreatPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "siteClearPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "siteRadius": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "warlikePct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiObjective": {
+      "description": "One AI objective (AI-01, AI-06): weights like [`AiPersonality`]'s.",
+      "type": "object",
+      "properties": {
+        "buildBumps": {
+          "description": "How this objective bends the city production weights (AI-06, T-099): the bump of a\ncategory, added to a building category's base weight, or (`combatUnit`, `builder`) the\n`(bump + 10) / 10` scale of combat units and of settlers and engineers.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "descKey": {
+          "description": "Catalogue key of the description.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "realmWeights": {
+          "description": "The weight by primary realm ID; a realm not listed weighs 0.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "settlesPoorSites": {
+          "description": "Whether this objective settles poor sites too (`build.settle.poorMinLand`).",
+          "type": "boolean",
+          "default": false
+        },
+        "split": {
+          "description": "The power split this objective prefers. Absent: the wizard keeps its split.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiSplit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wizardTraitWeights": {
+          "description": "The weight each wizard_trait the wizard holds adds, by wizard_trait ID.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "AiPersonality": {
+      "description": "One AI personality (AI-01, AI-05): its personality modifier and the weights the setup roll\nreads. A weight table is keyed by realm record ID (the wizard's primary realm picks the row)\nor wizard_trait record ID (each wizard_trait the wizard holds adds its weight).",
+      "type": "object",
+      "properties": {
+        "barredRealms": {
+          "description": "Realms whose primary wizards never roll this personality (weight forced to 0).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "descKey": {
+          "description": "Catalogue key of the description.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "description": "The short key the rules read it by (`maniacal`, `lawful`, ...): the keys of the `dip.*`\nconstants (`dip.base.<key>`, `dip.war.personality.<key>`).",
+          "type": "string"
+        },
+        "modifier": {
+          "description": "The personality modifier (PM) of the hostility check (AI-05): Peaceful +20, Maniacal -50.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "realmWeights": {
+          "description": "The weight by primary realm ID; a realm not listed weighs 0.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "wizardTraitWeights": {
+          "description": "The weight each wizard_trait the wizard holds adds, by wizard_trait ID.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modifier"
+      ]
+    },
+    "AiRaze": {
+      "description": "The AI's raze-or-keep scoring weights (`conquest.razeOrOccupy`, T-072a, design).",
+      "type": "object",
+      "properties": {
+        "aggressive": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "chaotic": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "chaoticFloor": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "few": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "fewSurvivors": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "lawfulRelated": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "lawfulUnrelated": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "maniacal": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "peaceful": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "ruthless": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiSettle": {
+      "description": "How the AI picks a site for a city (T-099): the best square within `radius` of the settler whose\n21-square catchment holds at least `minLand` land squares (`poorMinLand` for an objective that\nsettles poor sites too, standard's Expansionist).",
+      "type": "object",
+      "properties": {
+        "minLand": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "poorMinLand": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "radius": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "radius",
+        "minLand",
+        "poorMinLand"
+      ]
+    },
+    "AiSplit": {
+      "description": "The power split an objective prefers, in per mille; the three add up to 1000 (T-099).",
+      "type": "object",
+      "properties": {
+        "mana": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "research": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "skill": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mana",
+        "research",
+        "skill"
+      ]
+    },
+    "AiTax": {
+      "description": "An AI wizard's tax choice by gold reserve (T-099). The steps are the ruleset's tax steps.",
+      "type": "object",
+      "properties": {
+        "highGold": {
+          "description": "Above this gold the wizard taxes at `lowStep`.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "highStep": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "lowGold": {
+          "description": "Below this gold the wizard taxes at `highStep`.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "lowStep": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "normalStep": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "lowGold",
+        "highGold",
+        "lowStep",
+        "normalStep",
+        "highStep"
+      ]
+    }
+  }
+}

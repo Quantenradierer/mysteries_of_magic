@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperienceTable",
+  "description": "One experience table: the normal-unit levels or the hero levels, in order.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "levels": {
+      "description": "The levels, lowest first.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ExperienceLevel"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "levels"
+  ],
+  "$defs": {
+    "ExperienceLevel": {
+      "description": "One level row of an experience table (UNT-04, HER-05; content kind `experienceTable`).\nBonuses are the ones the table gives; a dash is absent, which means zero.",
+      "type": "object",
+      "properties": {
+        "defence": {
+          "description": "Defence bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "hits": {
+          "description": "Hit points bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "melee": {
+          "description": "Melee bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "name": {
+          "description": "The level's name in English, as the table gives it.",
+          "type": "string"
+        },
+        "resistance": {
+          "description": "Resistance bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "toHit": {
+          "description": "To-hit bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "xp": {
+          "description": "XP at which the level starts. Absent when the spec does not give it.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "kind": "difficulty",
+    "id": "test:difficulty/intro",
+    "nameKey": "test/difficulty/intro",
+    "descKey": "test/difficulty/intro/desc",
+    "index": 0,
+    "startingGold": 10
+  },
+  {
+    "kind": "difficulty",
+    "id": "test:difficulty/easy",
+    "nameKey": "test/difficulty/easy",
+    "descKey": "test/difficulty/easy/desc",
+    "index": 1,
+    "startingGold": 20
+  },
+  {
+    "kind": "difficulty",
+    "id": "test:difficulty/normal",
+    "nameKey": "test/difficulty/normal",
+    "descKey": "test/difficulty/normal/desc",
+    "index": 2,
+    "startingGold": 30
+  },
+  {
+    "kind": "realm",
+    "id": "test:realm/alpha",
+    "nameKey": "test/realm/alpha",
+    "descKey": "test/realm/alpha/desc",
+    "exclusiveWith": [
+      "test:realm/beta"
+    ]
+  },
+  {
+    "kind": "realm",
+    "id": "test:realm/beta",
+    "nameKey": "test/realm/beta",
+    "descKey": "test/realm/beta/desc",
+    "exclusiveWith": [
+      "test:realm/alpha"
+    ]
+  },
+  {
+    "kind": "realm",
+    "id": "test:realm/gamma",
+    "nameKey": "test/realm/gamma",
+    "descKey": "test/realm/gamma/desc"
+  },
+  {
+    "kind": "realm",
+    "id": "test:realm/delta",
+    "nameKey": "test/realm/delta",
+    "descKey": "test/realm/delta/desc"
+  },
+  {
+    "kind": "realm",
+    "id": "test:realm/epsilon",
+    "nameKey": "test/realm/epsilon",
+    "descKey": "test/realm/epsilon/desc"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "test:wizardTrait/ascendant",
+    "nameKey": "test/wizard-trait/ascendant",
+    "descKey": "test/wizard-trait/ascendant/desc",
+    "picks": 1,
+    "requires": "maxBooks >= 4",
+    "skillBonus": 10
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "test:wizardTrait/dominion",
+    "nameKey": "test/wizard-trait/dominion",
+    "descKey": "test/wizard-trait/dominion/desc",
+    "picks": 2,
+    "requires": "books.beta >= 4"
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "test:wizardTrait/mender",
+    "nameKey": "test/wizard-trait/mender",
+    "descKey": "test/wizard-trait/mender/desc",
+    "picks": 1
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "test:wizardTrait/voyager",
+    "nameKey": "test/wizard-trait/voyager",
+    "descKey": "test/wizard-trait/voyager/desc",
+    "picks": 3
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "test:wizardTrait/ward",
+    "nameKey": "test/wizard-trait/ward",
+    "descKey": "test/wizard-trait/ward/desc",
+    "picks": 2
+  },
+  {
+    "kind": "wizardTrait",
+    "id": "test:wizardTrait/alphamastery",
+    "nameKey": "test/wizard-trait/alphamastery",
+    "descKey": "test/wizard-trait/alphamastery/desc",
+    "picks": 1,
+    "requires": "books.alpha >= 4",
+    "castCost": [
+      {
+        "percent": 15,
+        "scope": {
+          "realm": "test:realm/alpha"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "race",
+    "id": "test:race/deepfolk",
+    "nameKey": "test/race/deepfolk",
+    "descKey": "test/race/deepfolk/desc",
+    "hireCost": 3,
+    "availability": "has.voyager"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "test:ruleConstants/wizard",
+    "nameKey": "test/rule-constants/wizard",
+    "descKey": "test/rule-constants/wizard/desc",
+    "values": {
+      "wizardPicks": 11,
+      "maxWizardTraits": 6,
+      "maxNameLength": 10,
+      "portraitCount": 14,
+      "skillPerBook": 2,
+      "customWizardMinIndex": 1
+    }
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "description": "Replay of the sample script mod mods/samples/frost-script (T-120b1). Native, Node and the browsers must give these hashes. The command at disabledAt overruns the mod's budget and switches it off; the commands after it are refused.",
+  "mod": "mods/samples/frost-script",
+  "seed": "7",
+  "width": 60,
+  "height": 40,
+  "log": [
+    { "t": "Mod", "module": "frost-script", "name": "chill", "args": [3] },
+    { "t": "EndTurn" },
+    { "t": "Mod", "module": "frost-script", "name": "chill", "args": [5] },
+    { "t": "Roll", "sides": 6 },
+    { "t": "EndTurn" },
+    { "t": "Mod", "module": "frost-script", "name": "spin", "args": [] },
+    { "t": "Mod", "module": "frost-script", "name": "chill", "args": [1] },
+    { "t": "EndTurn" }
+  ],
+  "disabledAt": 5,
+  "hashes": [
+    "3911008775913838919",
+    "2791499992834948955",
+    "5759200050534596585",
+    "12242292443410984620",
+    "4509385228997092662",
+    "15735291459996086541",
+    "15735291459996086541",
+    "1303805350084655707"
+  ]
+}

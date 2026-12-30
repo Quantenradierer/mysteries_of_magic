@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title data-i18n="ui/shell/doc-title"></title>
+  </head>
+  <body>
+    <div id="app" class="app-shell" data-route="main-menu">
+      <!-- MainMenu: the start screen (docs/ui-visual-guide.md §2). src/start-screen.ts puts the 3D scene into the stage. -->
+      <section class="screen screen-menu" data-screen="main-menu">
+        <div id="start-stage" class="start-stage" aria-hidden="true"></div>
+        <header class="menu-title">
+          <h1 id="shell-title"><span class="menu-title-text" data-i18n="ui/shell/title"></span></h1>
+        </header>
+        <p id="menu-notice" class="menu-notice" aria-live="polite"></p>
+        <div class="menu-plaque">
+          <div id="main-menu"></div>
+        </div>
+      </section>
+
+      <!-- Setup: world options, wizard, spells/race/banner. One step shows at a time. -->
+      <section class="screen screen-setup" data-screen="setup" hidden>
+        <div class="ledger">
+          <div id="new-game" hidden></div>
+          <div id="wizard" hidden></div>
+          <div id="setup-choices" hidden></div>
+          <div id="setup-summary" hidden></div>
+        </div>
+      </section>
+
+      <!-- Lobby: the multiplayer lobby and the online game view. -->
+      <section class="screen screen-lobby" data-screen="lobby" hidden>
+        <section id="lobby-page" class="ledger">
+          <div id="lobby"></div>
+        </section>
+        <section id="join-section" class="ledger" data-idle>
+          <p id="join-status-line"><span data-i18n="join/status"></span> <strong id="join-status" data-i18n="join/status/idle"></strong></p>
+          <details id="join-advanced" class="lobby-advanced">
+            <summary data-i18n="ui/lobby/advanced-join"></summary>
+            <h2 data-i18n="join/heading"></h2>
+            <p data-i18n="join/intro"></p>
+            <form id="join-form" onsubmit="return false">
+              <label><span data-i18n="join/game"></span> <input id="join-game" type="number" min="1" /></label>
+              <label><span data-i18n="join/token"></span> <input id="join-token" type="text" autocomplete="off" /></label>
+              <button id="join-connect" type="button" data-i18n="join/connect"></button>
+            </form>
+          </details>
+          <pre id="join-log" hidden></pre>
+          <p id="join-map-hint" data-i18n="join/map/hint" hidden></p>
+          <!-- The online game screen (T-828b): the single-player HUD's top bar, map and sidebar over the server's frames. -->
+          <div id="join-online-banner"></div>
+          <div id="join-hud" class="playing-shell online-hud" hidden>
+            <div id="join-screen" class="hud"></div>
+            <main class="map-pane">
+              <div id="join-map" class="map-frame"></div>
+              <p id="join-path" class="map-hint" data-i18n="join/path/none" hidden></p>
+              <div id="join-battle-field"></div>
+              <div id="join-battle-panel"></div>
+              <div class="map-footer"><div id="join-game-menu"></div></div>
+            </main>
+          </div>
+          <div id="join-overlays" class="overlays">
+            <div id="join-dialogs" class="overlay-host"></div>
+            <div id="join-defender-choice" class="overlay-host"></div>
+            <div id="join-unavailable" class="overlay-host"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Playing: top bar, overland map and the right sidebar (docs/ui-visual-guide.md §3). -->
+      <section class="screen screen-playing" data-screen="playing" hidden>
+        <div class="playing-shell">
+          <div id="screen" class="hud"></div>
+          <main class="map-pane" aria-labelledby="map-heading">
+            <div id="ai-watch-bar" class="ai-watch-bar" hidden></div>
+            <h2 id="map-heading" class="visually-hidden" data-i18n="map/label"></h2>
+            <p id="map-hint" class="map-hint" data-i18n="map/loading"></p>
+            <div id="map" class="map-frame"></div>
+            <div id="battle-field"></div>
+            <div id="battle-panel"></div>
+            <div class="map-footer"><div id="game-menu"></div></div>
+            <div id="handover"></div>
+          </main>
+          <div id="access-list" class="access-list"></div>
+        </div>
+      </section>
+
+      <section class="screen screen-hall" data-screen="hall" hidden>
+        <section id="hall" class="ledger" role="region" aria-labelledby="hall-title">
+          <header class="hall-header">
+            <h2 id="hall-title" data-i18n="ui/hall/title"></h2>
+            <button id="hall-back" type="button" data-i18n="ui/hall/back"></button>
+          </header>
+          <p id="hall-empty" class="hall-empty" data-i18n="ui/hall/empty"></p>
+          <table id="hall-table" class="hall-table" hidden>
+            <thead>
+              <tr>
+                <th scope="col" class="hall-rank" data-i18n="ui/hall/col/rank"></th>
+                <th scope="col" class="hall-wizard" data-i18n="ui/hall/col/wizard"></th>
+                <th scope="col" class="hall-race" data-i18n="ui/hall/col/race"></th>
+                <th scope="col" class="hall-difficulty" data-i18n="ui/hall/col/difficulty"></th>
+                <th scope="col" class="hall-turns" data-i18n="ui/hall/col/turns"></th>
+                <th scope="col" class="hall-date" data-i18n="ui/hall/col/date"></th>
+                <th scope="col" class="hall-score" data-i18n="ui/hall/col/score"></th>
+              </tr>
+            </thead>
+            <tbody id="hall-list"></tbody>
+          </table>
+          <template id="hall-entry">
+            <tr>
+              <td class="hall-rank"></td>
+              <td class="hall-wizard"></td>
+              <td class="hall-race"></td>
+              <td class="hall-difficulty"></td>
+              <td class="hall-turns"></td>
+              <td class="hall-date"></td>
+              <td class="hall-score"></td>
+            </tr>
+          </template>
+        </section>
+      </section>
+      <section class="screen screen-farewell" data-screen="farewell" hidden>
+        <section id="farewell" class="ledger" role="region" aria-labelledby="farewell-title">
+          <h2 id="farewell-title" data-i18n="ui/quit/title"></h2>
+          <p data-i18n="ui/quit/text"></p>
+          <button id="farewell-back" type="button" data-i18n="ui/quit/back"></button>
+        </section>
+      </section>
+      <section class="screen screen-settings" data-screen="settings" hidden><div id="settings"></div></section>
+
+      <!-- Dev: the replay harness and its hooks, only at ?dev=replays (the template below is cloned in). -->
+      <section class="screen screen-dev" data-screen="dev" hidden></section>
+    </div>
+
+    <!-- Layers over every route: modal and help windows, announcements and the empire screens. -->
+    <div id="overlays" class="overlays">
+      <div id="city" class="overlay-host"></div>
+      <div id="help" class="overlay-host"></div>
+      <div id="unit-window" class="overlay-host"></div>
+      <div id="magic" class="overlay-host" hidden></div>
+      <div id="spells" class="overlay-host" hidden></div>
+      <div id="armies" class="overlay-host" hidden></div>
+      <div id="cities" class="overlay-host" hidden></div>
+      <div id="dialogs" class="overlay-host"></div>
+      <div id="wizards" class="overlay-host" hidden></div>
+      <div id="atlas" class="overlay-host" hidden></div>
+      <div id="surveyor" class="overlay-host" hidden></div>
+      <div id="treasury" class="overlay-host" hidden></div>
+      <div id="diplomacy" class="overlay-host"></div>
+      <div id="presentation" class="overlay-host"></div>
+    </div>
+
+    <template id="dev-replays">
+      <h2 data-i18n="spike/heading"></h2>
+      <p><span data-i18n="spike/intro"></span> <code data-i18n="spike/command"></code>.</p>
+      <p><span data-i18n="spike/hashes"></span> <strong id="status" data-i18n="spike/running"></strong></p>
+      <pre id="out" data-i18n="spike/running-output"></pre>
+      <p><span data-i18n="spike/save-hashes"></span> <strong id="save-status" data-i18n="spike/running"></strong></p>
+      <pre id="save-out" data-i18n="spike/running-output"></pre>
+      <p data-i18n="spike/explain-intro"></p>
+      <pre id="explain" data-i18n="spike/running-output"></pre>
+      <p><span data-i18n="spike/online-intro"></span> <strong id="online-status" data-i18n="spike/running"></strong></p>
+      <pre id="online-out" data-i18n="spike/running-output"></pre>
+    </template>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

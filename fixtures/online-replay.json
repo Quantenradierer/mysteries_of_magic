@@ -1,0 +1,8 @@
+{
+  "description": "A finished online game, saved by the server (T-041, AT-MP-10). Re-record with MYSTERIES_RECORD_GOLDEN=1 cargo test -p mysteries-server --test online.",
+  "entries": 30,
+  "hash": "2288903507708867442",
+  "saved_at": "2026-12-03T00:00:00Z",
+  "title": "Online replay (AT-MP-10)",
+  "turn": 4
+}

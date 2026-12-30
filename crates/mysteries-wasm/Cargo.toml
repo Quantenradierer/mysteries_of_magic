@@ -1,0 +1,85 @@
+[package]
+name = "mysteries-wasm"
+description = "wasm-bindgen exports of the core for the browser Worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Exports the wire `Reply` to TypeScript (`pnpm types`). Off by default.
+ts = ["mysteries-core/ts", "dep:ts-rs", "mysteries-session?/ts", "mysteries-rules?/ts"]
+# Save and load on the session `GameHandle` (T-025c, design). Implies `session`. Ships in the
+# game module `src/wasm-session` (`pnpm wasm:session`), which has its own size budget.
+persist = ["session", "dep:mysteries-persist", "dep:mysteries-modhost", "dep:serde_json"]
+# The session-host `GameHandle` for the browser Worker (T-028, design). Built into
+# `src/wasm-session` (`pnpm wasm:session`), the module the app ships. It replaces the spike
+# `GameHandle` in that build and has its own size budget. Also explain queries (T-028a, design).
+# Links the core rules, which install the battle rules on every state it builds (T-045, design).
+# Links mysteries-persist for the map demo setup (`mysteries_persist::demo`, T-181, design).
+session = ["dep:mysteries-session", "dep:mysteries-std", "dep:mysteries-rules", "dep:mysteries-rules-core", "dep:mysteries-map", "dep:mysteries-persist", "dep:mysteries-combat"]
+# The slice map hash in WASM (T-029a, design). Built on its own into `src/wasm-mapgen`
+# (`pnpm wasm:mapgen`), never into the core. Embeds `data/test-content`.
+mapgen = ["dep:mysteries-map", "dep:mysteries-modhost", "dep:mysteries-rules", "dep:mysteries-rules-core", "dep:mysteries-script", "dep:semver", "dep:serde_json"]
+# The view-mode core of an online seat (T-046c, design): holds a seat's view from the server's frames
+# and answers its map pieces and path previews. Built on its own into `src/wasm-view`
+# (`pnpm wasm:view`), with its own size budget; it links no content and no session host.
+# The mod validator for the page (T-122a, design): loads, patches and freezes a set of mods and
+# returns the lock, the conflicts and the merged rows. Built on its own into `src/wasm-mods`
+# (`pnpm wasm:mods`); it links no session host.
+mods = ["dep:mysteries-modhost", "dep:semver", "dep:serde_json"]
+# The data editor's operations for the page (T-123): validate, preview a unit with the explain trace,
+# export a zip. Built on its own into `src/wasm-editor` (`pnpm wasm:editor`); it links no session
+# host and no zip crate.
+editor = ["dep:mysteries-editor"]
+# One AI seat's planner for the AI Workers (T-118, design): `AiHandle` holds the core AI's view of
+# its seat, fed by filtered patches or whole views, and answers the next command. Built on its own into
+# `src/wasm-ai` (`pnpm wasm:ai`); it links no session host and no content loader.
+ai = ["dep:mysteries-ai", "dep:mysteries-map", "dep:mysteries-session", "dep:mysteries-std", "dep:mysteries-rules-core", "dep:mysteries-persist", "dep:mysteries-modhost", "dep:serde_json"]
+view = ["dep:mysteries-map", "dep:mysteries-session", "dep:mysteries-std", "dep:mysteries-rules-core", "dep:postcard"]
+
+[dependencies]
+mysteries-core.workspace = true
+mysteries-ai = { path = "../mysteries-ai", optional = true }
+mysteries-editor = { path = "../mysteries-editor", optional = true }
+mysteries-combat = { workspace = true, optional = true }
+mysteries-modhost = { workspace = true, optional = true }
+mysteries-map = { workspace = true, optional = true }
+mysteries-persist = { workspace = true, optional = true }
+mysteries-rules = { workspace = true, optional = true }
+mysteries-rules-core = { workspace = true, optional = true }
+mysteries-script = { workspace = true, optional = true }
+semver = { workspace = true, optional = true }
+mysteries-session = { workspace = true, optional = true }
+mysteries-std = { workspace = true, optional = true }
+postcard = { workspace = true, optional = true }
+rmp-serde.workspace = true
+serde_json = { workspace = true, optional = true }
+wasm-bindgen.workspace = true
+serde.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+semver = { workspace = true }
+
+# One integration-test binary (tests/main.rs; `autotests` is off above). Its modules need features:
+# `cargo test -p mysteries-wasm --features session|persist|mapgen` (all run by `pnpm check`).
+[[test]]
+name = "mysteries_wasm"
+path = "tests/main.rs"
+
+[lints]
+workspace = true
+
+# wasm-opt flags for the browser build. wasm-pack reads a `--profile wasm` build's settings from
+# `profile.custom` (the old `profile.wasm` key was ignored, so plain `-O` ran). `-O` gzips smaller
+# than `-Oz` here (T-311). `--low-memory-unused`: Rust's wasm32 data and stack start above 1 KiB;
+# `--zero-filled-memory`: the module's own memory starts zeroed (not imported).
+[package.metadata.wasm-pack.profile.custom]
+wasm-opt = ["-O", "--low-memory-unused", "--zero-filled-memory", "--strip-producers"]

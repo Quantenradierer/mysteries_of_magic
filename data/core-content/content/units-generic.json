@@ -1,0 +1,109 @@
+[
+  {
+    "kind": "race",
+    "id": "core:race/generic",
+    "hireCost": 0,
+    "availability": "false",
+    "standard": true
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/catapult",
+    "race": "core:race/generic",
+    "requires": [
+      "core:building/engineers-guild"
+    ],
+    "cost": 100,
+    "moves": 1,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 10,
+      "ammo": 10
+    },
+    "abilities": [
+      "core:ability/wall-crusher",
+      "core:ability/long-range"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/trireme",
+    "race": "core:race/generic",
+    "requires": [
+      "core:building/shipwrights-guild"
+    ],
+    "cost": 60,
+    "moves": 2,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "movement": "sailing",
+    "transport": 2,
+    "combat": {
+      "figures": 1,
+      "hits": 10,
+      "melee": 6,
+      "defence": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/galley",
+    "race": "core:race/generic",
+    "requires": [
+      "core:building/shipyard"
+    ],
+    "cost": 100,
+    "moves": 3,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "sailing",
+    "transport": 5,
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 8,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 2,
+      "ammo": 8
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/warship",
+    "race": "core:race/generic",
+    "requires": [
+      "core:building/maritime-guild",
+      "core:building/barracks"
+    ],
+    "cost": 160,
+    "moves": 4,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "movement": "sailing",
+    "transport": 3,
+    "combat": {
+      "figures": 1,
+      "hits": 30,
+      "melee": 10,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 10,
+      "ammo": 10
+    },
+    "abilities": [
+      "core:ability/long-range"
+    ]
+  }
+]

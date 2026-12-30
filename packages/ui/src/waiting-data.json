@@ -1,0 +1,11 @@
+{
+  "icons": {
+    "target": "goto",
+    "vault": "item",
+    "research": "research",
+    "city": "cities",
+    "cities": "cities",
+    "units": "armies",
+    "casting": "magic"
+  }
+}

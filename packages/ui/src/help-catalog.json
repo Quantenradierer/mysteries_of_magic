@@ -1,0 +1,3558 @@
+{
+  "buildings": {
+    "core:building/barracks": {
+      "cost": 30,
+      "upkeep": 1,
+      "requires": []
+    },
+    "core:building/smithy": {
+      "cost": 40,
+      "upkeep": 1,
+      "requires": []
+    },
+    "core:building/masons-hall": {
+      "cost": 60,
+      "upkeep": 1,
+      "requires": []
+    },
+    "core:building/shipwrights-guild": {
+      "cost": 100,
+      "upkeep": 1,
+      "requires": []
+    },
+    "core:building/armory": {
+      "cost": 80,
+      "upkeep": 2,
+      "requires": [
+        "core:building/barracks",
+        "core:building/smithy"
+      ]
+    },
+    "core:building/fighters-guild": {
+      "cost": 200,
+      "upkeep": 3,
+      "requires": [
+        "core:building/armory"
+      ]
+    },
+    "core:building/armorers-guild": {
+      "cost": 350,
+      "upkeep": 4,
+      "requires": [
+        "core:building/fighters-guild"
+      ]
+    },
+    "core:building/war-college": {
+      "cost": 500,
+      "upkeep": 5,
+      "requires": [
+        "core:building/armorers-guild",
+        "core:building/university"
+      ]
+    },
+    "core:building/stables": {
+      "cost": 80,
+      "upkeep": 2,
+      "requires": [
+        "core:building/smithy"
+      ]
+    },
+    "core:building/beastkeepers-guild": {
+      "cost": 300,
+      "upkeep": 5,
+      "requires": [
+        "core:building/stables",
+        "core:building/temple"
+      ]
+    },
+    "core:building/sky-beast-stables": {
+      "cost": 600,
+      "upkeep": 6,
+      "requires": [
+        "core:building/beastkeepers-guild",
+        "core:building/armorers-guild",
+        "core:building/stables"
+      ]
+    },
+    "core:building/sawmill": {
+      "cost": 100,
+      "upkeep": 2,
+      "requires": [
+        "core:building/smithy"
+      ]
+    },
+    "core:building/foresters-guild": {
+      "cost": 200,
+      "upkeep": 2,
+      "requires": [
+        "core:building/sawmill"
+      ]
+    },
+    "core:building/shipyard": {
+      "cost": 200,
+      "upkeep": 2,
+      "requires": [
+        "core:building/sawmill",
+        "core:building/shipwrights-guild"
+      ]
+    },
+    "core:building/maritime-guild": {
+      "cost": 400,
+      "upkeep": 4,
+      "requires": [
+        "core:building/armory",
+        "core:building/shipyard"
+      ]
+    },
+    "core:building/miners-guild": {
+      "cost": 300,
+      "upkeep": 3,
+      "requires": [
+        "core:building/masons-hall"
+      ]
+    },
+    "core:building/engineers-guild": {
+      "cost": 600,
+      "upkeep": 5,
+      "requires": [
+        "core:building/miners-guild",
+        "core:building/university"
+      ]
+    },
+    "core:building/granary": {
+      "cost": 40,
+      "upkeep": 1,
+      "requires": [
+        "core:building/masons-hall"
+      ]
+    },
+    "core:building/farmers-market": {
+      "cost": 100,
+      "upkeep": 2,
+      "requires": [
+        "core:building/granary",
+        "core:building/marketplace"
+      ]
+    },
+    "core:building/marketplace": {
+      "cost": 100,
+      "upkeep": 1,
+      "requires": [
+        "core:building/smithy"
+      ]
+    },
+    "core:building/bank": {
+      "cost": 250,
+      "upkeep": 3,
+      "requires": [
+        "core:building/marketplace",
+        "core:building/university"
+      ]
+    },
+    "core:building/merchants-guild": {
+      "cost": 600,
+      "upkeep": 5,
+      "requires": [
+        "core:building/bank",
+        "core:building/shipyard"
+      ]
+    },
+    "core:building/library": {
+      "cost": 60,
+      "upkeep": 1,
+      "requires": [
+        "core:building/masons-hall"
+      ]
+    },
+    "core:building/scholars-guild": {
+      "cost": 120,
+      "upkeep": 2,
+      "requires": [
+        "core:building/library"
+      ]
+    },
+    "core:building/university": {
+      "cost": 300,
+      "upkeep": 3,
+      "requires": [
+        "core:building/scholars-guild"
+      ]
+    },
+    "core:building/alchemists-guild": {
+      "cost": 250,
+      "upkeep": 3,
+      "requires": [
+        "core:building/scholars-guild"
+      ]
+    },
+    "core:building/wizards-guild": {
+      "cost": 1000,
+      "upkeep": 5,
+      "requires": [
+        "core:building/alchemists-guild",
+        "core:building/university"
+      ]
+    },
+    "core:building/shrine": {
+      "cost": 100,
+      "upkeep": 1,
+      "requires": [
+        "core:building/masons-hall"
+      ]
+    },
+    "core:building/temple": {
+      "cost": 200,
+      "upkeep": 2,
+      "requires": [
+        "core:building/shrine"
+      ]
+    },
+    "core:building/parthenon": {
+      "cost": 400,
+      "upkeep": 3,
+      "requires": [
+        "core:building/temple"
+      ]
+    },
+    "core:building/cathedral": {
+      "cost": 800,
+      "upkeep": 4,
+      "requires": [
+        "core:building/parthenon"
+      ]
+    },
+    "core:building/oracle": {
+      "cost": 500,
+      "upkeep": 4,
+      "requires": [
+        "core:building/parthenon",
+        "core:building/university"
+      ]
+    },
+    "core:building/city-walls": {
+      "cost": 150,
+      "upkeep": 2,
+      "requires": [
+        "core:building/masons-hall"
+      ]
+    },
+    "core:building/housing": {
+      "cost": 0,
+      "upkeep": 0,
+      "requires": []
+    },
+    "core:building/trade-goods": {
+      "cost": 0,
+      "upkeep": 0,
+      "requires": []
+    }
+  },
+  "units": {
+    "core:unit/berserkers": {
+      "cost": 120,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 6,
+      "hits": 3,
+      "melee": 7,
+      "ranged": 3,
+      "defence": 3,
+      "resistance": 7,
+      "requires": [
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/thrown"
+      ]
+    },
+    "core:unit/centaurs": {
+      "cost": 100,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 3,
+      "melee": 3,
+      "ranged": 2,
+      "defence": 3,
+      "resistance": 5,
+      "requires": [
+        "core:building/stables",
+        "core:building/barracks"
+      ],
+      "abilities": []
+    },
+    "core:unit/manticores": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 2,
+      "hits": 7,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 6,
+      "requires": [
+        "core:building/beastkeepers-guild",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/poison"
+      ]
+    },
+    "core:unit/minotaurs": {
+      "cost": 200,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 2,
+      "hits": 12,
+      "melee": 12,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 7,
+      "requires": [
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/large-shield"
+      ]
+    },
+    "core:unit/shadowblades": {
+      "cost": 120,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 7,
+      "requires": [
+        "core:building/fighters-guild"
+      ],
+      "abilities": [
+        "core:ability/invisibility",
+        "core:ability/poison"
+      ]
+    },
+    "core:unit/nightmares": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 3,
+      "figures": 2,
+      "hits": 10,
+      "melee": 8,
+      "ranged": 5,
+      "defence": 4,
+      "resistance": 8,
+      "requires": [
+        "core:building/sky-beast-stables",
+        "core:building/barracks"
+      ],
+      "abilities": []
+    },
+    "core:unit/warlocks": {
+      "cost": 240,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "ranged": 7,
+      "defence": 4,
+      "resistance": 9,
+      "requires": [
+        "core:building/wizards-guild"
+      ],
+      "abilities": [
+        "core:ability/missile-immunity"
+      ]
+    },
+    "core:unit/ember-wyverns": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 3,
+      "figures": 2,
+      "hits": 10,
+      "melee": 8,
+      "ranged": 6,
+      "defence": 3,
+      "resistance": 9,
+      "requires": [
+        "core:building/stables",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/air-ship": {
+      "cost": 200,
+      "upkeepFood": 1,
+      "moves": 4,
+      "figures": 1,
+      "hits": 20,
+      "melee": 5,
+      "ranged": 8,
+      "defence": 5,
+      "resistance": 8,
+      "requires": [
+        "core:building/shipyard"
+      ],
+      "abilities": []
+    },
+    "core:unit/ironfists": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 6,
+      "hits": 4,
+      "melee": 8,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 9,
+      "requires": [
+        "core:building/fighters-guild"
+      ],
+      "abilities": [
+        "core:ability/mountaineer"
+      ]
+    },
+    "core:unit/golem": {
+      "cost": 200,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 1,
+      "hits": 20,
+      "melee": 12,
+      "ranged": 0,
+      "defence": 8,
+      "resistance": 15,
+      "requires": [
+        "core:building/armorers-guild"
+      ],
+      "abilities": []
+    },
+    "core:unit/mortar": {
+      "cost": 180,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 1,
+      "hits": 12,
+      "melee": 0,
+      "ranged": 12,
+      "defence": 2,
+      "resistance": 9,
+      "requires": [
+        "core:building/miners-guild",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/mountaineer"
+      ]
+    },
+    "core:unit/dire-riders": {
+      "cost": 100,
+      "upkeepFood": 1,
+      "moves": 3,
+      "figures": 4,
+      "hits": 5,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 4,
+      "requires": [
+        "core:building/stables",
+        "core:building/barracks"
+      ],
+      "abilities": []
+    },
+    "core:unit/slingers": {
+      "cost": 100,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "ranged": 2,
+      "defence": 2,
+      "resistance": 8,
+      "requires": [
+        "core:building/armory"
+      ],
+      "abilities": [
+        "core:ability/lucky"
+      ]
+    },
+    "core:unit/longbowmen": {
+      "cost": 80,
+      "upkeepFood": 1,
+      "moves": 1,
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "ranged": 3,
+      "defence": 2,
+      "resistance": 6,
+      "requires": [
+        "core:building/sawmill",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/forester",
+        "core:ability/long-range"
+      ]
+    },
+    "core:unit/starwardens": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 3,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 9,
+      "requires": [
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/armour-piercing",
+        "core:ability/first-strike",
+        "core:ability/forester"
+      ]
+    },
+    "core:unit/pegasai": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 3,
+      "figures": 2,
+      "hits": 5,
+      "melee": 5,
+      "ranged": 3,
+      "defence": 4,
+      "resistance": 8,
+      "requires": [
+        "core:building/sky-beast-stables",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/forester"
+      ]
+    },
+    "core:unit/paladins": {
+      "cost": 200,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 4,
+      "melee": 6,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 8,
+      "requires": [
+        "core:building/cathedral",
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/armour-piercing",
+        "core:ability/first-strike",
+        "core:ability/magic-immunity",
+        "core:ability/holy-bonus"
+      ]
+    },
+    "core:unit/iron-beetle": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 1,
+      "hits": 20,
+      "melee": 15,
+      "ranged": 5,
+      "defence": 7,
+      "resistance": 6,
+      "requires": [
+        "core:building/stables",
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/javelineers": {
+      "cost": 120,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 6,
+      "hits": 2,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 5,
+      "requires": [
+        "core:building/fighters-guild"
+      ],
+      "abilities": []
+    },
+    "core:unit/sea-leviathan": {
+      "cost": 100,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 1,
+      "hits": 15,
+      "melee": 10,
+      "ranged": 5,
+      "defence": 8,
+      "resistance": 8,
+      "requires": [
+        "core:building/stables",
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/horsebowmen": {
+      "cost": 60,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "ranged": 2,
+      "defence": 2,
+      "resistance": 4,
+      "requires": [
+        "core:building/stables",
+        "core:building/barracks"
+      ],
+      "abilities": []
+    },
+    "core:unit/rangers": {
+      "cost": 120,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 2,
+      "melee": 4,
+      "ranged": 3,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [
+        "core:building/beastkeepers-guild",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/pathfinding",
+        "core:ability/scouting"
+      ]
+    },
+    "core:unit/griffins": {
+      "cost": 200,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 2,
+      "hits": 10,
+      "melee": 9,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 7,
+      "requires": [
+        "core:building/sky-beast-stables",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/armour-piercing",
+        "core:ability/first-strike"
+      ]
+    },
+    "core:unit/wyvern-riders": {
+      "cost": 200,
+      "upkeepFood": 1,
+      "moves": 3,
+      "figures": 2,
+      "hits": 10,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 7,
+      "requires": [
+        "core:building/sky-beast-stables",
+        "core:building/barracks"
+      ],
+      "abilities": [
+        "core:ability/poison"
+      ]
+    },
+    "core:unit/war-trolls": {
+      "cost": 160,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 5,
+      "melee": 8,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 8,
+      "requires": [
+        "core:building/fighters-guild"
+      ],
+      "abilities": [
+        "core:ability/regeneration"
+      ]
+    },
+    "core:unit/war-mammoths": {
+      "cost": 240,
+      "upkeepFood": 1,
+      "moves": 2,
+      "figures": 2,
+      "hits": 12,
+      "melee": 10,
+      "ranged": 0,
+      "defence": 6,
+      "resistance": 9,
+      "requires": [
+        "core:building/stables",
+        "core:building/armorers-guild"
+      ],
+      "abilities": [
+        "core:ability/first-strike",
+        "core:ability/wall-crusher"
+      ]
+    },
+    "core:unit/guardian-spirit": {
+      "cost": 0,
+      "upkeepMana": 1,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 10,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 10,
+      "requires": [],
+      "abilities": [
+        "core:ability/bind-to-nexus",
+        "core:ability/resistance-to-all"
+      ]
+    },
+    "core:unit/unicorns": {
+      "cost": 0,
+      "upkeepMana": 5,
+      "moves": 2,
+      "figures": 4,
+      "hits": 6,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/teleporting",
+        "core:ability/resistance-to-all"
+      ]
+    },
+    "core:unit/angel": {
+      "cost": 0,
+      "upkeepMana": 15,
+      "moves": 3,
+      "figures": 1,
+      "hits": 15,
+      "melee": 13,
+      "ranged": 0,
+      "defence": 7,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/holy-bonus"
+      ]
+    },
+    "core:unit/seraph": {
+      "cost": 0,
+      "upkeepMana": 20,
+      "moves": 4,
+      "figures": 1,
+      "hits": 18,
+      "melee": 15,
+      "ranged": 0,
+      "defence": 10,
+      "resistance": 12,
+      "requires": [],
+      "abilities": [
+        "core:ability/holy-bonus"
+      ]
+    },
+    "core:unit/skeletons": {
+      "cost": 0,
+      "moves": 1,
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 5,
+      "requires": [],
+      "abilities": [
+        "core:ability/missile-immunity",
+        "core:ability/undead"
+      ]
+    },
+    "core:unit/ghouls": {
+      "cost": 0,
+      "upkeepMana": 1,
+      "moves": 1,
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/poison",
+        "core:ability/create-undead"
+      ]
+    },
+    "core:unit/shadow-stalker": {
+      "cost": 0,
+      "upkeepMana": 1,
+      "moves": 2,
+      "figures": 1,
+      "hits": 10,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/death-gaze",
+        "core:ability/invisibility"
+      ]
+    },
+    "core:unit/werewolves": {
+      "cost": 0,
+      "upkeepMana": 5,
+      "moves": 2,
+      "figures": 6,
+      "hits": 5,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 1,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/weapon-immunity"
+      ]
+    },
+    "core:unit/shadow-demons": {
+      "cost": 0,
+      "upkeepMana": 7,
+      "moves": 1,
+      "figures": 4,
+      "hits": 5,
+      "melee": 5,
+      "ranged": 4,
+      "defence": 4,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/non-corporeal",
+        "core:ability/plane-shift-planar-travel",
+        "core:ability/regeneration"
+      ]
+    },
+    "core:unit/wraiths": {
+      "cost": 0,
+      "upkeepMana": 5,
+      "moves": 2,
+      "figures": 4,
+      "hits": 8,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 6,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/life-steal",
+        "core:ability/non-corporeal",
+        "core:ability/weapon-immunity"
+      ]
+    },
+    "core:unit/death-knights": {
+      "cost": 0,
+      "upkeepMana": 8,
+      "moves": 3,
+      "figures": 4,
+      "hits": 8,
+      "melee": 9,
+      "ranged": 0,
+      "defence": 8,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/armour-piercing",
+        "core:ability/first-strike",
+        "core:ability/life-steal"
+      ]
+    },
+    "core:unit/demon-lord": {
+      "cost": 0,
+      "upkeepMana": 15,
+      "moves": 2,
+      "figures": 1,
+      "hits": 20,
+      "melee": 20,
+      "ranged": 10,
+      "defence": 10,
+      "resistance": 12,
+      "requires": [],
+      "abilities": [
+        "core:ability/life-steal",
+        "core:ability/cause-fear",
+        "core:ability/creature-summoning"
+      ]
+    },
+    "core:unit/demon": {
+      "cost": 0,
+      "moves": 2,
+      "figures": 1,
+      "hits": 12,
+      "melee": 14,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 7,
+      "requires": [],
+      "abilities": []
+    },
+    "core:unit/zombies": {
+      "cost": 0,
+      "moves": 1,
+      "figures": 6,
+      "hits": 3,
+      "melee": 3,
+      "ranged": 0,
+      "defence": 2,
+      "resistance": 3,
+      "requires": [],
+      "abilities": [
+        "core:ability/undead"
+      ]
+    },
+    "core:unit/hell-hounds": {
+      "cost": 0,
+      "upkeepMana": 1,
+      "moves": 2,
+      "figures": 4,
+      "hits": 4,
+      "melee": 3,
+      "ranged": 0,
+      "defence": 2,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/fire-elemental": {
+      "cost": 0,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 12,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/stoning-immunity"
+      ]
+    },
+    "core:unit/fire-giant": {
+      "cost": 0,
+      "upkeepMana": 3,
+      "moves": 2,
+      "figures": 1,
+      "hits": 15,
+      "melee": 10,
+      "ranged": 10,
+      "defence": 5,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/mountaineer",
+        "core:ability/wall-crusher"
+      ]
+    },
+    "core:unit/gargoyles": {
+      "cost": 0,
+      "upkeepMana": 5,
+      "moves": 2,
+      "figures": 4,
+      "hits": 4,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 8,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/stoning-immunity"
+      ]
+    },
+    "core:unit/dread-bat": {
+      "cost": 0,
+      "upkeepMana": 8,
+      "moves": 4,
+      "figures": 1,
+      "hits": 20,
+      "melee": 10,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/immolation"
+      ]
+    },
+    "core:unit/chimeras": {
+      "cost": 0,
+      "upkeepMana": 10,
+      "moves": 2,
+      "figures": 4,
+      "hits": 8,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/rift-fiend": {
+      "cost": 0,
+      "upkeepMana": 12,
+      "moves": 1,
+      "figures": 1,
+      "hits": 15,
+      "melee": 1,
+      "ranged": 0,
+      "defence": 6,
+      "resistance": 10,
+      "requires": [],
+      "abilities": [
+        "core:ability/death-gaze",
+        "core:ability/doom-gaze",
+        "core:ability/stoning-gaze-touch",
+        "core:ability/poison"
+      ]
+    },
+    "core:unit/efreet": {
+      "cost": 0,
+      "upkeepMana": 15,
+      "moves": 3,
+      "figures": 1,
+      "hits": 12,
+      "melee": 9,
+      "ranged": 9,
+      "defence": 7,
+      "resistance": 10,
+      "requires": [],
+      "abilities": []
+    },
+    "core:unit/hydra": {
+      "cost": 0,
+      "upkeepMana": 14,
+      "moves": 1,
+      "figures": 9,
+      "hits": 10,
+      "melee": 6,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 11,
+      "requires": [],
+      "abilities": [
+        "core:ability/regeneration",
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/elder-wyrm": {
+      "cost": 0,
+      "upkeepMana": 30,
+      "moves": 2,
+      "figures": 1,
+      "hits": 30,
+      "melee": 30,
+      "ranged": 0,
+      "defence": 10,
+      "resistance": 12,
+      "requires": [],
+      "abilities": [
+        "core:ability/fire-breath-lightning-breath"
+      ]
+    },
+    "core:unit/battle-bears": {
+      "cost": 0,
+      "upkeepMana": 2,
+      "moves": 2,
+      "figures": 2,
+      "hits": 8,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 6,
+      "requires": [],
+      "abilities": []
+    },
+    "core:unit/sprites": {
+      "cost": 0,
+      "upkeepMana": 3,
+      "moves": 2,
+      "figures": 4,
+      "hits": 1,
+      "melee": 2,
+      "ranged": 3,
+      "defence": 2,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/forester"
+      ]
+    },
+    "core:unit/giant-spiders": {
+      "cost": 0,
+      "upkeepMana": 4,
+      "moves": 2,
+      "figures": 2,
+      "hits": 10,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/web",
+        "core:ability/poison"
+      ]
+    },
+    "core:unit/cockatrices": {
+      "cost": 0,
+      "upkeepMana": 8,
+      "moves": 2,
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/stoning-gaze-touch"
+      ]
+    },
+    "core:unit/basilisk": {
+      "cost": 0,
+      "upkeepMana": 7,
+      "moves": 2,
+      "figures": 1,
+      "hits": 30,
+      "melee": 15,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/stoning-gaze-touch"
+      ]
+    },
+    "core:unit/earth-elemental": {
+      "cost": 0,
+      "moves": 1,
+      "figures": 1,
+      "hits": 30,
+      "melee": 25,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/stoning-immunity",
+        "core:ability/wall-crusher"
+      ]
+    },
+    "core:unit/stone-giant": {
+      "cost": 0,
+      "upkeepMana": 9,
+      "moves": 2,
+      "figures": 1,
+      "hits": 20,
+      "melee": 15,
+      "ranged": 15,
+      "defence": 8,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/mountaineer",
+        "core:ability/stoning-immunity",
+        "core:ability/wall-crusher"
+      ]
+    },
+    "core:unit/gorgons": {
+      "cost": 0,
+      "upkeepMana": 15,
+      "moves": 2,
+      "figures": 4,
+      "hits": 9,
+      "melee": 8,
+      "ranged": 0,
+      "defence": 6,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/stoning-gaze-touch"
+      ]
+    },
+    "core:unit/behemoth": {
+      "cost": 0,
+      "upkeepMana": 15,
+      "moves": 2,
+      "figures": 1,
+      "hits": 45,
+      "melee": 25,
+      "ranged": 0,
+      "defence": 9,
+      "resistance": 10,
+      "requires": [],
+      "abilities": []
+    },
+    "core:unit/colossus": {
+      "cost": 0,
+      "upkeepMana": 17,
+      "moves": 2,
+      "figures": 1,
+      "hits": 30,
+      "melee": 20,
+      "ranged": 20,
+      "defence": 10,
+      "resistance": 15,
+      "requires": [],
+      "abilities": [
+        "core:ability/first-strike",
+        "core:ability/stoning-immunity",
+        "core:ability/wall-crusher"
+      ]
+    },
+    "core:unit/earth-wyrm": {
+      "cost": 0,
+      "upkeepMana": 20,
+      "moves": 3,
+      "figures": 1,
+      "hits": 45,
+      "melee": 25,
+      "ranged": 0,
+      "defence": 12,
+      "resistance": 12,
+      "requires": [],
+      "abilities": [
+        "core:ability/poison",
+        "core:ability/teleporting"
+      ]
+    },
+    "core:unit/nagas": {
+      "cost": 0,
+      "upkeepMana": 2,
+      "moves": 1,
+      "figures": 2,
+      "hits": 6,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/poison",
+        "core:ability/first-strike"
+      ]
+    },
+    "core:unit/sky-isle": {
+      "cost": 0,
+      "upkeepMana": 5,
+      "moves": 2,
+      "figures": 1,
+      "hits": 45,
+      "melee": 0,
+      "ranged": 0,
+      "defence": 0,
+      "resistance": 10,
+      "requires": [],
+      "abilities": []
+    },
+    "core:unit/phantom-warriors": {
+      "cost": 0,
+      "moves": 1,
+      "figures": 6,
+      "hits": 1,
+      "melee": 3,
+      "ranged": 0,
+      "defence": 0,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/illusion",
+        "core:ability/non-corporeal",
+        "core:ability/death-immunity"
+      ]
+    },
+    "core:unit/phantom-beast": {
+      "cost": 0,
+      "moves": 2,
+      "figures": 1,
+      "hits": 20,
+      "melee": 18,
+      "ranged": 0,
+      "defence": 0,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/illusion",
+        "core:ability/non-corporeal",
+        "core:ability/death-immunity"
+      ]
+    },
+    "core:unit/air-elemental": {
+      "cost": 0,
+      "moves": 5,
+      "figures": 1,
+      "hits": 10,
+      "melee": 15,
+      "ranged": 0,
+      "defence": 6,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/invisibility",
+        "core:ability/death-immunity",
+        "core:ability/stoning-immunity",
+        "core:ability/weapon-immunity"
+      ]
+    },
+    "core:unit/storm-giant": {
+      "cost": 0,
+      "upkeepMana": 10,
+      "moves": 2,
+      "figures": 1,
+      "hits": 20,
+      "melee": 12,
+      "ranged": 10,
+      "defence": 7,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/armour-piercing",
+        "core:ability/wall-crusher"
+      ]
+    },
+    "core:unit/djinn": {
+      "cost": 0,
+      "upkeepMana": 17,
+      "moves": 3,
+      "figures": 1,
+      "hits": 20,
+      "melee": 15,
+      "ranged": 8,
+      "defence": 8,
+      "resistance": 10,
+      "requires": [],
+      "abilities": [
+        "core:ability/teleporting",
+        "core:ability/wind-walking",
+        "core:ability/weapon-immunity"
+      ]
+    },
+    "core:unit/storm-drake": {
+      "cost": 0,
+      "upkeepMana": 25,
+      "moves": 4,
+      "figures": 1,
+      "hits": 25,
+      "melee": 20,
+      "ranged": 0,
+      "defence": 10,
+      "resistance": 14,
+      "requires": [],
+      "abilities": [
+        "core:ability/magic-immunity",
+        "core:ability/lightning-breath"
+      ]
+    },
+    "core:unit/magic-spirit": {
+      "cost": 0,
+      "upkeepMana": 1,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/bind-to-nexus",
+        "core:ability/non-corporeal"
+      ]
+    },
+    "core:unit/dain": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 10,
+      "requires": [],
+      "abilities": [
+        "core:ability/constitution",
+        "core:ability/mountaineer"
+      ]
+    },
+    "core:unit/torvald": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 3,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/might",
+        "core:ability/thrown"
+      ]
+    },
+    "core:unit/vaelen": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "ranged": 6,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/sage",
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/riven": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 6,
+      "melee": 4,
+      "ranged": 4,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/noble"
+      ]
+    },
+    "core:unit/fenris": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster",
+        "core:ability/scouting",
+        "core:ability/forester"
+      ]
+    },
+    "core:unit/elara": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 6,
+      "melee": 4,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster",
+        "core:ability/leadership"
+      ]
+    },
+    "core:unit/urgok": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/mountaineer",
+        "core:ability/thrown"
+      ]
+    },
+    "core:unit/aurea": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 3,
+      "ranged": 6,
+      "defence": 5,
+      "resistance": 7,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster",
+        "core:ability/healer"
+      ]
+    },
+    "core:unit/kiri": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 5,
+      "ranged": 4,
+      "defence": 3,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/swordmaster",
+        "core:ability/pathfinding"
+      ]
+    },
+    "core:unit/sylvi": {
+      "cost": 100,
+      "upkeepGold": 2,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 6,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/agility",
+        "core:ability/charmed"
+      ]
+    },
+    "core:unit/thorne": {
+      "cost": 150,
+      "upkeepGold": 3,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 1,
+      "ranged": 8,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster",
+        "core:ability/scouting",
+        "core:ability/purify"
+      ]
+    },
+    "core:unit/ren": {
+      "cost": 150,
+      "upkeepGold": 3,
+      "moves": 1,
+      "figures": 1,
+      "hits": 6,
+      "melee": 6,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/agility"
+      ]
+    },
+    "core:unit/zephyr": {
+      "cost": 150,
+      "upkeepGold": 3,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 4,
+      "ranged": 4,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/cinder": {
+      "cost": 150,
+      "upkeepGold": 3,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "ranged": 7,
+      "defence": 5,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/spellcraft",
+        "core:ability/caster-spell-caster",
+        "core:ability/inherent-spell-knowledge"
+      ]
+    },
+    "core:unit/taro": {
+      "cost": 150,
+      "upkeepGold": 3,
+      "moves": 1,
+      "figures": 1,
+      "hits": 6,
+      "melee": 3,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/swordmaster",
+        "core:ability/poison"
+      ]
+    },
+    "core:unit/pip": {
+      "cost": 200,
+      "upkeepGold": 4,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 1,
+      "ranged": 6,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster",
+        "core:ability/wind-walking"
+      ]
+    },
+    "core:unit/titus": {
+      "cost": 200,
+      "upkeepGold": 4,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 6,
+      "ranged": 5,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/scouting",
+        "core:ability/pathfinding",
+        "core:ability/might",
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/claw": {
+      "cost": 200,
+      "upkeepGold": 4,
+      "moves": 3,
+      "figures": 1,
+      "hits": 8,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/swimming-sailing-flying",
+        "core:ability/fire-breath-lightning-breath",
+        "core:ability/might"
+      ]
+    },
+    "core:unit/lilith": {
+      "cost": 200,
+      "upkeepGold": 4,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "ranged": 8,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/charmed",
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/gideon": {
+      "cost": 200,
+      "upkeepGold": 4,
+      "moves": 1,
+      "figures": 1,
+      "hits": 6,
+      "melee": 6,
+      "ranged": 6,
+      "defence": 7,
+      "resistance": 6,
+      "requires": [],
+      "abilities": []
+    },
+    "core:unit/jin": {
+      "cost": 300,
+      "upkeepGold": 6,
+      "moves": 1,
+      "figures": 1,
+      "hits": 7,
+      "melee": 6,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/invisibility",
+        "core:ability/swordmaster"
+      ]
+    },
+    "core:unit/shade": {
+      "cost": 300,
+      "upkeepGold": 6,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/leadership",
+        "core:ability/legendary"
+      ]
+    },
+    "core:unit/astrid": {
+      "cost": 300,
+      "upkeepGold": 6,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 7,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/charmed",
+        "core:ability/thrown",
+        "core:ability/might",
+        "core:ability/swordmaster"
+      ]
+    },
+    "core:unit/vane": {
+      "cost": 300,
+      "upkeepGold": 6,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "ranged": 8,
+      "defence": 5,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/enigma": {
+      "cost": 300,
+      "upkeepGold": 6,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 5,
+      "ranged": 5,
+      "defence": 4,
+      "resistance": 9,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/celestia": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "ranged": 6,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/illusion",
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/shadowfang": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 5,
+      "ranged": 0,
+      "defence": 4,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/marshal",
+        "core:ability/constitution",
+        "core:ability/might",
+        "core:ability/leadership",
+        "core:ability/legendary"
+      ]
+    },
+    "core:unit/seraphina": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 2,
+      "ranged": 7,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/healer",
+        "core:ability/purify",
+        "core:ability/caster-spell-caster",
+        "core:ability/devout",
+        "core:ability/charmed",
+        "core:ability/noble",
+        "core:ability/spellcraft"
+      ]
+    },
+    "core:unit/godfrey": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 9,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/magic-immunity",
+        "core:ability/armour-piercing",
+        "core:ability/first-strike",
+        "core:ability/healer",
+        "core:ability/legendary",
+        "core:ability/devout",
+        "core:ability/might"
+      ]
+    },
+    "core:unit/morte": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 9,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/magic-immunity",
+        "core:ability/armour-piercing",
+        "core:ability/first-strike",
+        "core:ability/might",
+        "core:ability/constitution",
+        "core:ability/swordmaster"
+      ]
+    },
+    "core:unit/thalindra": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 6,
+      "melee": 5,
+      "ranged": 8,
+      "defence": 6,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/forester",
+        "core:ability/marshal",
+        "core:ability/charmed",
+        "core:ability/swordmaster",
+        "core:ability/caster-spell-caster"
+      ]
+    },
+    "core:unit/sir-gawain": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 10,
+      "melee": 8,
+      "ranged": 0,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/leadership",
+        "core:ability/legendary",
+        "core:ability/constitution",
+        "core:ability/noble"
+      ]
+    },
+    "core:unit/mordecai": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 5,
+      "melee": 1,
+      "ranged": 8,
+      "defence": 5,
+      "resistance": 6,
+      "requires": [],
+      "abilities": [
+        "core:ability/spellcraft",
+        "core:ability/caster-spell-caster",
+        "core:ability/life-steal"
+      ]
+    },
+    "core:unit/grom": {
+      "cost": 500,
+      "upkeepGold": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 8,
+      "melee": 8,
+      "ranged": 8,
+      "defence": 5,
+      "resistance": 8,
+      "requires": [],
+      "abilities": [
+        "core:ability/armour-piercing",
+        "core:ability/caster-spell-caster",
+        "core:ability/spellcraft",
+        "core:ability/devout"
+      ]
+    },
+    "core:unit/gabriel": {
+      "cost": 600,
+      "upkeepMana": 10,
+      "moves": 1,
+      "figures": 1,
+      "hits": 12,
+      "melee": 12,
+      "ranged": 0,
+      "defence": 7,
+      "resistance": 12,
+      "requires": [],
+      "abilities": [
+        "core:ability/caster-spell-caster",
+        "core:ability/magic-immunity",
+        "core:ability/devout",
+        "core:ability/might",
+        "core:ability/constitution",
+        "core:ability/leadership"
+      ]
+    }
+  },
+  "spells": {
+    "core:spell/dispel-magic": {
+      "realm": "core:realm/arcane",
+      "rarity": "common",
+      "cost": 10,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/magic-spirit": {
+      "realm": "core:realm/arcane",
+      "rarity": "common",
+      "cost": 30,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/rite-of-recall": {
+      "realm": "core:realm/arcane",
+      "rarity": "common",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/summoning-circle": {
+      "realm": "core:realm/arcane",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/detect-magic": {
+      "realm": "core:realm/arcane",
+      "rarity": "uncommon",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/disenchant-area": {
+      "realm": "core:realm/arcane",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/enchant-item": {
+      "realm": "core:realm/arcane",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/recall-hero": {
+      "realm": "core:realm/arcane",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/call-champion": {
+      "realm": "core:realm/arcane",
+      "rarity": "uncommon",
+      "cost": 300,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/all-seeing": {
+      "realm": "core:realm/arcane",
+      "rarity": "rare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": 3
+    },
+    "core:spell/forge-relic": {
+      "realm": "core:realm/arcane",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/sever-magic": {
+      "realm": "core:realm/arcane",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/call-legend": {
+      "realm": "core:realm/arcane",
+      "rarity": "rare",
+      "cost": 750,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/spell-of-dominion": {
+      "realm": "core:realm/arcane",
+      "rarity": "veryRare",
+      "cost": 5000,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/corruption": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": 40,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/disrupt": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/eldritch-weapon": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": 75,
+      "combatCost": 15,
+      "upkeep": 1
+    },
+    "core:spell/fire-bolt": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 5,
+      "upkeep": null
+    },
+    "core:spell/fire-elemental": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/hell-hounds": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": 40,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/shatter": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/wall-of-fire": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": 150,
+      "combatCost": 30,
+      "upkeep": 2
+    },
+    "core:spell/warp-creature": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 18,
+      "upkeep": null
+    },
+    "core:spell/rotted-wood": {
+      "realm": "core:realm/chaos",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/chaos-channels": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/chimeras": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 350,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/dread-bat": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 300,
+      "combatCost": null,
+      "upkeep": 8
+    },
+    "core:spell/fire-giant": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 150,
+      "combatCost": null,
+      "upkeep": 3
+    },
+    "core:spell/fireball": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/flame-blade": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 125,
+      "combatCost": 25,
+      "upkeep": 2
+    },
+    "core:spell/gargoyles": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/immolation": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 150,
+      "combatCost": 30,
+      "upkeep": 2
+    },
+    "core:spell/lightning-bolt": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/raise-volcano": {
+      "realm": "core:realm/chaos",
+      "rarity": "uncommon",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/chaos-rift": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": 300,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/rift-fiend": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": 12
+    },
+    "core:spell/doom-bolt": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 40,
+      "upkeep": null
+    },
+    "core:spell/efreet": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": 550,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/fire-storm": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/flame-strike": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 60,
+      "upkeep": null
+    },
+    "core:spell/magic-vortex": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/metal-fires": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 40,
+      "upkeep": null
+    },
+    "core:spell/warp-lightning": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 35,
+      "upkeep": null
+    },
+    "core:spell/warp-reality": {
+      "realm": "core:realm/chaos",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/armageddon": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 1250,
+      "combatCost": null,
+      "upkeep": 40
+    },
+    "core:spell/call-chaos": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 75,
+      "upkeep": null
+    },
+    "core:spell/call-the-void": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/chaos-surge": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 40
+    },
+    "core:spell/disintegrate": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/doom-mastery": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 1100,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/elder-wyrm": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 900,
+      "combatCost": null,
+      "upkeep": 30
+    },
+    "core:spell/great-wasting": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 20
+    },
+    "core:spell/hydra": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 650,
+      "combatCost": null,
+      "upkeep": 14
+    },
+    "core:spell/meteor-storms": {
+      "realm": "core:realm/chaos",
+      "rarity": "veryRare",
+      "cost": 900,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/dark-slumber": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/cloak-of-fear": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": 60,
+      "combatCost": 12,
+      "upkeep": 1
+    },
+    "core:spell/dark-rituals": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": 30,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/darkness": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 25,
+      "upkeep": null
+    },
+    "core:spell/ghouls": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": 80,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/life-drain": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/mana-leak": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/skeletons": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": 25,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/terror": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/weakness": {
+      "realm": "core:realm/death",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 5,
+      "upkeep": null
+    },
+    "core:spell/berserk": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 30,
+      "upkeep": null
+    },
+    "core:spell/black-channels": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/black-prayer": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 35,
+      "upkeep": null
+    },
+    "core:spell/drain-power": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/lycanthropy": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 180,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/shadow-stalker": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/possession": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 30,
+      "upkeep": null
+    },
+    "core:spell/shadow-demons": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 325,
+      "combatCost": null,
+      "upkeep": 7
+    },
+    "core:spell/subversion": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/wall-of-darkness": {
+      "realm": "core:realm/death",
+      "rarity": "uncommon",
+      "cost": 200,
+      "combatCost": 40,
+      "upkeep": 5
+    },
+    "core:spell/black-wind": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/cloud-of-shadow": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 150,
+      "combatCost": null,
+      "upkeep": 3
+    },
+    "core:spell/cursed-lands": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/evil-presence": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/famine": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/warp-node": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 75,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/torment": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 40,
+      "upkeep": null
+    },
+    "core:spell/wraiths": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/wraithform": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 150,
+      "combatCost": 30,
+      "upkeep": 3
+    },
+    "core:spell/zombie-mastery": {
+      "realm": "core:realm/death",
+      "rarity": "rare",
+      "cost": 800,
+      "combatCost": null,
+      "upkeep": 8
+    },
+    "core:spell/animate-dead": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/mind-shatter": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 150,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/death-knights": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 600,
+      "combatCost": null,
+      "upkeep": 8
+    },
+    "core:spell/death-spell": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/death-wish": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/demon-lord": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 900,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/eternal-night": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/evil-omens": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 1100,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/pestilence": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": 350,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/word-of-death": {
+      "realm": "core:realm/death",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 40,
+      "upkeep": null
+    },
+    "core:spell/bless": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 40,
+      "combatCost": 8,
+      "upkeep": 1
+    },
+    "core:spell/endurance": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 30,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/guardian-spirit": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 80,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/healing": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/heroism": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 100,
+      "combatCost": 20,
+      "upkeep": 2
+    },
+    "core:spell/holy-armor": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 90,
+      "combatCost": 18,
+      "upkeep": 2
+    },
+    "core:spell/holy-weapon": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": 10,
+      "upkeep": 1
+    },
+    "core:spell/noble-cause": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": 150,
+      "combatCost": null,
+      "upkeep": 3
+    },
+    "core:spell/star-fires": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 5,
+      "upkeep": null
+    },
+    "core:spell/true-light": {
+      "realm": "core:realm/life",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/dispel-evil": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 25,
+      "upkeep": null
+    },
+    "core:spell/heavenly-light": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 150,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/planar-seal": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/planar-travel": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 150,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/plane-shift": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/prayer": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 30,
+      "upkeep": null
+    },
+    "core:spell/raise-dead": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 35,
+      "upkeep": null
+    },
+    "core:spell/resurrection": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/true-sight": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 100,
+      "combatCost": 20,
+      "upkeep": 2
+    },
+    "core:spell/unicorns": {
+      "realm": "core:realm/life",
+      "rarity": "uncommon",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/altar-of-battle": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 300,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/angel": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 550,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/holy-word": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 60,
+      "upkeep": null
+    },
+    "core:spell/incarnation": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/invulnerability": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": 40,
+      "upkeep": 5
+    },
+    "core:spell/lion-heart": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": 40,
+      "upkeep": 4
+    },
+    "core:spell/mass-healing": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/prosperity": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/righteousness": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": 40,
+      "upkeep": 2
+    },
+    "core:spell/spring-of-life": {
+      "realm": "core:realm/life",
+      "rarity": "rare",
+      "cost": 300,
+      "combatCost": null,
+      "upkeep": 8
+    },
+    "core:spell/seraph": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 950,
+      "combatCost": null,
+      "upkeep": 20
+    },
+    "core:spell/astral-gate": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 350,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/charm-of-life": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 1250,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/consecration": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 400,
+      "combatCost": null,
+      "upkeep": 8
+    },
+    "core:spell/crusade": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 1100,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/high-prayer": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 60,
+      "upkeep": null
+    },
+    "core:spell/holy-arms": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 900,
+      "combatCost": null,
+      "upkeep": 30
+    },
+    "core:spell/inspirations": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 350,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/life-force": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/tranquility": {
+      "realm": "core:realm/life",
+      "rarity": "veryRare",
+      "cost": 1100,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/earth-lore": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 20,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/earth-to-mud": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/giant-strength": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 40,
+      "combatCost": 8,
+      "upkeep": 1
+    },
+    "core:spell/resist-elements": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 25,
+      "combatCost": 5,
+      "upkeep": 1
+    },
+    "core:spell/sprites": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": 3
+    },
+    "core:spell/stone-skin": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": 10,
+      "upkeep": 1
+    },
+    "core:spell/wall-of-stone": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/battle-bears": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 70,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/water-walking": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/web": {
+      "realm": "core:realm/nature",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/basilisk": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 325,
+      "combatCost": null,
+      "upkeep": 7
+    },
+    "core:spell/change-terrain": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/cockatrices": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 275,
+      "combatCost": null,
+      "upkeep": 8
+    },
+    "core:spell/cracks-call": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/giant-spiders": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": 4
+    },
+    "core:spell/ice-bolt": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/natures-cures": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/natures-eye": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 75,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/pathfinding": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": 1
+    },
+    "core:spell/transmute": {
+      "realm": "core:realm/nature",
+      "rarity": "uncommon",
+      "cost": 60,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/earth-elemental": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 60,
+      "upkeep": null
+    },
+    "core:spell/earthquake": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/elemental-armor": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 175,
+      "combatCost": 35,
+      "upkeep": 5
+    },
+    "core:spell/gaias-blessing": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 300,
+      "combatCost": null,
+      "upkeep": 3
+    },
+    "core:spell/gorgons": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 600,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/ice-storm": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/iron-skin": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": 40,
+      "upkeep": 5
+    },
+    "core:spell/move-fortress": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 200,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/petrify": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 35,
+      "upkeep": null
+    },
+    "core:spell/stone-giant": {
+      "realm": "core:realm/nature",
+      "rarity": "rare",
+      "cost": 450,
+      "combatCost": null,
+      "upkeep": 9
+    },
+    "core:spell/behemoth": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 700,
+      "combatCost": null,
+      "upkeep": 15
+    },
+    "core:spell/call-lightning": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 60,
+      "upkeep": null
+    },
+    "core:spell/colossus": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 800,
+      "combatCost": null,
+      "upkeep": 17
+    },
+    "core:spell/earth-gate": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/entangle": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/earth-wyrm": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 20
+    },
+    "core:spell/herb-mastery": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/natures-all-seeing": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 800,
+      "combatCost": null,
+      "upkeep": 7
+    },
+    "core:spell/natures-wrath": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 1250,
+      "combatCost": null,
+      "upkeep": 20
+    },
+    "core:spell/regeneration": {
+      "realm": "core:realm/nature",
+      "rarity": "veryRare",
+      "cost": 300,
+      "combatCost": 60,
+      "upkeep": 10
+    },
+    "core:spell/confusion": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 15,
+      "upkeep": null
+    },
+    "core:spell/counter-magic": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/dispel-magic-true": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": 10,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/sky-isle": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/guardian-wind": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": 50,
+      "combatCost": 10,
+      "upkeep": 1
+    },
+    "core:spell/nagas": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": 2
+    },
+    "core:spell/phantom-warriors": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/psionic-blast": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": null,
+      "combatCost": 10,
+      "upkeep": null
+    },
+    "core:spell/resist-magic": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": 25,
+      "combatCost": 5,
+      "upkeep": 1
+    },
+    "core:spell/word-of-recall": {
+      "realm": "core:realm/sorcery",
+      "rarity": "common",
+      "cost": 20,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/aura-of-majesty": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 400,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/blur": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 25,
+      "upkeep": null
+    },
+    "core:spell/disenchant-true": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/enchant-road": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/flight": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 125,
+      "combatCost": 25,
+      "upkeep": 1
+    },
+    "core:spell/phantom-beast": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 35,
+      "upkeep": null
+    },
+    "core:spell/spell-blast": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 50,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/spell-lock": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 100,
+      "combatCost": 20,
+      "upkeep": 1
+    },
+    "core:spell/vertigo": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": null,
+      "combatCost": 25,
+      "upkeep": null
+    },
+    "core:spell/wind-mastery": {
+      "realm": "core:realm/sorcery",
+      "rarity": "uncommon",
+      "cost": 400,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/air-elemental": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/banish": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 20,
+      "upkeep": null
+    },
+    "core:spell/sever-magic-true": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": 100,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/haste": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 50,
+      "upkeep": null
+    },
+    "core:spell/invisibility": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": 175,
+      "combatCost": 35,
+      "upkeep": 10
+    },
+    "core:spell/magic-immunity": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": 250,
+      "combatCost": 50,
+      "upkeep": 5
+    },
+    "core:spell/mind-storm": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 35,
+      "upkeep": null
+    },
+    "core:spell/stasis": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": null,
+      "combatCost": 250,
+      "upkeep": null
+    },
+    "core:spell/storm-giant": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/wind-walking": {
+      "realm": "core:realm/sorcery",
+      "rarity": "rare",
+      "cost": 250,
+      "combatCost": null,
+      "upkeep": 10
+    },
+    "core:spell/creature-binding": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 70,
+      "upkeep": null
+    },
+    "core:spell/djinn": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 650,
+      "combatCost": null,
+      "upkeep": 17
+    },
+    "core:spell/flying-fortress": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 500,
+      "combatCost": null,
+      "upkeep": 25
+    },
+    "core:spell/great-unsummoning": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/mass-invisibility": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": null,
+      "combatCost": 80,
+      "upkeep": null
+    },
+    "core:spell/storm-drake": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": 25
+    },
+    "core:spell/spell-binding": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 1000,
+      "combatCost": null,
+      "upkeep": null
+    },
+    "core:spell/spell-ward": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 350,
+      "combatCost": null,
+      "upkeep": 5
+    },
+    "core:spell/suppress-magic": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 1250,
+      "combatCost": null,
+      "upkeep": 40
+    },
+    "core:spell/time-stop": {
+      "realm": "core:realm/sorcery",
+      "rarity": "veryRare",
+      "cost": 1500,
+      "combatCost": null,
+      "upkeep": 200
+    }
+  },
+  "wizardTraits": {
+    "core:wizardTrait/alchemy": {
+      "picks": 1
+    },
+    "core:wizardTrait/grand-magus": {
+      "picks": 1,
+      "requires": "maxBooks >= 4"
+    },
+    "core:wizardTrait/artificer": {
+      "picks": 1
+    },
+    "core:wizardTrait/ley-weaver": {
+      "picks": 2
+    },
+    "core:wizardTrait/charismatic": {
+      "picks": 1
+    },
+    "core:wizardTrait/summoner": {
+      "picks": 1
+    },
+    "core:wizardTrait/sacred-boon": {
+      "picks": 2,
+      "requires": "books.life >= 4"
+    },
+    "core:wizardTrait/dark-pact": {
+      "picks": 2,
+      "requires": "books.death >= 4"
+    },
+    "core:wizardTrait/renowned": {
+      "picks": 2
+    },
+    "core:wizardTrait/mana-well": {
+      "picks": 1,
+      "requires": "maxBooks >= 4"
+    },
+    "core:wizardTrait/lunarias": {
+      "picks": 3
+    },
+    "core:wizardTrait/nexus-mastery": {
+      "picks": 1,
+      "requires": "books.chaos >= 1 and books.nature >= 1 and books.sorcery >= 1"
+    },
+    "core:wizardTrait/runemaster": {
+      "picks": 1,
+      "requires": "realmsWithTwo >= 3"
+    },
+    "core:wizardTrait/loremaster": {
+      "picks": 1,
+      "requires": "realmsHeld >= 2"
+    },
+    "core:wizardTrait/tactician": {
+      "picks": 2
+    },
+    "core:wizardTrait/chaos-mastery": {
+      "picks": 1,
+      "requires": "books.chaos >= 4"
+    },
+    "core:wizardTrait/nature-mastery": {
+      "picks": 1,
+      "requires": "books.nature >= 4"
+    },
+    "core:wizardTrait/sorcery-mastery": {
+      "picks": 1,
+      "requires": "books.sorcery >= 4"
+    }
+  }
+}

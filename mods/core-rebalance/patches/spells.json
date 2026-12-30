@@ -1,0 +1,1052 @@
+[
+  {
+    "target": "core:spell/wraiths",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 350
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 5
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4500
+      }
+    ]
+  },
+  {
+    "target": "core:spell/doom-mastery",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 666
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 18
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4400
+      }
+    ]
+  },
+  {
+    "target": "core:spell/web",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 10
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 480
+      }
+    ]
+  },
+  {
+    "target": "core:spell/cracks-call",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 25
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1600
+      }
+    ]
+  },
+  {
+    "target": "core:spell/fireball",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 15
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 960
+      }
+    ]
+  },
+  {
+    "target": "core:spell/call-lightning",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 60
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 15000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/healing",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 15
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/summoning-circle",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 0
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 160
+      }
+    ]
+  },
+  {
+    "target": "core:spell/dispel-magic",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 640
+      }
+    ]
+  },
+  {
+    "target": "core:spell/disenchant-area",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1280
+      }
+    ]
+  },
+  {
+    "target": "core:spell/call-champion",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1280
+      }
+    ]
+  },
+  {
+    "target": "core:spell/call-legend",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/spell-of-dominion",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 440000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/fire-elemental",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 16
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 200
+      }
+    ]
+  },
+  {
+    "target": "core:spell/armageddon",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 24000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/dark-rituals",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 150
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/eternal-night",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 800
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 21000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/noble-cause",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 480
+      }
+    ]
+  },
+  {
+    "target": "core:spell/heroism",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/seraph",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 960
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 21000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/crusade",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 18000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/earth-elemental",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 50
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 5600
+      }
+    ]
+  },
+  {
+    "target": "core:spell/earth-wyrm",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 500
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 15
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 15000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/colossus",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 450
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 12
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 20000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/phantom-warriors",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 14
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/time-stop",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 2000
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 24000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/magic-spirit",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "target": "core:spell/detect-magic",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/enchant-item",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/forge-relic",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/sever-magic",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 6000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/fire-bolt",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 10
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/lightning-bolt",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 25
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1600
+      }
+    ]
+  },
+  {
+    "target": "core:spell/gargoyles",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 110
+      }
+    ]
+  },
+  {
+    "target": "core:spell/fire-giant",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 125
+      }
+    ]
+  },
+  {
+    "target": "core:spell/rift-fiend",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 350
+      }
+    ]
+  },
+  {
+    "target": "core:spell/doom-bolt",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 45
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4800
+      }
+    ]
+  },
+  {
+    "target": "core:spell/efreet",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 450
+      }
+    ]
+  },
+  {
+    "target": "core:spell/fire-storm",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 180
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 2800
+      }
+    ]
+  },
+  {
+    "target": "core:spell/elder-wyrm",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 500
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "target": "core:spell/hydra",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 480
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 11
+      }
+    ]
+  },
+  {
+    "target": "core:spell/meteor-storms",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 800
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 22000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/skeletons",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 160
+      }
+    ]
+  },
+  {
+    "target": "core:spell/darkness",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 20
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/life-drain",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/ghouls",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 88
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 380
+      }
+    ]
+  },
+  {
+    "target": "core:spell/black-prayer",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1600
+      }
+    ]
+  },
+  {
+    "target": "core:spell/shadow-stalker",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 225
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 900
+      }
+    ]
+  },
+  {
+    "target": "core:spell/shadow-demons",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 175
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 4
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 2140
+      }
+    ]
+  },
+  {
+    "target": "core:spell/evil-presence",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 180
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 2500
+      }
+    ]
+  },
+  {
+    "target": "core:spell/demon-lord",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 666
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 18
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 24000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/spring-of-life",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 120
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 4
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1280
+      }
+    ]
+  },
+  {
+    "target": "core:spell/lion-heart",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 600
+      }
+    ]
+  },
+  {
+    "target": "core:spell/angel",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 310
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 8
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/resurrection",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 325
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1600
+      }
+    ]
+  },
+  {
+    "target": "core:spell/incarnation",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 700
+      },
+      {
+        "op": "add",
+        "path": "/upkeep",
+        "value": 12
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 5500
+      }
+    ]
+  },
+  {
+    "target": "core:spell/battle-bears",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 55
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 1
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 260
+      }
+    ]
+  },
+  {
+    "target": "core:spell/sprites",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 80
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/giant-spiders",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 90
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:spell/ice-bolt",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 25
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 1280
+      }
+    ]
+  },
+  {
+    "target": "core:spell/cockatrices",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 150
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "target": "core:spell/stone-giant",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 275
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 5
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/iron-skin",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 24
+      },
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 120
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/gorgons",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 360
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 8
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4800
+      }
+    ]
+  },
+  {
+    "target": "core:spell/behemoth",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 480
+      }
+    ]
+  },
+  {
+    "target": "core:spell/nagas",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 320
+      }
+    ]
+  },
+  {
+    "target": "core:spell/flight",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:spell/air-elemental",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 4400
+      }
+    ]
+  },
+  {
+    "target": "core:spell/djinn",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 375
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "target": "core:spell/invisibility",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combatCost",
+        "value": 30
+      },
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 150
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:spell/wind-walking",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 200
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 5000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/haste",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 12000
+      }
+    ]
+  },
+  {
+    "target": "core:spell/storm-drake",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/overlandCost",
+        "value": 500
+      },
+      {
+        "op": "replace",
+        "path": "/upkeep",
+        "value": 15
+      },
+      {
+        "op": "replace",
+        "path": "/researchCost",
+        "value": 15000
+      }
+    ]
+  }
+]

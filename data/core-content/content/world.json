@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/world",
+    "nameKey": "core/rule-constants/world",
+    "descKey": "core/rule-constants/world/desc",
+    "values": {
+      "rivers": 10,
+      "encounterRecords": 99,
+      "encounterSlots": 102,
+      "capitalSpacingMin": 10,
+      "capitalSpacingMax": 15,
+      "capitalMaxSize": 8,
+      "aiCapitalMaxSizeMin": 7,
+      "aiCapitalMaxSizeMax": 8,
+      "capitalEdgeMin": 2,
+      "capitalEdgeMax": 36,
+      "neutralCitiesPerPlane": 15,
+      "neutralFortressSpacing": 5,
+      "neutralCitySpacing": 4
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/limits",
+    "nameKey": "core/rule-constants/limits",
+    "descKey": "core/rule-constants/limits/desc",
+    "values": {
+      "maxCities": 100,
+      "maxUnits": 1000,
+      "heroSlotsPerWizard": 6,
+      "unitsPerStack": 9
+    }
+  }
+]

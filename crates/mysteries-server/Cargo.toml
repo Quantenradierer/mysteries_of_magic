@@ -1,0 +1,61 @@
+[package]
+name = "mysteries-server"
+description = "Native game host: axum WebSocket server, one game actor per game, seat tokens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+# Exports the wire types to TypeScript (`pnpm types`, T-046). Off by default.
+[features]
+ts = ["dep:ts-rs", "mysteries-core/ts", "mysteries-session/ts"]
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+getrandom = "0.3"
+# Seat tokens are stored as SHA-256 hashes, passwords as salted PBKDF2 (T-834a).
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+sha2 = "0.10"
+subtle = "2"
+mysteries-ai = { path = "../mysteries-ai", features = ["std"] }
+mysteries-combat.workspace = true
+mysteries-core.workspace = true
+mysteries-modhost.workspace = true
+mysteries-persist.workspace = true
+mysteries-rules-core.workspace = true
+mysteries-session.workspace = true
+mysteries-std.workspace = true
+# The seat queries (T-828b) reuse the Worker's battle, unit and decision views.
+mysteries-wasm = { path = "../mysteries-wasm", features = ["session", "persist"] }
+mysteries-rules.workspace = true
+semver = { workspace = true, features = ["std"] }
+postcard.workspace = true
+rmp-serde.workspace = true
+serde.workspace = true
+serde_json = "1"
+# Reads the zip bundles of mods (T-122); the same crate and features as `mysteries-mod`.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "sync", "time"] }
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+# Paused, mocked time for the turn timer tests (AT-MP-04).
+tokio = { version = "1", features = ["test-util"] }
+mysteries-map.workspace = true
+# The test content's unit records, for the setup's combat profiles (T-046f).
+mysteries-scenarios = { path = "../mysteries-scenarios" }
+# The seat's view core, checked against the server's frames (T-046c, design).
+mysteries-wasm = { path = "../mysteries-wasm", features = ["session", "persist", "view"] }
+tokio-tungstenite = "0.27"
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "mysteries_server"
+path = "tests/main.rs"

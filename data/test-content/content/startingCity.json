@@ -1,0 +1,19 @@
+[
+  {
+    "kind": "startingCity",
+    "id": "test:startingCity/capital",
+    "nameKey": "test/starting-city/capital",
+    "descKey": "test/starting-city/capital/desc",
+    "population": 4,
+    "farmers": 3,
+    "fortress": true,
+    "buildings": [
+      "test:building/barracks",
+      "test:building/granary"
+    ],
+    "units": [
+      "test:unit/spearman",
+      "test:unit/swordsman"
+    ]
+  }
+]

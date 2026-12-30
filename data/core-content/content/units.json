@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/weapons",
+    "nameKey": "core/rule-constants/weapons",
+    "descKey": "core/rule-constants/weapons/desc",
+    "values": {
+      "weaponGradeToHit1": 10,
+      "weaponGradeToHit2": 10,
+      "weaponGradeToHit3": 10,
+      "weaponGradeAttack1": 0,
+      "weaponGradeAttack2": 1,
+      "weaponGradeAttack3": 2,
+      "weaponGradeDefence1": 0,
+      "weaponGradeDefence2": 1,
+      "weaponGradeDefence3": 2,
+      "alchemyWizardTraitWeaponGrade": 1
+    }
+  }
+]

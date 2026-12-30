@@ -1,0 +1,23 @@
+/target/
+node_modules/
+dist/
+pkg/
+packages/client-web/src/wasm/
+packages/client-web/src/wasm-session/
+packages/client-web/src/wasm-mapgen/
+packages/client-web/src/wasm-view/
+packages/client-web/src/wasm-ai/
+# The recorded golden save (T-041, ADR-0790) is committed; other saves are not.
+.env
+.claude/settings.local.json
+test-results/
+playwright-report/
+.orchestrator/
+.claude/worktrees/
+packages/client-web/src/wasm-mods/
+packages/client-web/src/wasm-editor/
+packages/skins/*/build/
+bug-reports/
+*.myst
+!fixtures/*.myst
+!fixtures/saves/*.myst

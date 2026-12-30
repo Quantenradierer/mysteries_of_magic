@@ -1,0 +1,627 @@
+[
+  {
+    "kind": "spell",
+    "id": "core:spell/corruption",
+    "nameKey": "core/spell/corruption",
+    "descKey": "core/spell/corruption/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "overland instant (terrain)",
+    "overlandCost": 40,
+    "targets": "tile",
+    "effects": [
+      "overland:corruption"
+    ],
+    "researchCost": 100
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/disrupt",
+    "nameKey": "core/spell/disrupt",
+    "descKey": "core/spell/disrupt/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "combat instant (walls)",
+    "combatCost": 15,
+    "effects": [
+      "combat:breach"
+    ],
+    "researchCost": 40
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/eldritch-weapon",
+    "nameKey": "core/spell/eldritch-weapon",
+    "descKey": "core/spell/eldritch-weapon/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 15,
+    "overlandCost": 75,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "researchCost": 130
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/fire-bolt",
+    "nameKey": "core/spell/fire-bolt",
+    "descKey": "core/spell/fire-bolt/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 5,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=5,single,mana=1"
+    ],
+    "researchCost": 60
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/fire-elemental",
+    "nameKey": "core/spell/fire-elemental",
+    "descKey": "core/spell/fire-elemental/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "combat summoning",
+    "combatCost": 20,
+    "effects": [
+      "combat:summon=core:unit/fire-elemental"
+    ],
+    "researchCost": 250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/hell-hounds",
+    "nameKey": "core/spell/hell-hounds",
+    "descKey": "core/spell/hell-hounds/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 40,
+    "upkeep": 1,
+    "effects": [
+      "summon:core:unit/hell-hounds"
+    ],
+    "researchCost": 80
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/shatter",
+    "nameKey": "core/spell/shatter",
+    "descKey": "core/spell/shatter/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "combat unit curse",
+    "combatCost": 15,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=0",
+      "combat:status=shatter",
+      "combat:target=normal"
+    ],
+    "researchCost": 190
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wall-of-fire",
+    "nameKey": "core/spell/wall-of-fire",
+    "descKey": "core/spell/wall-of-fire/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "city enchantment",
+    "combatCost": 30,
+    "overlandCost": 150,
+    "upkeep": 2,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:fireWall"
+    ],
+    "researchCost": 160
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/warp-creature",
+    "nameKey": "core/spell/warp-creature",
+    "descKey": "core/spell/warp-creature/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "combat unit curse",
+    "combatCost": 18,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-1",
+      "combat:special=warp-creature"
+    ],
+    "researchCost": 220
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/rotted-wood",
+    "nameKey": "core/spell/rotted-wood",
+    "descKey": "core/spell/rotted-wood/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 10,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:drain-ammo"
+    ],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/chaos-channels",
+    "nameKey": "core/spell/chaos-channels",
+    "descKey": "core/spell/chaos-channels/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "unit enchantment (permanent)",
+    "overlandCost": 50,
+    "targets": "own-unit",
+    "effects": [
+      "overland:chaosChannels"
+    ],
+    "researchCost": 400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/chimeras",
+    "nameKey": "core/spell/chimeras",
+    "descKey": "core/spell/chimeras/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 350,
+    "upkeep": 10,
+    "effects": [
+      "summon:core:unit/chimeras"
+    ],
+    "researchCost": 800
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/dread-bat",
+    "nameKey": "core/spell/dread-bat",
+    "descKey": "core/spell/dread-bat/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 300,
+    "upkeep": 8,
+    "effects": [
+      "summon:core:unit/dread-bat"
+    ],
+    "researchCost": 620
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/fire-giant",
+    "nameKey": "core/spell/fire-giant",
+    "descKey": "core/spell/fire-giant/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 150,
+    "upkeep": 3,
+    "effects": [
+      "summon:core:unit/fire-giant"
+    ],
+    "researchCost": 350
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/fireball",
+    "nameKey": "core/spell/fireball",
+    "descKey": "core/spell/fireball/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 15,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=5,area,mana=3"
+    ],
+    "researchCost": 560
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/flame-blade",
+    "nameKey": "core/spell/flame-blade",
+    "descKey": "core/spell/flame-blade/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "combatCost": 25,
+    "overlandCost": 125,
+    "upkeep": 2,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:modifier=unitMelee,2",
+      "combat:modifier=unitRanged,2"
+    ],
+    "researchCost": 450
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/gargoyles",
+    "nameKey": "core/spell/gargoyles",
+    "descKey": "core/spell/gargoyles/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 200,
+    "upkeep": 5,
+    "effects": [
+      "summon:core:unit/gargoyles"
+    ],
+    "researchCost": 500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/immolation",
+    "nameKey": "core/spell/immolation",
+    "descKey": "core/spell/immolation/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "combatCost": 30,
+    "overlandCost": 150,
+    "upkeep": 2,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "combat:ability=core:ability/immolation"
+    ],
+    "researchCost": 740
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/lightning-bolt",
+    "nameKey": "core/spell/lightning-bolt",
+    "descKey": "core/spell/lightning-bolt/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 10,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=10,pierce,mana=1"
+    ],
+    "researchCost": 300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/raise-volcano",
+    "nameKey": "core/spell/raise-volcano",
+    "descKey": "core/spell/raise-volcano/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "uncommon",
+    "category": "overland instant (terrain)",
+    "overlandCost": 200,
+    "targets": "tile",
+    "effects": [
+      "overland:raiseVolcano"
+    ],
+    "researchCost": 680
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/chaos-rift",
+    "nameKey": "core/spell/chaos-rift",
+    "descKey": "core/spell/chaos-rift/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "city curse",
+    "overlandCost": 300,
+    "upkeep": 10,
+    "targets": "enemy-city",
+    "enchantment": true,
+    "effects": [
+      "city:lightning=5",
+      "city:buildingLossPct=5",
+      "city:outpostChaosRift"
+    ],
+    "researchCost": 1700
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/rift-fiend",
+    "nameKey": "core/spell/rift-fiend",
+    "descKey": "core/spell/rift-fiend/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 500,
+    "upkeep": 12,
+    "effects": [
+      "summon:core:unit/rift-fiend"
+    ],
+    "researchCost": 1040
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/doom-bolt",
+    "nameKey": "core/spell/doom-bolt",
+    "descKey": "core/spell/doom-bolt/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 40,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=10,fixed"
+    ],
+    "researchCost": 1120
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/efreet",
+    "nameKey": "core/spell/efreet",
+    "descKey": "core/spell/efreet/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 550,
+    "upkeep": 15,
+    "effects": [
+      "summon:core:unit/efreet"
+    ],
+    "researchCost": 1300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/fire-storm",
+    "nameKey": "core/spell/fire-storm",
+    "descKey": "core/spell/fire-storm/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "overland instant",
+    "overlandCost": 250,
+    "targets": "enemy-unit",
+    "effects": [
+      "overland:stackDamage=15"
+    ],
+    "researchCost": 1400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/flame-strike",
+    "nameKey": "core/spell/flame-strike",
+    "descKey": "core/spell/flame-strike/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 60,
+    "effects": [
+      "combat:attack=15,all"
+    ],
+    "researchCost": 1600
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/magic-vortex",
+    "nameKey": "core/spell/magic-vortex",
+    "descKey": "core/spell/magic-vortex/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "combat summoning",
+    "combatCost": 50,
+    "effects": [
+      "combat:battlefield",
+      "combat:special=magic-vortex"
+    ],
+    "researchCost": 1200
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/metal-fires",
+    "nameKey": "core/spell/metal-fires",
+    "descKey": "core/spell/metal-fires/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "combat enchantment",
+    "combatCost": 40,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 960
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/warp-lightning",
+    "nameKey": "core/spell/warp-lightning",
+    "descKey": "core/spell/warp-lightning/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 35,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=10,series"
+    ],
+    "researchCost": 880
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/warp-reality",
+    "nameKey": "core/spell/warp-reality",
+    "descKey": "core/spell/warp-reality/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "rare",
+    "category": "combat enchantment",
+    "combatCost": 50,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 1500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/armageddon",
+    "nameKey": "core/spell/armageddon",
+    "descKey": "core/spell/armageddon/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1250,
+    "upkeep": 40,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:rebelsRival=2",
+      "global:armageddon=3"
+    ],
+    "researchCost": 6000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/call-chaos",
+    "nameKey": "core/spell/call-chaos",
+    "descKey": "core/spell/call-chaos/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "combat instant",
+    "combatCost": 75,
+    "effects": [
+      "combat:chaos"
+    ],
+    "researchCost": 3000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/call-the-void",
+    "nameKey": "core/spell/call-the-void",
+    "descKey": "core/spell/call-the-void/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "overland instant",
+    "overlandCost": 500,
+    "targets": "enemy-city",
+    "effects": [
+      "overland:cityStrike=10,50,50,2,0,50"
+    ],
+    "researchCost": 5000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/chaos-surge",
+    "nameKey": "core/spell/chaos-surge",
+    "descKey": "core/spell/chaos-surge/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1000,
+    "upkeep": 40,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:chaosSurge=2"
+    ],
+    "researchCost": 3500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/disintegrate",
+    "nameKey": "core/spell/disintegrate",
+    "descKey": "core/spell/disintegrate/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "combat instant",
+    "combatCost": 50,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:disintegrate"
+    ],
+    "researchCost": 2000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/doom-mastery",
+    "nameKey": "core/spell/doom-mastery",
+    "descKey": "core/spell/doom-mastery/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1100,
+    "upkeep": 15,
+    "global": true,
+    "enchantment": true,
+    "effects": [],
+    "researchCost": 4000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/elder-wyrm",
+    "nameKey": "core/spell/elder-wyrm",
+    "descKey": "core/spell/elder-wyrm/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 900,
+    "upkeep": 30,
+    "effects": [
+      "summon:core:unit/elder-wyrm"
+    ],
+    "researchCost": 4500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/great-wasting",
+    "nameKey": "core/spell/great-wasting",
+    "descKey": "core/spell/great-wasting/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1000,
+    "upkeep": 20,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:rebelsRival=1",
+      "global:greatWasting=3"
+    ],
+    "researchCost": 2500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/hydra",
+    "nameKey": "core/spell/hydra",
+    "descKey": "core/spell/hydra/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 650,
+    "upkeep": 14,
+    "effects": [
+      "summon:core:unit/hydra"
+    ],
+    "researchCost": 1850
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/meteor-storms",
+    "nameKey": "core/spell/meteor-storms",
+    "descKey": "core/spell/meteor-storms/desc",
+    "realm": "core:realm/chaos",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 900,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:meteorStorms=3"
+    ],
+    "researchCost": 2250
+  }
+]

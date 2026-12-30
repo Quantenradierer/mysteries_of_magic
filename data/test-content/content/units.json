@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "race",
+    "id": "test:race/plainsfolk",
+    "nameKey": "test/race/plainsfolk",
+    "descKey": "test/race/plainsfolk/desc",
+    "hireCost": 3,
+    "growth": 2,
+    "power": 2
+  },
+  {
+    "kind": "race",
+    "id": "test:race/hillfolk",
+    "nameKey": "test/race/hillfolk",
+    "descKey": "test/race/hillfolk/desc",
+    "hireCost": 3,
+    "production": 3,
+    "power": 1
+  },
+  {
+    "kind": "unit",
+    "id": "test:unit/spearman",
+    "nameKey": "test/unit/spearman",
+    "descKey": "test/unit/spearman/desc",
+    "cost": 20,
+    "moves": 1,
+    "race": "test:race/plainsfolk",
+    "realm": "test:realm/death",
+    "combat": {
+      "figures": 1,
+      "hits": 1,
+      "melee": 1,
+      "defence": 0
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "test:unit/swordsman",
+    "nameKey": "test/unit/swordsman",
+    "descKey": "test/unit/swordsman/desc",
+    "cost": 30,
+    "moves": 1,
+    "race": "test:race/plainsfolk"
+  },
+  {
+    "kind": "race",
+    "id": "test:race/standard",
+    "nameKey": "test/race/standard",
+    "descKey": "test/race/standard/desc",
+    "hireCost": 0,
+    "availability": "false",
+    "standard": true
+  },
+  {
+    "kind": "unit",
+    "id": "test:unit/militia",
+    "nameKey": "test/unit/militia",
+    "descKey": "test/unit/militia/desc",
+    "cost": 10,
+    "moves": 1,
+    "race": "test:race/standard"
+  },
+  {
+    "kind": "unit",
+    "id": "test:unit/pikeman",
+    "nameKey": "test/unit/pikeman",
+    "descKey": "test/unit/pikeman/desc",
+    "cost": 25,
+    "moves": 1,
+    "race": "test:race/plainsfolk",
+    "requires": [
+      "test:building/sawmill"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "test:unit/settlers",
+    "nameKey": "test/unit/settlers",
+    "descKey": "test/unit/settlers/desc",
+    "cost": 30,
+    "moves": 1,
+    "race": "test:race/plainsfolk",
+    "combat": {
+      "figures": 1,
+      "hits": 1,
+      "melee": 0,
+      "defence": 0
+    },
+    "foundsCity": true,
+    "costsPopulation": 1
+  }
+]

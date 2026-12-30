@@ -1,0 +1,72 @@
+{
+  "description": "One recorded game for T-025b: the native save bytes must equal the WASM save bytes (crates/mysteries-wasm/tests/save_bytes.rs, packages/client-web/scripts/save-node.mjs). Re-record with `cargo test -p mysteries-wasm --test save_bytes -- --ignored record_fixture` only on purpose, with the reason in the commit message.",
+  "seed": "7",
+  "width": 60,
+  "height": 40,
+  "debug": true,
+  "controllers": [
+    [
+      0,
+      "local"
+    ],
+    [
+      1,
+      "remote"
+    ]
+  ],
+  "title": "wasm save",
+  "saved_at": "2026-12-03T10:00:00Z",
+  "log": [
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "SetSeat",
+        "seat": 0,
+        "controller": {
+          "k": "LocalHuman"
+        }
+      }
+    },
+    {
+      "seat": 1,
+      "cmd": {
+        "t": "SetSeat",
+        "seat": 1,
+        "controller": {
+          "k": "RemoteHuman"
+        }
+      }
+    },
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "CreateWizard",
+        "seat": 0
+      }
+    },
+    {
+      "seat": 1,
+      "cmd": {
+        "t": "CreateWizard",
+        "seat": 1
+      }
+    },
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "Spawn",
+        "x": 3,
+        "y": 0
+      }
+    },
+    {
+      "seat": 0,
+      "cmd": {
+        "t": "Roll",
+        "sides": 20
+      }
+    }
+  ],
+  "hash": "12904762671943679822",
+  "save_hex": "8d00000088a56d61676963944d595354a6666f726d617403a6656e67696e65a5302e302e31a46c6f636b83a6656e67696e65a5302e302e31a46d6f647390a76f7074696f6e7380a47475726e01a573656174738200a56c6f63616c01a672656d6f7465a57469746c65a97761736d2073617665a873617665645f6174b4323032362d31322d30335431303a30303a30305a8d903b4ec34010868928b80087a0dcf7ae251a9486822a2928a3255ed90b7ec5bb56808e47fa54f456e20442ca1c00890370190ec0063b1248c842dbec68fef9fef9675219658b6c32374af907d558fb363c5e844a07a13daa7c755104efcf891a0f0219abb7b54eb4d5321a84d2841fa3cfcb6ac94e362f26919909536ba68b6d4399e92c4a83a7c79951a31238b4b47b954eb2c2de9776d94de35826fe6c18fb0faeec2bdb77825ab51aa689cdd32852f95d79b53a4b87323a2d9c7cbe056f20044810423c4221730fb857bbc0eff9cebf5c3abf5d5e7b2a4eadfa69c3b1073d86b073838052ec3eb50d6a09e3ca7537776d75ae6f65eed7d286882803140ace1d98038808153511b72cfe27b1d3108187916000730a21e582bb2d6b22693f78d5cfe43829aff7cb9bdd720c332108e30820ca21069c3571697bdc79cfddb032da57e67097d303c48d330e3d8219f704425f"
+}

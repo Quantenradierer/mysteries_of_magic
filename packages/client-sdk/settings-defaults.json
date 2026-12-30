@@ -1,0 +1,78 @@
+{
+  "groups": [
+    {
+      "id": "sound",
+      "toggles": [
+        "sound_effects",
+        "background_music",
+        "event_music"
+      ]
+    },
+    {
+      "id": "messages",
+      "toggles": [
+        "city_spell_events",
+        "overland_spell_events",
+        "summoning_events",
+        "end_of_turn_summary",
+        "raze_city",
+        "random_events",
+        "end_of_turn_wait"
+      ]
+    },
+    {
+      "id": "combat",
+      "toggles": [
+        "strategic_combat_only",
+        "auto_unit_information",
+        "movement_animations"
+      ]
+    },
+    {
+      "id": "display",
+      "toggles": [
+        "enemy_moves",
+        "enemy_spells",
+        "spell_book_ordering",
+        "spell_animations",
+        "show_node_owners",
+        "expanding_help",
+        "coach_marks"
+      ]
+    }
+  ],
+  "toggles": {
+    "sound_effects": true,
+    "background_music": false,
+    "event_music": false,
+    "city_spell_events": true,
+    "overland_spell_events": true,
+    "summoning_events": true,
+    "end_of_turn_summary": true,
+    "raze_city": true,
+    "random_events": true,
+    "fog_of_war": true,
+    "end_of_turn_wait": true,
+    "strategic_combat_only": false,
+    "auto_unit_information": true,
+    "movement_animations": true,
+    "enemy_moves": true,
+    "enemy_spells": true,
+    "spell_book_ordering": true,
+    "spell_animations": true,
+    "show_node_owners": true,
+    "expanding_help": true,
+    "coach_marks": true
+  },
+  "ruleOptions": {
+    "raze_city": "core:option/raze-city",
+    "strategic_combat_only": "core:option/strategic-combat-only"
+  },
+  "newGame": {
+    "intro": true,
+    "difficulty": "core:difficulty/normal",
+    "opponents": 4,
+    "magic": "normal",
+    "land": "medium"
+  }
+}

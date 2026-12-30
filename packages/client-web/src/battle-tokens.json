@@ -1,0 +1,5 @@
+{
+  "flying": "core:ability/swimming-sailing-flying",
+  "wallCrusher": "core:ability/wall-crusher",
+  "haste": "core:spell/haste"
+}

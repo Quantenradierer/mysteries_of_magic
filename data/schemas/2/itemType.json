@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ItemType",
+  "description": "An item type (ITM-01): the slot kind an item of this type takes in a hero, and its base cost.",
+  "type": "object",
+  "properties": {
+    "baseCost": {
+      "description": "The mana an item of this type costs before its powers are added.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "slot": {
+      "description": "The slot kind an item of this type occupies, e.g. `test:slot/hand`. Hero classes list the\nslot kinds they have (`mysteries_rules_core::items::hero_slots`).",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slot",
+    "baseCost"
+  ]
+}

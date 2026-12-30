@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ItemPower",
+  "description": "An item power (ITM-02): a power an item can carry, its cost and its requirements, and the\nstat bonuses it gives the holder.",
+  "type": "object",
+  "properties": {
+    "allowedOn": {
+      "description": "The `itemType` records this power may be forged onto (ITM-02, T-819). Empty means any item type.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "charges": {
+      "description": "The casts of `spell` per battle, without the wizard's mana (ITM-06). Zero means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "cost": {
+      "description": "The mana the power adds to an item's cost.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "group": {
+      "description": "Set on a numeric stat tier (ITM-02): an item takes one power of a group, the bonus is\nwritten on the forged item, and the stat `attack` follows the item type.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "minBooks": {
+      "description": "The number of magic books a wizard needs to forge the power. Absent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "realm": {
+      "description": "The realm a wizard needs to forge the power. Absent means any realm.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "spell": {
+      "description": "The combat spell record the power lets the holder cast (ITM-06). Absent means none.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "stats": {
+      "description": "The stat bonuses the holder gets while it carries the item. Empty means none.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StatBonus"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "cost"
+  ],
+  "$defs": {
+    "StatBonus": {
+      "description": "One effect of an item power on its holder: `bonus` is added to the stat named `stat`\n(`mysteries_rules_core::items::stat_by_name` names the stats an item can change).",
+      "type": "object",
+      "properties": {
+        "bonus": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "stat": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "stat",
+        "bonus"
+      ]
+    }
+  }
+}

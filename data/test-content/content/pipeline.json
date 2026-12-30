@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "turnPipeline",
+    "id": "test:turnPipeline/core",
+    "nameKey": "test/turn-pipeline/core",
+    "descKey": "test/turn-pipeline/core/desc",
+    "phases": [
+      {
+        "id": "test:phase/noop",
+        "rule": "test:noop"
+      },
+      {
+        "id": "test:phase/counter",
+        "rule": "test:counter"
+      },
+      {
+        "id": "test:phase/gold",
+        "rule": "core:gold"
+      },
+      {
+        "id": "test:phase/research",
+        "rule": "core:research"
+      },
+      {
+        "id": "test:phase/upkeep",
+        "rule": "core:upkeep"
+      },
+      {
+        "id": "test:phase/outposts",
+        "rule": "core:outposts"
+      },
+      {
+        "id": "test:phase/cities",
+        "rule": "core:cities"
+      },
+      {
+        "id": "test:phase/spellCasting",
+        "rule": "core:spellCasting"
+      },
+      {
+        "id": "test:phase/xp",
+        "rule": "core:xp"
+      },
+      {
+        "id": "test:phase/heal",
+        "rule": "core:heal"
+      },
+      {
+        "id": "test:phase/caps",
+        "rule": "core:caps"
+      },
+      {
+        "id": "test:phase/turnStart",
+        "rule": "core:turnStart"
+      }
+    ]
+  }
+]

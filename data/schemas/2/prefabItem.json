@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrefabItem",
+  "description": "A Core/modded premade magic relic (ITM-04, ITM-07, WLD-36, EVT-05; T-810a, design).",
+  "type": "object",
+  "properties": {
+    "charges": {
+      "description": "Charges per battle for `spell` (ITM-06, T-819). Zero means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "descKey": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "id": {
+      "type": "string"
+    },
+    "itemType": {
+      "description": "The `itemType` record this prefab instantiates (e.g. `core:itemType/sword`).",
+      "type": "string"
+    },
+    "nameKey": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "powers": {
+      "description": "The `itemPower` records carried by this prefab.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "requiresBooks": {
+      "description": "Realm book requirements (`realm -> min books`) needed for this prefab to be offered.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "uint32",
+        "minimum": 0
+      },
+      "default": {}
+    },
+    "spell": {
+      "description": "Embedded combat spell cast from charges per battle (ITM-06, T-819). Absent means none.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "value": {
+      "description": "Value in mana/gold used for merchant pricing and lair treasure tiers.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "itemType",
+    "value"
+  ]
+}

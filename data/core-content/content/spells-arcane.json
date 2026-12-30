@@ -1,0 +1,195 @@
+[
+  {
+    "kind": "spell",
+    "id": "core:spell/dispel-magic",
+    "nameKey": "core/spell/dispel-magic",
+    "descKey": "core/spell/dispel-magic/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "common",
+    "category": "combat or overland dispel",
+    "combatCost": 10,
+    "overlandCost": 10,
+    "effects": [
+      "dispel:unit"
+    ],
+    "researchCost": 100
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/magic-spirit",
+    "nameKey": "core/spell/magic-spirit",
+    "descKey": "core/spell/magic-spirit/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 30,
+    "upkeep": 1,
+    "effects": [
+      "summon:core:unit/magic-spirit"
+    ],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/rite-of-recall",
+    "nameKey": "core/spell/rite-of-recall",
+    "descKey": "core/spell/rite-of-recall/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "common",
+    "category": "special",
+    "overlandCost": 1000,
+    "effects": [],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/summoning-circle",
+    "nameKey": "core/spell/summoning-circle",
+    "descKey": "core/spell/summoning-circle/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "common",
+    "category": "overland instant (move circle)",
+    "overlandCost": 50,
+    "targets": "own-city",
+    "effects": [
+      "overland:moveCircle"
+    ],
+    "researchCost": 150
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/detect-magic",
+    "nameKey": "core/spell/detect-magic",
+    "descKey": "core/spell/detect-magic/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "uncommon",
+    "category": "global enchantment",
+    "overlandCost": 200,
+    "upkeep": 5,
+    "enchantment": true,
+    "global": true,
+    "effects": [],
+    "researchCost": 400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/disenchant-area",
+    "nameKey": "core/spell/disenchant-area",
+    "descKey": "core/spell/disenchant-area/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "uncommon",
+    "category": "overland instant (area dispel)",
+    "overlandCost": 50,
+    "targets": "tile",
+    "effects": [
+      "dispel:area"
+    ],
+    "researchCost": 300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/enchant-item",
+    "nameKey": "core/spell/enchant-item",
+    "descKey": "core/spell/enchant-item/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "uncommon",
+    "category": "item creation (powers ≤ 200)",
+    "effects": [],
+    "researchCost": 450
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/recall-hero",
+    "nameKey": "core/spell/recall-hero",
+    "descKey": "core/spell/recall-hero/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "uncommon",
+    "category": "combat instant",
+    "combatCost": 20,
+    "effects": [
+      "combat:recall"
+    ],
+    "researchCost": 350
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/call-champion",
+    "nameKey": "core/spell/call-champion",
+    "descKey": "core/spell/call-champion/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 300,
+    "effects": [
+      "overland:summonHero=0,24"
+    ],
+    "researchCost": 500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/all-seeing",
+    "nameKey": "core/spell/all-seeing",
+    "descKey": "core/spell/all-seeing/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "rare",
+    "category": "global enchantment",
+    "overlandCost": 500,
+    "upkeep": 3,
+    "enchantment": true,
+    "global": true,
+    "effects": [],
+    "researchCost": 700
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/forge-relic",
+    "nameKey": "core/spell/forge-relic",
+    "descKey": "core/spell/forge-relic/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "rare",
+    "category": "item creation (any cost)",
+    "effects": [],
+    "researchCost": 1000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/sever-magic",
+    "nameKey": "core/spell/sever-magic",
+    "descKey": "core/spell/sever-magic/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "rare",
+    "category": "overland instant (dispel global)",
+    "overlandCost": 200,
+    "targets": "enemy-enchantment",
+    "effects": [
+      "dispel:global"
+    ],
+    "researchCost": 750
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/call-legend",
+    "nameKey": "core/spell/call-legend",
+    "descKey": "core/spell/call-legend/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 750,
+    "effects": [
+      "overland:summonHero=24,34"
+    ],
+    "researchCost": 1250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/spell-of-dominion",
+    "nameKey": "core/spell/spell-of-dominion",
+    "descKey": "core/spell/spell-of-dominion/desc",
+    "realm": "core:realm/arcane",
+    "rarity": "veryRare",
+    "category": "special (victory)",
+    "overlandCost": 5000,
+    "effects": [],
+    "researchCost": 60000
+  }
+]

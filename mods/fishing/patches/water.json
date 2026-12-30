@@ -1,0 +1,12 @@
+[
+  {
+    "target": "core:terrain/ocean",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/foodTenths",
+        "value": 5
+      }
+    ]
+  }
+]

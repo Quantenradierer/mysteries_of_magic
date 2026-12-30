@@ -1,0 +1,8 @@
+{
+  "nextTurn": "next-turn", "goTo": "go-to", "wait": "wait", "patrol": "patrol", "explore": "explore", "sentry": "sentry", "done": "done", "clearOrder": "clear-order",
+  "build": "build", "purify": "purify", "meld": "meld", "buildRoad": "build-road", "autoRoad": "auto-road", "explain": "explain", "keys": "keys",
+  "topGame": "top-game", "topSpells": "top-spells", "topArmies": "top-armies", "topCities": "top-cities",
+  "topMagic": "top-magic", "topWizards": "top-wizards", "atlas": "atlas", "survey": "survey", "treasury": "treasury", "news": "news", "topPlane": "top-plane", "setBuild": "set-build", "close": "close",
+  "farmersMore": "farmers-more", "farmersLess": "farmers-less", "sell": "sell", "buy": "buy",
+  "cancelEnchantment": "cancel-enchantment"
+}

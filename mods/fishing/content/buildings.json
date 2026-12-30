@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "building",
+    "id": "fishing:building/fishermens-guild",
+    "nameKey": "fishing/building/fishermens-guild",
+    "descKey": "fishing/building/fishermens-guild/desc",
+    "cost": 60,
+    "upkeep": 1,
+    "requires": [
+      "core:building/masons-hall"
+    ],
+    "races": [],
+    "denyRaces": [],
+    "needsAdjacent": [
+      "core:terrain/ocean",
+      "core:terrain/shore"
+    ],
+    "terrainFoodTenths": {
+      "core:terrain/ocean": 5,
+      "core:terrain/shore": 5
+    }
+  }
+]

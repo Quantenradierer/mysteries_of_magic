@@ -1,0 +1,9 @@
+# TLS terminates here; Caddy gets and renews the certificate for MYSTERIES_DOMAIN by itself.
+# WebSocket upgrades (/games/{id}/ws) pass through reverse_proxy without extra settings.
+{$MYSTERIES_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy server:8080 {
+		health_uri /health
+		health_interval 30s
+	}
+}

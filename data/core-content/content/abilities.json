@@ -1,0 +1,405 @@
+[
+  {
+    "kind": "ability",
+    "id": "core:ability/agility",
+    "name": "Agility",
+    "effect": "+1 defence per hero level",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/spellcraft",
+    "name": "Spellcraft",
+    "effect": "+1 magic ranged strength per hero level",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/armour-piercing",
+    "name": "Armour Piercing",
+    "effect": "Defender uses half its shields, rounded down"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/marshal",
+    "name": "Marshal",
+    "effect": "Normal units in the stack gain 2 XP per hero level each turn",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/swordmaster",
+    "name": "Swordmaster",
+    "effect": "+10% to-hit per 2 hero levels",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/bonus-to-hit",
+    "name": "Bonus to Hit (+n)",
+    "effect": "+10% to-hit per point"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/caster-spell-caster",
+    "name": "Caster / Spell Caster",
+    "effect": "Own mana pool of 2.5 × (casting skill + 1) per level, each Caster pick adding 1 skill (standard), for combat spells; half adds to the wizard's skill in the fortress city",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/cause-fear",
+    "name": "Cause Fear",
+    "effect": "Enemies that fail resistance may not attack in melee"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/charmed",
+    "name": "Charmed",
+    "effect": "Always passes resistance rolls",
+    "resistance": [
+      {
+        "bonus": 30
+      }
+    ],
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/constitution",
+    "name": "Constitution",
+    "effect": "+1 hit per hero level",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/construction",
+    "name": "Construction",
+    "effect": "Builds roads (2–8 turns per tile by terrain, faster with more engineers)"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/create-outpost",
+    "name": "Create Outpost",
+    "effect": "Founds a city"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/create-undead",
+    "name": "Create Undead",
+    "effect": "Units it kills that lost over half their hits rise as undead for its owner"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/creature-summoning",
+    "name": "Creature Summoning",
+    "effect": "Summons a creature in battle instead of attacking"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/death-gaze",
+    "name": "Death Gaze (−n)",
+    "effect": "Before melee, adjacent enemies resist at −n or die"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/death-touch",
+    "name": "Death Touch",
+    "effect": "After melee, enemies resist or die"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/doom-gaze",
+    "name": "Doom Gaze (n)",
+    "effect": "Before melee, n damage that ignores defence"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/fire-breath-lightning-breath",
+    "name": "Fire Breath / Lightning Breath (n)",
+    "effect": "Before melee when attacking; no counter-attack; lightning is armour piercing"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/fire-cold-poison-stoning-death-illusion-immunity",
+    "name": "Fire / Cold / Poison / Stoning / Death / Illusion Immunity",
+    "effect": "Ignores that attack type; Illusion Immunity also sees invisible units"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/first-strike",
+    "name": "First Strike",
+    "effect": "Strikes before the defender when attacking"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/forester",
+    "name": "Forester",
+    "effect": "Stack moves through forest at 1 MP"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/healer",
+    "name": "Healer",
+    "effect": "Stack heals an extra 20% per turn"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/holy-bonus",
+    "name": "Holy Bonus (n)",
+    "effect": "Friendly units in battle get +n attack, defence and resistance (best only)"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/illusion",
+    "name": "Illusion",
+    "effect": "Attack ignores the defender's shields"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/immolation",
+    "name": "Immolation",
+    "effect": "Fire attack on each adjacent enemy during melee"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/inherent-spell-knowledge",
+    "name": "Inherent Spell Knowledge",
+    "effect": "Extra combat spells",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/innate-spell",
+    "name": "Innate spell",
+    "effect": "Casts a named spell once per battle"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/invisibility",
+    "name": "Invisibility",
+    "effect": "Enemies −10% to-hit; ranged attacks only from adjacent tiles"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/large-shield",
+    "name": "Large Shield",
+    "effect": "+2 defence against ranged and breath attacks"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/leadership",
+    "name": "Leadership",
+    "effect": "+1 attack per 3 hero levels to normal units in the stack (best only)",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/legendary",
+    "name": "Legendary",
+    "effect": "+fame per hero level while serving and better mercenaries",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/life-steal",
+    "name": "Life Steal (−n)",
+    "effect": "Drains hits on a failed resistance roll and heals the attacker"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/long-range",
+    "name": "Long Range",
+    "effect": "Missile penalty capped at −10%"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/lucky",
+    "name": "Lucky",
+    "effect": "+10% to hit, block and resist"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/magic-immunity",
+    "name": "Magic Immunity",
+    "effect": "Unaffected by spells; ranged magic counts 50 shields",
+    "resistance": [
+      {
+        "bonus": 30,
+        "against": [
+          "core:realm/nature",
+          "core:realm/chaos",
+          "core:realm/death"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/bind-to-nexus",
+    "name": "Bind to Nexus",
+    "effect": "Spirit claims a cleared node"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/might",
+    "name": "Might",
+    "effect": "+1 attack per hero level",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/missile-immunity",
+    "name": "Missile Immunity",
+    "effect": "Missile attacks count 50 shields"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/mountaineer",
+    "name": "Mountaineer",
+    "effect": "Stack moves through hills and mountains at 1 MP"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/negate-first-strike",
+    "name": "Negate First Strike",
+    "effect": "Cancels the attacker's First Strike"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/noble",
+    "name": "Noble",
+    "effect": "No upkeep; +10 gold per turn",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/non-corporeal",
+    "name": "Non-corporeal",
+    "effect": "1 MP per tile overland; passes walls"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/pathfinding",
+    "name": "Pathfinding",
+    "effect": "Stack moves 1 MP per tile on any land"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/plane-shift-planar-travel",
+    "name": "Plane Shift / Planar Travel",
+    "effect": "Moves between Solarius and Lunarius"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/poison",
+    "name": "Poison (n)",
+    "effect": "n poison damage, resisted per point"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/devout",
+    "name": "Devout",
+    "effect": "+resistance per hero level to friendly units (best only)",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/purify",
+    "name": "Purify",
+    "effect": "Removes corruption from a tile over 4 turns (10 unit-turns per the spec)"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/regeneration",
+    "name": "Regeneration",
+    "effect": "Heals 1 hit per combat turn and fully after battle; revives after a won battle"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/resistance-to-all",
+    "name": "Resistance to All (n)",
+    "effect": "Friendly units in battle +n resistance (best only)"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/sage",
+    "name": "Sage",
+    "effect": "+3 research per hero level",
+    "heroOnly": true,
+    "superFormBonusPct": 50
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/scouting",
+    "name": "Scouting (n)",
+    "effect": "Sees n tiles overland"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/stoning-gaze-touch",
+    "name": "Stoning Gaze / Touch (−n)",
+    "effect": "Resist at −n or be turned to stone"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/swimming-sailing-flying",
+    "name": "Swimming / Sailing / Flying",
+    "effect": "Movement types (flying 1 MP per tile; non-flyers can only reach flyers with ranged, breath, gaze or thrown attacks)"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/teleporting",
+    "name": "Teleporting",
+    "effect": "Moves to any free combat tile for 2 MP"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/thrown",
+    "name": "Thrown (n)",
+    "effect": "Ranged-style attack before melee; no counter-attack"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/undead",
+    "name": "Undead",
+    "effect": "Cannot heal; immune to cold, poison and death; targeted by anti-undead spells"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/wall-crusher",
+    "name": "Wall Crusher",
+    "effect": "Breaches city walls (50% adjacent, 25% at range)"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/weapon-immunity",
+    "name": "Weapon Immunity",
+    "effect": "Normal weapons face at least 10 shields; no effect on magical attacks"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/web",
+    "name": "Web",
+    "effect": "Holds a target until it breaks free; webbed units cannot fly"
+  },
+  {
+    "kind": "ability",
+    "id": "core:ability/wind-walking",
+    "name": "Wind Walking",
+    "effect": "Whole stack flies overland"
+  }
+]

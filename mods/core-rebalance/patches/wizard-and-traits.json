@@ -1,0 +1,162 @@
+[
+  {
+    "target": "core:ruleConstants/wizard",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/values/wizardPicks",
+        "value": 12
+      },
+      {
+        "op": "replace",
+        "path": "/values/baseSkill",
+        "value": 10
+      },
+      {
+        "op": "replace",
+        "path": "/values/skillPerBook",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:realm/life",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/exclusiveWith",
+        "value": []
+      }
+    ]
+  },
+  {
+    "target": "core:realm/death",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/exclusiveWith",
+        "value": []
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/grand-magus",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/sacred-boon",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      },
+      {
+        "op": "replace",
+        "path": "/picks",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/dark-pact",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      },
+      {
+        "op": "replace",
+        "path": "/picks",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/renowned",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/picks",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/mana-well",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/lunarias",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/picks",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/nexus-mastery",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/runemaster",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/loremaster",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/chaos-mastery",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/nature-mastery",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  },
+  {
+    "target": "core:wizardTrait/sorcery-mastery",
+    "patch": [
+      {
+        "op": "remove",
+        "path": "/requires"
+      }
+    ]
+  }
+]

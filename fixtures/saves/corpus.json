@@ -1,0 +1,14 @@
+{
+  "description": "Golden save corpus (T-055a, design). One save per release, written by that release's engine and never re-recorded: a later engine must still load every entry to the same final hash. Each release adds the saves of the previous one. Loaded natively by mysteries-wasm tests/save_corpus.rs and under Node in WASM by packages/client-web/scripts/saves-node.mjs.",
+  "saves": [
+    {
+      "file": "engine-0.0.1-format-3.myst",
+      "engine": "0.0.1",
+      "format": 3,
+      "title": "wasm save",
+      "saved_at": "2026-12-03T10:00:00Z",
+      "hash": "12904762671943679822",
+      "source": "the recorded game in fixtures/save-replay.json (the save written by the 0.0.1 engine)"
+    }
+  ]
+}

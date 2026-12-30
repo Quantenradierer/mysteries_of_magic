@@ -1,0 +1,640 @@
+[
+  {
+    "kind": "spell",
+    "id": "core:spell/confusion",
+    "nameKey": "core/spell/confusion",
+    "descKey": "core/spell/confusion/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "combat unit curse",
+    "combatCost": 15,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-4",
+      "combat:status=confused"
+    ],
+    "researchCost": 130
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/counter-magic",
+    "nameKey": "core/spell/counter-magic",
+    "descKey": "core/spell/counter-magic/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "combat enchantment",
+    "combatCost": 10,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 190
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/dispel-magic-true",
+    "nameKey": "core/spell/dispel-magic-true",
+    "descKey": "core/spell/dispel-magic-true/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "combat or overland dispel",
+    "combatCost": 10,
+    "overlandCost": 10,
+    "effects": [
+      "dispel:unit,true"
+    ],
+    "researchCost": 40
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/sky-isle",
+    "nameKey": "core/spell/sky-isle",
+    "descKey": "core/spell/sky-isle/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 50,
+    "upkeep": 5,
+    "targets": "tile",
+    "effects": [
+      "summon:core:unit/sky-isle"
+    ],
+    "researchCost": 60
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/guardian-wind",
+    "nameKey": "core/spell/guardian-wind",
+    "descKey": "core/spell/guardian-wind/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 10,
+    "overlandCost": 50,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "combat:ability=core:ability/missile-immunity"
+    ],
+    "researchCost": 80
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/nagas",
+    "nameKey": "core/spell/nagas",
+    "descKey": "core/spell/nagas/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 100,
+    "upkeep": 2,
+    "effects": [
+      "summon:core:unit/nagas"
+    ],
+    "researchCost": 220
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/phantom-warriors",
+    "nameKey": "core/spell/phantom-warriors",
+    "descKey": "core/spell/phantom-warriors/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "combat summoning",
+    "combatCost": 10,
+    "effects": [
+      "combat:summon=core:unit/phantom-warriors"
+    ],
+    "researchCost": 100
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/psionic-blast",
+    "nameKey": "core/spell/psionic-blast",
+    "descKey": "core/spell/psionic-blast/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 10,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:attack=5,illusion,mana=2"
+    ],
+    "researchCost": 250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/resist-magic",
+    "nameKey": "core/spell/resist-magic",
+    "descKey": "core/spell/resist-magic/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 5,
+    "overlandCost": 25,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant"
+    ],
+    "resistance": [
+      {
+        "bonus": 5
+      }
+    ],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/word-of-recall",
+    "nameKey": "core/spell/word-of-recall",
+    "descKey": "core/spell/word-of-recall/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "common",
+    "category": "overland instant",
+    "overlandCost": 20,
+    "targets": "own-unit",
+    "effects": [
+      "overland:recall"
+    ],
+    "researchCost": 160
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/aura-of-majesty",
+    "nameKey": "core/spell/aura-of-majesty",
+    "descKey": "core/spell/aura-of-majesty/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "global enchantment",
+    "overlandCost": 400,
+    "upkeep": 5,
+    "enchantment": true,
+    "global": true,
+    "effects": [
+      "global:relation=1"
+    ],
+    "researchCost": 740
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/blur",
+    "nameKey": "core/spell/blur",
+    "descKey": "core/spell/blur/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "combat enchantment",
+    "combatCost": 25,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/disenchant-true",
+    "nameKey": "core/spell/disenchant-true",
+    "descKey": "core/spell/disenchant-true/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "overland instant (area dispel)",
+    "overlandCost": 50,
+    "targets": "tile",
+    "effects": [
+      "dispel:area,true"
+    ],
+    "researchCost": 350
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/enchant-road",
+    "nameKey": "core/spell/enchant-road",
+    "descKey": "core/spell/enchant-road/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 100,
+    "targets": "tile",
+    "effects": [
+      "overland:enchantRoad=2"
+    ],
+    "researchCost": 500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/flight",
+    "nameKey": "core/spell/flight",
+    "descKey": "core/spell/flight/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "combatCost": 25,
+    "overlandCost": 125,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "unit:flying"
+    ],
+    "researchCost": 560
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/phantom-beast",
+    "nameKey": "core/spell/phantom-beast",
+    "descKey": "core/spell/phantom-beast/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "combat summoning",
+    "combatCost": 35,
+    "effects": [
+      "combat:summon=core:unit/phantom-beast"
+    ],
+    "researchCost": 800
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/spell-blast",
+    "nameKey": "core/spell/spell-blast",
+    "descKey": "core/spell/spell-blast/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 50,
+    "targets": "enemy-wizard",
+    "effects": [
+      "overland:spellBlast"
+    ],
+    "researchCost": 680
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/spell-lock",
+    "nameKey": "core/spell/spell-lock",
+    "descKey": "core/spell/spell-lock/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "combatCost": 20,
+    "overlandCost": 100,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "unit:spellLock"
+    ],
+    "researchCost": 450
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/vertigo",
+    "nameKey": "core/spell/vertigo",
+    "descKey": "core/spell/vertigo/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "combat unit curse",
+    "combatCost": 25,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=0",
+      "combat:modifier=toHit,-1",
+      "combat:modifier=unitDefence,-1"
+    ],
+    "researchCost": 400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wind-mastery",
+    "nameKey": "core/spell/wind-mastery",
+    "descKey": "core/spell/wind-mastery/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "uncommon",
+    "category": "global enchantment",
+    "overlandCost": 400,
+    "upkeep": 10,
+    "enchantment": true,
+    "global": true,
+    "effects": [
+      "global:windMastery=50"
+    ],
+    "researchCost": 620
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/air-elemental",
+    "nameKey": "core/spell/air-elemental",
+    "descKey": "core/spell/air-elemental/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "combat summoning",
+    "combatCost": 50,
+    "effects": [
+      "combat:summon=core:unit/air-elemental"
+    ],
+    "researchCost": 1300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/banish",
+    "nameKey": "core/spell/banish",
+    "descKey": "core/spell/banish/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "combat instant",
+    "combatCost": 20,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:resist=kill,-3,fantastic,mana=15"
+    ],
+    "researchCost": 1120
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/sever-magic-true",
+    "nameKey": "core/spell/sever-magic-true",
+    "descKey": "core/spell/sever-magic-true/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "overland instant",
+    "overlandCost": 100,
+    "targets": "enemy-enchantment",
+    "effects": [
+      "dispel:global,true"
+    ],
+    "researchCost": 880
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/haste",
+    "nameKey": "core/spell/haste",
+    "descKey": "core/spell/haste/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "combat unit enchantment",
+    "combatCost": 50,
+    "targets": "own-unit",
+    "effects": [
+      "combat:enchant"
+    ],
+    "researchCost": 1700
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/invisibility",
+    "nameKey": "core/spell/invisibility",
+    "descKey": "core/spell/invisibility/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 35,
+    "overlandCost": 175,
+    "upkeep": 10,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "combat:ability=core:ability/invisibility"
+    ],
+    "researchCost": 960
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/magic-immunity",
+    "nameKey": "core/spell/magic-immunity",
+    "descKey": "core/spell/magic-immunity/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 50,
+    "overlandCost": 250,
+    "upkeep": 5,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "combat:ability=core:ability/magic-immunity"
+    ],
+    "researchCost": 1600
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/mind-storm",
+    "nameKey": "core/spell/mind-storm",
+    "descKey": "core/spell/mind-storm/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "combat unit curse",
+    "combatCost": 35,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=none",
+      "combat:modifier=unitMelee,-5",
+      "combat:modifier=unitRanged,-5",
+      "combat:modifier=unitDefence,-5",
+      "combat:modifier=resistance,-5"
+    ],
+    "researchCost": 1400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/stasis",
+    "nameKey": "core/spell/stasis",
+    "descKey": "core/spell/stasis/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "combat unit curse",
+    "combatCost": 250,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-5",
+      "combat:status=frozen"
+    ],
+    "researchCost": 1500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/storm-giant",
+    "nameKey": "core/spell/storm-giant",
+    "descKey": "core/spell/storm-giant/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 500,
+    "upkeep": 10,
+    "effects": [
+      "summon:core:unit/storm-giant"
+    ],
+    "researchCost": 1200
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wind-walking",
+    "nameKey": "core/spell/wind-walking",
+    "descKey": "core/spell/wind-walking/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "overlandCost": 250,
+    "upkeep": 10,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "unit:windWalking"
+    ],
+    "researchCost": 1040
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/creature-binding",
+    "nameKey": "core/spell/creature-binding",
+    "descKey": "core/spell/creature-binding/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "combat unit curse",
+    "combatCost": 70,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-2",
+      "combat:status=bound",
+      "combat:target=fantastic"
+    ],
+    "researchCost": 2250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/djinn",
+    "nameKey": "core/spell/djinn",
+    "descKey": "core/spell/djinn/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 650,
+    "upkeep": 17,
+    "effects": [
+      "summon:core:unit/djinn"
+    ],
+    "researchCost": 1850
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/flying-fortress",
+    "nameKey": "core/spell/flying-fortress",
+    "descKey": "core/spell/flying-fortress/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "city enchantment",
+    "overlandCost": 500,
+    "upkeep": 25,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:flying"
+    ],
+    "researchCost": 4000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/great-unsummoning",
+    "nameKey": "core/spell/great-unsummoning",
+    "descKey": "core/spell/great-unsummoning/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "overland instant",
+    "overlandCost": 1000,
+    "effects": [
+      "overland:resistOrDie=summoned,-1"
+    ],
+    "researchCost": 3000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/mass-invisibility",
+    "nameKey": "core/spell/mass-invisibility",
+    "descKey": "core/spell/mass-invisibility/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "combat enchantment",
+    "combatCost": 80,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 2500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/storm-drake",
+    "nameKey": "core/spell/storm-drake",
+    "descKey": "core/spell/storm-drake/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 1000,
+    "upkeep": 25,
+    "effects": [
+      "summon:core:unit/storm-drake"
+    ],
+    "researchCost": 4500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/spell-binding",
+    "nameKey": "core/spell/spell-binding",
+    "descKey": "core/spell/spell-binding/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "overland instant (steal global)",
+    "overlandCost": 1000,
+    "effects": [
+      "overland:spellBinding=1000"
+    ],
+    "researchCost": 3500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/spell-ward",
+    "nameKey": "core/spell/spell-ward",
+    "descKey": "core/spell/spell-ward/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "city enchantment",
+    "overlandCost": 350,
+    "upkeep": 5,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [],
+    "researchCost": 2000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/suppress-magic",
+    "nameKey": "core/spell/suppress-magic",
+    "descKey": "core/spell/suppress-magic/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1250,
+    "upkeep": 40,
+    "enchantment": true,
+    "global": true,
+    "effects": [],
+    "researchCost": 5000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/time-stop",
+    "nameKey": "core/spell/time-stop",
+    "descKey": "core/spell/time-stop/desc",
+    "realm": "core:realm/sorcery",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1500,
+    "upkeep": 200,
+    "enchantment": true,
+    "global": true,
+    "effects": [],
+    "researchCost": 6000
+  }
+]

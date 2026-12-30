@@ -1,0 +1,159 @@
+[
+  {
+    "kind": "event",
+    "id": "test:event/instant-bad",
+    "nameKey": "test/event/instant-bad",
+    "descKey": "test/event/instant-bad/desc",
+    "eventKind": "instant",
+    "weight": 10,
+    "good": false,
+    "victim": "wizard",
+    "exclusivityGroup": "test:group/moon",
+    "minimumTurn": 5,
+    "effects": [
+      {
+        "op": "gold",
+        "amount": -50
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "test:event/condition-good",
+    "nameKey": "test/event/condition-good",
+    "descKey": "test/event/condition-good/desc",
+    "eventKind": "condition",
+    "weight": 5,
+    "good": true,
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn"
+    }
+  },
+  {
+    "kind": "event",
+    "id": "test:event/piracy",
+    "nameKey": "test/event/piracy",
+    "descKey": "test/event/piracy/desc",
+    "eventKind": "instant",
+    "weight": 10,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "goldLossPct",
+        "minPct": 30,
+        "maxPct": 50,
+        "roundTo": 10,
+        "minGold": 100
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "test:event/donation",
+    "nameKey": "test/event/donation",
+    "descKey": "test/event/donation/desc",
+    "eventKind": "instant",
+    "weight": 5,
+    "good": true,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "goldGift",
+        "min": 105,
+        "max": 600
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "test:event/great-meteor",
+    "nameKey": "test/event/great-meteor",
+    "descKey": "test/event/starfall/desc",
+    "eventKind": "instant",
+    "weight": 3,
+    "good": false,
+    "victim": "none",
+    "minimumTurn": 150,
+    "effects": []
+  },
+  {
+    "kind": "event",
+    "id": "test:event/plague",
+    "nameKey": "test/event/plague",
+    "descKey": "test/event/plague/desc",
+    "eventKind": "condition",
+    "weight": 0,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "populationLoss",
+        "amount": 1,
+        "chanceBase": 1,
+        "chancePerPopPct": 10,
+        "floor": 2
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 5
+    }
+  },
+  {
+    "kind": "event",
+    "id": "test:event/conjunction",
+    "nameKey": "test/event/conjunction",
+    "descKey": "test/event/conjunction/desc",
+    "eventKind": "condition",
+    "weight": 0,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "realmPower",
+        "realm": "test:realm/chaos",
+        "pct": 100,
+        "turns": 3
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 5
+    }
+  },
+  {
+    "kind": "event",
+    "id": "test:event/rebellion",
+    "nameKey": "test/event/rebellion",
+    "descKey": "test/event/rebellion/desc",
+    "eventKind": "instant",
+    "weight": 0,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "rebellion"
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "test:event/disjunction",
+    "nameKey": "test/event/disjunction",
+    "descKey": "test/event/disjunction/desc",
+    "eventKind": "instant",
+    "weight": 0,
+    "good": false,
+    "effects": [
+      {
+        "op": "removeGlobals"
+      }
+    ]
+  }
+]

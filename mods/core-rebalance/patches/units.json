@@ -1,0 +1,532 @@
+[
+  {
+    "target": "core:unit/trireme",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/warship",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 140
+      }
+    ]
+  },
+  {
+    "target": "core:unit/clansfolk-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/clansfolk-cavalry",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/clansfolk-shaman",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/beastborn-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/beastborn-magicians",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/gnashers-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/halflings-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/halflings-shaman",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/dark-elves-cavalry",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/drakes-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/drakes-shaman",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/drakes-magicians",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/high-elves-cavalry",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/high-elves-magicians",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/human-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/human-cavalry",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/human-magicians",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/reptilians-shaman",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/steppefolk-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/steppefolk-magicians",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/orcs-bowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/orcs-cavalry",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/orcs-shaman",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/orcs-magicians",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/trolls-shaman",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/longbowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "target": "core:unit/horsebowmen",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "target": "core:unit/reptilians-settlers",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/moves",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "target": "core:unit/golem",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 180
+      },
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 14
+      },
+      {
+        "op": "replace",
+        "path": "/combat/defence",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "target": "core:unit/shadowblades",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "target": "core:unit/berserkers",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 100
+      }
+    ]
+  },
+  {
+    "target": "core:unit/nightmares",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 200
+      },
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 8
+      }
+    ]
+  },
+  {
+    "target": "core:unit/warlocks",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 160
+      },
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "target": "core:unit/ember-wyverns",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "target": "core:unit/air-ship",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "target": "core:unit/mortar",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 100
+      },
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 15
+      },
+      {
+        "op": "replace",
+        "path": "/combat/defence",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "target": "core:unit/dire-riders",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "target": "core:unit/slingers",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/ranged/strength",
+        "value": 4
+      },
+      {
+        "op": "replace",
+        "path": "/combat/defence",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "target": "core:unit/starwardens",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combat/defence",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "target": "core:unit/pegasai",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "target": "core:unit/paladins",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 240
+      }
+    ]
+  },
+  {
+    "target": "core:unit/javelineers",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 75
+      },
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "target": "core:unit/war-trolls",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 150
+      }
+    ]
+  },
+  {
+    "target": "core:unit/war-mammoths",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/cost",
+        "value": 180
+      },
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "target": "core:unit/storm-drake",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combat/melee",
+        "value": 28
+      },
+      {
+        "op": "replace",
+        "path": "/combat/hits",
+        "value": 30
+      }
+    ]
+  },
+  {
+    "target": "core:unit/gabriel",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/combat/defence",
+        "value": 8
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "chips": "unit-chips",
+  "chip": "unit-chip",
+  "chipNote": "unit-chip-note",
+  "full": "unit-numbers",
+  "tile": "unit-number",
+  "tileButton": "unit-number unit-number-btn",
+  "tileLabel": "unit-number-label",
+  "tileValue": "unit-number-value",
+  "tileNote": "unit-number-note",
+  "health": "unit-card-hp",
+  "healthFill": "unit-card-hp-fill",
+  "abilities": "unit-ability-list",
+  "ability": "unit-ability",
+  "upkeep": "unit-upkeep",
+  "upkeepIcon": "unit-upkeep-icon",
+  "rank": "unit-rank",
+  "offer": "unit-offer",
+  "picture": "unit-offer-picture",
+  "low": "low"
+}

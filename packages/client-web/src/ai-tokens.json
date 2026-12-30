@@ -1,0 +1,7 @@
+{
+  "workerFailed": "an AI Worker failed",
+  "hostSeat": "local",
+  "benchHost": "position:fixed;left:0;top:0;z-index:-1",
+  "solarius": "core:plane/solarius",
+  "lunarius": "core:plane/lunarius"
+}

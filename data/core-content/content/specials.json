@@ -1,0 +1,95 @@
+[
+  {
+    "kind": "special",
+    "id": "core:special/iron-ore",
+    "nameKey": "core/special/iron-ore",
+    "descKey": "core/special/iron-ore/desc",
+    "unitCostPct": -5,
+    "outpostGrowth": 5
+  },
+  {
+    "kind": "special",
+    "id": "core:special/coal",
+    "nameKey": "core/special/coal",
+    "descKey": "core/special/coal/desc",
+    "unitCostPct": -10,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/silver",
+    "nameKey": "core/special/silver",
+    "descKey": "core/special/silver/desc",
+    "gold": 2,
+    "outpostGrowth": 5
+  },
+  {
+    "kind": "special",
+    "id": "core:special/gold",
+    "nameKey": "core/special/gold",
+    "descKey": "core/special/gold/desc",
+    "gold": 3,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/gems",
+    "nameKey": "core/special/gems",
+    "descKey": "core/special/gems/desc",
+    "gold": 5,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/mithril",
+    "nameKey": "core/special/mithril",
+    "descKey": "core/special/mithril/desc",
+    "power": 1,
+    "weaponGrade": 2,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/adamantium",
+    "nameKey": "core/special/adamantium",
+    "descKey": "core/special/adamantium/desc",
+    "power": 2,
+    "weaponGrade": 3,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/moonstone",
+    "nameKey": "core/special/moonstone",
+    "descKey": "core/special/moonstone/desc",
+    "power": 3,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/starquartz",
+    "nameKey": "core/special/starquartz",
+    "descKey": "core/special/starquartz/desc",
+    "power": 5,
+    "outpostGrowth": 10
+  },
+  {
+    "kind": "special",
+    "id": "core:special/nightshade",
+    "dispelsCursesWith": [
+      "core:building/shrine",
+      "core:building/temple",
+      "core:building/scholars-guild",
+      "core:building/beastkeepers-guild"
+    ],
+    "nameKey": "core/special/nightshade",
+    "descKey": "core/special/nightshade/desc"
+  },
+  {
+    "kind": "special",
+    "id": "core:special/wild-game",
+    "nameKey": "core/special/wild-game",
+    "descKey": "core/special/wild-game/desc",
+    "maxSize": 2
+  }
+]

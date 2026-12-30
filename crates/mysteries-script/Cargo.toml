@@ -1,0 +1,27 @@
+[package]
+name = "mysteries-script"
+description = "Rhai script mods: ModApi, hooks, rule wraps, mod commands, AI hooks, budgets (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+[dependencies]
+mysteries-core.workspace = true
+mysteries-modhost.workspace = true
+mysteries-std.workspace = true
+rhai.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+
+[[test]]
+name = "mysteries_script"
+path = "tests/main.rs"
+
+[lints]
+workspace = true

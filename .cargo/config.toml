@@ -1,0 +1,6 @@
+# Where ts-rs writes TypeScript bindings when a `ts` feature runs outside `pnpm types`
+# (e.g. `cargo test --all-features`): a scratch directory, never the committed bindings.
+# `pnpm types` (scripts/types.sh) sets TS_RS_EXPORT_DIR itself, which overrides this, exports
+# into a fresh directory and swaps it into packages/client-sdk/generated (T-182, design).
+[env]
+TS_RS_EXPORT_DIR = { value = "target/ts-rs-stray", relative = true }

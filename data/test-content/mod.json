@@ -1,0 +1,9 @@
+{
+  "id": "test-content",
+  "version": "0.1.0",
+  "tier": "data",
+  "engine": "^1.0.0",
+  "schemaVersion": 1,
+  "affectsSim": true,
+  "content": ["content/*.json"]
+}

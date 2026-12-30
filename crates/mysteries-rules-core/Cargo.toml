@@ -1,0 +1,32 @@
+[package]
+name = "mysteries-rules-core"
+description = "Base ruleset: rule functions and the slice map generator (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+[[test]]
+name = "rules_core"
+path = "tests/main.rs"
+
+[dependencies]
+mysteries-combat.workspace = true
+mysteries-core.workspace = true
+mysteries-map.workspace = true
+mysteries-rules.workspace = true
+mysteries-std.workspace = true
+postcard.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+mysteries-modhost.workspace = true
+semver = "1"
+
+[lints]
+workspace = true

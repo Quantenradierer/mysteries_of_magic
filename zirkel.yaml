@@ -1,0 +1,178 @@
+version: 1
+
+project:
+  name: mysteries_of_magic
+  repo: /var/home/leto/orca/mysteries_of_magic
+  base_branch: main
+  worktree_root: /var/home/leto/orca/wt
+  state_dir: ~/.local/state/zirkel/mysteries_of_magic
+  setup:
+    - "ln -sfn '{repo}/target' '{worktree}/target'"
+  teardown:
+    # rm -rf (not rm -f): '{worktree}/target' is normally a symlink to {repo}/target
+    # (rm -rf on a symlink removes only the link), but a stray real directory can
+    # appear there; rm -f fails on directories and breaks the merge-stage teardown.
+    - "rm -rf '{worktree}/target'"
+
+tickets:
+  type: sqlite
+
+skills:
+  - |
+    STYLE: Caveman telegraphic fragments ONLY in BOTH <think> reasoning and replies.
+    Ban: I, we, you, let me, the, a, an, is, are, will, should, filler.
+    Bad think: "The user wants me to check city.rs. Let me read it first."
+    Good think: "Read city.rs. Find food_balance calc. Check farmer rebalance guard."
+    Bad reply: "I will inspect city.rs and update the condition."
+    Good reply: "1. Read city.rs food calc. 2. Fix threshold < 0. Run cargo test."
+
+providers:
+  local:
+    api_base: http://127.0.0.1:11437/v1
+    kv_cache_mode: append_only
+
+roles:
+  builder:
+    goal: >
+      Implement the ticket cleanly in an isolated worktree, update the ticket's
+      status/checkboxes, and verify with Rust/TypeScript tests (or request_split
+      if the ticket is too large).
+    phases:
+      - name: planning
+        mode: read_only
+        max_turns: 10
+        goal: "Inspect relevant files, design docs and tests before editing; do not modify files yet."
+      - name: write_down
+        mode: write_down
+        max_turns: 2
+        goal: "Stop exploring and write down a concrete implementation plan (files/symbols, spec formulas, and behavioral tests)."
+      - name: building
+        mode: read_write
+        max_turns: 80
+        nudge_after_turns: 12
+        nudge: "You already have a plan from planning/write_down — stop exploring and apply your first edit now."
+        goal: "Implement the plan cleanly, run verification tests, update the ticket, and call finish (or request_split if too large)."
+    candidates:
+      - model: qwen4-35b-q4kxl
+        provider: local
+      - model: gemma4-26b-q4kxl
+        provider: local
+    skills:
+      - "Targeted test-first loop: add or update a behavioral test for each acceptance criterion, implement the minimal change, and run targeted tests via run_shell before calling finish. Never re-read files already in your history."
+      - docs/skills/rust-determinism.md
+      - docs/skills/mysteries-core-and-tests.md
+      - docs/skills/server-and-ai.md
+      - docs/skills/core-content.md
+      - docs/skills/wasm-budgets.md
+
+  fixer:
+    goal: >
+      Fix failing builder-gate checks, determinism/hygiene issues, or adversarial
+      reviewer findings without weakening tests or gates.
+    max_turns: 50
+    candidates:
+      - model: qwen4-35b-q4kxl
+        provider: local
+      - model: gemma4-26b-q4kxl
+        provider: local
+    skills:
+      - "Surgical root-cause repair: jump directly to the failing file/line from the gate or review error. Do not explore unrelated files. Fix the root cause, re-run the failing check to confirm, then finish."
+      - docs/skills/rust-determinism.md
+      - docs/skills/mysteries-core-and-tests.md
+
+  reviewer:
+    goal: >
+      Adversarially audit the diff against ticket acceptance criteria, design docs
+      design docs test quality, and determinism invariants; or triage stuck items.
+    max_rounds: 2
+    candidates:
+      - model: gemma4-12b-q6kxl
+        provider: local
+      - model: gemma4-26b-q4kxl
+        provider: local
+    skills:
+      - "Anti-tautology, anti-nitpick: emit CHANGES_REQUESTED only for unmet acceptance criteria, spec/determinism bugs, or tautological tests. Put style or minor refactor ideas in summary and APPROVE if the gate is green."
+      - docs/skills/rust-determinism.md
+
+invariants:
+  rules:
+    - "Simulation crates (mysteries-std, mysteries-map, mysteries-combat, mysteries-core, mysteries-rules, mysteries-rules-core, mysteries-ai) are #![no_std] + alloc: never use std:: outside #[cfg(test)]."
+    - "Determinism: never use HashMap, HashSet, f32, f64, or usize in serialised simulation state."
+    - "Workspace Rust crates use autotests = false with a single tests/main.rs entrypoint."
+    - "Never weaken scripts/builder-gate.sh, tests, clippy/typecheck flags, or reviewer standards."
+    - "Never git push; all merges stay strictly local on main."
+  forbidden_paths:
+    - docs/tickets/README.md
+    - v6-qwen3-coder-30b-1.Modelfile
+
+scheduler:
+  mode: model_affinity
+  allow_cpu_parallel: false
+
+overseer:
+  enabled: true
+  goal: >
+    Keep the pipeline healthy: diagnose stalls, endless loops, systemic gate
+    failures, and failing models, and dispatch bounded temporary agents within
+    guardrails without weakening tests or gates.
+  cadence_sec: 1200
+  stall_threshold_sec: 3600
+  loop_threshold: 8
+  investigator_role: reviewer
+  repair_role: fixer
+  guardrails:
+    - "Never weaken tests, lints, or gates"
+    - "Never touch /var/home/leto/orca/mysteries-art or untracked WIP tickets in docs/tickets/"
+    - "Record every intervention in the protocol"
+
+entry_stage: scout
+
+stages:
+  scout:
+    type: scout
+    next: build
+    on_fail: escalate
+
+  build:
+    type: agent
+    role: builder
+    on_pass: gate
+    on_split: split
+    on_fail: triage
+
+  gate:
+    type: gate
+    concurrency: 1
+    timeout_sec: 900
+    checks:
+      - "CARGO_BUILD_JOBS=4 bash scripts/builder-gate.sh"
+    on_pass: review
+    on_fail: fix
+
+  fix:
+    type: agent
+    role: fixer
+    max_attempts: 2
+    on_pass: gate
+    on_fail: triage
+
+  triage:
+    type: decide
+    role: reviewer
+    on_continue: fix
+    on_restart: build
+    on_split: split
+    on_escalate: escalate
+
+  review:
+    type: review
+    role: reviewer
+    max_rounds: 2
+    on_approve: merge
+    on_changes_requested: fix
+    on_fail: triage
+
+  merge:
+    type: merge
+    on_pass: done
+    on_fail: failed_merge

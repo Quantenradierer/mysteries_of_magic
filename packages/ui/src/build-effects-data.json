@@ -1,0 +1,21 @@
+{
+  "effects": {
+    "food": {"resource": "food"},
+    "water_food": {"resource": "food"},
+    "max_pop": {"icon": "figures"},
+    "growth": {"icon": "figures"},
+    "production_pct": {"resource": "production", "percent": true},
+    "gold_pct": {"resource": "gold", "percent": true},
+    "minerals_pct": {"icon": "item", "percent": true},
+    "power": {"resource": "power"},
+    "research": {"resource": "research"},
+    "unrest": {"resource": "unrest"},
+    "walls": {"icon": "defence"},
+    "weapons": {"icon": "melee"},
+    "start_level": {"icon": "arcane"},
+    "trade_goods": {"resource": "production", "percent": true}
+  },
+  "card": { "melee": "melee", "defence": "defence", "max_hp": "health" },
+  "priorityIncome": ["food", "water_food", "gold_pct"],
+  "income": ["food", "production_pct", "gold_pct", "power", "research"]
+}

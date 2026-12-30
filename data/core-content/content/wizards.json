@@ -1,0 +1,177 @@
+[
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/lumina",
+    "nameKey": "core/wizard-preset/lumina",
+    "portrait": "wizard/lumina/portrait",
+    "books": {
+      "core:realm/life": 10
+    },
+    "wizardTraits": [
+      "core:wizardTrait/charismatic"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/brynhild",
+    "nameKey": "core/wizard-preset/brynhild",
+    "portrait": "wizard/brynhild/portrait",
+    "books": {
+      "core:realm/nature": 10
+    },
+    "wizardTraits": [
+      "core:wizardTrait/nature-mastery"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/ra-khen",
+    "nameKey": "core/wizard-preset/ra-khen",
+    "portrait": "wizard/ra-khen/portrait",
+    "books": {
+      "core:realm/life": 5,
+      "core:realm/sorcery": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/grand-magus"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/qasim",
+    "nameKey": "core/wizard-preset/qasim",
+    "portrait": "wizard/qasim/portrait",
+    "books": {
+      "core:realm/sorcery": 10
+    },
+    "wizardTraits": [
+      "core:wizardTrait/alchemy"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/shakti",
+    "nameKey": "core/wizard-preset/shakti",
+    "portrait": "wizard/shakti/portrait",
+    "books": {
+      "core:realm/sorcery": 5,
+      "core:realm/death": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/artificer"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/shen-wei",
+    "nameKey": "core/wizard-preset/shen-wei",
+    "portrait": "wizard/shen-wei/portrait",
+    "books": {
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/ley-weaver"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/aldric",
+    "nameKey": "core/wizard-preset/aldric",
+    "portrait": "wizard/aldric/portrait",
+    "books": {
+      "core:realm/life": 5,
+      "core:realm/nature": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/loremaster"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/thornwall",
+    "nameKey": "core/wizard-preset/thornwall",
+    "portrait": "wizard/thornwall/portrait",
+    "books": {
+      "core:realm/nature": 5,
+      "core:realm/chaos": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/mana-well"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/corvus",
+    "nameKey": "core/wizard-preset/corvus",
+    "portrait": "wizard/corvus/portrait",
+    "books": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 6
+    },
+    "wizardTraits": []
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/kaelen",
+    "nameKey": "core/wizard-preset/kaelen",
+    "portrait": "wizard/kaelen/portrait",
+    "books": {
+      "core:realm/death": 9
+    },
+    "wizardTraits": [
+      "core:wizardTrait/dark-pact"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/zahara",
+    "nameKey": "core/wizard-preset/zahara",
+    "portrait": "wizard/zahara/portrait",
+    "books": {
+      "core:realm/death": 5,
+      "core:realm/chaos": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/summoner"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/xaliss",
+    "nameKey": "core/wizard-preset/xaliss",
+    "portrait": "wizard/xaliss/portrait",
+    "books": {
+      "core:realm/life": 4,
+      "core:realm/chaos": 4
+    },
+    "wizardTraits": [
+      "core:wizardTrait/lunarias"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/pyreus",
+    "nameKey": "core/wizard-preset/pyreus",
+    "portrait": "wizard/pyreus/portrait",
+    "books": {
+      "core:realm/chaos": 10
+    },
+    "wizardTraits": [
+      "core:wizardTrait/chaos-mastery"
+    ]
+  },
+  {
+    "kind": "wizardPreset",
+    "id": "core:wizardPreset/tezcatl",
+    "nameKey": "core/wizard-preset/tezcatl",
+    "portrait": "wizard/tezcatl/portrait",
+    "books": {
+      "core:realm/nature": 4,
+      "core:realm/death": 5
+    },
+    "wizardTraits": [
+      "core:wizardTrait/tactician"
+    ]
+  }
+]

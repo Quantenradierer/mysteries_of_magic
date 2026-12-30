@@ -1,0 +1,643 @@
+[
+  {
+    "kind": "spell",
+    "id": "core:spell/dark-slumber",
+    "nameKey": "core/spell/dark-slumber",
+    "descKey": "core/spell/dark-slumber/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "combat unit curse",
+    "combatCost": 15,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-2",
+      "combat:status=sleep"
+    ],
+    "researchCost": 100
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/cloak-of-fear",
+    "nameKey": "core/spell/cloak-of-fear",
+    "descKey": "core/spell/cloak-of-fear/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "unit enchantment",
+    "combatCost": 12,
+    "overlandCost": 60,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "combat:ability=core:ability/cause-fear"
+    ],
+    "researchCost": 80
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/dark-rituals",
+    "nameKey": "core/spell/dark-rituals",
+    "descKey": "core/spell/dark-rituals/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "city enchantment",
+    "overlandCost": 30,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:growthModPct=-25",
+      "city:rebels=1",
+      "city:religionPowerPct=100"
+    ],
+    "researchCost": 60
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/darkness",
+    "nameKey": "core/spell/darkness",
+    "descKey": "core/spell/darkness/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "combat enchantment",
+    "combatCost": 25,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/ghouls",
+    "nameKey": "core/spell/ghouls",
+    "descKey": "core/spell/ghouls/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 80,
+    "upkeep": 1,
+    "effects": [
+      "summon:core:unit/ghouls"
+    ],
+    "researchCost": 130
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/life-drain",
+    "nameKey": "core/spell/life-drain",
+    "descKey": "core/spell/life-drain/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "combat instant",
+    "combatCost": 10,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:special=life-drain"
+    ],
+    "researchCost": 160
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/mana-leak",
+    "nameKey": "core/spell/mana-leak",
+    "descKey": "core/spell/mana-leak/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "combat enchantment",
+    "combatCost": 20,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 220
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/skeletons",
+    "nameKey": "core/spell/skeletons",
+    "descKey": "core/spell/skeletons/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "summoning",
+    "overlandCost": 25,
+    "effects": [
+      "summon:core:unit/skeletons"
+    ],
+    "researchCost": 20
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/terror",
+    "nameKey": "core/spell/terror",
+    "descKey": "core/spell/terror/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "combat enchantment",
+    "combatCost": 20,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 190
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/weakness",
+    "nameKey": "core/spell/weakness",
+    "descKey": "core/spell/weakness/desc",
+    "realm": "core:realm/death",
+    "rarity": "common",
+    "category": "combat unit curse",
+    "combatCost": 5,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-2",
+      "combat:modifier=unitMelee,-2",
+      "combat:modifier=unitRanged,-2"
+    ],
+    "researchCost": 40
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/berserk",
+    "nameKey": "core/spell/berserk",
+    "descKey": "core/spell/berserk/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "combat unit enchantment",
+    "combatCost": 30,
+    "targets": "own-unit",
+    "effects": [
+      "combat:enchant"
+    ],
+    "researchCost": 740
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/black-channels",
+    "nameKey": "core/spell/black-channels",
+    "descKey": "core/spell/black-channels/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "overlandCost": 100,
+    "upkeep": 1,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "overland:undead",
+      "combat:modifier=unitMelee,2",
+      "combat:modifier=unitRanged,1",
+      "combat:modifier=unitDefence,1",
+      "combat:modifier=resistance,1"
+    ],
+    "researchCost": 500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/black-prayer",
+    "nameKey": "core/spell/black-prayer",
+    "descKey": "core/spell/black-prayer/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "combat enchantment",
+    "combatCost": 35,
+    "effects": [
+      "combat:battlefield"
+    ],
+    "researchCost": 450
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/drain-power",
+    "nameKey": "core/spell/drain-power",
+    "descKey": "core/spell/drain-power/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 50,
+    "targets": "enemy-wizard",
+    "effects": [
+      "overland:drainPower"
+    ],
+    "researchCost": 300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/lycanthropy",
+    "nameKey": "core/spell/lycanthropy",
+    "descKey": "core/spell/lycanthropy/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "unit enchantment",
+    "overlandCost": 180,
+    "upkeep": 5,
+    "targets": "own-unit",
+    "effects": [
+      "overland:transform=core:unit/werewolves"
+    ],
+    "researchCost": 400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/shadow-stalker",
+    "nameKey": "core/spell/shadow-stalker",
+    "descKey": "core/spell/shadow-stalker/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 250,
+    "upkeep": 1,
+    "effects": [
+      "summon:core:unit/shadow-stalker"
+    ],
+    "researchCost": 560
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/possession",
+    "nameKey": "core/spell/possession",
+    "descKey": "core/spell/possession/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "combat unit curse",
+    "combatCost": 30,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:curse=-1",
+      "combat:status=bound",
+      "combat:target=normal"
+    ],
+    "researchCost": 350
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/shadow-demons",
+    "nameKey": "core/spell/shadow-demons",
+    "descKey": "core/spell/shadow-demons/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "summoning",
+    "overlandCost": 325,
+    "upkeep": 7,
+    "effects": [
+      "summon:core:unit/shadow-demons"
+    ],
+    "researchCost": 800
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/subversion",
+    "nameKey": "core/spell/subversion",
+    "descKey": "core/spell/subversion/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "overland instant",
+    "overlandCost": 100,
+    "targets": "enemy-wizard",
+    "effects": [
+      "overland:subversion"
+    ],
+    "researchCost": 620
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wall-of-darkness",
+    "nameKey": "core/spell/wall-of-darkness",
+    "descKey": "core/spell/wall-of-darkness/desc",
+    "realm": "core:realm/death",
+    "rarity": "uncommon",
+    "category": "city enchantment",
+    "combatCost": 40,
+    "overlandCost": 200,
+    "upkeep": 5,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:darkWall"
+    ],
+    "researchCost": 680
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/black-wind",
+    "nameKey": "core/spell/black-wind",
+    "descKey": "core/spell/black-wind/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "overland instant",
+    "overlandCost": 200,
+    "targets": "enemy-unit",
+    "effects": [
+      "overland:resistOrDie=stack,-1"
+    ],
+    "researchCost": 1400
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/cloud-of-shadow",
+    "nameKey": "core/spell/cloud-of-shadow",
+    "descKey": "core/spell/cloud-of-shadow/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "city enchantment",
+    "overlandCost": 150,
+    "upkeep": 3,
+    "targets": "own-city",
+    "enchantment": true,
+    "effects": [
+      "city:darkness"
+    ],
+    "researchCost": 1200
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/cursed-lands",
+    "nameKey": "core/spell/cursed-lands",
+    "descKey": "core/spell/cursed-lands/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "city curse",
+    "overlandCost": 250,
+    "upkeep": 2,
+    "targets": "enemy-city",
+    "enchantment": true,
+    "effects": [
+      "city:productionHalve",
+      "city:rebels=1"
+    ],
+    "researchCost": 1700
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/evil-presence",
+    "nameKey": "core/spell/evil-presence",
+    "descKey": "core/spell/evil-presence/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "city curse",
+    "overlandCost": 100,
+    "upkeep": 2,
+    "targets": "enemy-city",
+    "enchantment": true,
+    "effects": [
+      "city:noRelief",
+      "city:outpostEvilPresence"
+    ],
+    "researchCost": 1040
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/famine",
+    "nameKey": "core/spell/famine",
+    "descKey": "core/spell/famine/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "city curse",
+    "overlandCost": 200,
+    "upkeep": 5,
+    "targets": "enemy-city",
+    "enchantment": true,
+    "effects": [
+      "city:farmerFoodMulPct=50",
+      "city:terrainFoodMulPct=50",
+      "city:rebelPct=25",
+      "city:outpostFamine"
+    ],
+    "researchCost": 1600
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/warp-node",
+    "nameKey": "core/spell/warp-node",
+    "descKey": "core/spell/warp-node/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "node curse",
+    "overlandCost": 75,
+    "targets": "enemy-node",
+    "enchantment": true,
+    "effects": [
+      "node:warp"
+    ],
+    "researchCost": 1300
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/torment",
+    "nameKey": "core/spell/torment",
+    "descKey": "core/spell/torment/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "combat enchantment",
+    "combatCost": 40,
+    "effects": [
+      "combat:battlefield",
+      "combat:special=torment"
+    ],
+    "researchCost": 960
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wraiths",
+    "nameKey": "core/spell/wraiths",
+    "descKey": "core/spell/wraiths/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "summoning",
+    "overlandCost": 500,
+    "upkeep": 5,
+    "effects": [
+      "summon:core:unit/wraiths"
+    ],
+    "researchCost": 1120
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/wraithform",
+    "nameKey": "core/spell/wraithform",
+    "descKey": "core/spell/wraithform/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "unit enchantment",
+    "combatCost": 30,
+    "overlandCost": 150,
+    "upkeep": 3,
+    "targets": "own-unit",
+    "enchantment": true,
+    "effects": [
+      "combat:enchant",
+      "combat:ability=core:ability/non-corporeal",
+      "combat:ability=core:ability/weapon-immunity"
+    ],
+    "researchCost": 880
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/zombie-mastery",
+    "nameKey": "core/spell/zombie-mastery",
+    "descKey": "core/spell/zombie-mastery/desc",
+    "realm": "core:realm/death",
+    "rarity": "rare",
+    "category": "global enchantment",
+    "overlandCost": 800,
+    "upkeep": 8,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "afterCombat:raiseUndead=core:unit/zombies"
+    ],
+    "researchCost": 1500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/animate-dead",
+    "nameKey": "core/spell/animate-dead",
+    "descKey": "core/spell/animate-dead/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "combat instant",
+    "combatCost": 50,
+    "effects": [
+      "combat:raise=animate"
+    ],
+    "researchCost": 3000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/mind-shatter",
+    "nameKey": "core/spell/mind-shatter",
+    "descKey": "core/spell/mind-shatter/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "overland instant",
+    "overlandCost": 150,
+    "targets": "enemy-wizard",
+    "effects": [
+      "overland:mindShatter=25"
+    ],
+    "researchCost": 1850
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/death-knights",
+    "nameKey": "core/spell/death-knights",
+    "descKey": "core/spell/death-knights/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 600,
+    "upkeep": 8,
+    "effects": [
+      "summon:core:unit/death-knights"
+    ],
+    "researchCost": 2250
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/death-spell",
+    "nameKey": "core/spell/death-spell",
+    "descKey": "core/spell/death-spell/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "combat instant",
+    "combatCost": 50,
+    "effects": [
+      "combat:resist=kill,-2,all"
+    ],
+    "researchCost": 2500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/death-wish",
+    "nameKey": "core/spell/death-wish",
+    "descKey": "core/spell/death-wish/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "overland instant",
+    "overlandCost": 500,
+    "effects": [
+      "overland:resistOrDie=rivals,-2"
+    ],
+    "researchCost": 5000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/demon-lord",
+    "nameKey": "core/spell/demon-lord",
+    "descKey": "core/spell/demon-lord/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "summoning",
+    "overlandCost": 900,
+    "upkeep": 15,
+    "effects": [
+      "summon:core:unit/demon-lord"
+    ],
+    "researchCost": 6000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/eternal-night",
+    "nameKey": "core/spell/eternal-night",
+    "descKey": "core/spell/eternal-night/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1000,
+    "upkeep": 15,
+    "global": true,
+    "enchantment": true,
+    "effects": [
+      "global:eternalNight"
+    ],
+    "researchCost": 4000
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/evil-omens",
+    "nameKey": "core/spell/evil-omens",
+    "descKey": "core/spell/evil-omens/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "global enchantment",
+    "overlandCost": 1100,
+    "upkeep": 10,
+    "global": true,
+    "enchantment": true,
+    "effects": [],
+    "researchCost": 4500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/pestilence",
+    "nameKey": "core/spell/pestilence",
+    "descKey": "core/spell/pestilence/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "city curse",
+    "overlandCost": 350,
+    "upkeep": 5,
+    "targets": "enemy-city",
+    "enchantment": true,
+    "effects": [
+      "city:rebels=2",
+      "city:popLoss=10",
+      "city:outpostPestilence"
+    ],
+    "researchCost": 3500
+  },
+  {
+    "kind": "spell",
+    "id": "core:spell/word-of-death",
+    "nameKey": "core/spell/word-of-death",
+    "descKey": "core/spell/word-of-death/desc",
+    "realm": "core:realm/death",
+    "rarity": "veryRare",
+    "category": "combat instant",
+    "combatCost": 40,
+    "targets": "enemy-unit",
+    "effects": [
+      "combat:resist=kill,-5,immune=death"
+    ],
+    "researchCost": 2000
+  }
+]

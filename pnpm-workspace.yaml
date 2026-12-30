@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "packages/skins/*"
+
+# Vite needs esbuild's native binary.
+allowBuilds:
+  esbuild: true

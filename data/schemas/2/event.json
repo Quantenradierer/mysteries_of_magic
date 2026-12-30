@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event",
+  "description": "A random event (EVT-01 to EVT-08, T-102). Effects and the end trigger stay as JSON until the\neffect records (T-103 and later) read them; the framework only checks the shape of this record.",
+  "type": "object",
+  "properties": {
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "effects": {
+      "description": "The effects, as content JSON until the effect records read them.",
+      "type": "array",
+      "default": [],
+      "items": true
+    },
+    "endTrigger": {
+      "description": "How a condition ends (EVT-06), as content JSON. Absent for instant events.",
+      "default": null
+    },
+    "eventKind": {
+      "description": "`instant` or `condition`. Named apart from the record's `kind` member (JSON `eventKind`).",
+      "$ref": "#/$defs/EventKind"
+    },
+    "exclusivityGroup": {
+      "description": "Events in the same group never run together. Absent means no group.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "good": {
+      "description": "Good events lean toward trailing wizards, bad ones toward the leader (EVT-01).",
+      "type": "boolean"
+    },
+    "id": {
+      "type": "string"
+    },
+    "minimumTurn": {
+      "description": "First turn the event may fire on (EVT-05). Absent means turn 0.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "victim": {
+      "description": "The victim rule. Absent means none.",
+      "$ref": "#/$defs/EventVictim"
+    },
+    "weight": {
+      "description": "Relative weight in the type lottery (EVT-04).",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "eventKind",
+    "weight",
+    "good"
+  ],
+  "$defs": {
+    "EventKind": {
+      "description": "Whether an event is a one-off (`instant`) or stays on as a timed condition (`condition`), EVT-01.",
+      "type": "string",
+      "enum": [
+        "instant",
+        "condition"
+      ]
+    },
+    "EventVictim": {
+      "description": "Who an event may pick as its victim (EVT-04). `None` means the event has no victim.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "none"
+          ]
+        },
+        {
+          "description": "A wizard, chosen by a lottery on the Astrologer total (EVT-04).",
+          "type": "string",
+          "const": "wizard"
+        }
+      ]
+    }
+  }
+}

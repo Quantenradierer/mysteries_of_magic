@@ -1,0 +1,77 @@
+{
+  "guardians": "core:encounter/guardians",
+  "site": "core:encounter/site",
+  "city": "core:conquest/city",
+  "treaty": {
+    "from": "core:treaty/from",
+    "offer": "core:treaty/offer"
+  },
+  "offer": {
+    "record": "core:offer/record",
+    "powers": "core:offer/powers",
+    "value": "core:offer/value",
+    "price": "core:offer/price",
+    "upkeep": "core:offer/upkeep",
+    "count": "core:offer/count",
+    "level": "core:offer/level",
+    "xp": "core:offer/xp"
+  },
+  "answers": {
+    "yes": "yes",
+    "no": "no",
+    "accept": "accept",
+    "decline": "decline",
+    "occupy": "occupy",
+    "raze": "raze"
+  },
+  "kinds": {
+    "encounter": "encounter.enter",
+    "conquest": "conquest.razeOrOccupy",
+    "merchant": "core:decision/merchant",
+    "mercenary": "core:decision/mercenary",
+    "hero": "core:decision/hero",
+    "target": "spell.target",
+    "vault": "core:decision/item-vault",
+    "treaty": "core:decision/treaty",
+    "probe": "test:probe"
+  },
+  "optionKeys": {
+    "yes": "ui/decision/option/yes",
+    "no": "ui/decision/option/no",
+    "accept": "ui/decision/option/accept",
+    "decline": "ui/decision/option/decline",
+    "occupy": "ui/decision/option/occupy",
+    "raze": "ui/decision/option/raze",
+    "a": "ui/decision/option/a",
+    "b": "ui/decision/option/b",
+    "discard": "ui/decision/option/discard"
+  },
+  "rewardKeys": {
+    "gold": "ui/treasure/gold",
+    "mana": "ui/treasure/mana",
+    "item": "ui/treasure/item",
+    "prisoner": "ui/treasure/prisoner",
+    "spell": "ui/treasure/spell",
+    "book": "ui/treasure/book",
+    "wizardTrait": "ui/treasure/wizardTrait"
+  },
+  "kindKeys": {
+    "encounter.enter": "ui/decision/kind/encounter",
+    "conquest.razeOrOccupy": "ui/decision/kind/conquest",
+    "core:decision/merchant": "ui/decision/kind/merchant",
+    "core:decision/mercenary": "ui/decision/kind/mercenary",
+    "core:decision/hero": "ui/decision/kind/hero",
+    "spell.target": "ui/decision/kind/target",
+    "core:decision/item-vault": "ui/decision/kind/vault",
+    "core:decision/treaty": "ui/decision/kind/treaty",
+    "test:probe": "ui/decision/kind/probe"
+  },
+  "eventPicture": {
+    "viewBox": "0 0 96 64",
+    "bg": "#1e293b",
+    "frame": "#cbd5e1",
+    "accent": "#f59e0b",
+    "star": "48,10 56,28 76,28 60,40 66,56 48,46 30,56 36,40 20,28 40,28"
+  },
+  "itemKind": "item"
+}

@@ -1,0 +1,3417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record",
+  "description": "One content record. The `kind` member selects the type.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "abilities": {
+          "description": "Ability IDs the unit has (UNT-06). Each names an ability in the core ability registry,\nwhich grants it through the same effect path as an item's or an enchantment's. Absent: none.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "abilityValues": {
+          "description": "Numbers an ability needs from the record, by ability ID: Doom Gaze's `n` (CMB-10, design),\n`Poison n`, `Resistance to All n` or `Holy Bonus n` (T-817). Absent: none. An ID not in\n`abilities` has no effect.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "battleSpell": {
+          "description": "The spell the unit casts once per battle (e.g. Priests' Healing, Magicians' Fireball,\nWarlocks' Doom Bolt). A `spell` ID. Absent: the unit casts no battle spell.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "class": {
+          "description": "What kind of unit this is. Only `normal` units are disbanded on a gold shortfall (ECO-13).",
+          "$ref": "#/$defs/UnitClass"
+        },
+        "combat": {
+          "description": "The unit's combat profile (T-047a, AT-NFR-02). Absent: the unit has no profile in battle.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Combat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "costsPopulation": {
+          "description": "Population the city loses when it completes this unit (CTY-05, design). Absent: none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "foundsCity": {
+          "description": "Whether its Build Outpost order founds a city, the founds-city grant (CTY-01, design).\nAbsent: the unit founds nothing.",
+          "type": "boolean",
+          "default": false
+        },
+        "guardianCost": {
+          "description": "The creature's cost for guardian budgets (WLD-35, design): standard's unit-table cost of a\nsummoned creature. Read only by the guardian tables, so it adds no gold upkeep. Absent:\n`cost` when above 0, else the cheapest overland cost of a spell that summons the unit.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "id": {
+          "type": "string"
+        },
+        "itemSlots": {
+          "description": "The slot kind of each of a hero's item slots, one entry a slot (ITM-01, T-126e5). Absent:\nthe unit is no item holder.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "kind": {
+          "type": "string",
+          "const": "unit"
+        },
+        "movement": {
+          "description": "The movement profile of the unit (UNT-09, design). Absent: walking.",
+          "$ref": "#/$defs/Movement"
+        },
+        "moves": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "noOffer": {
+          "description": "The unit is never drawn for a random mercenary or hero offer (UNT-13, HER-09): Steppefolk\nMagicians, Drakes Engineers and Gabriel the Chosen. Absent: it can be drawn.",
+          "type": "boolean",
+          "default": false
+        },
+        "race": {
+          "description": "A `race` ID.",
+          "type": "string"
+        },
+        "randomPicks": {
+          "description": "How many random abilities a hire of this hero adds (HER-04, T-126e5). Absent: none.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "randomTable": {
+          "description": "The `ability` IDs the random picks are drawn from, without the hero's fixed abilities\n(HER-04, T-126e5). Absent: none.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "ranged": {
+          "description": "The unit's ranged attack (UNT-01). Absent: no ranged attack.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ranged"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "realm": {
+          "description": "The realm a guardian creature belongs to (WLD-34). Absent: the unit is never a guardian.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "requires": {
+          "description": "`building` IDs a city must have built before it can build this unit (design, UNT-01).\nAbsent: none. Checked as references and copied into the unit's build requirements.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiresBooks": {
+          "description": "Books of each realm (`realm` ID to count) the wizard must hold before this hero is offered\n(HER-09: Life or Death books for some heroes). Absent: none. Checked as references.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "resistance": {
+          "description": "Resistance, the base of the unit's resistance stat (UNT-01). Absent: 0.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "toDefend": {
+          "description": "Bonus points added to each defence point's to-block chance (UNT-01, design). Absent: 0.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "toHit": {
+          "description": "Bonus points added to each attack point's to-hit chance (UNT-01, design). Absent: 0.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "transport": {
+          "description": "Land units a ship carries (UNT-09, design). Absent: none. Ships are sailing units.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "upkeepFood": {
+          "description": "Food upkeep per turn (UNT-01, design). Absent: none.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "upkeepGold": {
+          "description": "Gold upkeep per turn, set by the record instead of the cost formula (ECO-15). Absent:\ncost / `upkeepGoldDivisor`, rounded up.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "upkeepMana": {
+          "description": "Mana upkeep per turn, paid from the owner's reserve in the upkeep phase (ECO-09, T-071a).\nAbsent: none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "cost",
+        "moves",
+        "race"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "availability": {
+          "description": "A boolean expression over the wizard context: the race is offered only when it\nholds, for example `has.voyager` (SET-13). A wizard_trait key with `-` is named with `_`:\n`core:wizardTrait/chaos-mastery` is `has.chaos_mastery`. Absent means always offered.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "doubleGold": {
+          "description": "Dwarves' trait: the tax term and the mineral gold of the city double before the percentages\n(ECO-01). Absent means false.",
+          "type": "boolean",
+          "default": false
+        },
+        "farmerFood": {
+          "description": "Food per farmer, replacing the city's farmer food: Halflings 3. Absent: none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "food": {
+          "description": "Food trait: added to a city's food surplus per citizen (CTY-17, design). Absent means\nnone. Read once the food stat takes race traits.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "growth": {
+          "description": "Added to the city growth bonus sum. Absent means no bonus.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "hireCost": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "race"
+        },
+        "lunarias": {
+          "description": "A Lunarias race (UNT-13): its mercenaries are offered only to a wizard with a unit or city\non Lunarius, or an owned tower. Absent: an Solarius race.",
+          "type": "boolean",
+          "default": false
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "outpostGrowth": {
+          "description": "The race's outpost growth in percent (CTY-02), such as Halfling +15. Absent means none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "plane": {
+          "description": "The plane the race's capital and cities are on at the start. Absent: Solarius.\nA Lunarius race is also `lunarias` (T-825: the two are checked to agree).",
+          "$ref": "#/$defs/RacePlane"
+        },
+        "power": {
+          "description": "Whole power per citizen (CTY-17, design). Absent means none. Read by the economy once\npower is built (T-071); the record only carries the number.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "powerFraction": {
+          "description": "Tenths of a power per citizen added to `power`: 5 is the half power of\nBeastborn, Drakes and High Elves. Absent means none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "production": {
+          "description": "Production per worker (design, CTY-10). Absent means the default worker rate from\n`ruleConstants`.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "standard": {
+          "description": "A standard race: each of its units is in every race's roster, not only its\nown race's. Absent means not standard.",
+          "type": "boolean",
+          "default": false
+        },
+        "tradeGold": {
+          "description": "Trade gold of the race in percent (ECO-01): Steppefolk +50, counted in the trade cap. Absent\nmeans none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "unitAbilities": {
+          "description": "`ability` IDs every unit of the race has, such as Halflings' Lucky. Empty: none.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "unitBonuses": {
+          "description": "Stat bonuses every unit of the race gets, keyed by stat (`melee`, `defence`,\n`resistance`, `toHit`, `hits`). Empty: none. Race-only units carry their own stats\n, so absolute values such as Trolls' 4 hits are not here.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "hireCost"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "condition": {
+          "description": "A boolean expression over `BUILDING_CONTEXT`. Absent means always true.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "cost": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "denyRaces": {
+          "description": "`race` IDs that may not build it (CTY-16). Empty: none.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "farmerFood": {
+          "description": "Food per farmer, replacing the city's farmer food when higher (CTY-03): Beastkeepers' Guild 3.\nAbsent: none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "goldPct": {
+          "description": "Percent added to city tax gold (design, ECO-01). Absent means no bonus.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "growth": {
+          "description": "Added to the city growth bonus sum. Absent means no bonus.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "housing": {
+          "description": "The Housing project (CTY-04): a repeatable special item that boosts population growth while\nselected and never completes into the city's buildings list. Absent: false.",
+          "type": "boolean",
+          "default": false
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "building"
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "needsAdjacent": {
+          "description": "`terrain` IDs one neighbouring tile must be, for example water for a harbour (CTY-12,\nAT-CTY-11). Empty: any terrain.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "needsCatchment": {
+          "description": "`terrain` IDs one square of the city's catchment must be, for example grassland for Stables,\nforest for Sawmill, or hills/mountains for Miners' Guild (CTY-12). Empty: any terrain.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "needsTerrain": {
+          "description": "`terrain` IDs the city's own tile must be (CTY-12). Empty: any terrain.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "power": {
+          "description": "Magic power the building adds to its owner's stock each turn (ECO-07, T-071a), such as a\nShrine's +1 or a Wizards' Guild's +3. Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "productionPct": {
+          "description": "Percent added to city production (design, CTY-10). Absent means no bonus.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "races": {
+          "description": "`race` IDs that may build it (CTY-16, design). Empty: any race.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "rebelRelief": {
+          "description": "Rebels this building removes from a city (CTY-08): a religious building removes one.\nAbsent means no relief.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "replaces": {
+          "description": "`building` IDs this one replaces: they may not be built in a city that has this one.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires": {
+          "description": "`building` IDs that must exist first.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "research": {
+          "description": "Research points the building adds each turn (ECO-11, T-071a), such as a Library's +2.\nAbsent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "sellDivisor": {
+          "description": "The divisor of this building's sale refund (CTY-15, design), such as 6 for City Walls.\nAbsent: the ruleset's default divisor.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "specialPct": {
+          "description": "Percent added to the yield of the city's specials, such as a Miners' Guild's +50% on mineral\ngold (WLD-10). Absent means no bonus.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "startLevel": {
+          "description": "The experience level index that units the city completes start at (UNT-04, CTY-14):\nFighters' Guild 1 (Regular), War College 2 (Veteran). Absent: 0, no grant.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "terrainFoodTenths": {
+          "description": "Extra food in tenths per catchment tile of each listed terrain ID (e.g. `+5` for `+0.5`\nfood per water tile from a Fishery). Empty: none.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "tradeGoods": {
+          "description": "The Trade Goods item (CTY-11, design): a special item that is never added to a city's\nbuildings, may be built again, and turns the city's production into gold. Absent: false.",
+          "type": "boolean",
+          "default": false
+        },
+        "unsellable": {
+          "description": "A building that may not be sold (CTY-15), such as the Summoning Circle. Absent: false.",
+          "type": "boolean",
+          "default": false
+        },
+        "upkeep": {
+          "description": "Gold upkeep the building costs its city each turn (ECO-03). Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "visionRadius": {
+          "description": "Sight radius of the city while it has this building (WLD-04): Oracle 4, City Walls 3. The\ncity sees the largest radius among its buildings and enchantments. Absent: 0, none.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "weaponGrade": {
+          "description": "The weapon grade a city with this building gives the units it completes (UNT-03,\ndesign): 1 Magic. Absent: 0, none.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "cost"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "foodTenths": {
+          "description": "Food the square gives its city's catchment, in tenths: grassland 1.5 is 15 (WLD-06, CTY-03).\nAbsent means none.",
+          "type": "integer",
+          "format": "uint16",
+          "default": 0,
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "goldPct": {
+          "description": "Percent of gold a city on the square gains (ECO-01, standard): River 20,\nShore 10; a river by the shore gives `riverMouthTradePct`. Absent means none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "terrain"
+        },
+        "moveCost": {
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "moveCosts": {
+          "description": "Per-profile movement costs in full points that replace `move_cost` for those profiles\n(T-031). Profiles not listed pay `move_cost`.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "productionPct": {
+          "description": "Percent the square adds to its city's production (CTY-10, ECO-01 terrain bonus): Mountain\nand Hills 5 and 3, Forest 3, Desert 3 in the rules. Absent means none. Shared squares halve\nit (WLD-10); the catchment reads it.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "sailable": {
+          "description": "Sailable water (ECO-01, standard): a square next to it is shore, which\ngives its city trade. Absent means false.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "moveCost"
+      ]
+    },
+    {
+      "description": "A table of named integer constants, such as step tables or option flags (0 or 1).",
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "ruleConstants"
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "values"
+      ]
+    },
+    {
+      "description": "The turn pipeline's phases (architecture §7, design). A phase with no anchor belongs to the\nbase list; a phase with `before` or `after` is inserted into it. Phases name their rule function\nby its registered name, so this record holds no expressions.",
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "turnPipeline"
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TurnPhase"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "phases"
+      ]
+    },
+    {
+      "description": "The capital every wizard starts with (SET-15, WLD-27; design). Population and farmers are\nwhole numbers; buildings and units name content IDs. A new game places one capital per wizard\nfrom this record.",
+      "type": "object",
+      "properties": {
+        "buildings": {
+          "description": "`building` IDs the capital starts with.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "farmers": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "fortress": {
+          "description": "Whether the capital starts with the wizard's fortress.",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "startingCity"
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "population": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "units": {
+          "description": "`unit` IDs, one starting unit each, for every capital.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unitsByRace": {
+          "description": "`unit` IDs per `race` ID (SET-15, T-350): a capital takes the list of its wizard's race in\naddition to `units`. A race with no entry starts with `units` alone.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "population",
+        "farmers",
+        "fortress",
+        "buildings",
+        "units"
+      ]
+    },
+    {
+      "description": "An AI profile (T-350, design): the profile an AI seat plays with, named by ID. T-097 adds the\npersonalities and objectives the setup rolls from (AI-01, AI-05, AI-06; design). A profile\nwith neither list keeps its wizards without a personality or objective.",
+      "type": "object",
+      "properties": {
+        "build": {
+          "description": "What the AI's city production planner reads (AI-02, AI-06, T-099). Absent: the AI builds\nnothing by itself.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiBuild"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "combat": {
+          "description": "What the AI's combat spell scoring reads (CMB-29, T-094a1). Absent: it casts no spell.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiCombat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "descKey": {
+          "description": "Catalogue key of the description.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "initiative": {
+          "description": "What the AI's hire decisions and treaty proposals read (AI-02, DIP-04, T-101a). Absent: it\ndeclines offers and proposes nothing.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiInitiative"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "const": "aiProfile"
+        },
+        "magic": {
+          "description": "What the AI's research and overland casting read (AI-02, DIP-06, T-101). Absent: it picks\nthe cheapest offered spell and casts nothing.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiMagic"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "military": {
+          "description": "What the AI's military planner reads (AI-08, DIP-06, T-822a). Absent: default zeroes.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiMilitary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "objectives": {
+          "description": "The objectives, in roll order. Empty: no objective is rolled.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AiObjective"
+          }
+        },
+        "personalities": {
+          "description": "The personalities, in roll order. Empty: no personality is rolled.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AiPersonality"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    {
+      "description": "A new-game difficulty (SET-02, T-056). `index` orders the levels from the easiest; the starting\ngold is the human wizard's. Later fields hold the AI modifiers (T-097).",
+      "type": "object",
+      "properties": {
+        "aiCity": {
+          "description": "The multipliers an AI wizard's cities take at this difficulty (AI-09, T-097b). Absent: all\n100 percent.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiCityPercents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aiStart": {
+          "description": "What an AI wizard starts with at this difficulty (AI-10, WLD-31, T-097b1). Absent: 11\npicks, no extra spells, any race.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiStart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "difficulty"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "outpostPercent": {
+          "description": "The outpost growth percentage of AI outposts (and the human's with the core flag), 100\nfor none (AI-03, design). Absent means 100.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "startingGold": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "index",
+        "startingGold"
+      ]
+    },
+    {
+      "description": "A banner colour a wizard picks (SET-14, T-056). `index` is the palette order: the AI wizards\ntake the first colours the human did not pick. `colour` is `#rrggbb`.",
+      "type": "object",
+      "properties": {
+        "colour": {
+          "type": "string"
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "const": "banner"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "index",
+        "colour"
+      ]
+    },
+    {
+      "description": "A spellbook realm (SET-09, T-057). Realms named in `exclusiveWith` cannot be held with this one.",
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "exclusiveWith": {
+          "description": "`realm` IDs that may not be held together with this one.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "realm"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    {
+      "description": "A wizard wizard_trait (SET-08, SET-12, T-057). It costs `picks`; `requires` is a boolean expression\nover the wizard's book counts and wizard_traits, absent when it has no prerequisite. A key\nwith `-` is named with `_`: `books.death_magic` is `core:realm/death-magic`.\n`skillBonus` is added to the starting casting skill (SET-16, Grand Magus).",
+      "type": "object",
+      "properties": {
+        "castCost": {
+          "description": "Percentages the wizard_trait takes off the mana cost of matching casts (MAG-12, design). Empty\nwhen it takes none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CastReduction"
+          }
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "effects": {
+          "description": "Numeric effects beyond `castCost` and `skillBonus` (SET-08, T-825), by effect name (see\nthe wizard_trait table of the spec): percentages are whole numbers (`-50` is a halving), a flag\nis 1. Empty when there are none. The rule that reads a key is named in the spec's\nrequirement; the record only carries the number.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "wizardTrait"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "picks": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "requires": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "skillBonus": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "startSpells": {
+          "description": "`spell` IDs the wizard starts knowing with the wizard_trait (Artificer). Empty: none.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "picks"
+      ]
+    },
+    {
+      "description": "A premade wizard the new-game screen offers (SET-07, T-125h; content kind `wizardPreset`).\n`books` gives each realm ID with its book count and `wizard_traits` the wizard_trait IDs it takes. The\nportrait is a skin key (`wizard/<slug>/portrait`), not a file.",
+      "type": "object",
+      "properties": {
+        "books": {
+          "description": "`realm` IDs with their book counts.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "wizardPreset"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "portrait": {
+          "type": "string"
+        },
+        "wizardTraits": {
+          "description": "`wizard_trait` IDs the wizard starts with.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "portrait"
+      ]
+    },
+    {
+      "description": "A kind of map site (content kind `site`; WLD-11, WLD-24 to WLD-26, WLD-32; design).\nNodes give `perPlane` (one entry per plane, in plane order); towers and lairs give `count`\nover the whole map. `relaxEvery` relaxes the kind's own spacing by one square per that many\nfailed tries (WLD-26).",
+      "type": "object",
+      "properties": {
+        "count": {
+          "description": "Sites of this kind over the map (towers, lairs). Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "edgeMin": {
+          "description": "Squares from the top and bottom edge a site must keep (nodes).",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "guardians": {
+          "description": "The site's guardians and treasure (T-063a). Absent means the kind has none.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Guardians"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "site"
+        },
+        "lairTypes": {
+          "description": "A lair's types: each lair draws one, uniformly (a d7 over seven), when the map\nis made; the type gives its guardian realm and book realm. Empty on other roles.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LairType"
+          }
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "perPlane": {
+          "description": "Per-plane counts and power ranges (nodes).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlaneSites"
+          }
+        },
+        "relaxEvery": {
+          "description": "Failed tries per square of relaxation of the kind's own spacing. Absent means none.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "role": {
+          "$ref": "#/$defs/SiteRole"
+        },
+        "spacing": {
+          "description": "Minimum distances to sites of each role.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SiteSpacing"
+          }
+        },
+        "terrain": {
+          "description": "Configured terrain of the site's tile (towers: grassland, WLD-26). Absent means none.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "types": {
+          "description": "Node types, first type first (WLD-25); empty for other roles.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SiteType"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "description": "A spell (MAG-03, T-080; content kind `spell`). `realm` is a `realm` ID and `rarity` says how\nmany spells of its realm share its rank. Costs are mana: `overlandCost` and `combatCost` are\nabsent when the spell has no such cast. Values the spec tabs do not give are absent.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "description": "The spell's category as the spec names it, such as `unit enchantment`. Free text until\nthe spell rules read it (T-081 and later).",
+          "type": "string"
+        },
+        "combatCost": {
+          "description": "Mana to cast in battle. Absent: the spell is not cast in battle.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "effects": {
+          "description": "Effect IDs the spell applies, in order. Read by the spell rules (T-081 and later).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "enchantment": {
+          "description": "An enchantment spell (MAG-14): a completed cast creates its enchantment row. Absent means\nfalse.",
+          "type": "boolean",
+          "default": false
+        },
+        "global": {
+          "description": "A global enchantment (MAG-16, MAG-17): a completed overland cast goes through\n`defense::cast_global`. Absent means false.",
+          "type": "boolean",
+          "default": false
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "spell"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "overlandCost": {
+          "description": "Mana to cast overland. Absent: the spell is not cast overland.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "rarity": {
+          "$ref": "#/$defs/Rarity"
+        },
+        "realm": {
+          "description": "A `realm` ID.",
+          "type": "string"
+        },
+        "researchCost": {
+          "description": "Mana to research the spell. Absent: the spec tabs do not give it.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "resistance": {
+          "description": "Resistance bonuses the spell gives its target (CMB-25). Empty means none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResistanceBonus"
+          }
+        },
+        "startLevel": {
+          "description": "The experience level index that normal units the city completes start at while this city\nenchantment is on it (UNT-04, Altar of Battle 3, Elite). Absent: 0, no grant.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "targets": {
+          "description": "The target type, such as `unit` or `city`. Absent means no target.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "upkeep": {
+          "description": "Mana per turn while the spell is in force (MAG-14). Absent means none.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "visionRadius": {
+          "description": "Sight radius a city gets while this city enchantment is on it (WLD-04, Nature's Eye 5).\nAbsent: 0, none.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "realm",
+        "rarity",
+        "category"
+      ]
+    },
+    {
+      "description": "One row of the spell ranks table (SET-10, SET-11, MAG-02; content kind `spellRanks`). The\nrow applies from `books` books in a realm up to the next row's count; the top row applies to\nevery count above it. The counts are the spells of each rarity that become learnable, and\nthe `start*` counts are the starting spells the player picks from them (SET-11).",
+      "type": "object",
+      "properties": {
+        "books": {
+          "description": "The book count this row starts at.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "castCutPct": {
+          "description": "Percent off the casting cost of this row's realm (MAG-12). Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "common": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "spellRanks"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "rare": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "researchCutPct": {
+          "description": "Percent off the research cost of this row's realm (MAG-07, 01-spell-reference). Absent\nmeans none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "startCommon": {
+          "description": "Starting common picks. Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "startRare": {
+          "description": "Starting rare picks. Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "startUncommon": {
+          "description": "Starting uncommon picks. Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "uncommon": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "veryRare": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "books",
+        "common",
+        "uncommon",
+        "rare",
+        "veryRare"
+      ]
+    },
+    {
+      "description": "A terrain special (WLD-09): a mineral or wild game square. The map generator places it in a\nlayer code (its content index plus one, so 0 means none) and the city catchment reads its yields\n(T-067).",
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "dispelsCursesWith": {
+          "description": "`building` IDs that make the square auto-dispel the curses on its city (WLD-09, Nightshade):\nthe city must have one of them. Empty: the square dispels nothing.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "gold": {
+          "description": "Gold the city gets from the square each turn (WLD-09: Silver 2, Gold 3, Gems 5). Absent means\nnone.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "special"
+        },
+        "maxSize": {
+          "description": "Maximum population the square adds to its city (WLD-09: Wild Game 2). Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "outpostGrowth": {
+          "description": "Outpost growth the square adds to a city's outpost when it is a mineral, in percent\n(CTY-02): Iron and Silver 5, other minerals 10. Absent: 0, none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "power": {
+          "description": "Power the square adds to its city's output (WLD-09: Mithril 1, Adamantium 2, Moonstone 3,\nStarquartz 5). Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "unitCostPct": {
+          "description": "Percent the square changes the cost of a city's units (WLD-09: Iron ore −5, Coal −10).\nNegative is a reduction. Absent means none.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "weaponGrade": {
+          "description": "The weapon grade the square gives a city's units when the city's building gives one\n(UNT-03, design): 2 Mithril, 3 Adamantium. Absent: 0, none.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ]
+    },
+    {
+      "description": "One unit ability from the glossary (UNT-04, UNT-06, HER-04; content kind `ability`). `name` is\nthe table's name without the hero marker; `effect` is the table's wording. The engine effect is\nthe ability registry's tag for the ID (T-073), or none until a rule hook exists.",
+      "type": "object",
+      "properties": {
+        "effect": {
+          "description": "The effect in English, as the spec table words it.",
+          "type": "string"
+        },
+        "heroOnly": {
+          "description": "True for hero-only abilities (marked H in the table). Absent means false.",
+          "type": "boolean",
+          "default": false
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "ability"
+        },
+        "name": {
+          "description": "The ability's name in English, as the spec table gives it.",
+          "type": "string"
+        },
+        "resistance": {
+          "description": "Resistance bonuses the ability gives its unit (CMB-25). Empty means none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResistanceBonus"
+          }
+        },
+        "superFormBonusPct": {
+          "description": "The bonus of the Super form in percent (hero abilities: 50). Absent means no Super form.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "name",
+        "effect"
+      ]
+    },
+    {
+      "description": "One experience table: the normal-unit levels or the hero levels, in order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "experienceTable"
+        },
+        "levels": {
+          "description": "The levels, lowest first.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExperienceLevel"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "levels"
+      ]
+    },
+    {
+      "description": "A random event (EVT-01 to EVT-08, T-102). Effects and the end trigger stay as JSON until the\neffect records (T-103 and later) read them; the framework only checks the shape of this record.",
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "effects": {
+          "description": "The effects, as content JSON until the effect records read them.",
+          "type": "array",
+          "default": [],
+          "items": true
+        },
+        "endTrigger": {
+          "description": "How a condition ends (EVT-06), as content JSON. Absent for instant events.",
+          "default": null
+        },
+        "eventKind": {
+          "description": "`instant` or `condition`. Named apart from the record's `kind` member (JSON `eventKind`).",
+          "$ref": "#/$defs/EventKind"
+        },
+        "exclusivityGroup": {
+          "description": "Events in the same group never run together. Absent means no group.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "good": {
+          "description": "Good events lean toward trailing wizards, bad ones toward the leader (EVT-01).",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "event"
+        },
+        "minimumTurn": {
+          "description": "First turn the event may fire on (EVT-05). Absent means turn 0.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "nameKey": {
+          "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "victim": {
+          "description": "The victim rule. Absent means none.",
+          "$ref": "#/$defs/EventVictim"
+        },
+        "weight": {
+          "description": "Relative weight in the type lottery (EVT-04).",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "eventKind",
+        "weight",
+        "good"
+      ]
+    },
+    {
+      "description": "An item type (ITM-01): the slot kind an item of this type takes in a hero, and its base cost.",
+      "type": "object",
+      "properties": {
+        "baseCost": {
+          "description": "The mana an item of this type costs before its powers are added.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "itemType"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "slot": {
+          "description": "The slot kind an item of this type occupies, e.g. `test:slot/hand`. Hero classes list the\nslot kinds they have (`mysteries_rules_core::items::hero_slots`).",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "slot",
+        "baseCost"
+      ]
+    },
+    {
+      "description": "An item power (ITM-02): a power an item can carry, its cost and its requirements, and the\nstat bonuses it gives the holder.",
+      "type": "object",
+      "properties": {
+        "allowedOn": {
+          "description": "The `itemType` records this power may be forged onto (ITM-02, T-819). Empty means any item type.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "charges": {
+          "description": "The casts of `spell` per battle, without the wizard's mana (ITM-06). Zero means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "cost": {
+          "description": "The mana the power adds to an item's cost.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "group": {
+          "description": "Set on a numeric stat tier (ITM-02): an item takes one power of a group, the bonus is\nwritten on the forged item, and the stat `attack` follows the item type.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "itemPower"
+        },
+        "minBooks": {
+          "description": "The number of magic books a wizard needs to forge the power. Absent means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "realm": {
+          "description": "The realm a wizard needs to forge the power. Absent means any realm.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "spell": {
+          "description": "The combat spell record the power lets the holder cast (ITM-06). Absent means none.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "stats": {
+          "description": "The stat bonuses the holder gets while it carries the item. Empty means none.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatBonus"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "cost"
+      ]
+    },
+    {
+      "description": "A Core/modded premade magic relic (ITM-04, ITM-07, WLD-36, EVT-05; T-810a, design).",
+      "type": "object",
+      "properties": {
+        "charges": {
+          "description": "Charges per battle for `spell` (ITM-06, T-819). Zero means none.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "descKey": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "itemType": {
+          "description": "The `itemType` record this prefab instantiates (e.g. `core:itemType/sword`).",
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "prefabItem"
+        },
+        "nameKey": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "powers": {
+          "description": "The `itemPower` records carried by this prefab.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiresBooks": {
+          "description": "Realm book requirements (`realm -> min books`) needed for this prefab to be offered.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0
+          },
+          "default": {}
+        },
+        "spell": {
+          "description": "Embedded combat spell cast from charges per battle (ITM-06, T-819). Absent means none.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "value": {
+          "description": "Value in mana/gold used for merchant pricing and lair treasure tiers.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "itemType",
+        "value"
+      ]
+    },
+    {
+      "description": "The default city names (T-844, CTY-01). The core picks one for each new city from its own RNG\nstream. Project-authored; each name is at most 12 characters.",
+      "type": "object",
+      "properties": {
+        "descKey": {
+          "description": "Catalogue key of the description (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "const": "cityNames"
+        },
+        "nameKey": {
+          "description": "Where the names came from.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "names"
+      ]
+    }
+  ],
+  "$defs": {
+    "AiBuild": {
+      "description": "The build data of an AI profile (AI-02, AI-06, T-099; standard `core rules`). Category names are\n`projects`, `gold`, `religion`, `research`, `military`, `production`, `food` and `navy` for\nbuildings; objectives' `buildBumps` also take `combatUnit` and `builder`.",
+      "type": "object",
+      "properties": {
+        "base": {
+          "description": "The base weight of a building category.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "categories": {
+          "description": "The category of a building, by building ID. A building not listed is a `projects` building.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "cityWalls": {
+          "description": "The City Walls build item (prioritized by AI cities once prerequisites are met).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "forced": {
+          "description": "Buildings picked outright by garrison: the item at position `i` once more than `i` units\nstand in the city and the building is not built (Barracks, Builders' Hall, Shrine, Smithy,\nGranary).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "housing": {
+          "description": "The Housing build item (weighs double in a city of fewer than 5 citizens).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "settle": {
+          "description": "Where settlers found cities. Absent: the AI's settlers stay where they are.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiSettle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tax": {
+          "description": "The tax an AI wizard sets by its gold reserve. Absent: it keeps its tax.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiTax"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tradeGoods": {
+          "description": "The Trade Goods build item.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiCityPercents": {
+      "description": "The percentages an AI wizard's cities take at one difficulty (AI-03, AI-09; the spec tab \"AI &\ndiplomacy\", \"Difficulty multipliers\"). Each is a whole percent; 100 or absent means no change.\nNeutral cities never take them. The outpost growth percentage is `outpostPercent` on the record.",
+      "type": "object",
+      "properties": {
+        "buildingUpkeepPercent": {
+          "description": "Building gold upkeep.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "foodPercent": {
+          "description": "City food produced.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "goldPercent": {
+          "description": "City gold.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "manaPercent": {
+          "description": "Mana (magic power): nodes and the cities' power.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "popGrowthPercent": {
+          "description": "Population growth.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "productionPercent": {
+          "description": "City production.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "researchPercent": {
+          "description": "Research the buildings give.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "unitGoldUpkeepPercent": {
+          "description": "Unit gold upkeep.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiCombat": {
+      "description": "The weights of the AI's combat spell scoring (CMB-29, T-094a1): each castable spell is scored\nfrom its effects against the battle, the best score above `minScore` is cast, at most one a\nturn. All values are whole numbers; a missing weight is 0.",
+      "type": "object",
+      "properties": {
+        "ability": {
+          "description": "For an ability or a plain enchantment on a friendly unit, times its figures.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "battlefield": {
+          "description": "For a battlefield enchantment.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "buff": {
+          "description": "Per point of a friendly unit's stat buff, times the unit's figures.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "damage": {
+          "description": "Per hit of direct damage that lands on the target (capped by the target's hits left).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "damagedPct": {
+          "description": "Percent added to damage scores for each enemy unit already hurt, as a share of its hits.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "debuff": {
+          "description": "Per point of an enemy unit's stat debuff, times the unit's figures.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "defendingPct": {
+          "description": "Percent added to buff scores while the AI's side defends.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "kill": {
+          "description": "Extra for each enemy unit the damage kills, times the unit's strength (figures x hits).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "mana": {
+          "description": "Taken off the score per mana the spell costs.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "minScore": {
+          "description": "No spell is cast when the best score is not above this.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "summon": {
+          "description": "Per 10 points of cost of a summoned unit.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiInitiative": {
+      "description": "The AI's hire decisions for offers it is asked about, and when it proposes treaties (AI-02,\nDIP-04, T-101a). Numbers mirror the offers phase's own AI branch (`aiHeroGoldPct` and the\nmercenary rule), so a seat the AI takes over decides as an AI wizard would.",
+      "type": "object",
+      "properties": {
+        "heroGoldPct": {
+          "description": "A hero is hired when its fee is at most this percent of the AI's gold.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "mercenaryGoldDivisor": {
+          "description": "...while the AI's gold divided by this covers the price. 0 never hires them.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "mercenaryMinTurn": {
+          "description": "Mercenaries are hired from this turn on...",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "merchantGoldPct": {
+          "description": "A merchant item offer is bought when its price is at most this percent of gold (0 declines).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "proposalCooldown": {
+          "description": "Turns between two treaty proposals to the same human. 0 proposes nothing.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "proposalMargin": {
+          "description": "Added to the treaty's minimum DP before the AI proposes it.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiMagic": {
+      "description": "The AI's research and overland casting priority lists (AI-02, DIP-06, T-101): each list holds\nspell categories (a record's `category`, also matching `<category> (...)`), best first.",
+      "type": "object",
+      "properties": {
+        "cast": {
+          "description": "The categories the AI casts overland, best first. Unlisted categories are never cast.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "curse": {
+          "description": "The categories of spells cast against a hostile wizard (curses), best first. They are cast\nbefore the `cast` list while a wizard at or above `curseHostility` has a city in sight.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "curseHostility": {
+          "description": "The lowest hostility level (2 Annoyed, 3 Warlike, 4 Jihad) at which the AI curses a wizard.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "maxCastTurns": {
+          "description": "Maximum turns an overland cast may take against current mana + skill (0 defaults to 10).",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "once": {
+          "description": "Categories cast at most once (enchantments the AI keeps up): a finished cast is not repeated.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "research": {
+          "description": "The categories the AI researches first, best first. Offered spells of unlisted categories\ncome last, the cheapest first.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiMilitary": {
+      "description": "The AI's military thresholds and raze scoring (AI-08, DIP-06, T-100..T-100b, T-822a).",
+      "type": "object",
+      "properties": {
+        "annoyedCityPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "annoyedUnitPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "capitalGarrisonMin": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "garrisonMin": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "jihadPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "maxStack": {
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "raze": {
+          "$ref": "#/$defs/AiRaze"
+        },
+        "retreatChancePct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "retreatPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "siteClearPct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "siteRadius": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "warlikePct": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiObjective": {
+      "description": "One AI objective (AI-01, AI-06): weights like [`AiPersonality`]'s.",
+      "type": "object",
+      "properties": {
+        "buildBumps": {
+          "description": "How this objective bends the city production weights (AI-06, T-099): the bump of a\ncategory, added to a building category's base weight, or (`combatUnit`, `builder`) the\n`(bump + 10) / 10` scale of combat units and of settlers and engineers.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "descKey": {
+          "description": "Catalogue key of the description.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "realmWeights": {
+          "description": "The weight by primary realm ID; a realm not listed weighs 0.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "settlesPoorSites": {
+          "description": "Whether this objective settles poor sites too (`build.settle.poorMinLand`).",
+          "type": "boolean",
+          "default": false
+        },
+        "split": {
+          "description": "The power split this objective prefers. Absent: the wizard keeps its split.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AiSplit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wizardTraitWeights": {
+          "description": "The weight each wizard_trait the wizard holds adds, by wizard_trait ID.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "AiPersonality": {
+      "description": "One AI personality (AI-01, AI-05): its personality modifier and the weights the setup roll\nreads. A weight table is keyed by realm record ID (the wizard's primary realm picks the row)\nor wizard_trait record ID (each wizard_trait the wizard holds adds its weight).",
+      "type": "object",
+      "properties": {
+        "barredRealms": {
+          "description": "Realms whose primary wizards never roll this personality (weight forced to 0).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "descKey": {
+          "description": "Catalogue key of the description.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "description": "The short key the rules read it by (`maniacal`, `lawful`, ...): the keys of the `dip.*`\nconstants (`dip.base.<key>`, `dip.war.personality.<key>`).",
+          "type": "string"
+        },
+        "modifier": {
+          "description": "The personality modifier (PM) of the hostility check (AI-05): Peaceful +20, Maniacal -50.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "nameKey": {
+          "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "realmWeights": {
+          "description": "The weight by primary realm ID; a realm not listed weighs 0.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        },
+        "wizardTraitWeights": {
+          "description": "The weight each wizard_trait the wizard holds adds, by wizard_trait ID.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modifier"
+      ]
+    },
+    "AiRaze": {
+      "description": "The AI's raze-or-keep scoring weights (`conquest.razeOrOccupy`, T-072a, design).",
+      "type": "object",
+      "properties": {
+        "aggressive": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "chaotic": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "chaoticFloor": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "few": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "fewSurvivors": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "lawfulRelated": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "lawfulUnrelated": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "maniacal": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "peaceful": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "ruthless": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiSettle": {
+      "description": "How the AI picks a site for a city (T-099): the best square within `radius` of the settler whose\n21-square catchment holds at least `minLand` land squares (`poorMinLand` for an objective that\nsettles poor sites too, standard's Expansionist).",
+      "type": "object",
+      "properties": {
+        "minLand": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "poorMinLand": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "radius": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "radius",
+        "minLand",
+        "poorMinLand"
+      ]
+    },
+    "AiSplit": {
+      "description": "The power split an objective prefers, in per mille; the three add up to 1000 (T-099).",
+      "type": "object",
+      "properties": {
+        "mana": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "research": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "skill": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mana",
+        "research",
+        "skill"
+      ]
+    },
+    "AiStart": {
+      "description": "What AI wizards start with at one difficulty (AI-10, WLD-31).",
+      "type": "object",
+      "properties": {
+        "extraSpells": {
+          "description": "Spells added to an AI wizard's known spells by its primary realm ID (Hard and Impossible).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default": {}
+        },
+        "fillRealms": {
+          "description": "The realms the extra picks may add books to; with none, extra picks are not spent.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "picks": {
+          "description": "The picks an AI wizard spends: 11 up to Normal, 13 on Hard, 15 on Impossible. Absent: 11.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        },
+        "races": {
+          "description": "The races AI wizards that are not Lunarias may start as. Empty: any.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "targetBonus": {
+          "description": "Added to the target value of the human's cities when the AI picks what to attack (+5 Hard,\n+10 Impossible). Absent: 0.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiTax": {
+      "description": "An AI wizard's tax choice by gold reserve (T-099). The steps are the ruleset's tax steps.",
+      "type": "object",
+      "properties": {
+        "highGold": {
+          "description": "Above this gold the wizard taxes at `lowStep`.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "highStep": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "lowGold": {
+          "description": "Below this gold the wizard taxes at `highStep`.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "lowStep": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "normalStep": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "lowGold",
+        "highGold",
+        "lowStep",
+        "normalStep",
+        "highStep"
+      ]
+    },
+    "CastReduction": {
+      "description": "One percentage a wizard_trait takes off the casting cost of the casts its scope names (MAG-12).\n`percent` is positive: 15 takes 15% off.",
+      "type": "object",
+      "properties": {
+        "percent": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "scope": {
+          "$ref": "#/$defs/CastScope"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "percent",
+        "scope"
+      ]
+    },
+    "CastScope": {
+      "description": "Which casts a cast-cost reduction applies to (MAG-12): every spell of one realm (a realm\nmastery, Runemaster for Arcane), every summoning spell (Summoner) or every item spell (Artificer).",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "summon",
+            "item"
+          ]
+        },
+        {
+          "description": "A `realm` ID.",
+          "type": "object",
+          "properties": {
+            "realm": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "realm"
+          ]
+        }
+      ]
+    },
+    "Combat": {
+      "description": "A unit's combat profile: figures in the stack, hit points per figure, and melee and defence\npoints per figure. Each absent field takes the value its doc names.",
+      "type": "object",
+      "properties": {
+        "defence": {
+          "description": "Defence per figure (default 0).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "figures": {
+          "description": "Figures in the stack (at least 1; default 1).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 1,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "hits": {
+          "description": "Hit points per figure (default 1).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 1,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "melee": {
+          "description": "Melee attacks per figure (default 0).",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "EventKind": {
+      "description": "Whether an event is a one-off (`instant`) or stays on as a timed condition (`condition`), EVT-01.",
+      "type": "string",
+      "enum": [
+        "instant",
+        "condition"
+      ]
+    },
+    "EventVictim": {
+      "description": "Who an event may pick as its victim (EVT-04). `None` means the event has no victim.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "none"
+          ]
+        },
+        {
+          "description": "A wizard, chosen by a lottery on the Astrologer total (EVT-04).",
+          "type": "string",
+          "const": "wizard"
+        }
+      ]
+    },
+    "ExperienceLevel": {
+      "description": "One level row of an experience table (UNT-04, HER-05; content kind `experienceTable`).\nBonuses are the ones the table gives; a dash is absent, which means zero.",
+      "type": "object",
+      "properties": {
+        "defence": {
+          "description": "Defence bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "hits": {
+          "description": "Hit points bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "melee": {
+          "description": "Melee bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "name": {
+          "description": "The level's name in English, as the table gives it.",
+          "type": "string"
+        },
+        "resistance": {
+          "description": "Resistance bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "toHit": {
+          "description": "To-hit bonus. Absent means zero.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "xp": {
+          "description": "XP at which the level starts. Absent when the spec does not give it.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ]
+    },
+    "GuardianBudget": {
+      "description": "A guardian budget formula: `base + step × 1d{sides}`.",
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "sides": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "step": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "step",
+        "sides"
+      ]
+    },
+    "Guardians": {
+      "description": "A site kind's guardians (T-063a; WLD-33 to WLD-37): the budget roll, the realm draw, and the\nweighted treasure table. Absent on a kind that holds no guardians.",
+      "type": "object",
+      "properties": {
+        "bookRealm": {
+          "description": "Where a book reward's realm comes from: a realm ID for a fixed realm (dungeon,\nkeep, ruins: Death; temple: Life), or `uniform` for a uniform colour realm (cave). Absent\nmeans the realm the guardians were drawn from (a node).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "budget": {
+          "description": "The budget roll `base + step × 1d{sides}`, before the difficulty factor (WLD-33).",
+          "$ref": "#/$defs/GuardianBudget"
+        },
+        "firstSpell": {
+          "description": "The rarity of the spell a site always gives first (towers, WLD-37). Absent means none.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "firstSpellDie": {
+          "description": "Sides of the die that draws the rarity of that first spell (towers: 1d4, WLD-37), used\nwhen `firstSpell` is absent. Absent means no die.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "lunariusBudget": {
+          "description": "The budget roll on Lunarius, when it differs from `budget` (strong and weak lairs, WLD-33).\nAbsent means `budget` on every plane.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GuardianBudget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "realms": {
+          "description": "The realm draw: realm IDs with their weights.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RealmWeight"
+          }
+        },
+        "treasure": {
+          "description": "The d15 treasure table: kinds with their weights (WLD-36).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreasureWeight"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "budget",
+        "realms",
+        "treasure"
+      ]
+    },
+    "LairType": {
+      "description": "A lair type (design; WLD-34, WLD-37): the guardian realm draw and the book realm of a lair\nof this type. Each type is equally likely (a d7 over the lair's types).",
+      "type": "object",
+      "properties": {
+        "bookRealm": {
+          "description": "The book realm: a realm ID, or `uniform`.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "realms": {
+          "description": "The guardian realm draw for this type, with its weights.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RealmWeight"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "realms"
+      ]
+    },
+    "Movement": {
+      "description": "A unit's movement profile (UNT-09, design). Walking and sailing move the stack; swimming and\nflying units survive their ship's loss.",
+      "type": "string",
+      "enum": [
+        "walking",
+        "sailing",
+        "swimming",
+        "flying"
+      ]
+    },
+    "PlaneSites": {
+      "description": "One plane's share of a site kind: how many, the power range, and the type rebalance (WLD-24,\nWLD-25). `typeCap` is the most sites of the first type the plane may hold before converting\n(WLD-25); `typeFloor` is what each other type is raised to by the conversion.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "powerMax": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "powerMin": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "typeCap": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        },
+        "typeFloor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "default": null,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "powerMin",
+        "powerMax"
+      ]
+    },
+    "RacePlane": {
+      "description": "The plane a race starts on (design, SET-13).",
+      "type": "string",
+      "enum": [
+        "solarius",
+        "lunarius"
+      ]
+    },
+    "Ranged": {
+      "description": "A unit's ranged attack (UNT-01): its kind, strength per figure and ammunition.",
+      "type": "object",
+      "properties": {
+        "ammo": {
+          "description": "Shots each figure has per battle. `0` means none, as for magic attacks.",
+          "type": "integer",
+          "format": "uint8",
+          "default": 0,
+          "maximum": 255,
+          "minimum": 0
+        },
+        "kind": {
+          "$ref": "#/$defs/RangedKind"
+        },
+        "strength": {
+          "description": "Strength of one attack, per figure.",
+          "type": "integer",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "strength"
+      ]
+    },
+    "RangedKind": {
+      "description": "The kind of a ranged attack (UNT-01): missile, magic, boulder, thrown or breath.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "missile",
+            "magic",
+            "boulder"
+          ]
+        },
+        {
+          "description": "A thrown attack (CMB-10): Clansfolk Berserkers' axes.",
+          "type": "string",
+          "const": "thrown"
+        },
+        {
+          "description": "A breath attack (CMB-10): Ember Wyverns' fire breath, Storm Giants' lightning breath.",
+          "type": "string",
+          "const": "breath"
+        }
+      ]
+    },
+    "Rarity": {
+      "description": "A spell's rarity (MAG-01, MAG-02). Ordered from the most common to the rarest.",
+      "type": "string",
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "veryRare"
+      ]
+    },
+    "RealmWeight": {
+      "description": "A realm with its draw weight.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "weight"
+      ]
+    },
+    "ResistanceBonus": {
+      "description": "One resistance bonus (CMB-25): `bonus` is added to the target's resistance in a roll against\nan attack of one of the realms in `against`. Absent or empty `against` means every attack.",
+      "type": "object",
+      "properties": {
+        "against": {
+          "description": "Realm IDs of the attacks the bonus applies to. Absent means all attacks.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "bonus": {
+          "description": "Points added to the resistance.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "bonus"
+      ]
+    },
+    "SiteRole": {
+      "description": "The role of a map site (architecture §9, WLD-24 to WLD-26, WLD-32). A node is a magic node,\na tower a Planar Tower (a portal pair), a lair an encounter record.",
+      "type": "string",
+      "enum": [
+        "node",
+        "tower",
+        "lair"
+      ]
+    },
+    "SiteSpacing": {
+      "description": "The minimum distance, in squares, from a site of `of` to a site of this kind.",
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "of": {
+          "$ref": "#/$defs/SiteRole"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "of",
+        "min"
+      ]
+    },
+    "SiteType": {
+      "description": "A node type with its roll weight (WLD-25): the die it is rolled on.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "weight"
+      ]
+    },
+    "StatBonus": {
+      "description": "One effect of an item power on its holder: `bonus` is added to the stat named `stat`\n(`mysteries_rules_core::items::stat_by_name` names the stats an item can change).",
+      "type": "object",
+      "properties": {
+        "bonus": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "stat": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "stat",
+        "bonus"
+      ]
+    },
+    "TreasureKind": {
+      "description": "The kinds of treasure a site may give (WLD-36).",
+      "type": "string",
+      "enum": [
+        "gold",
+        "mana",
+        "item",
+        "prisoner",
+        "spell",
+        "book"
+      ]
+    },
+    "TreasureWeight": {
+      "description": "A treasure kind with its weight in the d15 table (WLD-36).",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/TreasureKind"
+        },
+        "weight": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "weight"
+      ]
+    },
+    "TurnPhase": {
+      "description": "One phase of a turn pipeline record.",
+      "type": "object",
+      "properties": {
+        "after": {
+          "description": "Insert this phase just after the named phase.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "before": {
+          "description": "Insert this phase just before the named phase.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "description": "The phase ID. Its event is `phase.<id>`.",
+          "type": "string"
+        },
+        "neutral": {
+          "description": "The rule of a window's neutral step, run once its AI seats are done. Only a\nwindow may name one.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "rule": {
+          "description": "The rule function that runs it, by its registered name. A window phase and the host's\n`autosave` checkpoint have none (empty).",
+          "type": "string",
+          "default": ""
+        },
+        "window": {
+          "description": "A window (T-802): the host opens it for its AI seats instead of running a rule.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "UnitClass": {
+      "description": "The kind of a unit record (ECO-13). Heroes, summons and ships are never disbanded for gold.",
+      "type": "string",
+      "enum": [
+        "normal",
+        "hero",
+        "summon",
+        "ship"
+      ]
+    }
+  }
+}

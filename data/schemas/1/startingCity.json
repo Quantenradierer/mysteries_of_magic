@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StartingCity",
+  "description": "The capital every wizard starts with (SET-15, WLD-27; design). Population and farmers are\nwhole numbers; buildings and units name content IDs. A new game places one capital per wizard\nfrom this record.",
+  "type": "object",
+  "properties": {
+    "buildings": {
+      "description": "`building` IDs the capital starts with.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "farmers": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "fortress": {
+      "description": "Whether the capital starts with the wizard's fortress.",
+      "type": "boolean"
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "population": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "units": {
+      "description": "`unit` IDs, one starting unit each.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "population",
+    "farmers",
+    "fortress",
+    "buildings",
+    "units"
+  ],
+  "$defs": {}
+}

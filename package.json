@@ -1,0 +1,31 @@
+{
+  "name": "mysteries-of-magic",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "wasm": "bash scripts/wasm-build.sh wasm",
+    "wasm:mapgen": "bash scripts/wasm-build.sh wasm-mapgen --features mapgen",
+    "wasm:session": "bash scripts/wasm-build.sh wasm-session --features persist",
+    "wasm:view": "bash scripts/wasm-build.sh wasm-view --features view",
+    "wasm:mods": "bash scripts/wasm-build.sh wasm-mods --features mods",
+    "wasm:ai": "bash scripts/wasm-build.sh wasm-ai --features ai",
+    "wasm:editor": "bash scripts/wasm-build.sh wasm-editor --features editor",
+    "wasm:all": "pnpm wasm && pnpm wasm:session && pnpm wasm:view && pnpm wasm:ai && pnpm wasm:mods && pnpm wasm:editor",
+    "wasm:stale": "bash scripts/wasm-stale.sh",
+    "dev": "pnpm wasm:all && pnpm --filter client-web dev",
+    "build": "pnpm wasm:all && pnpm --filter client-web build",
+    "assets": "pnpm --filter asset-pipeline exec node src/cli.ts",
+    "typecheck": "pnpm -r typecheck",
+    "types": "bash scripts/types.sh",
+    "types:check": "pnpm types && test -z \"$(git status --porcelain --untracked-files=all -- packages/client-sdk/generated)\"",
+    "test:e2e": "pnpm wasm && pnpm wasm:session && pnpm wasm:view && pnpm wasm:ai && pnpm wasm:mods && pnpm wasm:editor && pnpm wasm:mapgen && pnpm --filter client-web test:e2e",
+    "test:e2e:fast": "pnpm wasm && pnpm wasm:session && pnpm wasm:view && pnpm wasm:ai && pnpm wasm:mods && pnpm wasm:editor && pnpm wasm:mapgen && pnpm --filter client-web test:e2e:fast",
+    "check:scoped": "bash scripts/check-scoped.sh",
+    "check": "pnpm check:base && pnpm --filter client-web size:wasm && MYSTERIES_PREBUILT_WEB_DIST=1 pnpm check:browser",
+    "check:base": "bash scripts/check-no-conflict-markers.sh && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && bash scripts/check-no-is-human.sh && bash scripts/cargo-test.sh --workspace && cargo clippy -p mysteries-wasm --features session --all-targets -- -D warnings && cargo clippy -p mysteries-wasm --features persist --all-targets -- -D warnings && bash scripts/cargo-test.sh -p mysteries-wasm --features persist,mapgen,mods,editor && pnpm types:check && pnpm build && bash scripts/check-after-build.sh --with-scenarios-wasm32",
+    "check:browser": "cargo build -q -p mysteries-server && pnpm --filter client-web test:e2e && pnpm --filter agent-mcp test",
+    "check:browser:fast": "bash scripts/check-browser-fast.sh"
+  }
+}

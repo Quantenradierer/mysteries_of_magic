@@ -1,0 +1,685 @@
+[
+  {
+    "kind": "unit",
+    "id": "core:unit/berserkers",
+    "race": "core:race/clansfolk",
+    "cost": 120,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 3,
+      "melee": 7,
+      "defence": 3
+    },
+    "ranged": {
+      "kind": "thrown",
+      "strength": 3,
+      "ammo": 0
+    },
+    "abilities": [
+      "core:ability/thrown"
+    ],
+    "abilityValues": {
+      "core:ability/thrown": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/centaurs",
+    "race": "core:race/beastborn",
+    "cost": 100,
+    "moves": 2,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 3,
+      "defence": 3
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 2,
+      "ammo": 6
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/manticores",
+    "race": "core:race/beastborn",
+    "cost": 160,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "requires": [
+      "core:building/beastkeepers-guild",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 7,
+      "melee": 5,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/poison"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 6
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/minotaurs",
+    "race": "core:race/beastborn",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "toHit": 2,
+    "requires": [
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 12,
+      "melee": 12,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/large-shield"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/shadowblades",
+    "race": "core:race/dark-elves",
+    "cost": 120,
+    "moves": 1,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/fighters-guild"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 4,
+      "defence": 3
+    },
+    "abilities": [
+      "core:ability/invisibility",
+      "core:ability/poison"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/nightmares",
+    "race": "core:race/dark-elves",
+    "cost": 160,
+    "moves": 3,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "requires": [
+      "core:building/sky-beast-stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 10,
+      "melee": 8,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 5,
+      "ammo": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/warlocks",
+    "race": "core:race/dark-elves",
+    "cost": 240,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/wizards-guild"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 1,
+      "melee": 1,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "magic",
+      "strength": 7,
+      "ammo": 4
+    },
+    "abilities": [
+      "core:ability/missile-immunity"
+    ],
+    "battleSpell": "core:spell/doom-bolt"
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/ember-wyverns",
+    "race": "core:race/drakes",
+    "cost": 160,
+    "moves": 3,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "requires": [
+      "core:building/stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 10,
+      "melee": 8,
+      "defence": 3
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 6,
+      "ammo": 0
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 6
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/air-ship",
+    "race": "core:race/drakes",
+    "cost": 200,
+    "moves": 4,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "requires": [
+      "core:building/shipyard"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 5,
+      "defence": 5
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 8,
+      "ammo": 10
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/ironfists",
+    "race": "core:race/dwarves",
+    "cost": 160,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/fighters-guild"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 4,
+      "melee": 8,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/mountaineer"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/golem",
+    "race": "core:race/dwarves",
+    "cost": 200,
+    "moves": 1,
+    "resistance": 15,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 12,
+      "defence": 8
+    },
+    "abilities": [
+      "core:ability/death-immunity",
+      "core:ability/poison-immunity"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/mortar",
+    "race": "core:race/dwarves",
+    "cost": 180,
+    "moves": 1,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/miners-guild",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 12,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "boulder",
+      "strength": 12,
+      "ammo": 10
+    },
+    "abilities": [
+      "core:ability/mountaineer"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/dire-riders",
+    "race": "core:race/gnashers",
+    "cost": 100,
+    "moves": 3,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 5,
+      "melee": 7,
+      "defence": 3
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/slingers",
+    "race": "core:race/halflings",
+    "cost": 100,
+    "moves": 1,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/armory"
+    ],
+    "combat": {
+      "figures": 8,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 2,
+      "ammo": 6
+    },
+    "abilities": [
+      "core:ability/lucky"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/longbowmen",
+    "race": "core:race/high-elves",
+    "cost": 80,
+    "moves": 1,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "toHit": 1,
+    "requires": [
+      "core:building/sawmill",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 1,
+      "melee": 1,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 3,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/forester",
+      "core:ability/long-range"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/starwardens",
+    "race": "core:race/high-elves",
+    "cost": 160,
+    "moves": 2,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "toHit": 2,
+    "requires": [
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 5,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/armour-piercing",
+      "core:ability/first-strike",
+      "core:ability/forester"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/pegasai",
+    "race": "core:race/high-elves",
+    "cost": 160,
+    "moves": 3,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "toHit": 1,
+    "requires": [
+      "core:building/sky-beast-stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 5,
+      "melee": 5,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 3,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/forester"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/paladins",
+    "race": "core:race/human",
+    "cost": 200,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/cathedral",
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 4,
+      "melee": 6,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/armour-piercing",
+      "core:ability/first-strike",
+      "core:ability/magic-immunity",
+      "core:ability/holy-bonus"
+    ],
+    "abilityValues": {
+      "core:ability/holy-bonus": 1
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/iron-beetle",
+    "race": "core:race/mantids",
+    "cost": 160,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/stables",
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 20,
+      "melee": 15,
+      "defence": 7
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 5,
+      "ammo": 0
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 5
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/javelineers",
+    "race": "core:race/reptilians",
+    "cost": 120,
+    "moves": 2,
+    "resistance": 5,
+    "upkeepFood": 1,
+    "movement": "swimming",
+    "requires": [
+      "core:building/fighters-guild"
+    ],
+    "combat": {
+      "figures": 6,
+      "hits": 2,
+      "melee": 4,
+      "defence": 4
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/sea-leviathan",
+    "race": "core:race/reptilians",
+    "cost": 100,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "movement": "swimming",
+    "requires": [
+      "core:building/stables",
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 1,
+      "hits": 15,
+      "melee": 10,
+      "defence": 8
+    },
+    "ranged": {
+      "kind": "breath",
+      "strength": 5,
+      "ammo": 0
+    },
+    "abilities": [
+      "core:ability/fire-breath-lightning-breath"
+    ],
+    "abilityValues": {
+      "core:ability/fire-breath-lightning-breath": 5
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/horsebowmen",
+    "race": "core:race/steppefolk",
+    "cost": 60,
+    "moves": 2,
+    "resistance": 4,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 3,
+      "melee": 4,
+      "defence": 2
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 2,
+      "ammo": 8
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/rangers",
+    "race": "core:race/steppefolk",
+    "cost": 120,
+    "moves": 2,
+    "resistance": 6,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/beastkeepers-guild",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 2,
+      "melee": 4,
+      "defence": 4
+    },
+    "ranged": {
+      "kind": "missile",
+      "strength": 3,
+      "ammo": 8
+    },
+    "abilities": [
+      "core:ability/pathfinding",
+      "core:ability/scouting"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/griffins",
+    "race": "core:race/steppefolk",
+    "cost": 200,
+    "moves": 2,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "requires": [
+      "core:building/sky-beast-stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 10,
+      "melee": 9,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/armour-piercing",
+      "core:ability/first-strike"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/wyvern-riders",
+    "race": "core:race/orcs",
+    "cost": 200,
+    "moves": 3,
+    "resistance": 7,
+    "upkeepFood": 1,
+    "movement": "flying",
+    "requires": [
+      "core:building/sky-beast-stables",
+      "core:building/barracks"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 10,
+      "melee": 5,
+      "defence": 5
+    },
+    "abilities": [
+      "core:ability/poison"
+    ],
+    "abilityValues": {
+      "core:ability/poison": 6
+    }
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/war-trolls",
+    "race": "core:race/trolls",
+    "cost": 160,
+    "moves": 2,
+    "resistance": 8,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/fighters-guild"
+    ],
+    "combat": {
+      "figures": 4,
+      "hits": 5,
+      "melee": 8,
+      "defence": 4
+    },
+    "abilities": [
+      "core:ability/regeneration"
+    ]
+  },
+  {
+    "kind": "unit",
+    "id": "core:unit/war-mammoths",
+    "race": "core:race/trolls",
+    "cost": 240,
+    "moves": 2,
+    "resistance": 9,
+    "upkeepFood": 1,
+    "requires": [
+      "core:building/stables",
+      "core:building/armorers-guild"
+    ],
+    "combat": {
+      "figures": 2,
+      "hits": 12,
+      "melee": 10,
+      "defence": 6
+    },
+    "abilities": [
+      "core:ability/first-strike",
+      "core:ability/wall-crusher"
+    ]
+  }
+]

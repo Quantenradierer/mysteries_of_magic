@@ -1,0 +1,16 @@
+{
+  "id": "frost-script",
+  "version": "1.0.0",
+  "tier": "script",
+  "engine": "^1.0.0",
+  "schemaVersion": 1,
+  "affectsSim": true,
+  "scripts": {
+    "files": ["scripts/frost.rhai"],
+    "hooks": { "turn.end": "on_turn_end" },
+    "commands": { "chill": "chill", "spin": "spin" },
+    "ai": { "frost.score": "score" },
+    "fields": ["chill", "rolls", "turns"],
+    "budget": { "perCall": 2000, "perTurn": 6000 }
+  }
+}

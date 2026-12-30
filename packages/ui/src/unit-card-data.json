@@ -1,0 +1,17 @@
+{
+  "wrapClass": "unit-card-wrap",
+  "cardClass": "unit-card",
+  "activeClass": "unit-card-active",
+  "portraitClass": "unit-card-portrait",
+  "spriteClass": "unit-card-sprite",
+  "metaClass": "unit-card-meta",
+  "infoClass": "info-icon unit-card-info",
+  "levelClass": "unit-card-level",
+  "nameClass": "unit-card-name",
+  "hpClass": "unit-card-hp",
+  "hpFillClass": "unit-card-hp-fill",
+  "movesClass": "unit-card-moves",
+  "statusClass": "unit-card-status",
+  "listClass": "stack-cards",
+  "emptyClass": "stack-empty"
+}

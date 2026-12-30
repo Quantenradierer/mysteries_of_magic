@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TurnPipeline",
+  "description": "The turn pipeline's phases (architecture §7, design). A phase with no anchor belongs to the\nbase list; a phase with `before` or `after` is inserted into it. Phases name their rule function\nby its registered name, so this record holds no expressions.",
+  "type": "object",
+  "properties": {
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TurnPhase"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "phases"
+  ],
+  "$defs": {
+    "TurnPhase": {
+      "description": "One phase of a turn pipeline record.",
+      "type": "object",
+      "properties": {
+        "after": {
+          "description": "Insert this phase just after the named phase.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "before": {
+          "description": "Insert this phase just before the named phase.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "id": {
+          "description": "The phase ID. Its event is `phase.<id>`.",
+          "type": "string"
+        },
+        "neutral": {
+          "description": "The rule of a window's neutral step, run once its AI seats are done. Only a\nwindow may name one.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "rule": {
+          "description": "The rule function that runs it, by its registered name. A window phase and the host's\n`autosave` checkpoint have none (empty).",
+          "type": "string",
+          "default": ""
+        },
+        "window": {
+          "description": "A window (T-802): the host opens it for its AI seats instead of running a rule.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    }
+  }
+}

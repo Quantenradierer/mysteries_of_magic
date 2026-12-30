@@ -1,0 +1,23 @@
+[package]
+name = "mysteries-editor"
+description = "Data-mod editing operations for the in-browser editor: validate, preview a unit's stats with the explain trace, export a zip (architecture §6 Editor, §15). std, not a sim crate."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mysteries-modhost.workspace = true
+mysteries-rules.workspace = true
+mysteries-rules-core.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rmp-serde.workspace = true
+
+[dev-dependencies]
+# Reads the exported zip back in the tests.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[lints]
+workspace = true

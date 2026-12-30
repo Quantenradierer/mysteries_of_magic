@@ -1,0 +1,127 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+mysteries-std = { path = "crates/mysteries-std" }
+mysteries-combat = { path = "crates/mysteries-combat" }
+mysteries-core = { path = "crates/mysteries-core" }
+mysteries-derive = { path = "crates/mysteries-derive" }
+mysteries-map = { path = "crates/mysteries-map" }
+mysteries-modhost = { path = "crates/mysteries-modhost" }
+mysteries-persist = { path = "crates/mysteries-persist" }
+mysteries-rules = { path = "crates/mysteries-rules" }
+mysteries-rules-core = { path = "crates/mysteries-rules-core" }
+mysteries-script = { path = "crates/mysteries-script" }
+mysteries-session = { path = "crates/mysteries-session" }
+
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+xxhash-rust = { version = "0.8", default-features = false, features = ["xxh3"] }
+rmp-serde = "1"
+# DEFLATE for save bodies (architecture §12). Pure Rust, no C.
+miniz_oxide = "0.8"
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+# Content schemas (architecture §5 "Content as data") and JSON paths in load errors. no_std: default features off.
+schemars = { version = "1", default-features = false, features = ["derive"] }
+serde_path_to_error = { version = "0.1", default-features = false }
+# Version and range checks for mod manifests (no_std with default features off).
+semver = { version = "1", default-features = false }
+wasm-bindgen = "0.2"
+# Build-time TypeScript export only; behind each crate's `ts` feature, never in the no_std core.
+ts-rs = "12"
+# Integer-only, no-float, no-std script engine (architecture §4, design). Features are fixed here so every crate gets the same engine.
+rhai = { version = "1", default-features = false, features = ["no_std", "only_i64", "no_float", "no_custom_syntax", "no_position"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Determinism (architecture §4). Rule crates must never do float maths.
+float_arithmetic = "deny"
+disallowed_types = "deny"
+disallowed_methods = "deny"
+
+# Overflow behaves the same in every build (architecture §4, "Integer overflow").
+[profile.dev]
+overflow-checks = true
+# Line tables only: test binaries shrink a lot (target/ had reached 55 GB with full debug info).
+debug = "line-tables-only"
+
+# PBKDF2-HMAC-SHA256 runs 600,000 rounds (T-834a); unoptimized dev code takes ~6 s per login
+# and starves E2E tests. Optimize the hash primitives and `mysteries-server` (where `pbkdf2_hmac`
+# monomorphizes) while inheriting `overflow-checks = true` from `[profile.dev]`.
+[profile.dev.package.pbkdf2]
+opt-level = 3
+
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.dev.package.hmac]
+opt-level = 3
+
+[profile.dev.package.digest]
+opt-level = 3
+
+[profile.dev.package.block-buffer]
+opt-level = 3
+
+[profile.dev.package.mysteries-server]
+opt-level = 2
+
+# Optimize core simulation, rules, AI, session, and persist crates in dev/test builds while
+# inheriting `overflow-checks = true` from `[profile.dev]` (cuts multi-minute observer/worldgen tests).
+[profile.dev.package.mysteries-core]
+opt-level = 2
+
+[profile.dev.package.mysteries-rules]
+opt-level = 2
+
+[profile.dev.package.mysteries-rules-core]
+opt-level = 2
+
+[profile.dev.package.mysteries-map]
+opt-level = 2
+
+[profile.dev.package.mysteries-combat]
+opt-level = 2
+
+[profile.dev.package.mysteries-ai]
+opt-level = 2
+
+[profile.dev.package.mysteries-session]
+opt-level = 2
+
+[profile.dev.package.mysteries-std]
+opt-level = 2
+
+[profile.dev.package.mysteries-modhost]
+opt-level = 2
+
+[profile.dev.package.mysteries-wasm]
+opt-level = 2
+
+[profile.dev.package.mysteries-scenarios]
+opt-level = 2
+
+[profile.dev.package.mysteries-persist]
+opt-level = 2
+
+[profile.release]
+overflow-checks = true
+lto = true
+codegen-units = 1
+opt-level = "s"
+
+# Browser build (`wasm-pack --profile wasm`): no unwinding, so the WASM is smaller (architecture §14).
+# Kept out of `release` so native builds keep unwinding.
+[profile.wasm]
+inherits = "release"
+panic = "abort"
+opt-level = "z"

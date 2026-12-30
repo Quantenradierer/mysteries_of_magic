@@ -1,0 +1,14 @@
+{
+  "id": "gold-rush",
+  "version": "1.0.0",
+  "tier": "data",
+  "engine": "^1.0.0",
+  "schemaVersion": 1,
+  "affectsSim": true,
+  "dependsOn": {
+    "core-content": "^1.0.0"
+  },
+  "loadAfter": ["frost-data"],
+  "content": [],
+  "patches": ["patches/*.json"]
+}

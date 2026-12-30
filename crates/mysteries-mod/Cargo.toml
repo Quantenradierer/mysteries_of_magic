@@ -1,0 +1,26 @@
+[package]
+name = "mysteries-mod"
+description = "Command-line tool for mod authors: validate, pack and schema (architecture §6, §15). std, not a sim crate."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "mysteries-mod"
+path = "src/main.rs"
+
+[dependencies]
+mysteries-modhost = { path = "../mysteries-modhost" }
+# Runs the data scenarios for `mysteries-mod test` (T-119a); the runner lives in the test crate.
+mysteries-scenarios = { path = "../mysteries-scenarios" }
+serde_json.workspace = true
+semver.workspace = true
+# Zip read and write for `mysteries-mod validate <zip>` and `mysteries-mod pack`. Pure Rust (zlib-rs), MIT.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

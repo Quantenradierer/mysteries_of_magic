@@ -1,0 +1,6 @@
+{
+  "note": "Median ms per call, Chromium, WASM core Worker round trip. Recorded by MYSTERIES_BENCH_RECORD=1.",
+  "apply": 0.3,
+  "explain": 0.1,
+  "view": 0.1
+}

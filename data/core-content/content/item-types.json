@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "itemType",
+    "id": "core:itemType/sword",
+    "nameKey": "core/item-type/sword",
+    "descKey": "core/item-type/sword/desc",
+    "slot": "core:slot/weapon",
+    "baseCost": 100
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/mace",
+    "nameKey": "core/item-type/mace",
+    "descKey": "core/item-type/mace/desc",
+    "slot": "core:slot/weapon",
+    "baseCost": 100
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/axe",
+    "nameKey": "core/item-type/axe",
+    "descKey": "core/item-type/axe/desc",
+    "slot": "core:slot/weapon",
+    "baseCost": 100
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/bow",
+    "nameKey": "core/item-type/bow",
+    "descKey": "core/item-type/bow/desc",
+    "slot": "core:slot/weapon",
+    "baseCost": 100
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/staff",
+    "nameKey": "core/item-type/staff",
+    "descKey": "core/item-type/staff/desc",
+    "slot": "core:slot/magic-weapon",
+    "baseCost": 300
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/wand",
+    "nameKey": "core/item-type/wand",
+    "descKey": "core/item-type/wand/desc",
+    "slot": "core:slot/magic-weapon",
+    "baseCost": 200
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/shield",
+    "nameKey": "core/item-type/shield",
+    "descKey": "core/item-type/shield/desc",
+    "slot": "core:slot/armour",
+    "baseCost": 100
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/chain-mail",
+    "nameKey": "core/item-type/chain-mail",
+    "descKey": "core/item-type/chain-mail/desc",
+    "slot": "core:slot/armour",
+    "baseCost": 100
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/plate-mail",
+    "nameKey": "core/item-type/plate-mail",
+    "descKey": "core/item-type/plate-mail/desc",
+    "slot": "core:slot/armour",
+    "baseCost": 300
+  },
+  {
+    "kind": "itemType",
+    "id": "core:itemType/jewelry",
+    "nameKey": "core/item-type/jewelry",
+    "descKey": "core/item-type/jewelry/desc",
+    "slot": "core:slot/jewelry",
+    "baseCost": 50
+  }
+]

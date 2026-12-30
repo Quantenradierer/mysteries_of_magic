@@ -1,0 +1,111 @@
+[
+  {
+    "kind": "terrain",
+    "id": "core:terrain/grassland",
+    "nameKey": "core/terrain/grassland",
+    "descKey": "core/terrain/grassland/desc",
+    "moveCost": 1,
+    "foodTenths": 15
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/forest",
+    "nameKey": "core/terrain/forest",
+    "descKey": "core/terrain/forest/desc",
+    "moveCost": 2,
+    "moveCosts": {
+      "forester": 1
+    },
+    "foodTenths": 5,
+    "productionPct": 3
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/hills",
+    "nameKey": "core/terrain/hills",
+    "descKey": "core/terrain/hills/desc",
+    "moveCost": 2,
+    "moveCosts": {
+      "mountaineer": 1
+    },
+    "foodTenths": 5,
+    "productionPct": 3
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/mountains",
+    "nameKey": "core/terrain/mountains",
+    "descKey": "core/terrain/mountains/desc",
+    "moveCost": 3,
+    "moveCosts": {
+      "mountaineer": 1
+    },
+    "foodTenths": 0,
+    "productionPct": 5
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/desert",
+    "nameKey": "core/terrain/desert",
+    "descKey": "core/terrain/desert/desc",
+    "moveCost": 1,
+    "foodTenths": 0,
+    "productionPct": 3
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/swamp",
+    "nameKey": "core/terrain/swamp",
+    "descKey": "core/terrain/swamp/desc",
+    "moveCost": 3,
+    "foodTenths": 0
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/tundra",
+    "nameKey": "core/terrain/tundra",
+    "descKey": "core/terrain/tundra/desc",
+    "moveCost": 2,
+    "foodTenths": 0
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/river",
+    "goldPct": 20,
+    "nameKey": "core/terrain/river",
+    "descKey": "core/terrain/river/desc",
+    "moveCost": 2,
+    "foodTenths": 20
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/shore",
+    "goldPct": 10,
+    "nameKey": "core/terrain/shore",
+    "descKey": "core/terrain/shore/desc",
+    "moveCost": 0,
+    "moveCosts": {
+      "sailing": 1
+    },
+    "foodTenths": 5
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/ocean",
+    "nameKey": "core/terrain/ocean",
+    "descKey": "core/terrain/ocean/desc",
+    "moveCost": 0,
+    "moveCosts": {
+      "sailing": 1
+    },
+    "foodTenths": 0,
+    "sailable": true
+  },
+  {
+    "kind": "terrain",
+    "id": "core:terrain/volcano",
+    "nameKey": "core/terrain/volcano",
+    "descKey": "core/terrain/volcano/desc",
+    "moveCost": 0
+  }
+]

@@ -1,0 +1,455 @@
+[
+  {
+    "kind": "event",
+    "id": "core:event/eclipse",
+    "nameKey": "core/event/eclipse",
+    "descKey": "core/event/eclipse/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": false,
+    "victim": "none",
+    "exclusivityGroup": "core:event-group/power-condition",
+    "effects": [
+      {
+        "op": "realmPower",
+        "realm": "core:realm/death",
+        "pct": 100,
+        "turns": 9999
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/life",
+        "pct": -50,
+        "turns": 9999
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 0,
+      "pctPerTurn": 5,
+      "perTurnFrom": 3
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/harvest-moon",
+    "nameKey": "core/event/harvest-moon",
+    "descKey": "core/event/harvest-moon/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": true,
+    "victim": "none",
+    "exclusivityGroup": "core:event-group/power-condition",
+    "effects": [
+      {
+        "op": "realmPower",
+        "realm": "core:realm/life",
+        "pct": 100,
+        "turns": 9999
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/death",
+        "pct": -50,
+        "turns": 9999
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 0,
+      "pctPerTurn": 5,
+      "perTurnFrom": 3
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/chaos-tide",
+    "nameKey": "core/event/chaos-tide",
+    "descKey": "core/event/chaos-tide/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": false,
+    "victim": "none",
+    "exclusivityGroup": "core:event-group/power-condition",
+    "effects": [
+      {
+        "op": "realmPower",
+        "realm": "core:realm/chaos",
+        "pct": 100,
+        "turns": 9999,
+        "on": "nodes"
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/nature",
+        "pct": -50,
+        "turns": 9999,
+        "on": "nodes"
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/sorcery",
+        "pct": -50,
+        "turns": 9999,
+        "on": "nodes"
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 0,
+      "pctPerTurn": 5,
+      "perTurnFrom": 3
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/green-conjunction",
+    "nameKey": "core/event/green-conjunction",
+    "descKey": "core/event/green-conjunction/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": false,
+    "victim": "none",
+    "exclusivityGroup": "core:event-group/power-condition",
+    "effects": [
+      {
+        "op": "realmPower",
+        "realm": "core:realm/nature",
+        "pct": 100,
+        "turns": 9999,
+        "on": "nodes"
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/chaos",
+        "pct": -50,
+        "turns": 9999,
+        "on": "nodes"
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/sorcery",
+        "pct": -50,
+        "turns": 9999,
+        "on": "nodes"
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 0,
+      "pctPerTurn": 5,
+      "perTurnFrom": 3
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/blue-conjunction",
+    "nameKey": "core/event/blue-conjunction",
+    "descKey": "core/event/blue-conjunction/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": false,
+    "victim": "none",
+    "exclusivityGroup": "core:event-group/power-condition",
+    "effects": [
+      {
+        "op": "realmPower",
+        "realm": "core:realm/sorcery",
+        "pct": 100,
+        "turns": 9999,
+        "on": "nodes"
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/chaos",
+        "pct": -50,
+        "turns": 9999,
+        "on": "nodes"
+      },
+      {
+        "op": "realmPower",
+        "realm": "core:realm/nature",
+        "pct": -50,
+        "turns": 9999,
+        "on": "nodes"
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 0,
+      "pctPerTurn": 5,
+      "perTurnFrom": 3
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/mana-drought",
+    "nameKey": "core/event/mana-drought",
+    "descKey": "core/event/mana-drought/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": false,
+    "victim": "none",
+    "exclusivityGroup": "core:event-group/power-condition",
+    "effects": [
+      {
+        "op": "zeroPower"
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 0,
+      "pctPerTurn": 5,
+      "perTurnFrom": 3
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/sever-magic",
+    "nameKey": "core/event/sever-magic",
+    "descKey": "core/event/sever-magic/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": false,
+    "victim": "none",
+    "effects": [
+      {
+        "op": "removeGlobals"
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/starfall",
+    "nameKey": "core/event/starfall",
+    "descKey": "core/event/starfall/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": false,
+    "victim": "wizard",
+    "minimumTurn": 150,
+    "effects": [
+      {
+        "op": "cityStrike",
+        "unitHits": 10,
+        "buildingPct": 50,
+        "populationPct": 50,
+        "corruptRadius": 2,
+        "corruptPct": 50
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/earthquake",
+    "nameKey": "core/event/earthquake",
+    "descKey": "core/event/earthquake/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "cityStrike",
+        "unitHits": 0,
+        "buildingPct": 15,
+        "populationPct": 0,
+        "corruptRadius": 0,
+        "unitKillPct": 25
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/plague",
+    "nameKey": "core/event/plague",
+    "descKey": "core/event/plague/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "populationLoss",
+        "amount": 1,
+        "chanceBase": 1,
+        "chancePerPopPct": 10,
+        "floor": 2
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 5
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/rebellion",
+    "nameKey": "core/event/rebellion",
+    "descKey": "core/event/rebellion/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "rebellion"
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/piracy",
+    "nameKey": "core/event/piracy",
+    "descKey": "core/event/piracy/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "goldLossPct",
+        "minPct": 30,
+        "maxPct": 50,
+        "roundTo": 10,
+        "minGold": 100
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/depletion",
+    "nameKey": "core/event/depletion",
+    "descKey": "core/event/depletion/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": false,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "depleteMineral",
+        "specials": [
+          "core:special/iron-ore",
+          "core:special/coal",
+          "core:special/silver",
+          "core:special/gold",
+          "core:special/gems",
+          "core:special/mithril",
+          "core:special/adamantium",
+          "core:special/moonstone"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/new-minerals",
+    "nameKey": "core/event/new-minerals",
+    "descKey": "core/event/new-minerals/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": true,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "newMinerals",
+        "specials": [
+          "core:special/coal",
+          "core:special/gold",
+          "core:special/gems",
+          "core:special/mithril",
+          "core:special/adamantium",
+          "core:special/moonstone"
+        ],
+        "terrains": [
+          "core:terrain/hills",
+          "core:terrain/mountains"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/population-boom",
+    "nameKey": "core/event/population-boom",
+    "descKey": "core/event/population-boom/desc",
+    "eventKind": "condition",
+    "weight": 1,
+    "good": true,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "growthBoost",
+        "pct": 200
+      }
+    ],
+    "endTrigger": {
+      "op": "chance",
+      "per": "turn",
+      "afterTurns": 4,
+      "pct": 5
+    }
+  },
+  {
+    "kind": "event",
+    "id": "core:event/donation",
+    "nameKey": "core/event/donation",
+    "descKey": "core/event/donation/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": true,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "goldGift",
+        "min": 105,
+        "max": 600
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/gift",
+    "nameKey": "core/event/gift",
+    "descKey": "core/event/gift/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": true,
+    "victim": "wizard",
+    "effects": [
+      {
+        "op": "gift"
+      }
+    ]
+  },
+  {
+    "kind": "event",
+    "id": "core:event/diplomatic-marriage",
+    "nameKey": "core/event/diplomatic-marriage",
+    "descKey": "core/event/diplomatic-marriage/desc",
+    "eventKind": "instant",
+    "weight": 1,
+    "good": true,
+    "victim": "wizard",
+    "minimumTurn": 150,
+    "effects": [
+      {
+        "op": "marriage"
+      }
+    ]
+  }
+]

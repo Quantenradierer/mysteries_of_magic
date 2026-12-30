@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ability",
+  "description": "One unit ability from the glossary (UNT-04, UNT-06, HER-04; content kind `ability`). `name` is\nthe table's name without the hero marker; `effect` is the table's wording. The engine effect is\nthe ability registry's tag for the ID (T-073), or none until a rule hook exists.",
+  "type": "object",
+  "properties": {
+    "effect": {
+      "description": "The effect in English, as the spec table words it.",
+      "type": "string"
+    },
+    "heroOnly": {
+      "description": "True for hero-only abilities (marked H in the table). Absent means false.",
+      "type": "boolean",
+      "default": false
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "description": "The ability's name in English, as the spec table gives it.",
+      "type": "string"
+    },
+    "superFormBonusPct": {
+      "description": "The bonus of the Super form in percent (hero abilities: 50). Absent means no Super form.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "effect"
+  ],
+  "$defs": {}
+}

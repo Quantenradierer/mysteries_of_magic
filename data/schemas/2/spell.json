@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spell",
+  "description": "A spell (MAG-03, T-080; content kind `spell`). `realm` is a `realm` ID and `rarity` says how\nmany spells of its realm share its rank. Costs are mana: `overlandCost` and `combatCost` are\nabsent when the spell has no such cast. Values the spec tabs do not give are absent.",
+  "type": "object",
+  "properties": {
+    "category": {
+      "description": "The spell's category as the spec names it, such as `unit enchantment`. Free text until\nthe spell rules read it (T-081 and later).",
+      "type": "string"
+    },
+    "combatCost": {
+      "description": "Mana to cast in battle. Absent: the spell is not cast in battle.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "effects": {
+      "description": "Effect IDs the spell applies, in order. Read by the spell rules (T-081 and later).",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "enchantment": {
+      "description": "An enchantment spell (MAG-14): a completed cast creates its enchantment row. Absent means\nfalse.",
+      "type": "boolean",
+      "default": false
+    },
+    "global": {
+      "description": "A global enchantment (MAG-16, MAG-17): a completed overland cast goes through\n`defense::cast_global`. Absent means false.",
+      "type": "boolean",
+      "default": false
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "overlandCost": {
+      "description": "Mana to cast overland. Absent: the spell is not cast overland.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "rarity": {
+      "$ref": "#/$defs/Rarity"
+    },
+    "realm": {
+      "description": "A `realm` ID.",
+      "type": "string"
+    },
+    "researchCost": {
+      "description": "Mana to research the spell. Absent: the spec tabs do not give it.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "resistance": {
+      "description": "Resistance bonuses the spell gives its target (CMB-25). Empty means none.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ResistanceBonus"
+      }
+    },
+    "startLevel": {
+      "description": "The experience level index that normal units the city completes start at while this city\nenchantment is on it (UNT-04, Altar of Battle 3, Elite). Absent: 0, no grant.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "targets": {
+      "description": "The target type, such as `unit` or `city`. Absent means no target.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "upkeep": {
+      "description": "Mana per turn while the spell is in force (MAG-14). Absent means none.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "visionRadius": {
+      "description": "Sight radius a city gets while this city enchantment is on it (WLD-04, Nature's Eye 5).\nAbsent: 0, none.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "realm",
+    "rarity",
+    "category"
+  ],
+  "$defs": {
+    "Rarity": {
+      "description": "A spell's rarity (MAG-01, MAG-02). Ordered from the most common to the rarest.",
+      "type": "string",
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "veryRare"
+      ]
+    },
+    "ResistanceBonus": {
+      "description": "One resistance bonus (CMB-25): `bonus` is added to the target's resistance in a roll against\nan attack of one of the realms in `against`. Absent or empty `against` means every attack.",
+      "type": "object",
+      "properties": {
+        "against": {
+          "description": "Realm IDs of the attacks the bonus applies to. Absent means all attacks.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "bonus": {
+          "description": "Points added to the resistance.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "bonus"
+      ]
+    }
+  }
+}

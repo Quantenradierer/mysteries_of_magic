@@ -1,0 +1,108 @@
+[
+  {
+    "kind": "building",
+    "id": "test:building/barracks",
+    "nameKey": "test/building/barracks",
+    "descKey": "test/building/barracks/desc",
+    "cost": 5,
+    "requires": [],
+    "condition": "site.level > 1 and site.ready"
+  },
+  {
+    "kind": "building",
+    "id": "test:building/granary",
+    "nameKey": "test/building/granary",
+    "descKey": "test/building/granary/desc",
+    "cost": 4,
+    "requires": [],
+    "growth": 2
+  },
+  {
+    "kind": "building",
+    "id": "test:building/market",
+    "nameKey": "test/building/market",
+    "descKey": "test/building/market/desc",
+    "cost": 9,
+    "requires": [
+      "test:building/granary"
+    ],
+    "condition": "site.level >= 2",
+    "goldPct": 50
+  },
+  {
+    "kind": "building",
+    "id": "test:building/sawmill",
+    "nameKey": "test/building/sawmill",
+    "descKey": "test/building/sawmill/desc",
+    "cost": 6,
+    "requires": [],
+    "productionPct": 25
+  },
+  {
+    "kind": "building",
+    "id": "test:building/shrine",
+    "nameKey": "test/building/shrine",
+    "descKey": "test/building/shrine/desc",
+    "cost": 4,
+    "requires": [],
+    "rebelRelief": 1
+  },
+  {
+    "kind": "building",
+    "id": "test:building/harbour",
+    "nameKey": "test/building/harbour",
+    "descKey": "test/building/harbour/desc",
+    "cost": 6,
+    "requires": [],
+    "needsAdjacent": [
+      "test:terrain/ocean"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "test:building/forge",
+    "nameKey": "test/building/forge",
+    "descKey": "test/building/forge/desc",
+    "cost": 8,
+    "requires": [],
+    "denyRaces": [
+      "test:race/hillfolk"
+    ]
+  },
+  {
+    "kind": "building",
+    "id": "test:building/miners-guild",
+    "nameKey": "test/building/miners-guild",
+    "descKey": "test/building/miners-guild/desc",
+    "cost": 6,
+    "requires": [],
+    "specialPct": 50
+  },
+  {
+    "kind": "building",
+    "id": "test:building/housing",
+    "nameKey": "test/building/housing",
+    "descKey": "test/building/housing/desc",
+    "cost": 5,
+    "requires": [],
+    "growth": 3
+  },
+  {
+    "kind": "building",
+    "id": "test:building/trade-goods",
+    "nameKey": "test/building/trade-goods",
+    "descKey": "test/building/trade-goods/desc",
+    "cost": 0,
+    "requires": [],
+    "tradeGoods": true
+  },
+  {
+    "kind": "building",
+    "id": "test:building/city-walls",
+    "nameKey": "test/building/city-walls",
+    "descKey": "test/building/city-walls/desc",
+    "cost": 12,
+    "requires": [],
+    "sellDivisor": 6
+  }
+]

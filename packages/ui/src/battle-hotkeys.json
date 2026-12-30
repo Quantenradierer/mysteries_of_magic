@@ -1,0 +1,18 @@
+{
+  "cast": "s",
+  "wait": "w",
+  "done": "d",
+  "endTurn": "e",
+  "flee": "f",
+  "auto": "a",
+  "esc": "Escape",
+  "next": "n",
+  "unit": "u",
+  "explain": "i",
+  "skip": "Enter",
+  "autoStatus": "battle-auto-status",
+  "sides": [
+    "battle-side battle-banner-defender",
+    "battle-side battle-banner-attacker"
+  ]
+}

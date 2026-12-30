@@ -1,0 +1,425 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/treaties",
+    "values": {
+      "dip.dpMin": -100,
+      "dip.dpMax": 100,
+      "dip.drift": 1,
+      "dip.recover": 10,
+      "dip.base.default": 0,
+      "dip.favourableExchange": 5,
+      "dip.pact.minDp": 11,
+      "dip.pact.gain": 20,
+      "dip.pact.perTurnDie": 3,
+      "dip.alliance.minDp": 51,
+      "dip.alliance.gain": 20,
+      "dip.alliance.perTurnDie": 6,
+      "dip.alliance.exchangeThresholdPct": 50,
+      "dip.peace.gain": 40,
+      "dip.peace.durationDie": 6,
+      "dip.peace.durationBase": 7,
+      "dip.exchange.temp": -10,
+      "dip.exchange.failedTemp": -20,
+      "dip.offer.tributeGoldPerDp": 25,
+      "dip.offer.threatPayoutPct": 25,
+      "dip.offer.exchangeMinDp": 20,
+      "dip.offer.exchangeRollBase": 50,
+      "dip.offer.joinWarMinDp": 51,
+      "dip.offer.joinWarGain": 10,
+      "dip.ai.checkDie": 4,
+      "dip.ai.tributeMinGold": 200,
+      "dip.ai.tributePct": 10,
+      "dip.ai.breakDp": -40,
+      "dip.refuseTalkThreshold": -100,
+      "dip.dpLossFactor.lawful": 2,
+      "dip.dpGainPct.maniacal": 50,
+      "dip.dpLossPct.maniacal": 200
+    },
+    "nameKey": "core/rules/treaties",
+    "descKey": "core/rules/treaties/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/threats",
+    "values": {
+      "dip.threat.temp": -50,
+      "dip.threat.core": -30
+    },
+    "nameKey": "core/rules/threats",
+    "descKey": "core/rules/threats/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/treaty-breaking",
+    "values": {
+      "dip.break.relationDie": 20,
+      "dip.break.modifier": -200,
+      "dip.break.others": -5,
+      "dip.break.oathPact": -10,
+      "dip.break.oathAlliance": -20,
+      "dip.break.oathFactor.lawful": 2,
+      "dip.break.specDp": -40,
+      "dip.break.specCoreReaction": -5,
+      "dip.break.specUnilateralDp": -12
+    },
+    "nameKey": "core/rules/treaty-breaking",
+    "descKey": "core/rules/treaty-breaking/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/units-near-cities",
+    "values": {
+      "dip.near.radius": 2,
+      "dip.near.chancePct": 5,
+      "dip.near.die": 5,
+      "dip.near.breakTurns": 3,
+      "dip.near.breakLoss": 5,
+      "dip.near.specChancePct": 10,
+      "dip.near.specDie": 10,
+      "dip.near.specDivisor": 2
+    },
+    "nameKey": "core/rules/units-near-cities",
+    "descKey": "core/rules/units-near-cities/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/war-check",
+    "values": {
+      "dip.war.startTurn": 100,
+      "dip.war.checkDie": 20,
+      "dip.war.threshold": -150,
+      "dip.war.superiorityCap": 100,
+      "dip.war.superiorityOffset": 50,
+      "dip.war.personality.maniacal": 0,
+      "dip.war.personality.ruthless": 10,
+      "dip.war.personality.aggressive": 20,
+      "dip.war.personality.chaotic": 30,
+      "dip.war.personality.lawful": 40,
+      "dip.war.personality.peaceful": 50,
+      "dip.strength.manaWeight": 2,
+      "dip.strength.ratioPct": 200,
+      "dip.strength.checkDie": 20,
+      "dip.strength.dpLoss": -10,
+      "dip.paranoia.checkDie": 4,
+      "dip.paranoia.tier1Cities": 11,
+      "dip.paranoia.tier1Loss": -2,
+      "dip.paranoia.tier2Cities": 16,
+      "dip.paranoia.tier2Loss": -5,
+      "dip.paranoia.tier3Cities": 21,
+      "dip.paranoia.tier3Loss": -10,
+      "dip.autoWarOnCityOrFortress": 1,
+      "ai.chaoticPmMin": -40,
+      "ai.chaoticPmMax": 40,
+      "ai.chaoticWarDivisor": 300,
+      "ai.aggressiveSettlerPct": 200,
+      "ai.consolidateBooksPct": 20,
+      "ai.heroHireCostPct": 100,
+      "ai.heroHireMaxGoldPct": 90,
+      "ai.offerChanceBonus": 10,
+      "ai.impossibleManaBaseMin": 20,
+      "ai.impossibleManaBaseMax": 30
+    },
+    "nameKey": "core/rules/war-check",
+    "descKey": "core/rules/war-check/desc"
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/hostility",
+    "values": {
+      "dip.hostility.startTurn": 100,
+      "dip.hostility.intervalBase": 15,
+      "dip.hostility.intervalDie": 10,
+      "dip.hostility.negBase": 50,
+      "dip.hostility.negDivisor": 2,
+      "dip.hostility.posDivisor": 4,
+      "dip.hostility.masteryBonus": 50,
+      "dip.hostility.personality.maniacal": 40,
+      "dip.hostility.personality.ruthless": 20,
+      "dip.hostility.personality.aggressive": 10,
+      "dip.hostility.personality.chaotic": 10,
+      "dip.hostility.personality.lawful": -40,
+      "dip.hostility.personality.peaceful": -20,
+      "dip.hostility.subtractOnHidden.lawful": 1,
+      "dip.hostility.jihad.maniacal": 40,
+      "dip.hostility.jihad.ruthless": 20,
+      "dip.hostility.jihad.chaotic": 10,
+      "dip.hostility.jihad.lawful": 10,
+      "dip.hostility.jihad.peaceful": 10,
+      "ai.hostility.annoyedGarrisonPct": 200,
+      "ai.hostility.warlikeOddsPct": 100,
+      "ai.hostility.jihadOddsPct": 100,
+      "ai.hostility.specIntervalMin": 3,
+      "ai.hostility.specIntervalMax": 25,
+      "ai.hostility.specNegBase": 25,
+      "ai.hostility.specViolationPenalty": -5,
+      "ai.hostility.specViolationPenaltyLawful": -10
+    },
+    "nameKey": "core/rules/hostility",
+    "descKey": "core/rules/hostility/desc"
+  },
+  {
+    "kind": "aiProfile",
+    "id": "core:aiProfile/balanced",
+    "personalities": [
+      {
+        "id": "peaceful",
+        "modifier": 20,
+        "realmWeights": {
+          "core:realm/life": 1
+        }
+      },
+      {
+        "id": "lawful",
+        "modifier": 10,
+        "realmWeights": {
+          "core:realm/nature": 1
+        }
+      },
+      {
+        "id": "chaotic",
+        "modifier": 0,
+        "realmWeights": {
+          "core:realm/chaos": 1
+        }
+      },
+      {
+        "id": "aggressive",
+        "modifier": -10,
+        "realmWeights": {
+          "core:realm/sorcery": 1
+        }
+      },
+      {
+        "id": "ruthless",
+        "modifier": -30,
+        "realmWeights": {
+          "core:realm/death": 1
+        }
+      },
+      {
+        "id": "maniacal",
+        "modifier": -50,
+        "realmWeights": {
+          "core:realm/death": 1
+        }
+      }
+    ],
+    "objectives": [
+      {
+        "id": "expansionist",
+        "buildBumps": {
+          "builder": 10,
+          "combatUnit": 5
+        },
+        "settlesPoorSites": true,
+        "split": {
+          "mana": 400,
+          "research": 300,
+          "skill": 300
+        }
+      },
+      {
+        "id": "militarist",
+        "buildBumps": {
+          "combatUnit": 10,
+          "builder": 5
+        },
+        "split": {
+          "mana": 450,
+          "research": 250,
+          "skill": 300
+        }
+      },
+      {
+        "id": "perfectionist",
+        "buildBumps": {
+          "projects": 10,
+          "gold": 10,
+          "religion": 10,
+          "research": 10,
+          "military": 10,
+          "production": 10,
+          "food": 10,
+          "navy": 10,
+          "combatUnit": -5
+        },
+        "split": {
+          "mana": 300,
+          "research": 400,
+          "skill": 300
+        }
+      },
+      {
+        "id": "theurgist",
+        "buildBumps": {
+          "religion": 10,
+          "research": 10,
+          "builder": 5,
+          "combatUnit": 5
+        },
+        "split": {
+          "mana": 350,
+          "research": 350,
+          "skill": 300
+        }
+      },
+      {
+        "id": "pragmatist",
+        "buildBumps": {
+          "builder": 5,
+          "combatUnit": 5
+        },
+        "split": {
+          "mana": 350,
+          "research": 350,
+          "skill": 300
+        }
+      }
+    ],
+    "build": {
+      "base": {
+        "projects": 10,
+        "gold": 15,
+        "religion": 30,
+        "research": 10,
+        "military": 10,
+        "production": 15,
+        "food": 15,
+        "navy": 10
+      },
+      "categories": {
+        "core:building/marketplace": "gold",
+        "core:building/bank": "gold",
+        "core:building/merchants-guild": "gold",
+        "core:building/maritime-guild": "gold",
+        "core:building/shrine": "religion",
+        "core:building/temple": "religion",
+        "core:building/parthenon": "religion",
+        "core:building/cathedral": "religion",
+        "core:building/library": "research",
+        "core:building/scholars-guild": "research",
+        "core:building/oracle": "research",
+        "core:building/alchemists-guild": "research",
+        "core:building/university": "research",
+        "core:building/wizards-guild": "research",
+        "core:building/barracks": "military",
+        "core:building/armory": "military",
+        "core:building/fighters-guild": "military",
+        "core:building/armorers-guild": "military",
+        "core:building/war-college": "military",
+        "core:building/smithy": "military",
+        "core:building/stables": "military",
+        "core:building/sky-beast-stables": "military",
+        "core:building/engineers-guild": "military",
+        "core:building/city-walls": "military",
+        "core:building/sawmill": "production",
+        "core:building/foresters-guild": "production",
+        "core:building/masons-hall": "production",
+        "core:building/miners-guild": "production",
+        "core:building/granary": "food",
+        "core:building/farmers-market": "food",
+        "core:building/beastkeepers-guild": "food",
+        "core:building/shipwrights-guild": "navy",
+        "core:building/shipyard": "navy"
+      },
+      "forced": [
+        "core:building/barracks",
+        "core:building/masons-hall",
+        "core:building/shrine",
+        "core:building/city-walls",
+        "core:building/smithy",
+        "core:building/granary"
+      ],
+      "tradeGoods": "core:building/trade-goods",
+      "housing": "core:building/housing",
+      "cityWalls": "core:building/city-walls",
+      "tax": {
+        "lowGold": 50,
+        "highGold": 200,
+        "lowStep": 1,
+        "normalStep": 3,
+        "highStep": 4
+      },
+      "settle": {
+        "radius": 8,
+        "minLand": 10,
+        "poorMinLand": 6
+      }
+    },
+    "combat": {
+      "damage": 10,
+      "kill": 20,
+      "buff": 6,
+      "debuff": 6,
+      "ability": 4,
+      "battlefield": 30,
+      "summon": 3,
+      "mana": 2,
+      "defendingPct": 25,
+      "damagedPct": 50,
+      "minScore": 5
+    },
+    "magic": {
+      "research": [
+        "global enchantment",
+        "summoning",
+        "city curse",
+        "city enchantment",
+        "unit enchantment",
+        "overland instant",
+        "combat instant",
+        "combat unit enchantment"
+      ],
+      "cast": [
+        "global enchantment",
+        "summoning",
+        "city enchantment",
+        "unit enchantment"
+      ],
+      "once": [
+        "global enchantment",
+        "unit enchantment"
+      ],
+      "curse": [
+        "city curse",
+        "node curse"
+      ],
+      "curseHostility": 2,
+      "maxCastTurns": 10
+    },
+    "initiative": {
+      "heroGoldPct": 90,
+      "mercenaryMinTurn": 50,
+      "mercenaryGoldDivisor": 2,
+      "merchantGoldPct": 50,
+      "proposalCooldown": 5,
+      "proposalMargin": 0
+    },
+    "military": {
+      "garrisonMin": 1,
+      "capitalGarrisonMin": 2,
+      "annoyedUnitPct": 101,
+      "annoyedCityPct": 200,
+      "warlikePct": 100,
+      "jihadPct": 100,
+      "siteRadius": 8,
+      "siteClearPct": 120,
+      "maxStack": 9,
+      "retreatPct": 50,
+      "retreatChancePct": 100,
+      "raze": {
+        "maniacal": 25,
+        "ruthless": 10,
+        "aggressive": 0,
+        "chaotic": 0,
+        "peaceful": -200,
+        "lawfulRelated": 25,
+        "lawfulUnrelated": -200,
+        "few": 10,
+        "fewSurvivors": 3,
+        "chaoticFloor": 10
+      }
+    }
+  }
+]

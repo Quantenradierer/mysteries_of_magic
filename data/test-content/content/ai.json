@@ -1,0 +1,127 @@
+[
+  {
+    "kind": "aiProfile",
+    "id": "test:aiProfile/economy",
+    "nameKey": "test/ai-profile/economy",
+    "descKey": "test/ai-profile/economy/desc",
+    "objectives": [
+      {
+        "id": "test:objective/settler-lean",
+        "buildBumps": {
+          "builder": 10
+        },
+        "settlesPoorSites": true
+      },
+      {
+        "id": "test:objective/building-lean",
+        "buildBumps": {
+          "projects": 5,
+          "gold": 5,
+          "production": 5,
+          "food": 5,
+          "builder": -5
+        }
+      }
+    ],
+    "build": {
+      "base": {
+        "projects": 10,
+        "gold": 15,
+        "religion": 30,
+        "research": 10,
+        "military": 10,
+        "production": 15,
+        "food": 15,
+        "navy": 10
+      },
+      "categories": {
+        "test:building/market": "gold",
+        "test:building/shrine": "religion",
+        "test:building/barracks": "military",
+        "test:building/forge": "military",
+        "test:building/sawmill": "production",
+        "test:building/miners-guild": "production",
+        "test:building/granary": "food",
+        "test:building/harbour": "navy"
+      },
+      "forced": [
+        "test:building/barracks"
+      ],
+      "tradeGoods": "test:building/trade-goods",
+      "housing": "test:building/housing",
+      "settle": {
+        "radius": 8,
+        "minLand": 6,
+        "poorMinLand": 4
+      }
+    },
+    "combat": {
+      "damage": 10,
+      "kill": 20,
+      "buff": 6,
+      "debuff": 6,
+      "ability": 4,
+      "battlefield": 30,
+      "summon": 3,
+      "mana": 2,
+      "defendingPct": 25,
+      "damagedPct": 50,
+      "minScore": 5
+    },
+    "magic": {
+      "research": [
+        "global enchantment",
+        "city curse",
+        "summoning",
+        "unit enchantment"
+      ],
+      "cast": [
+        "global enchantment",
+        "summoning",
+        "unit enchantment"
+      ],
+      "once": [
+        "global enchantment",
+        "unit enchantment"
+      ],
+      "curse": [
+        "city curse"
+      ],
+      "curseHostility": 2,
+      "maxCastTurns": 10
+    },
+    "initiative": {
+      "heroGoldPct": 90,
+      "mercenaryMinTurn": 5,
+      "mercenaryGoldDivisor": 2,
+      "merchantGoldPct": 50,
+      "proposalCooldown": 5,
+      "proposalMargin": 0
+    },
+    "military": {
+      "garrisonMin": 1,
+      "capitalGarrisonMin": 2,
+      "annoyedUnitPct": 101,
+      "annoyedCityPct": 200,
+      "warlikePct": 100,
+      "jihadPct": 100,
+      "siteRadius": 8,
+      "siteClearPct": 120,
+      "maxStack": 9,
+      "retreatPct": 50,
+      "retreatChancePct": 100,
+      "raze": {
+        "maniacal": 25,
+        "ruthless": 10,
+        "aggressive": 0,
+        "chaotic": 0,
+        "peaceful": -200,
+        "lawfulRelated": 25,
+        "lawfulUnrelated": -200,
+        "few": 10,
+        "fewSurvivors": 3,
+        "chaoticFloor": 10
+      }
+    }
+  }
+]

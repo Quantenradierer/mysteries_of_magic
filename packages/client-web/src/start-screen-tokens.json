@@ -1,0 +1,10 @@
+{
+  "motion": "(prefers-reduced-motion: reduce)",
+  "intro": "[data-presentation=sequence]",
+  "svg": "http://www.w3.org/2000/svg",
+  "tag": { "svg": "svg", "path": "path", "gradient": "linearGradient", "stop": "stop" },
+  "scene": { "backdrop": "backdrop", "loading": "loading", "live": "live", "failed": "failed" },
+  "class": "menu-title-art",
+  "gold": { "id": "menu-title-gold", "x1": "0", "x2": "0", "y1": "0", "y2": "1" },
+  "stops": ["0", "0.46", "0.53", "1"]
+}

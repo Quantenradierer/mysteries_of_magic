@@ -1,0 +1,19 @@
+{
+  "terms": [
+    "city", "unit", "tile", "terrain", "farmer", "worker", "rebel", "food", "production", "gold", "upkeep",
+    "growth", "outpost", "garrison", "enchantment", "catchment", "building", "experience", "ability", "spell", "buy", "sell",
+    "mana", "research", "skill", "power"
+  ],
+  "byKind": {
+    "unit": ["experience"],
+    "city": [],
+    "tile": [],
+    "button": [],
+    "spell": [],
+    "ability": [],
+    "building": [],
+    "term": [],
+    "race": [],
+    "wizardTrait": []
+  }
+}

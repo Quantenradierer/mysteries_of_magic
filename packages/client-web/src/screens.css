@@ -1,0 +1,245 @@
+/* New-game, setup, battle result and ending screens (SCREENS batch, UX-12..UX-31). */
+.game-rules { border: 1px solid var(--rule, rgba(128,128,128,.4)); border-radius: 6px; margin: .75rem 0; padding: .5rem .75rem; }
+.game-rules .toggle-row + .toggle-row { margin-top: 0.5rem; }
+.game-rules .toggle-row { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center; min-height: 40px; }
+.game-rules .toggle-row small { grid-column: 2; opacity: .75; }
+
+/* UX-12: race cards say what the race is good and bad at; the spell list folds away once it is complete. */
+.race-card { align-items: stretch; text-align: left; }
+.race-card-traits { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; font-size: 0.85em; line-height: 1.25; font-weight: 400; }
+.race-trait { display: block; }
+.race-trait-label { display: block; color: var(--text-muted); font-size: 0.75rem; }
+.race-trait[data-kind="good"] .race-trait-label { color: var(--ok, #6fbf73); }
+.race-trait[data-kind="bad"] .race-trait-label { color: var(--warn, #d9a441); }
+.setup-spells-details > summary { cursor: pointer; padding: 8px 0; font-weight: 600; min-height: 40px; display: flex; align-items: center; gap: 12px; }
+.setup-spells-details .link-hint { font-weight: 400; text-decoration: underline; opacity: 0.8; }
+
+/* UX-17: hotseat seats, one row each; the quick start sits beside Next. */
+.hotseat-seats { display: grid; gap: 8px; margin: 12px 0; padding: 8px 12px; }
+.hotseat-seat { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hotseat-seat-name { min-width: 6rem; font-weight: 600; }
+.hotseat-seat-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hotseat-seat-actions button { min-height: 40px; }
+.new-game .toggle-row { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
+.new-game .toggle-row small { grid-column: 2; opacity: 0.8; }
+.setup-actions .quick-start { margin-inline-start: auto; }
+.summary-spells { margin-top: 12px; }
+.summary-spell-list .summary-row { display: grid; grid-template-columns: 8rem 1fr; }
+.summary-spell-list dd { text-align: left; justify-content: flex-start; }
+
+/* UX-31: the start picture stays, dimmed, behind Settings, Hall, the Lobby and Setup;
+   Back is always at the top right of the panel's header. */
+.screen-settings,
+.screen-hall,
+.screen-lobby,
+.screen-setup {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(rgba(8, 4, 18, 0.72), rgba(8, 4, 18, 0.86)),
+    #0b0716 url("./start-screen/backdrop-wide.webp") 62% 50% / cover no-repeat fixed;
+}
+@media (max-aspect-ratio: 1/1) {
+  .screen-settings,
+  .screen-hall,
+      .screen-lobby,
+  .screen-setup {
+    background-image: linear-gradient(rgba(8, 4, 18, 0.72), rgba(8, 4, 18, 0.86)), url("./start-screen/backdrop-tall.webp");
+    background-position: 50% 0;
+  }
+}
+.hall-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+.hall-header h2 { margin: 0; padding: 0; border: 0; text-align: left; }
+.hall-header button { min-height: 40px; }
+
+/* UX-31: a phone held sideways (844x390) keeps panels tight so nothing is cut off. */
+@media (max-height: 460px) and (orientation: landscape) {
+  .ledger { padding: 0.6rem 0.9rem; margin-bottom: 0.5rem; }
+  /* The playing screen has no padding: its shell is the full height, so any would make the page scroll. */
+  .screen:not(:where(.screen-playing)) { padding: 0.4rem 0.75rem; }
+}
+
+/* UX-30: labels in the lobby's column layouts take their own height; the 9rem row basis made huge gaps. */
+#lobby-server-field .form-control-label,
+#lobby-name-form .form-control-label,
+#lobby-create-drawer .form-control-label {
+  flex: none;
+}
+
+/* UX-23: plain combat-spell rows, the two sides in Battle info. */
+ul:has(> .battle-spell-row) { margin: 0; padding: 0; list-style: none; }
+.battle-spell-row > button { flex: 0 0 auto; }
+.battle-spell-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.25rem;
+}
+.battle-spell-row .spell-icon { flex: 0 0 auto; }
+.battle-spell-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.battle-spell-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.battle-spell-cost { margin-left: auto; font-size: 0.8rem; opacity: 0.85; }
+.battle-spell-desc { font-size: 0.78rem; opacity: 0.8; }
+.battle-sides { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0 0 0.6rem; }
+.battle-sides section { flex: 1 1 12rem; min-width: 0; }
+.battle-sides h4 { margin: 0 0 0.25rem; font-size: 0.9rem; }
+.battle-sides h4::first-letter { text-transform: uppercase; }
+.battle-sides ul { margin: 0; padding-left: 1.1rem; font-size: 0.82rem; }
+
+/* The licence page, linked from Settings. */
+.settings-reset { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; margin: 0.75rem 0 0; }
+.settings-reset a { color: var(--bezel-gold); }
+
+/* The map's hover card (UX-10): beside the pointer, never under it, and never in its way. */
+#hover-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 48;
+  pointer-events: none;
+}
+
+.hover-card {
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--bezel-gold);
+  border-radius: var(--r-m);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.hover-card p { margin: 0; }
+.hover-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.hover-owner { color: var(--text-muted); font-size: 0.8rem; }
+.hover-units { display: flex; align-items: flex-start; gap: 0.55rem; }
+.hover-units > div { min-width: 0; flex: 1 1 auto; }
+.hover-card > * + * { padding-top: 0.35rem; border-top: 1px solid var(--line-soft); }
+.hover-note { color: var(--text-muted); font-size: 0.8rem; }
+
+/* A finished spell waits for its target (UX-04): a slim banner at the head of the map, which stays free. */
+.aim-banner {
+  position: fixed;
+  top: calc(var(--topbar-h) + 0.6rem);
+  left: calc((100vw - var(--sidebar-width)) / 2);
+  transform: translateX(-50%);
+  z-index: 49;
+  width: max-content;
+  max-width: calc(100vw - var(--sidebar-width) - 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  pointer-events: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--bezel-gold);
+  border-radius: var(--r-m);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.aim-banner p { margin: 0; flex: 1 1 14rem; }
+.aim-actions { display: flex; gap: 0.4rem; }
+
+.screen-root[data-layout="phone"] .aim-banner {
+  left: 0.5rem;
+  right: 0.5rem;
+  width: auto;
+  max-width: none;
+  transform: none;
+}
+.screen-root[data-layout="phone"] .aim-actions button { min-height: 44px; }
+
+.progress-cast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.35rem 0.3rem;
+}
+.progress-cast .research-progress { min-width: 0; margin: 0; }
+.progress-mana { color: var(--ink-muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.progress-cancel { min-height: 28px; padding: 0.1rem 0.5rem; font-size: 0.78rem; }
+.screen-root[data-layout="phone"] .progress-cancel { min-height: 44px; }
+
+/* The ending (UX-25): the picture fills its page, then the game's figures and the graph. */
+#presentation.overlay-host:not([hidden]) > .presentation-sequence:is([data-sequence="gameWin"], [data-sequence="gameLoss"], [data-sequence="masteryWin"], [data-sequence="masteryLoss"], [data-sequence="score"]) {
+  width: min(100%, 56rem);
+}
+.presentation-sequence:is([data-sequence="gameWin"], [data-sequence="gameLoss"], [data-sequence="masteryWin"], [data-sequence="masteryLoss"]) .presentation-art .art {
+  width: min(100%, 100dvh);
+}
+.presentation-sequence:is([data-sequence="gameWin"], [data-sequence="gameLoss"], [data-sequence="score"]) h2 { font-size: 2rem; }
+
+.end-facts {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+}
+.end-facts > div { padding: 0.5rem; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r-m); }
+.end-facts dt { color: var(--text-muted); font-size: 0.82rem; }
+.end-facts dd { margin: 0; font-size: 1.6rem; }
+.presentation-sequence .power-graph { width: 100%; margin: 0; }
+.end-score { width: 100%; text-align: left; }
+.end-score summary { cursor: pointer; min-height: 32px; }
+.end-score table { width: 100%; }
+
+@media (max-width: 599.98px) {
+  .hall-table :is(.hall-race, .hall-difficulty, .hall-date) { display: none; }
+  .summary-spell-list .summary-row { grid-template-columns: minmax(5.5rem, 7rem) 1fr; gap: 0.4rem; }
+  .hotseat-seat { gap: 0.5rem 0.75rem; }
+  .lobby-seat-list > li > button,
+  .lobby-invite-list button { min-height: 44px; }
+  #lobby-create-submit { width: 100%; min-height: 44px; }
+}
+
+/* A phone held sideways. */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* The banner ends at the button column on the right. */
+  .screen-root[data-layout="phone"] .aim-banner { right: calc(114px + env(safe-area-inset-right)); }
+}
+
+/* The lobby: labels in one column, seats and links as rows. */
+@media (min-width: 600px) {
+  #lobby-create .form-group > .form-control-label { flex: 0 0 12.5rem; }
+}
+#lobby-create .form-group { margin-block: 0.55rem; }
+#lobby-create-submit { min-width: 12rem; }
+.lobby-seat-list,
+.lobby-invite-list { list-style: none; margin: 0.4rem 0; padding: 0; }
+.lobby-seat-list > li,
+.lobby-invite-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; min-height: 40px; }
+.lobby-seat-list > li:has(button) { padding-block: 0.3rem; }
+.lobby-seat-list > li + li { border-top: 1px solid var(--line-soft); }
+.lobby-seat-list > li > button { margin-left: auto; }
+.lobby-invite-list input { flex: 1 1 14rem; min-width: 0; }

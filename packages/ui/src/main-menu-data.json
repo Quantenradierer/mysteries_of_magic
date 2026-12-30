@@ -1,0 +1,26 @@
+{
+  "hotkeyHints": {
+    "0": "[C]",
+    "1": "[L]",
+    "2": "[N]",
+    "5": "[H]",
+    "3": "[M]",
+    "4": "[S]"
+  },
+  "hotkeyKeys": {
+    "0": "c",
+    "1": "l",
+    "2": "n",
+    "5": "h",
+    "3": "m",
+    "4": "s"
+  },
+  "classes": {
+    "itemPrimary": "menu-item-primary",
+    "itemSecondary": "menu-item-secondary",
+    "itemDivider": "menu-item-divider",
+    "btnLead": "primary menu-btn-lead",
+    "btnContinue": "menu-btn-continue",
+    "btnSecondary": "menu-btn-secondary"
+  }
+}

@@ -1,0 +1,31 @@
+[package]
+name = "mysteries-map"
+description = "Map planes and layers: indexing, wrap, steps, size limits (no_std)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+# One integration-test binary (tests/main.rs) instead of one per file.
+autotests = false
+
+[features]
+# Exports the layer keys to TypeScript through mysteries-core's `ts` feature. Off by default.
+ts = ["dep:ts-rs"]
+
+[dependencies]
+serde.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+mysteries-std.workspace = true
+postcard.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3.80"
+
+[lints]
+workspace = true
+
+[[test]]
+name = "mysteries_map"
+path = "tests/main.rs"

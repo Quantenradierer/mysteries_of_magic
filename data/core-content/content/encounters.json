@@ -1,0 +1,175 @@
+[
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-race",
+    "nameKey": "core/rules/neutral-city-race",
+    "descKey": "core/rules/neutral-city-race/desc",
+    "values": {
+      "neutralLandmassRacePct": 75
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-population",
+    "nameKey": "core/rules/neutral-city-population",
+    "descKey": "core/rules/neutral-city-population/desc",
+    "values": {
+      "neutralPopBase": 1,
+      "neutralPopDivisor": 3,
+      "neutralPopDie": 4,
+      "neutralHardMinDifficulty": 3,
+      "neutralHardChanceDie": 5,
+      "neutralHardPopDie": 10
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-buildings",
+    "nameKey": "core/rules/neutral-city-buildings",
+    "descKey": "core/rules/neutral-city-buildings/desc",
+    "values": {
+      "neutralBuildingPopBarracks": 2,
+      "neutralBuildingPopSmithy": 3,
+      "neutralBuildingPopMasonsHall": 4,
+      "neutralBuildingPopArmory": 5,
+      "neutralBuildingPopGranary": 7,
+      "neutralBuildingPopStables": 8,
+      "neutralBuildingPopCityWalls": 10,
+      "neutralBuildingPopFightersGuild": 12,
+      "neutralBuildingPopArmorersGuild": 13,
+      "neutralBuildingPopShrine": 14
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-garrison",
+    "nameKey": "core/rules/neutral-city-garrison",
+    "descKey": "core/rules/neutral-city-garrison/desc",
+    "values": {
+      "neutralGarrisonMeleeDivisor": 4,
+      "neutralGarrisonRangedDivisor": 4
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-growth",
+    "nameKey": "core/rules/neutral-city-growth",
+    "descKey": "core/rules/neutral-city-growth/desc",
+    "values": {
+      "neutralGrowthPerLevel": 2,
+      "neutralGrowthMax": 8
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-garrison-cap",
+    "nameKey": "core/rules/neutral-city-garrison-cap",
+    "descKey": "core/rules/neutral-city-garrison-cap/desc",
+    "values": {
+      "neutralGarrisonCapGranary": 2,
+      "neutralGarrisonCapFarmersMarket": 2
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/neutral-city-production",
+    "nameKey": "core/rules/neutral-city-production",
+    "descKey": "core/rules/neutral-city-production/desc",
+    "values": {}
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/outpost-growth-bonuses",
+    "nameKey": "core/rules/outpost-growth-bonuses",
+    "descKey": "core/rules/outpost-growth-bonuses/desc",
+    "values": {
+      "outpostStreamOfLife": 10,
+      "outpostGaiasBlessing": 20
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/outpost-shrink-bonuses",
+    "nameKey": "core/rules/outpost-shrink-bonuses",
+    "descKey": "core/rules/outpost-shrink-bonuses/desc",
+    "values": {
+      "outpostChaosRift": 10,
+      "outpostFamine": 10,
+      "outpostPestilence": 10,
+      "outpostEvilPresence": 5
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-accumulator",
+    "nameKey": "core/rules/raider-accumulator",
+    "descKey": "core/rules/raider-accumulator/desc",
+    "values": {
+      "neutralRaiderFailMonsters": 15
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-trigger",
+    "nameKey": "core/rules/raider-trigger",
+    "descKey": "core/rules/raider-trigger/desc",
+    "values": {
+      "neutralRaiderThreshold": 30,
+      "neutralMonsterThreshold": 50,
+      "neutralMonsterStep": 5,
+      "neutralMonsterTurn": 50
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-source",
+    "nameKey": "core/rules/raider-source",
+    "descKey": "core/rules/raider-source/desc",
+    "values": {
+      "neutralTries": 1000
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-size",
+    "nameKey": "core/rules/raider-size",
+    "descKey": "core/rules/raider-size/desc",
+    "values": {
+      "neutralRaiderDivisor": 6,
+      "neutralFortressRaidersNum": 2,
+      "neutralFortressRaidersDen": 3,
+      "neutralLunariusPlane": 1,
+      "neutralLunariusUntil": 200,
+      "neutralBudgetDivisor": 5,
+      "neutralFortressMonstersNum": 1,
+      "neutralFortressMonstersDen": 2
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-units",
+    "nameKey": "core/rules/raider-units",
+    "descKey": "core/rules/raider-units/desc",
+    "values": {}
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-experience",
+    "nameKey": "core/rules/raider-experience",
+    "descKey": "core/rules/raider-experience/desc",
+    "values": {
+      "neutralRaiderRecruitUntil": 40,
+      "neutralRaiderRegularUntil": 120,
+      "neutralRaiderVeteranUntil": 250
+    }
+  },
+  {
+    "kind": "ruleConstants",
+    "id": "core:ruleConstants/raider-side-effect",
+    "nameKey": "core/rules/raider-side-effect",
+    "descKey": "core/rules/raider-side-effect/desc",
+    "values": {
+      "neutralUnitsPerRaider": 3
+    }
+  }
+]

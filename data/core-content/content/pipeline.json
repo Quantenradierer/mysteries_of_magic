@@ -1,0 +1,108 @@
+[
+  {
+    "kind": "turnPipeline",
+    "id": "core:turnPipeline/base",
+    "nameKey": "core/turn-pipeline/base",
+    "descKey": "core/turn-pipeline/base/desc",
+    "phases": [
+      {
+        "id": "core:phase/grandVizier",
+        "rule": "core:grandVizier"
+      },
+      {
+        "id": "core:phase/aiTurn",
+        "rule": "",
+        "window": true,
+        "neutral": "core:neutral"
+      },
+      {
+        "id": "core:phase/purify",
+        "rule": "core:purify"
+      },
+      {
+        "id": "core:phase/peace",
+        "rule": "core:peace"
+      },
+      {
+        "id": "core:phase/gold",
+        "rule": "core:gold"
+      },
+      {
+        "id": "core:phase/power",
+        "rule": "core:power"
+      },
+      {
+        "id": "core:phase/research",
+        "rule": "core:research"
+      },
+      {
+        "id": "core:phase/events",
+        "rule": "core:events"
+      },
+      {
+        "id": "core:phase/upkeep",
+        "rule": "core:upkeep"
+      },
+      {
+        "id": "core:phase/outposts",
+        "rule": "core:outposts"
+      },
+      {
+        "id": "core:phase/cities",
+        "rule": "core:cities"
+      },
+      {
+        "id": "core:phase/diplomacyEnchantments",
+        "rule": "core:diplomacyEnchantments"
+      },
+      {
+        "id": "core:phase/offers",
+        "rule": "core:offers"
+      },
+      {
+        "id": "core:phase/nightshade",
+        "rule": "core:nightshade"
+      },
+      {
+        "id": "core:phase/diplomacy",
+        "rule": "core:diplomacy"
+      },
+      {
+        "id": "core:phase/volcanoes",
+        "rule": "core:volcanoes"
+      },
+      {
+        "id": "core:phase/spellCasting",
+        "rule": "core:spellCasting"
+      },
+      {
+        "id": "core:phase/cleanup",
+        "rule": "core:cleanup"
+      },
+      {
+        "id": "core:phase/xp",
+        "rule": "core:xp"
+      },
+      {
+        "id": "core:phase/heal",
+        "rule": "core:heal"
+      },
+      {
+        "id": "core:phase/history",
+        "rule": "core:history"
+      },
+      {
+        "id": "core:phase/caps",
+        "rule": "core:caps"
+      },
+      {
+        "id": "autosave",
+        "rule": ""
+      },
+      {
+        "id": "core:phase/turnStart",
+        "rule": "core:turnStart"
+      }
+    ]
+  }
+]

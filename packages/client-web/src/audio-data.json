@@ -1,0 +1,7 @@
+{
+  "stinger": { "announcement": "announcement", "conquest": "conquest", "event": "event", "ending": "ending" },
+  "sfx": { "click": "click" },
+  "theme": { "title": "title", "overland": "overland", "battle": "battle" },
+  "attr": { "hidden": "hidden" },
+  "wave": { "sine": "sine", "triangle": "triangle", "sawtooth": "sawtooth", "square": "square" }
+}

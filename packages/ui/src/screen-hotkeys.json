@@ -1,0 +1,45 @@
+{
+  "esc": "Escape",
+  "city": {
+    "buy": "b",
+    "change": "c",
+    "prev": "[",
+    "next": "]",
+    "ok": "o Escape"
+  },
+  "magic": {
+    "alchemy": "a",
+    "ok": "o"
+  },
+  "armies": {
+    "up": "u",
+    "down": "d",
+    "items": "i",
+    "ok": "o"
+  },
+  "items": {
+    "alchemy": "a",
+    "ok": "o Escape"
+  },
+  "designer": {
+    "back": "b",
+    "forward": "f",
+    "esc": "Escape"
+  },
+  "surveyor": {
+    "cancel": "c Escape"
+  },
+  "decision": {
+    "hire": "h",
+    "accept": "a"
+  },
+  "tokens": {
+    "dialog": "dialog",
+    "cityModal": "city-modal",
+    "cityBuilds": "city-builds",
+    "sell": "sell",
+    "cancelEnchantment": "cancel-enchantment",
+    "disband": "disband",
+    "descSuffix": "/desc"
+  }
+}

@@ -1,0 +1,1102 @@
+/* Cities and units (UX-05, UX-08, UX-13, UX-16, UX-19): the one unit card with its numbers, the
+   build list and queue of the cities table, the armies tabs and the offers. Colours, shapes and
+   depth come from the tokens in ui.css. */
+
+/* ---- A small window over a window (B-23): always in the middle, the rest dimmed. ---- */
+.sub-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter);
+  background: var(--scrim);
+}
+
+/* A whole window as the inner one (the item designer): below the top bar, never under it. */
+.sub-layer:has(> .panel) {
+  padding-top: calc(var(--topbar-h) + var(--gutter));
+}
+
+.sub-layer > .panel[data-panel] {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  max-height: 100%;
+}
+
+.sub-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: min(34rem, 100%);
+  max-height: min(86dvh, 44rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--edge-light), var(--shadow-window);
+  color: var(--text);
+  text-align: left;
+  overflow: hidden;
+}
+
+.sub-dialog[data-sub="production"] {
+  width: min(44rem, 100%);
+}
+
+.sub-dialog h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.sub-dialog p {
+  margin: 0;
+}
+
+.sub-dialog-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.25rem 0.8rem;
+  background: radial-gradient(ellipse 60% 130% at 18% 0%, rgba(214, 171, 82, 0.13), rgba(214, 171, 82, 0) 70%);
+  border-bottom: 1px solid var(--line);
+}
+
+.sub-dialog-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.sub-dialog-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sub-dialog-actions,
+.sub-dialog-choices {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem 0.85rem;
+  background: rgba(8, 6, 11, 0.3);
+  border-top: 1px solid var(--line-soft);
+}
+
+.sub-dialog-actions > button {
+  min-width: 6.5rem;
+}
+
+.sub-dialog-choices {
+  justify-content: stretch;
+}
+
+.sub-dialog-choices button {
+  flex: 1 1 100%;
+}
+
+.spell-unit-picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.spell-unit-picker-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-m);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.spell-unit-picker-option:hover:not(:disabled) {
+  border-color: var(--accent, var(--line));
+  background: rgba(214, 171, 82, 0.1);
+}
+
+.spell-unit-picker-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.spell-unit-picker-head,
+.spell-unit-picker-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.spell-unit-picker-name {
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.spell-unit-picker-hp,
+.spell-unit-picker-rank {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.spell-unit-picker-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--warn, #e07a5f);
+}
+
+.spell-unit-picker-ench {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---- The unit card ---- */
+.unit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.unit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.unit-chip svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.unit-chip-note {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.unit-upkeep {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.unit-upkeep .unit-chip {
+  font-weight: 400;
+}
+
+.unit-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr));
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-numbers > li {
+  display: flex;
+  min-width: 0;
+}
+
+.unit-number {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 0 0.35rem;
+  width: 100%;
+  min-height: 58px;
+  padding: 0.4rem 0.35rem 0.4rem 0.45rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  color: var(--text);
+  text-align: left;
+}
+
+button.unit-number-btn {
+  box-shadow: none;
+  font: inherit;
+}
+
+button.unit-number-btn:hover,
+button.unit-number-btn[aria-expanded="true"] {
+  border-color: var(--bezel-gold);
+  background: var(--card-selected);
+}
+
+.unit-number svg {
+  grid-row: 1 / span 3;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.unit-number-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.unit-number-value {
+  font-size: 1.12rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit-number-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.unit-ability-list,
+.item-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-ability,
+.item-facts > li {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.unit-rank {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.unit-card-hp[data-health="low"] .unit-card-hp-fill {
+  background: linear-gradient(180deg, #f08a78, #b8383a);
+}
+
+.stack-slots {
+  max-height: 22rem;
+}
+
+.stack-slots .unit-chips {
+  gap: 0.05rem 0.5rem;
+  font-size: 0.76rem;
+}
+
+/* ---- The unit window ---- */
+.unit-window-panel .unit-window-head {
+  align-items: center;
+}
+
+.unit-window-panel .unit-window-sprite,
+.unit-window-panel .unit-window-sprite-fallback {
+  width: 128px;
+  height: 128px;
+}
+
+.unit-window-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.unit-window-panel .unit-window-meta p {
+  margin: 0;
+}
+
+#unit-abilities li {
+  padding: 0.12rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.unit-more {
+  position: relative;
+  margin-right: auto;
+}
+
+.unit-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  cursor: pointer;
+  list-style: none;
+}
+
+.unit-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.unit-more summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.unit-more-menu {
+  position: absolute;
+  bottom: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 2;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-window);
+}
+
+#hero-detail-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- The build list and the queue of the Cities table ---- */
+
+.city-current-build {
+  margin-bottom: 0.45rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.city-current-build[data-idle] {
+  border-style: dashed;
+  border-color: var(--line-soft);
+  background: transparent;
+}
+
+.city-production-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.city-production-item {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0.15rem 0;
+  font-weight: 600;
+}
+
+.city-production-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.city-builds-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.city-builds-list {
+  flex: 1 1 24rem;
+  max-height: 30rem;
+}
+
+.city-build-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.3rem;
+}
+
+.city-build-row .city-build-option {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: auto;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+}
+
+.city-build-option[data-later] {
+  border-style: dashed;
+}
+
+.city-build-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.city-build-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+}
+
+/* A long name breaks in two lines; turns and cost stay together at the right edge. */
+.city-build-head .city-build-name {
+  flex: 1 1 5rem;
+  min-width: 0;
+  text-align: start;
+}
+
+.city-build-active,
+.city-build-queued {
+  padding: 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.city-build-queued {
+  border-color: rgba(224, 188, 118, 0.4);
+  color: var(--gold-bright);
+  background: rgba(224, 188, 118, 0.1);
+}
+
+.city-build-turns,
+.city-build-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-build-why {
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.city-queue-add {
+  flex: 0 0 var(--tap);
+  min-width: var(--tap);
+  padding: 0;
+  font-size: 1.2rem;
+}
+
+.city-queue-add[data-blocked] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.city-queue {
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface-sunken);
+}
+
+.city-queue h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.city-queue h4 small,
+.city-queue-empty,
+.city-queue-turns,
+.city-queue-cost,
+.gear-heroes h3 small,
+.gear-vault h3 small {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.city-queue-clear {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.6rem;
+  min-height: 1.75rem;
+  font-size: 0.8rem;
+}
+
+.city-queue-empty {
+  margin: 0.3rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.city-queue ol {
+  display: flex;
+  flex-direction: column;
+  max-height: 16rem;
+  overflow-y: auto;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-queue li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.city-queue li[data-blocked] {
+  border-style: dashed;
+}
+
+.city-queue-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.25rem;
+  border: 1px solid rgba(224, 188, 118, 0.35);
+  border-radius: 999px;
+  background: rgba(224, 188, 118, 0.12);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-bright);
+}
+
+.city-queue-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.city-queue-name {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.city-queue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.6rem;
+}
+
+.city-queue-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-queue-tools {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.city-queue-tools button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+
+.city-queue-tools button:disabled,
+.city-queue-tools button[data-blocked] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.city-queue-promote:not(:disabled),
+.city-build-swap:not(:disabled) {
+  border-color: rgba(224, 188, 118, 0.45);
+  color: var(--gold-bright);
+}
+
+/* Alone in the window of an outpost it needs no box of its own. */
+
+.vault-item,
+.item-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.35rem 0.55rem;
+  border-color: var(--line-soft);
+  background: var(--card);
+  box-shadow: none;
+  text-align: left;
+}
+
+.item-line-text,
+.army-unit-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.vault-item:hover,
+.item-choice:hover {
+  background: var(--card-hover);
+}
+
+/* A row that opens nothing here (online there is no unit window) is text, not a dead button. */
+.army-unit-main:disabled,
+.hero-card-head:disabled {
+  opacity: 1;
+  color: inherit;
+  cursor: default;
+  filter: none;
+}
+
+/* ---- The cities table ---- */
+.cities-producing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+  text-align: left;
+}
+
+button.cities-producing {
+  min-height: 40px;
+  padding: 0.2rem 0.6rem;
+  border-color: var(--line-soft);
+  background: var(--card);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+button.cities-producing:hover {
+  border-color: var(--bezel-gold);
+  background: var(--card-hover);
+}
+
+/* What comes next stands under the order. */
+.cities-screen td[data-col="build"] .cities-producing {
+  flex-wrap: wrap;
+}
+
+.cities-screen .cities-producing > span:not([class]) {
+  flex: 1 1 0;
+}
+
+.cities-screen .cities-queued {
+  order: 1;
+  flex: 1 0 100%;
+  text-align: right;
+}
+
+/* Ten columns: whole words, close together. */
+@media (min-width: 720px) {
+  .cities-screen th,
+  .cities-screen td {
+    padding-inline: 0.4rem;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
+  .cities-screen th .cities-sort-btn {
+    padding-inline: 0;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .cities-screen .cities-plane-badge {
+    display: block;
+    width: fit-content;
+    margin-left: 0;
+  }
+
+  .cities-screen .cities-producing {
+    white-space: normal;
+  }
+
+  /* The production column takes the room the names leave, so an order reads in one or two lines. */
+  .cities-screen th[data-col="build"],
+  .cities-screen td[data-col="build"] {
+    width: 24%;
+    min-width: 9rem;
+  }
+
+  .cities-screen [data-col="race"] {
+    white-space: normal;
+  }
+
+  .cities-screen td[data-col="build"] .cities-producing {
+    width: 100%;
+  }
+
+  .cities-screen .cities-row-open,
+  .cities-screen .cities-row-open button {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* A phone held sideways: without the race the row fits, Map and Open included. The filter still finds a race. */
+@media (min-width: 720px) and (max-width: 919.98px) {
+  .cities-screen [data-col="race"] {
+    display: none;
+  }
+}
+
+.cities-screen tbody tr[data-idle] {
+  background: var(--card-selected);
+}
+
+.cities-screen tbody tr[data-idle] button.cities-producing {
+  border-color: var(--bezel-gold);
+}
+
+.cities-screen td[data-alert] {
+  color: var(--bad-text);
+  font-weight: 700;
+}
+
+.cities-choose {
+  color: var(--accent);
+}
+
+.cities-queued,
+.cities-vizier-hint {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ---- Armies ---- */
+.army-unit-main {
+  flex: 1 1 22rem;
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+  min-height: var(--tap);
+  padding: 0.1rem 0.2rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+.army-unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+}
+
+.army-unit-stats {
+  gap: 0.15rem 1rem;
+}
+
+.army-unit-actions button {
+  min-height: 40px;
+  padding: 0.2rem 0.7rem;
+}
+
+.army-disband-btn {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.army-disband-btn:hover,
+.army-disband-btn:focus-visible {
+  color: var(--bad-text);
+}
+
+.gear-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.gear-heroes h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 0.45rem;
+}
+
+.gear-heroes .hero-cards {
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
+.hero-card[data-drop="ready"] {
+  outline: 2px dashed var(--bezel-gold);
+}
+
+.hero-card[data-drop="over"] {
+  outline: 2px solid var(--gold-bright);
+  background: var(--card-selected);
+}
+
+button.hero-card-head {
+  width: 100%;
+  padding: 0.1rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+.hero-slots .item-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  height: 100%;
+  min-height: 62px;
+  border: 1px dashed var(--line);
+  background: var(--surface-sunken);
+  box-shadow: none;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.hero-slots .item-slot[data-filled] {
+  border-style: solid;
+  border-color: var(--bezel-gold);
+  color: var(--text);
+}
+
+.vault-tray {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vault-item {
+  cursor: grab;
+}
+
+.vault-empty {
+  padding: 0.7rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: var(--r-s);
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.item-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.item-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gear-forge button {
+  width: 100%;
+}
+
+/* ---- Offers ---- */
+.offer-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.offer-picture {
+  flex: 0 0 auto;
+  padding: 6px;
+  border-radius: var(--r-m);
+  background: radial-gradient(circle at 50% 26%, #6d617c, #251f2d 78%);
+  box-shadow: 0 0 0 1px var(--bezel-gold), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.offer-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.offer-title p {
+  margin: 0;
+}
+
+.offer-title .offer-card {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.offer-random {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.offer-costs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+}
+
+.offer-costs > div {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+@media (max-width: 599.98px) {
+  .offer-costs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+.offer-costs dt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.offer-costs dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.offer-costs dd small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.offer-costs [data-cost="price"] dd {
+  color: var(--gold-bright);
+}
+
+.offer-costs [data-tone="short"] dd {
+  color: var(--bad-text);
+}
+
+.offer-lapse {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 899.98px) {
+  .gear-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 719.98px) {
+  .city-queue li {
+    flex-wrap: wrap;
+  }
+
+  .city-queue-info {
+    flex-basis: calc(100% - 4.25rem);
+  }
+
+  .city-builds-list {
+    flex: none;
+    max-height: none;
+  }
+
+  .city-queue-clear {
+    min-height: 40px;
+  }
+
+  .city-queue-tools button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .unit-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .unit-window-panel .unit-window-sprite,
+  .unit-window-panel .unit-window-sprite-fallback {
+    width: 88px;
+    height: 88px;
+  }
+
+  .sub-layer {
+    padding: 0.5rem;
+  }
+
+  .army-unit-main {
+    flex-basis: 100%;
+  }
+
+  .army-unit-actions {
+    width: 100%;
+  }
+
+  .army-unit-actions button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .army-locate-btn,
+  .cities-producing,
+  .armies-check {
+    min-height: 40px;
+  }
+
+  #armies .armies-filters > input:not([type="checkbox"]) {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,3575 @@
+[
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-blade",
+    "nameKey": "core/prefab-item/astral-blade",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/resist-elements"
+    ],
+    "value": 1250,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +1 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/longsword-of-sparks",
+    "nameKey": "core/prefab-item/longsword-of-sparks",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/haste",
+      "core:itemPower/death"
+    ],
+    "value": 2750,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 7
+    },
+    "note": "Stats: +1 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-greatsword-of-thunder",
+    "nameKey": "core/prefab-item/scorching-greatsword-of-thunder",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/true-sight"
+    ],
+    "value": 1700,
+    "requiresBooks": {
+      "core:realm/chaos": 6,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +3 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-sabre",
+    "nameKey": "core/prefab-item/infernal-sabre",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/resist-elements",
+      "core:itemPower/haste",
+      "core:itemPower/flaming"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 7
+    },
+    "note": "Stats: +2 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/claymore-of-resonance",
+    "nameKey": "core/prefab-item/claymore-of-resonance",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/true-sight"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 6,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +2 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rift-falchion-of-cinders",
+    "nameKey": "core/prefab-item/rift-falchion-of-cinders",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/chaos",
+      "core:itemPower/sunforged"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/chaos": 6,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +3 attack, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-edge",
+    "nameKey": "core/prefab-item/mystic-edge",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 2800,
+    "requiresBooks": {
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4
+    },
+    "note": "Stats: +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/brand-of-skies",
+    "nameKey": "core/prefab-item/brand-of-skies",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/sunforged"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/sorcery": 3,
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-rapier-of-sight",
+    "nameKey": "core/prefab-item/astral-rapier-of-sight",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/stoning",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 2150,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +3 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-broadsword",
+    "nameKey": "core/prefab-item/wildwood-broadsword",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 1300,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 3
+    },
+    "note": "Stats: +3 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mace-of-embers",
+    "nameKey": "core/prefab-item/mace-of-embers",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/death"
+    ],
+    "value": 2850,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +4 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-morningstar-of-sparks",
+    "nameKey": "core/prefab-item/infernal-morningstar-of-sparks",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/stoning",
+      "core:itemPower/mirage"
+    ],
+    "value": 3300,
+    "requiresBooks": {
+      "core:realm/chaos": 6,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +4 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-maul",
+    "nameKey": "core/prefab-item/ember-maul",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/vampiric"
+    ],
+    "value": 2300,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +3 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/warhammer-of-roots",
+    "nameKey": "core/prefab-item/warhammer-of-roots",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/death"
+    ],
+    "value": 2050,
+    "requiresBooks": {
+      "core:realm/nature": 3
+    },
+    "note": "Stats: +4 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-flail-of-storms",
+    "nameKey": "core/prefab-item/scorching-flail-of-storms",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/flaming"
+    ],
+    "value": 1800,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +3 attack, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-cudgel",
+    "nameKey": "core/prefab-item/rootbound-cudgel",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 2850,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +4 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/sledge-of-fury",
+    "nameKey": "core/prefab-item/sledge-of-fury",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/vampiric"
+    ],
+    "value": 2500,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +4 attack, +3 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-crusher-of-skies",
+    "nameKey": "core/prefab-item/azure-crusher-of-skies",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/chaos",
+      "core:itemPower/mirage"
+    ],
+    "value": 4950,
+    "requiresBooks": {
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 5,
+      "core:realm/life": 6
+    },
+    "note": "Stats: +4 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-club",
+    "nameKey": "core/prefab-item/mystic-club",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/stoning",
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 1800,
+    "requiresBooks": {
+      "core:realm/sorcery": 4,
+      "core:realm/chaos": 2,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +4 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/hammer-of-the-veil",
+    "nameKey": "core/prefab-item/hammer-of-the-veil",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/chaos",
+      "core:itemPower/mirage"
+    ],
+    "value": 4950,
+    "requiresBooks": {
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 5,
+      "core:realm/life": 6
+    },
+    "note": "Stats: +4 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-axe-of-embers",
+    "nameKey": "core/prefab-item/ember-axe-of-embers",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/flaming",
+      "core:itemPower/sunforged",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rift-greataxe",
+    "nameKey": "core/prefab-item/rift-greataxe",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/stoning",
+      "core:itemPower/mirage"
+    ],
+    "value": 3350,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 6
+    },
+    "spell": "core:spell/high-prayer",
+    "charges": 1,
+    "note": "Stats: +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/cleaver-of-thunder",
+    "nameKey": "core/prefab-item/cleaver-of-thunder",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/chaos",
+      "core:itemPower/flaming"
+    ],
+    "value": 4000,
+    "requiresBooks": {
+      "core:realm/chaos": 5,
+      "core:realm/life": 6
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-battleaxe-of-roots",
+    "nameKey": "core/prefab-item/rootbound-battleaxe-of-roots",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/stoning",
+      "core:itemPower/haste",
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 3750,
+    "requiresBooks": {
+      "core:realm/nature": 7,
+      "core:realm/sorcery": 5,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-hatchet",
+    "nameKey": "core/prefab-item/astral-hatchet",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/mana-siphon",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 1700,
+    "requiresBooks": {
+      "core:realm/sorcery": 3,
+      "core:realm/chaos": 4
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/halberd-of-winds",
+    "nameKey": "core/prefab-item/halberd-of-winds",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/chaos",
+      "core:itemPower/death"
+    ],
+    "value": 3550,
+    "requiresBooks": {
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 3,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +5 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-reaver-of-mirrors",
+    "nameKey": "core/prefab-item/mystic-reaver-of-mirrors",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/chaos",
+      "core:itemPower/mirage"
+    ],
+    "value": 5400,
+    "requiresBooks": {
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 5,
+      "core:realm/life": 6
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-splitter",
+    "nameKey": "core/prefab-item/rootbound-splitter",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/stoning"
+    ],
+    "value": 1850,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/broadaxe-of-wrath",
+    "nameKey": "core/prefab-item/broadaxe-of-wrath",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/stoning"
+    ],
+    "value": 1850,
+    "requiresBooks": {
+      "core:realm/chaos": 2
+    },
+    "note": "Stats: +6 attack, +2 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-twinaxe-of-the-veil",
+    "nameKey": "core/prefab-item/azure-twinaxe-of-the-veil",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/sunforged"
+    ],
+    "value": 2200,
+    "requiresBooks": {
+      "core:realm/sorcery": 3,
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-longbow",
+    "nameKey": "core/prefab-item/earthen-longbow",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/elemental-armour",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/chaos": 2,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/recurve-of-renewal",
+    "nameKey": "core/prefab-item/recurve-of-renewal",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/mirage"
+    ],
+    "value": 3800,
+    "requiresBooks": {
+      "core:realm/life": 6
+    },
+    "note": "Stats: +6 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-warbow-of-runes",
+    "nameKey": "core/prefab-item/astral-warbow-of-runes",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/resist-magic"
+    ],
+    "value": 1700,
+    "requiresBooks": {
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 attack, +3 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-shortbow",
+    "nameKey": "core/prefab-item/azure-shortbow",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/lightning"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +6 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crossbow-of-storms",
+    "nameKey": "core/prefab-item/crossbow-of-storms",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/chaos",
+      "core:itemPower/mirage",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 5100,
+    "requiresBooks": {
+      "core:realm/nature": 6,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4,
+      "core:realm/life": 6
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-arbalest-of-oak",
+    "nameKey": "core/prefab-item/rootbound-arbalest-of-oak",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/elemental-armour",
+      "core:itemPower/haste",
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 4100,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 5,
+      "core:realm/life": 7
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-bow",
+    "nameKey": "core/prefab-item/ember-bow",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/flaming"
+    ],
+    "value": 3400,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +6 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/greatbow-of-beasts",
+    "nameKey": "core/prefab-item/greatbow-of-beasts",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/haste",
+      "core:itemPower/death"
+    ],
+    "value": 4100,
+    "requiresBooks": {
+      "core:realm/nature": 3,
+      "core:realm/life": 7
+    },
+    "note": "Stats: +3 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-yewbow-of-sight",
+    "nameKey": "core/prefab-item/mystic-yewbow-of-sight",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/resist-magic",
+      "core:itemPower/flaming"
+    ],
+    "value": 1600,
+    "requiresBooks": {
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-heartseeker",
+    "nameKey": "core/prefab-item/infernal-heartseeker",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/stoning"
+    ],
+    "value": 1750,
+    "requiresBooks": {
+      "core:realm/chaos": 4,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/staff-of-dawn",
+    "nameKey": "core/prefab-item/staff-of-dawn",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 4200,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 attack, +20 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-quarterstaff-of-kings",
+    "nameKey": "core/prefab-item/runed-quarterstaff-of-kings",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 3700,
+    "spell": "core:spell/cracks-call",
+    "charges": 4,
+    "note": "Stats: +6 attack, +5 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-spire",
+    "nameKey": "core/prefab-item/mystic-spire",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/stoning"
+    ],
+    "value": 3050,
+    "requiresBooks": {
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 attack, +3 defence, +20 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crook-of-roots",
+    "nameKey": "core/prefab-item/crook-of-roots",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 3200,
+    "requiresBooks": {
+      "core:realm/nature": 3,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +3 defence, +20 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-sceptre-of-precision",
+    "nameKey": "core/prefab-item/tempered-sceptre-of-precision",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/flaming"
+    ],
+    "value": 3800,
+    "note": "Stats: +6 attack, +20 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-greatstaff",
+    "nameKey": "core/prefab-item/azure-greatstaff",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/chaos",
+      "core:itemPower/flaming"
+    ],
+    "value": 3600,
+    "requiresBooks": {
+      "core:realm/sorcery": 6
+    },
+    "note": "Stats: +6 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/pillar-of-fury",
+    "nameKey": "core/prefab-item/pillar-of-fury",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 3900,
+    "requiresBooks": {
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +20 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-baton-of-ruin",
+    "nameKey": "core/prefab-item/infernal-baton-of-ruin",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/lightning"
+    ],
+    "value": 7900,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "spell": "core:spell/call-lightning",
+    "charges": 4,
+    "note": "Stats: +6 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-crozier",
+    "nameKey": "core/prefab-item/verdant-crozier",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/elemental-armour",
+      "core:itemPower/planar-travel"
+    ],
+    "value": 3500,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 4,
+      "core:realm/chaos": 5
+    },
+    "spell": "core:spell/confusion",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/pole-of-the-veil",
+    "nameKey": "core/prefab-item/pole-of-the-veil",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/chaos",
+      "core:itemPower/mirage"
+    ],
+    "value": 8200,
+    "requiresBooks": {
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 6
+    },
+    "spell": "core:spell/mind-storm",
+    "charges": 4,
+    "note": "Stats: +20 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-wand-of-aether",
+    "nameKey": "core/prefab-item/mystic-wand-of-aether",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/meld"
+    ],
+    "value": 3200,
+    "requiresBooks": {
+      "core:realm/sorcery": 22,
+      "core:realm/chaos": 5,
+      "core:realm/life": 3
+    },
+    "spell": "core:spell/cracks-call",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-rod",
+    "nameKey": "core/prefab-item/rootbound-rod",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/water-walking",
+      "core:itemPower/death",
+      "core:itemPower/mirage"
+    ],
+    "value": 3400,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/chaos": 3,
+      "core:realm/life": 6
+    },
+    "spell": "core:spell/dark-slumber",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/twig-of-thorns",
+    "nameKey": "core/prefab-item/twig-of-thorns",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/water-walking",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mirage"
+    ],
+    "value": 6500,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 5
+    },
+    "spell": "core:spell/mass-healing",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-scepter-of-roots",
+    "nameKey": "core/prefab-item/wildwood-scepter-of-roots",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/water-walking",
+      "core:itemPower/resist-elements",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/meld"
+    ],
+    "value": 1400,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 5,
+      "core:realm/life": 22
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-sparkrod",
+    "nameKey": "core/prefab-item/mystic-sparkrod",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/water-walking",
+      "core:itemPower/flaming",
+      "core:itemPower/mana-siphon",
+      "core:itemPower/planar-travel"
+    ],
+    "value": 1600,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/focus-of-oak",
+    "nameKey": "core/prefab-item/focus-of-oak",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/water-walking",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mirage"
+    ],
+    "value": 4500,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/chaos": 5,
+      "core:realm/life": 6
+    },
+    "spell": "core:spell/flame-blade",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-spindle-of-stone",
+    "nameKey": "core/prefab-item/verdant-spindle-of-stone",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mirage",
+      "core:itemPower/meld"
+    ],
+    "value": 3500,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 22,
+      "core:realm/chaos": 5,
+      "core:realm/life": 6
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-reed",
+    "nameKey": "core/prefab-item/wildwood-reed",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/death",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mirage",
+      "core:itemPower/meld"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 3,
+      "core:realm/chaos": 6,
+      "core:realm/life": 22
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/branch-of-renewal",
+    "nameKey": "core/prefab-item/branch-of-renewal",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/destruction",
+      "core:itemPower/stoning"
+    ],
+    "value": 5750,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 3
+    },
+    "spell": "core:spell/magic-vortex",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-pin-of-the-wild",
+    "nameKey": "core/prefab-item/rootbound-pin-of-the-wild",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/death",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mirage"
+    ],
+    "value": 3800,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 3,
+      "core:realm/chaos": 6,
+      "core:realm/life": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-ring",
+    "nameKey": "core/prefab-item/radiant-ring",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/regeneration"
+    ],
+    "value": 3050,
+    "requiresBooks": {
+      "core:realm/life": 6
+    },
+    "note": "Stats: +4 attack, +4 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/amulet-of-renewal",
+    "nameKey": "core/prefab-item/amulet-of-renewal",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/flight"
+    ],
+    "value": 1350,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +4 attack, +4 defence, +3 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-pendant-of-sanctuary",
+    "nameKey": "core/prefab-item/blessed-pendant-of-sanctuary",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/endurance"
+    ],
+    "value": 1800,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +4 defence, +3 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-medallion",
+    "nameKey": "core/prefab-item/rootbound-medallion",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 1650,
+    "requiresBooks": {
+      "core:realm/nature": 2
+    },
+    "note": "Stats: +4 attack, +4 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/talisman-of-storms",
+    "nameKey": "core/prefab-item/talisman-of-storms",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/cloak-of-fear"
+    ],
+    "value": 1350,
+    "requiresBooks": {
+      "core:realm/nature": 2
+    },
+    "note": "Stats: +4 attack, +4 defence, +3 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-signet-of-winds",
+    "nameKey": "core/prefab-item/azure-signet-of-winds",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +4 defence, +6 resistance, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-band",
+    "nameKey": "core/prefab-item/scorching-band",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/giant-strength"
+    ],
+    "value": 1850,
+    "requiresBooks": {
+      "core:realm/chaos": 3
+    },
+    "note": "Stats: +4 attack, +4 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/brooch-of-beasts",
+    "nameKey": "core/prefab-item/brooch-of-beasts",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/invisibility",
+      "core:itemPower/true-sight",
+      "core:itemPower/righteousness",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3250,
+    "requiresBooks": {
+      "core:realm/nature": 6,
+      "core:realm/sorcery": 4,
+      "core:realm/chaos": 5,
+      "core:realm/life": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-circlet-of-renewal",
+    "nameKey": "core/prefab-item/verdant-circlet-of-renewal",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/pathfinding",
+      "core:itemPower/flight",
+      "core:itemPower/bless",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 1850,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 3,
+      "core:realm/life": 3
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-charm",
+    "nameKey": "core/prefab-item/wildwood-charm",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/true-sight",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3650,
+    "requiresBooks": {
+      "core:realm/nature": 6,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/shield-of-dawn",
+    "nameKey": "core/prefab-item/shield-of-dawn",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/luminous-buckler-of-renewal",
+    "nameKey": "core/prefab-item/luminous-buckler-of-renewal",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/cloak-of-fear"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-aegis",
+    "nameKey": "core/prefab-item/radiant-aegis",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/guardian-wind"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/kite-of-roots",
+    "nameKey": "core/prefab-item/kite-of-roots",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/bless"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/nature": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-tower-of-storms",
+    "nameKey": "core/prefab-item/earthen-tower-of-storms",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 3000,
+    "requiresBooks": {
+      "core:realm/nature": 4
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/glimmering-pavise",
+    "nameKey": "core/prefab-item/glimmering-pavise",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/guardian-wind"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/sorcery": 3
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/targe-of-mirrors",
+    "nameKey": "core/prefab-item/targe-of-mirrors",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/cloak-of-fear",
+      "core:itemPower/endurance"
+    ],
+    "value": 2100,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 2
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-bulwark-of-skies",
+    "nameKey": "core/prefab-item/azure-bulwark-of-skies",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/righteousness"
+    ],
+    "value": 3400,
+    "requiresBooks": {
+      "core:realm/sorcery": 4,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-wall",
+    "nameKey": "core/prefab-item/earthen-wall",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 4000,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/disc-of-flame",
+    "nameKey": "core/prefab-item/disc-of-flame",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 4100,
+    "requiresBooks": {
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence, +4 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-relic-of-embers",
+    "nameKey": "core/prefab-item/ember-relic-of-embers",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/guardian-wind"
+    ],
+    "value": 2100,
+    "requiresBooks": {
+      "core:realm/chaos": 3
+    },
+    "note": "Stats: +6 defence, +4 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-relic",
+    "nameKey": "core/prefab-item/golden-relic",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-magic"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crest-of-sanctuary",
+    "nameKey": "core/prefab-item/crest-of-sanctuary",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/luminous-token-of-the-sun",
+    "nameKey": "core/prefab-item/luminous-token-of-the-sun",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/cloak-of-fear"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-orb",
+    "nameKey": "core/prefab-item/verdant-orb",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-magic",
+      "core:itemPower/bless"
+    ],
+    "value": 2100,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 defence, +4 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/chalice-of-winds",
+    "nameKey": "core/prefab-item/chalice-of-winds",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/endurance"
+    ],
+    "value": 1900,
+    "requiresBooks": {
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 defence, +4 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-crown-of-stone",
+    "nameKey": "core/prefab-item/earthen-crown-of-stone",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 3200,
+    "requiresBooks": {
+      "core:realm/nature": 5
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-cloak",
+    "nameKey": "core/prefab-item/rootbound-cloak",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/nature": 5
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/helm-of-wrath",
+    "nameKey": "core/prefab-item/helm-of-wrath",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-elements",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rift-gauntlet-of-flame",
+    "nameKey": "core/prefab-item/rift-gauntlet-of-flame",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/bless",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-relic",
+    "nameKey": "core/prefab-item/scorching-relic",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/bless"
+    ],
+    "value": 3300,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/relic-of-sparks",
+    "nameKey": "core/prefab-item/relic-of-sparks",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/righteousness"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-crest-of-sanctuary",
+    "nameKey": "core/prefab-item/radiant-crest-of-sanctuary",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 2800,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-token",
+    "nameKey": "core/prefab-item/golden-token",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3900,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/orb-of-storms",
+    "nameKey": "core/prefab-item/orb-of-storms",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/cloak-of-fear",
+      "core:itemPower/bless"
+    ],
+    "value": 2300,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-chalice-of-oak",
+    "nameKey": "core/prefab-item/rootbound-chalice-of-oak",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/righteousness"
+    ],
+    "value": 3200,
+    "requiresBooks": {
+      "core:realm/nature": 4
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-crown",
+    "nameKey": "core/prefab-item/verdant-crown",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/endurance",
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 2800,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 defence, +4 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/cloak-of-beasts",
+    "nameKey": "core/prefab-item/cloak-of-beasts",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 3600,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 4
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-helm-of-renewal",
+    "nameKey": "core/prefab-item/earthen-helm-of-renewal",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/resist-elements",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 2800,
+    "requiresBooks": {
+      "core:realm/nature": 3,
+      "core:realm/sorcery": 5,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/glimmering-gauntlet",
+    "nameKey": "core/prefab-item/glimmering-gauntlet",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/magic-immunity",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 4200,
+    "requiresBooks": {
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blade-of-the-grove",
+    "nameKey": "core/prefab-item/blade-of-the-grove",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/lightning",
+      "core:itemPower/haste",
+      "core:itemPower/mirage"
+    ],
+    "value": 5200,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 6,
+      "core:realm/life": 7
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-longsword-of-kings",
+    "nameKey": "core/prefab-item/runed-longsword-of-kings",
+    "itemType": "core:itemType/sword",
+    "powers": [],
+    "value": 2100,
+    "note": "Stats: +3 attack, +3 to-hit, +3 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-greatsword",
+    "nameKey": "core/prefab-item/mystic-greatsword",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +3 attack, +3 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/sabre-of-the-rift",
+    "nameKey": "core/prefab-item/sabre-of-the-rift",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/lightning"
+    ],
+    "value": 2500,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +3 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-claymore-of-resonance",
+    "nameKey": "core/prefab-item/astral-claymore-of-resonance",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/resist-magic",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 1500,
+    "requiresBooks": {
+      "core:realm/sorcery": 4,
+      "core:realm/chaos": 4,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-falchion",
+    "nameKey": "core/prefab-item/wildwood-falchion",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/sunforged"
+    ],
+    "value": 2200,
+    "requiresBooks": {
+      "core:realm/nature": 3
+    },
+    "note": "Stats: +3 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/edge-of-mirrors",
+    "nameKey": "core/prefab-item/edge-of-mirrors",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/vampiric"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +3 attack, +3 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-crusher-of-ruin",
+    "nameKey": "core/prefab-item/infernal-crusher-of-ruin",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 1400,
+    "requiresBooks": {
+      "core:realm/chaos": 4
+    },
+    "note": "Stats: +4 attack, +1 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-club",
+    "nameKey": "core/prefab-item/tempered-club",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 2100,
+    "note": "Stats: +4 attack, +3 to-hit, +1 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/hammer-of-flame",
+    "nameKey": "core/prefab-item/hammer-of-flame",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/giant-strength"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/chaos": 3
+    },
+    "note": "Stats: +4 attack, +3 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-mace-of-embers",
+    "nameKey": "core/prefab-item/scorching-mace-of-embers",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/sunforged"
+    ],
+    "value": 2950,
+    "requiresBooks": {
+      "core:realm/chaos": 5,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +4 attack, +3 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-morningstar",
+    "nameKey": "core/prefab-item/infernal-morningstar",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/haste",
+      "core:itemPower/sunforged"
+    ],
+    "value": 3050,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 7
+    },
+    "note": "Stats: +1 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/maul-of-thunder",
+    "nameKey": "core/prefab-item/maul-of-thunder",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/chaos"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/chaos": 6
+    },
+    "note": "Stats: +4 attack, +1 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-warhammer-of-roots",
+    "nameKey": "core/prefab-item/wildwood-warhammer-of-roots",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/death",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 2350,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 3,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +4 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-hatchet",
+    "nameKey": "core/prefab-item/scorching-hatchet",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/chaos": 2
+    },
+    "note": "Stats: +6 attack, +2 to-hit, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/halberd-of-victory",
+    "nameKey": "core/prefab-item/halberd-of-victory",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/flaming"
+    ],
+    "value": 2400,
+    "note": "Stats: +6 attack, +2 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-reaver-of-grace",
+    "nameKey": "core/prefab-item/radiant-reaver-of-grace",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/vampiric"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 attack, +2 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-splitter",
+    "nameKey": "core/prefab-item/wildwood-splitter",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/resist-elements",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 2100,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/chaos": 2,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/broadaxe-of-renewal",
+    "nameKey": "core/prefab-item/broadaxe-of-renewal",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/death",
+      "core:itemPower/flaming",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 1900,
+    "requiresBooks": {
+      "core:realm/nature": 3,
+      "core:realm/sorcery": 3
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-twinaxe-of-flame",
+    "nameKey": "core/prefab-item/infernal-twinaxe-of-flame",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/sunforged"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/chaos": 3
+    },
+    "note": "Stats: +6 attack, +2 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-axe",
+    "nameKey": "core/prefab-item/verdant-axe",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/resist-elements",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 2200,
+    "requiresBooks": {
+      "core:realm/nature": 2,
+      "core:realm/sorcery": 2,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/recurve-of-kings",
+    "nameKey": "core/prefab-item/recurve-of-kings",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/flaming"
+    ],
+    "value": 2600,
+    "note": "Stats: +6 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-warbow-of-thorns",
+    "nameKey": "core/prefab-item/earthen-warbow-of-thorns",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/stoning"
+    ],
+    "value": 2650,
+    "requiresBooks": {
+      "core:realm/nature": 2
+    },
+    "note": "Stats: +6 attack, +3 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-shortbow",
+    "nameKey": "core/prefab-item/rootbound-shortbow",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/haste",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 3300,
+    "requiresBooks": {
+      "core:realm/nature": 7,
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crossbow-of-resonance",
+    "nameKey": "core/prefab-item/crossbow-of-resonance",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/sorcery": 5
+    },
+    "note": "Stats: +3 to-hit, +3 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-arbalest-of-oak",
+    "nameKey": "core/prefab-item/wildwood-arbalest-of-oak",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/elemental-armour",
+      "core:itemPower/stoning"
+    ],
+    "value": 1750,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-bow",
+    "nameKey": "core/prefab-item/stalwart-bow",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 2700,
+    "note": "Stats: +6 attack, +3 to-hit, +3 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/greatbow-of-skies",
+    "nameKey": "core/prefab-item/greatbow-of-skies",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +3 defence, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-crozier-of-fortitude",
+    "nameKey": "core/prefab-item/tempered-crozier-of-fortitude",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 3700,
+    "note": "Stats: +6 attack, +3 defence, +20 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-pole",
+    "nameKey": "core/prefab-item/wildwood-pole",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/planar-travel"
+    ],
+    "value": 2400,
+    "requiresBooks": {
+      "core:realm/nature": 5
+    },
+    "spell": "core:spell/holy-weapon",
+    "charges": 3,
+    "note": "Stats: +6 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/staff-of-valor",
+    "nameKey": "core/prefab-item/staff-of-valor",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 4700,
+    "note": "Stats: +6 attack, +3 to-hit, +20 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-quarterstaff-of-the-earth",
+    "nameKey": "core/prefab-item/rootbound-quarterstaff-of-the-earth",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/destruction"
+    ],
+    "value": 4100,
+    "requiresBooks": {
+      "core:realm/nature": 5
+    },
+    "note": "Stats: +6 attack, +3 to-hit, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-spire",
+    "nameKey": "core/prefab-item/tempered-spire",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 3150,
+    "spell": "core:spell/holy-weapon",
+    "charges": 4,
+    "note": "Stats: +6 attack, +3 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mossy-sceptre-of-stone",
+    "nameKey": "core/prefab-item/mossy-sceptre-of-stone",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 3600,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 3
+    },
+    "note": "Stats: +6 attack, +20 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mystic-sceptre-of-resonance",
+    "nameKey": "core/prefab-item/mystic-sceptre-of-resonance",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/stoning"
+    ],
+    "value": 3250,
+    "requiresBooks": {
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 attack, +20 spell skill, -3 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-focus",
+    "nameKey": "core/prefab-item/rootbound-focus",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/lightning",
+      "core:itemPower/stoning",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 1350,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 2
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/spindle-of-mirrors",
+    "nameKey": "core/prefab-item/spindle-of-mirrors",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/elemental-armour",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 5300,
+    "requiresBooks": {
+      "core:realm/sorcery": 4,
+      "core:realm/chaos": 3,
+      "core:realm/life": 2
+    },
+    "spell": "core:spell/air-elemental",
+    "charges": 4
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-reed-of-beasts",
+    "nameKey": "core/prefab-item/wildwood-reed-of-beasts",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/death",
+      "core:itemPower/mirage",
+      "core:itemPower/mana-siphon",
+      "core:itemPower/planar-travel"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 6,
+      "core:realm/chaos": 3,
+      "core:realm/life": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-branch",
+    "nameKey": "core/prefab-item/blessed-branch",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/guardian-wind"
+    ],
+    "value": 1450,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +1 attack, +1 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/pin-of-light",
+    "nameKey": "core/prefab-item/pin-of-light",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 3400,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "spell": "core:spell/disintegrate",
+    "charges": 2,
+    "note": "Stats: +2 attack, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-ring-of-valor",
+    "nameKey": "core/prefab-item/tempered-ring-of-valor",
+    "itemType": "core:itemType/jewelry",
+    "powers": [],
+    "value": 2400,
+    "note": "Stats: +4 defence, +3 moves, +6 resistance, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rift-amulet",
+    "nameKey": "core/prefab-item/rift-amulet",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/pathfinding",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 2200,
+    "requiresBooks": {
+      "core:realm/chaos": 5,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +4 defence, +3 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/pendant-of-runes",
+    "nameKey": "core/prefab-item/pendant-of-runes",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/flight"
+    ],
+    "value": 1800,
+    "requiresBooks": {
+      "core:realm/sorcery": 3
+    },
+    "note": "Stats: +4 attack, +2 to-hit, +3 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/glimmering-medallion-of-stars",
+    "nameKey": "core/prefab-item/glimmering-medallion-of-stars",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/cloak-of-fear",
+      "core:itemPower/regeneration"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/life": 6
+    },
+    "note": "Stats: +4 defence, +15 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-talisman",
+    "nameKey": "core/prefab-item/astral-talisman",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/regeneration"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/sorcery": 6
+    },
+    "note": "Stats: +4 attack, +2 to-hit, +3 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/pavise-of-solarius",
+    "nameKey": "core/prefab-item/pavise-of-solarius",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/endurance"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-targe-of-stone",
+    "nameKey": "core/prefab-item/earthen-targe-of-stone",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 3400,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/luminous-bulwark",
+    "nameKey": "core/prefab-item/luminous-bulwark",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/wraithform"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/life": 4
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wall-of-renewal",
+    "nameKey": "core/prefab-item/wall-of-renewal",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/wraithform"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/nature": 4
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-disc-of-the-wild",
+    "nameKey": "core/prefab-item/wildwood-disc-of-the-wild",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/nature": 5
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-relic",
+    "nameKey": "core/prefab-item/blessed-relic",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 2600,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/relic-of-renewal",
+    "nameKey": "core/prefab-item/relic-of-renewal",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/righteousness"
+    ],
+    "value": 3000,
+    "requiresBooks": {
+      "core:realm/life": 4
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/sunlit-token",
+    "nameKey": "core/prefab-item/sunlit-token",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-magic"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/azure-token",
+    "nameKey": "core/prefab-item/azure-token",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/endurance"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/sorcery": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/orb-of-mercy",
+    "nameKey": "core/prefab-item/orb-of-mercy",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 1950,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +5 defence, +3 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-chalice-of-victory",
+    "nameKey": "core/prefab-item/mythic-chalice-of-victory",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [],
+    "value": 500,
+    "note": "Stats: +1 defence, +1 moves, +1 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-crown",
+    "nameKey": "core/prefab-item/radiant-crown",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/righteousness"
+    ],
+    "value": 1100,
+    "requiresBooks": {
+      "core:realm/life": 4
+    },
+    "note": "Stats: +2 defence, +1 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/cloak-of-glory",
+    "nameKey": "core/prefab-item/cloak-of-glory",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 1300,
+    "requiresBooks": {
+      "core:realm/life": 4
+    },
+    "note": "Stats: +3 defence, +2 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-helm-of-purity",
+    "nameKey": "core/prefab-item/blessed-helm-of-purity",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/guardian-wind"
+    ],
+    "value": 1400,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +3 defence, +3 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/luminous-gauntlet",
+    "nameKey": "core/prefab-item/luminous-gauntlet",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/invulnerability"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +3 defence, +2 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blade-of-valor",
+    "nameKey": "core/prefab-item/blade-of-valor",
+    "itemType": "core:itemType/sword",
+    "powers": [],
+    "value": 200,
+    "note": "Stats: +1 attack, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/vanguard-greatsword",
+    "nameKey": "core/prefab-item/vanguard-greatsword",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/flaming"
+    ],
+    "value": 550,
+    "note": "Stats: +1 attack, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-greatsword",
+    "nameKey": "core/prefab-item/stalwart-greatsword",
+    "itemType": "core:itemType/sword",
+    "powers": [],
+    "value": 700,
+    "note": "Stats: +2 attack, +1 to-hit, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/sabre-of-steel",
+    "nameKey": "core/prefab-item/sabre-of-steel",
+    "itemType": "core:itemType/sword",
+    "powers": [],
+    "value": 1700,
+    "note": "Stats: +3 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-claymore-of-mercy",
+    "nameKey": "core/prefab-item/radiant-claymore-of-mercy",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/destruction"
+    ],
+    "value": 2700,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +3 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-cudgel",
+    "nameKey": "core/prefab-item/runed-cudgel",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 200,
+    "note": "Stats: +1 attack, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/sledge-of-mastery",
+    "nameKey": "core/prefab-item/sledge-of-mastery",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 1000,
+    "note": "Stats: +1 attack, +2 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-crusher-of-honour",
+    "nameKey": "core/prefab-item/mythic-crusher-of-honour",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 1700,
+    "note": "Stats: +4 attack, +3 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-broadaxe",
+    "nameKey": "core/prefab-item/tempered-broadaxe",
+    "itemType": "core:itemType/axe",
+    "powers": [],
+    "value": 150,
+    "note": "Stats: +1 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/twinaxe-of-might",
+    "nameKey": "core/prefab-item/twinaxe-of-might",
+    "itemType": "core:itemType/axe",
+    "powers": [],
+    "value": 300,
+    "note": "Stats: +3 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-axe-of-embers",
+    "nameKey": "core/prefab-item/scorching-axe-of-embers",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/sunforged"
+    ],
+    "value": 2200,
+    "requiresBooks": {
+      "core:realm/chaos": 3
+    },
+    "note": "Stats: +6 attack, +2 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/infernal-greataxe",
+    "nameKey": "core/prefab-item/infernal-greataxe",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 2150,
+    "requiresBooks": {
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +1 attack, +2 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/volcanic-battleaxe-of-cinders",
+    "nameKey": "core/prefab-item/volcanic-battleaxe-of-cinders",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/haste",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 4000,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 7
+    },
+    "note": "Stats: +6 attack, +2 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-shortbow-of-steel",
+    "nameKey": "core/prefab-item/runed-shortbow-of-steel",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 1050,
+    "note": "Stats: +2 attack, +2 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-crossbow",
+    "nameKey": "core/prefab-item/stalwart-crossbow",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 1350,
+    "note": "Stats: +4 attack, +2 to-hit, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/arbalest-of-victory",
+    "nameKey": "core/prefab-item/arbalest-of-victory",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 2150,
+    "note": "Stats: +6 attack, +3 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-pillar-of-fury",
+    "nameKey": "core/prefab-item/ember-pillar-of-fury",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 900,
+    "requiresBooks": {
+      "core:realm/chaos": 4
+    },
+    "note": "Stats: +1 attack, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-baton",
+    "nameKey": "core/prefab-item/golden-baton",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/planar-travel"
+    ],
+    "value": 1350,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +2 attack, +1 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crozier-of-fortitude",
+    "nameKey": "core/prefab-item/crozier-of-fortitude",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 1750,
+    "note": "Stats: +5 attack, +2 to-hit, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/luminous-pole-of-light",
+    "nameKey": "core/prefab-item/luminous-pole-of-light",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/death"
+    ],
+    "value": 2150,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +5 attack, +2 to-hit, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-wand",
+    "nameKey": "core/prefab-item/tempered-wand",
+    "itemType": "core:itemType/wand",
+    "powers": [],
+    "value": 450,
+    "note": "Stats: +1 attack, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rod-of-kings",
+    "nameKey": "core/prefab-item/rod-of-kings",
+    "itemType": "core:itemType/wand",
+    "powers": [],
+    "value": 850,
+    "spell": "core:spell/psionic-blast",
+    "charges": 2,
+    "note": "Stats: +1 attack, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-twig-of-guard",
+    "nameKey": "core/prefab-item/stalwart-twig-of-guard",
+    "itemType": "core:itemType/wand",
+    "powers": [],
+    "value": 1200,
+    "note": "Stats: +2 attack, +1 to-hit, +10 spell skill, -1 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-scepter",
+    "nameKey": "core/prefab-item/mythic-scepter",
+    "itemType": "core:itemType/wand",
+    "powers": [],
+    "value": 3050,
+    "spell": "core:spell/phantom-beast",
+    "charges": 4,
+    "note": "Stats: +1 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/talisman-of-precision",
+    "nameKey": "core/prefab-item/talisman-of-precision",
+    "itemType": "core:itemType/jewelry",
+    "powers": [],
+    "value": 600,
+    "note": "Stats: +1 attack, +1 to-hit, +1 defence, +1 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-signet-of-solarius",
+    "nameKey": "core/prefab-item/golden-signet-of-solarius",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/true-sight"
+    ],
+    "value": 850,
+    "requiresBooks": {
+      "core:realm/life": 6
+    },
+    "note": "Stats: +1 attack, +1 defence, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-band",
+    "nameKey": "core/prefab-item/stalwart-band",
+    "itemType": "core:itemType/jewelry",
+    "powers": [],
+    "value": 1000,
+    "note": "Stats: +2 attack, +1 to-hit, +1 defence, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/brooch-of-ruin",
+    "nameKey": "core/prefab-item/brooch-of-ruin",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/invulnerability"
+    ],
+    "value": 1450,
+    "requiresBooks": {
+      "core:realm/chaos": 5
+    },
+    "note": "Stats: +2 attack, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-circlet-of-wrath",
+    "nameKey": "core/prefab-item/ember-circlet-of-wrath",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/regeneration"
+    ],
+    "value": 1750,
+    "requiresBooks": {
+      "core:realm/chaos": 6
+    },
+    "note": "Stats: +2 attack, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-charm",
+    "nameKey": "core/prefab-item/golden-charm",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/water-walking"
+    ],
+    "value": 2100,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +4 attack, +2 to-hit, +15 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/shield-of-valor",
+    "nameKey": "core/prefab-item/shield-of-valor",
+    "itemType": "core:itemType/shield",
+    "powers": [],
+    "value": 600,
+    "note": "Stats: +2 defence, +3 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-buckler-of-kings",
+    "nameKey": "core/prefab-item/mythic-buckler-of-kings",
+    "itemType": "core:itemType/shield",
+    "powers": [],
+    "value": 850,
+    "note": "Stats: +3 defence, +2 moves, +4 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-aegis",
+    "nameKey": "core/prefab-item/tempered-aegis",
+    "itemType": "core:itemType/shield",
+    "powers": [],
+    "value": 1850,
+    "note": "Stats: +5 defence, +3 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/kite-of-the-sun",
+    "nameKey": "core/prefab-item/kite-of-the-sun",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/guardian-wind"
+    ],
+    "value": 2200,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +6 defence, +1 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-tower-of-mercy",
+    "nameKey": "core/prefab-item/blessed-tower-of-mercy",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/righteousness"
+    ],
+    "value": 3000,
+    "requiresBooks": {
+      "core:realm/life": 4
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-chalice",
+    "nameKey": "core/prefab-item/mythic-chalice",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [],
+    "value": 300,
+    "note": "Stats: +1 defence, +1 moves, +1 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crown-of-mastery",
+    "nameKey": "core/prefab-item/crown-of-mastery",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [],
+    "value": 650,
+    "note": "Stats: +4 defence, +1 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-cloak-of-glory",
+    "nameKey": "core/prefab-item/golden-cloak-of-glory",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/endurance"
+    ],
+    "value": 1000,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +3 defence, +2 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-helm",
+    "nameKey": "core/prefab-item/blessed-helm",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 1200,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +4 defence, +1 moves, +4 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/gauntlet-of-light",
+    "nameKey": "core/prefab-item/gauntlet-of-light",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 3150,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +5 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-axe-of-dawn",
+    "nameKey": "core/prefab-item/radiant-axe-of-dawn",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/giant-strength"
+    ],
+    "value": 2400,
+    "requiresBooks": {
+      "core:realm/life": 3
+    },
+    "note": "Stats: +6 attack, +2 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/crest-of-mercy",
+    "nameKey": "core/prefab-item/crest-of-mercy",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/endurance"
+    ],
+    "value": 2900,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/twig-of-sanctuary",
+    "nameKey": "core/prefab-item/twig-of-sanctuary",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/meld"
+    ],
+    "value": 1150,
+    "requiresBooks": {
+      "core:realm/life": 22
+    },
+    "note": "Stats: +1 attack, +1 to-hit, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-token-of-steel",
+    "nameKey": "core/prefab-item/mythic-token-of-steel",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [],
+    "value": 300,
+    "note": "Stats: +1 defence, +1 moves, +1 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-sceptre",
+    "nameKey": "core/prefab-item/tempered-sceptre",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 900,
+    "note": "Stats: +1 attack, +1 to-hit, +1 defence, -1 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/vanguard-bow-of-fortitude",
+    "nameKey": "core/prefab-item/vanguard-bow-of-fortitude",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 650,
+    "note": "Stats: +1 attack, +1 to-hit, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-sledge-of-mastery",
+    "nameKey": "core/prefab-item/stalwart-sledge-of-mastery",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 600,
+    "note": "Stats: +1 attack, +1 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-brooch",
+    "nameKey": "core/prefab-item/mythic-brooch",
+    "itemType": "core:itemType/jewelry",
+    "powers": [],
+    "value": 700,
+    "note": "Stats: +1 to-hit, +1 defence, +1 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rapier-of-purity",
+    "nameKey": "core/prefab-item/rapier-of-purity",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/lightning"
+    ],
+    "value": 1200,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +1 attack, +1 defence, +5 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-disc-of-might",
+    "nameKey": "core/prefab-item/runed-disc-of-might",
+    "itemType": "core:itemType/shield",
+    "powers": [],
+    "value": 150,
+    "note": "Stats: +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/relic-of-the-sun",
+    "nameKey": "core/prefab-item/relic-of-the-sun",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 800,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +2 defence, +1 moves, +3 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/bright-crest-of-mercy",
+    "nameKey": "core/prefab-item/bright-crest-of-mercy",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/elemental-armour"
+    ],
+    "value": 1400,
+    "requiresBooks": {
+      "core:realm/life": 4
+    },
+    "note": "Stats: +3 defence, +3 moves, +3 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/ember-aegis-of-thunder",
+    "nameKey": "core/prefab-item/ember-aegis-of-thunder",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/cloak-of-fear",
+      "core:itemPower/endurance"
+    ],
+    "value": 2100,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +4 moves."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wildwood-medallion",
+    "nameKey": "core/prefab-item/wildwood-medallion",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/giant-strength",
+      "core:itemPower/righteousness",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 2750,
+    "requiresBooks": {
+      "core:realm/nature": 3,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4,
+      "core:realm/life": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/sparkrod-of-storms",
+    "nameKey": "core/prefab-item/sparkrod-of-storms",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/death"
+    ],
+    "value": 1100,
+    "requiresBooks": {
+      "core:realm/chaos": 3
+    },
+    "note": "Stats: +2 attack, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-greatstaff-of-victory",
+    "nameKey": "core/prefab-item/mythic-greatstaff-of-victory",
+    "itemType": "core:itemType/staff",
+    "powers": [],
+    "value": 9100,
+    "spell": "core:spell/creature-binding",
+    "charges": 4,
+    "note": "Stats: +6 attack, +20 spell skill, -4 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-bow",
+    "nameKey": "core/prefab-item/tempered-bow",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 900,
+    "note": "Stats: +6 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/brand-of-ruin",
+    "nameKey": "core/prefab-item/brand-of-ruin",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/resist-magic",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 850,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +3 attack, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-club-of-fortitude",
+    "nameKey": "core/prefab-item/stalwart-club-of-fortitude",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 1150,
+    "note": "Stats: +3 attack, +2 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mythic-twinaxe",
+    "nameKey": "core/prefab-item/mythic-twinaxe",
+    "itemType": "core:itemType/axe",
+    "powers": [],
+    "value": 850,
+    "note": "Stats: +4 attack, +1 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/mace-of-valor",
+    "nameKey": "core/prefab-item/mace-of-valor",
+    "itemType": "core:itemType/mace",
+    "powers": [],
+    "value": 1700,
+    "note": "Stats: +4 attack, +3 to-hit, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-recurve-of-renewal",
+    "nameKey": "core/prefab-item/golden-recurve-of-renewal",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/chaos"
+    ],
+    "value": 4300,
+    "requiresBooks": {
+      "core:realm/life": 6
+    },
+    "note": "Stats: +6 attack, +3 to-hit, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/scorching-twig",
+    "nameKey": "core/prefab-item/scorching-twig",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 2300,
+    "requiresBooks": {
+      "core:realm/chaos": 5,
+      "core:realm/life": 4
+    },
+    "note": "Stats: +10 spell skill, -2 spell save."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/kite-of-steel",
+    "nameKey": "core/prefab-item/kite-of-steel",
+    "itemType": "core:itemType/shield",
+    "powers": [],
+    "value": 1900,
+    "note": "Stats: +3 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/tempered-orb-of-precision",
+    "nameKey": "core/prefab-item/tempered-orb-of-precision",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [],
+    "value": 700,
+    "note": "Stats: +3 defence, +1 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-chalice",
+    "nameKey": "core/prefab-item/golden-chalice",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/bless"
+    ],
+    "value": 1550,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +5 defence, +3 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/targe-of-mastery",
+    "nameKey": "core/prefab-item/targe-of-mastery",
+    "itemType": "core:itemType/shield",
+    "powers": [],
+    "value": 2500,
+    "note": "Stats: +6 defence, +4 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-reed-of-beasts",
+    "nameKey": "core/prefab-item/rootbound-reed-of-beasts",
+    "itemType": "core:itemType/wand",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mana-siphon",
+      "core:itemPower/planar-travel"
+    ],
+    "value": 2300,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 5
+    },
+    "spell": "core:spell/dispel-magic-true",
+    "charges": 2
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-yewbow",
+    "nameKey": "core/prefab-item/radiant-yewbow",
+    "itemType": "core:itemType/bow",
+    "powers": [
+      "core:itemPower/destruction",
+      "core:itemPower/flaming"
+    ],
+    "value": 1900,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +2 attack, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/furious-mace-of-thunder",
+    "nameKey": "core/prefab-item/furious-mace-of-thunder",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/sunforged",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 1350,
+    "requiresBooks": {
+      "core:realm/chaos": 4,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +3 attack, +1 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/blessed-axe-of-dawn",
+    "nameKey": "core/prefab-item/blessed-axe-of-dawn",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/vampiric"
+    ],
+    "value": 2450,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +4 attack, +2 to-hit, +10 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/luminous-longsword",
+    "nameKey": "core/prefab-item/luminous-longsword",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/stoning",
+      "core:itemPower/flaming"
+    ],
+    "value": 750,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +2 attack, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/spire-of-thorns",
+    "nameKey": "core/prefab-item/spire-of-thorns",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/resist-elements",
+      "core:itemPower/chaos",
+      "core:itemPower/resist-magic",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/nature": 6,
+      "core:realm/sorcery": 4,
+      "core:realm/chaos": 2,
+      "core:realm/life": 2
+    },
+    "spell": "core:spell/invisibility",
+    "charges": 3
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-medallion-of-steel",
+    "nameKey": "core/prefab-item/runed-medallion-of-steel",
+    "itemType": "core:itemType/jewelry",
+    "powers": [],
+    "value": 550,
+    "note": "Stats: +2 attack, +2 defence, +2 moves, +2 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/stalwart-talisman",
+    "nameKey": "core/prefab-item/stalwart-talisman",
+    "itemType": "core:itemType/jewelry",
+    "powers": [],
+    "value": 1950,
+    "note": "Stats: +4 attack, +4 defence, +3 moves, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/aether-crown-of-sight",
+    "nameKey": "core/prefab-item/aether-crown-of-sight",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [
+      "core:itemPower/wraithform",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 1850,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 4
+    },
+    "note": "Stats: +4 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/astral-crown-of-mirrors",
+    "nameKey": "core/prefab-item/astral-crown-of-mirrors",
+    "itemType": "core:itemType/plate-mail",
+    "powers": [
+      "core:itemPower/bless",
+      "core:itemPower/righteousness"
+    ],
+    "value": 1800,
+    "requiresBooks": {
+      "core:realm/sorcery": 2,
+      "core:realm/chaos": 4
+    },
+    "note": "Stats: +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rift-brooch",
+    "nameKey": "core/prefab-item/rift-brooch",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/invulnerability"
+    ],
+    "value": 3100,
+    "requiresBooks": {
+      "core:realm/chaos": 5,
+      "core:realm/life": 5
+    },
+    "note": "Stats: +4 attack, +15 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/wild-twinaxe-of-sparks",
+    "nameKey": "core/prefab-item/wild-twinaxe-of-sparks",
+    "itemType": "core:itemType/axe",
+    "powers": [
+      "core:itemPower/sunforged",
+      "core:itemPower/mirage"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 6
+    },
+    "note": "Stats: +6 attack, +2 to-hit."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/glimmering-hammer-of-the-veil",
+    "nameKey": "core/prefab-item/glimmering-hammer-of-the-veil",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/elemental-armour",
+      "core:itemPower/haste"
+    ],
+    "value": 3750,
+    "requiresBooks": {
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4,
+      "core:realm/life": 7
+    },
+    "note": "Stats: +4 attack."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/verdant-blade",
+    "nameKey": "core/prefab-item/verdant-blade",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/lightning",
+      "core:itemPower/mirage",
+      "core:itemPower/mana-siphon"
+    ],
+    "value": 3700,
+    "requiresBooks": {
+      "core:realm/nature": 5,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 4,
+      "core:realm/life": 6
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/buckler-of-sparks",
+    "nameKey": "core/prefab-item/buckler-of-sparks",
+    "itemType": "core:itemType/shield",
+    "powers": [
+      "core:itemPower/resist-elements",
+      "core:itemPower/resist-magic"
+    ],
+    "value": 2000,
+    "requiresBooks": {
+      "core:realm/chaos": 2,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +6 defence, +6 resistance."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/earthen-spire-of-thorns",
+    "nameKey": "core/prefab-item/earthen-spire-of-thorns",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/magic-immunity",
+      "core:itemPower/mana-siphon",
+      "core:itemPower/planar-travel",
+      "core:itemPower/meld"
+    ],
+    "value": 2300,
+    "requiresBooks": {
+      "core:realm/nature": 4,
+      "core:realm/sorcery": 5,
+      "core:realm/chaos": 5,
+      "core:realm/life": 22
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/rootbound-warhammer",
+    "nameKey": "core/prefab-item/rootbound-warhammer",
+    "itemType": "core:itemType/mace",
+    "powers": [
+      "core:itemPower/destruction"
+    ],
+    "value": 1100,
+    "requiresBooks": {
+      "core:realm/nature": 5
+    }
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/claymore-of-storms",
+    "nameKey": "core/prefab-item/claymore-of-storms",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/vampiric",
+      "core:itemPower/giant-strength"
+    ],
+    "value": 1400,
+    "requiresBooks": {
+      "core:realm/chaos": 5,
+      "core:realm/life": 3
+    },
+    "note": "Stats: +2 attack, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/golden-greatstaff-of-solarius",
+    "nameKey": "core/prefab-item/golden-greatstaff-of-solarius",
+    "itemType": "core:itemType/staff",
+    "powers": [
+      "core:itemPower/magic-immunity"
+    ],
+    "value": 4000,
+    "requiresBooks": {
+      "core:realm/life": 5
+    },
+    "note": "Stats: +3 to-hit, +3 defence, +20 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/brooch-of-flame",
+    "nameKey": "core/prefab-item/brooch-of-flame",
+    "itemType": "core:itemType/jewelry",
+    "powers": [
+      "core:itemPower/guardian-wind",
+      "core:itemPower/cloak-of-fear"
+    ],
+    "value": 1800,
+    "requiresBooks": {
+      "core:realm/chaos": 3,
+      "core:realm/life": 2
+    },
+    "note": "Stats: +4 attack, +15 spell skill."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/greatbow-of-honour",
+    "nameKey": "core/prefab-item/greatbow-of-honour",
+    "itemType": "core:itemType/bow",
+    "powers": [],
+    "value": 500,
+    "note": "Stats: +3 attack, +3 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/radiant-rapier-of-purity",
+    "nameKey": "core/prefab-item/radiant-rapier-of-purity",
+    "itemType": "core:itemType/sword",
+    "powers": [
+      "core:itemPower/resist-elements"
+    ],
+    "value": 1300,
+    "requiresBooks": {
+      "core:realm/life": 2
+    },
+    "note": "Stats: +3 attack, +2 to-hit, +2 defence."
+  },
+  {
+    "kind": "prefabItem",
+    "id": "core:prefabItem/runed-gauntlet",
+    "nameKey": "core/prefab-item/runed-gauntlet",
+    "itemType": "core:itemType/chain-mail",
+    "powers": [],
+    "value": 500,
+    "note": "Stats: +3 defence, +3 resistance."
+  }
+]

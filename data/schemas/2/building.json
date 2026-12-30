@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Building",
+  "type": "object",
+  "properties": {
+    "condition": {
+      "description": "A boolean expression over `BUILDING_CONTEXT`. Absent means always true.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "cost": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "denyRaces": {
+      "description": "`race` IDs that may not build it (CTY-16). Empty: none.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "farmerFood": {
+      "description": "Food per farmer, replacing the city's farmer food when higher (CTY-03): Beastkeepers' Guild 3.\nAbsent: none.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "goldPct": {
+      "description": "Percent added to city tax gold (design, ECO-01). Absent means no bonus.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "growth": {
+      "description": "Added to the city growth bonus sum. Absent means no bonus.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "housing": {
+      "description": "The Housing project (CTY-04): a repeatable special item that boosts population growth while\nselected and never completes into the city's buildings list. Absent: false.",
+      "type": "boolean",
+      "default": false
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Where the values came from. Optional for old content; test content sets `\"test\"`.\nCatalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "needsAdjacent": {
+      "description": "`terrain` IDs one neighbouring tile must be, for example water for a harbour (CTY-12,\nAT-CTY-11). Empty: any terrain.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "needsCatchment": {
+      "description": "`terrain` IDs one square of the city's catchment must be, for example grassland for Stables,\nforest for Sawmill, or hills/mountains for Miners' Guild (CTY-12). Empty: any terrain.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "needsTerrain": {
+      "description": "`terrain` IDs the city's own tile must be (CTY-12). Empty: any terrain.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "power": {
+      "description": "Magic power the building adds to its owner's stock each turn (ECO-07, T-071a), such as a\nShrine's +1 or a Wizards' Guild's +3. Absent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "productionPct": {
+      "description": "Percent added to city production (design, CTY-10). Absent means no bonus.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "races": {
+      "description": "`race` IDs that may build it (CTY-16, design). Empty: any race.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "rebelRelief": {
+      "description": "Rebels this building removes from a city (CTY-08): a religious building removes one.\nAbsent means no relief.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "replaces": {
+      "description": "`building` IDs this one replaces: they may not be built in a city that has this one.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires": {
+      "description": "`building` IDs that must exist first.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "research": {
+      "description": "Research points the building adds each turn (ECO-11, T-071a), such as a Library's +2.\nAbsent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "sellDivisor": {
+      "description": "The divisor of this building's sale refund (CTY-15, design), such as 6 for City Walls.\nAbsent: the ruleset's default divisor.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": null
+    },
+    "specialPct": {
+      "description": "Percent added to the yield of the city's specials, such as a Miners' Guild's +50% on mineral\ngold (WLD-10). Absent means no bonus.",
+      "type": "integer",
+      "format": "int64",
+      "default": 0
+    },
+    "startLevel": {
+      "description": "The experience level index that units the city completes start at (UNT-04, CTY-14):\nFighters' Guild 1 (Regular), War College 2 (Veteran). Absent: 0, no grant.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "terrainFoodTenths": {
+      "description": "Extra food in tenths per catchment tile of each listed terrain ID (e.g. `+5` for `+0.5`\nfood per water tile from a Fishery). Empty: none.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "format": "int64"
+      },
+      "default": {}
+    },
+    "tradeGoods": {
+      "description": "The Trade Goods item (CTY-11, design): a special item that is never added to a city's\nbuildings, may be built again, and turns the city's production into gold. Absent: false.",
+      "type": "boolean",
+      "default": false
+    },
+    "unsellable": {
+      "description": "A building that may not be sold (CTY-15), such as the Summoning Circle. Absent: false.",
+      "type": "boolean",
+      "default": false
+    },
+    "upkeep": {
+      "description": "Gold upkeep the building costs its city each turn (ECO-03). Absent means none.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 0,
+      "minimum": 0
+    },
+    "visionRadius": {
+      "description": "Sight radius of the city while it has this building (WLD-04): Oracle 4, City Walls 3. The\ncity sees the largest radius among its buildings and enchantments. Absent: 0, none.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    },
+    "weaponGrade": {
+      "description": "The weapon grade a city with this building gives the units it completes (UNT-03,\ndesign): 1 Magic. Absent: 0, none.",
+      "type": "integer",
+      "format": "uint8",
+      "default": 0,
+      "maximum": 255,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "cost"
+  ]
+}

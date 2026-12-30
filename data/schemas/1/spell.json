@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spell",
+  "description": "A spell (MAG-03, T-080; content kind `spell`). `realm` is a `realm` ID and `rarity` says how\nmany spells of its realm share its rank. Costs are mana: `overlandCost` and `combatCost` are\nabsent when the spell has no such cast. Values the spec tabs do not give are absent.",
+  "type": "object",
+  "properties": {
+    "category": {
+      "description": "The spell's category as the spec names it, such as `unit enchantment`. Free text until\nthe spell rules read it (T-081 and later).",
+      "type": "string"
+    },
+    "combatCost": {
+      "description": "Mana to cast in battle. Absent: the spell is not cast in battle.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "descKey": {
+      "description": "Catalogue key of the description (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "effects": {
+      "description": "Effect IDs the spell applies, in order. Read by the spell rules (T-081 and later).",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "id": {
+      "type": "string"
+    },
+    "nameKey": {
+      "description": "Catalogue key of the name, in `packages/i18n/en.json` (architecture §11, T-042b).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "overlandCost": {
+      "description": "Mana to cast overland. Absent: the spell is not cast overland.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "rarity": {
+      "$ref": "#/$defs/Rarity"
+    },
+    "realm": {
+      "description": "A `realm` ID.",
+      "type": "string"
+    },
+    "researchCost": {
+      "description": "Mana to research the spell. Absent: the spec tabs do not give it.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    },
+    "targets": {
+      "description": "The target type, such as `unit` or `city`. Absent means no target.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": null
+    },
+    "upkeep": {
+      "description": "Mana per turn while the spell is in force (MAG-14). Absent means none.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "default": null,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "realm",
+    "rarity",
+    "category"
+  ],
+  "$defs": {
+    "Rarity": {
+      "description": "A spell's rarity (MAG-01, MAG-02). Ordered from the most common to the rarest.",
+      "type": "string",
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "veryRare"
+      ]
+    }
+  }
+}

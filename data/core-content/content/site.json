@@ -1,0 +1,447 @@
+[
+  {
+    "kind": "site",
+    "id": "core:site/node",
+    "nameKey": "core/site/node",
+    "descKey": "core/site/node/desc",
+    "role": "node",
+    "perPlane": [
+      {
+        "count": 16,
+        "powerMin": 5,
+        "powerMax": 10,
+        "typeCap": 9,
+        "typeFloor": 6
+      },
+      {
+        "count": 14,
+        "powerMin": 10,
+        "powerMax": 20,
+        "typeCap": 4,
+        "typeFloor": 3
+      }
+    ],
+    "spacing": [
+      {
+        "of": "node",
+        "min": 3
+      }
+    ],
+    "relaxEvery": 50,
+    "edgeMin": 2,
+    "types": [
+      {
+        "id": "core:realm/sorcery",
+        "weight": 25
+      },
+      {
+        "id": "core:realm/chaos",
+        "weight": 15
+      },
+      {
+        "id": "core:realm/nature",
+        "weight": 15
+      }
+    ],
+    "guardians": {
+      "budget": {
+        "base": 4,
+        "step": 1,
+        "sides": 11
+      },
+      "realms": [],
+      "treasure": [
+        {
+          "kind": "gold",
+          "weight": 2
+        },
+        {
+          "kind": "mana",
+          "weight": 2
+        },
+        {
+          "kind": "item",
+          "weight": 5
+        },
+        {
+          "kind": "prisoner",
+          "weight": 1
+        },
+        {
+          "kind": "spell",
+          "weight": 3
+        },
+        {
+          "kind": "book",
+          "weight": 2
+        }
+      ]
+    }
+  },
+  {
+    "kind": "site",
+    "id": "core:site/tower",
+    "nameKey": "core/site/tower",
+    "descKey": "core/site/tower/desc",
+    "role": "tower",
+    "count": 6,
+    "spacing": [
+      {
+        "of": "tower",
+        "min": 10
+      },
+      {
+        "of": "node",
+        "min": 4
+      }
+    ],
+    "relaxEvery": 50,
+    "terrain": "core:terrain/grassland",
+    "guardians": {
+      "budget": {
+        "base": 650,
+        "step": 50,
+        "sides": 11
+      },
+      "realms": [
+        {
+          "id": "core:realm/death",
+          "weight": 2
+        },
+        {
+          "id": "core:realm/chaos",
+          "weight": 1
+        },
+        {
+          "id": "core:realm/life",
+          "weight": 1
+        },
+        {
+          "id": "core:realm/nature",
+          "weight": 1
+        },
+        {
+          "id": "core:realm/sorcery",
+          "weight": 1
+        }
+      ],
+      "treasure": [
+        {
+          "kind": "gold",
+          "weight": 2
+        },
+        {
+          "kind": "mana",
+          "weight": 2
+        },
+        {
+          "kind": "item",
+          "weight": 5
+        },
+        {
+          "kind": "prisoner",
+          "weight": 1
+        },
+        {
+          "kind": "spell",
+          "weight": 3
+        },
+        {
+          "kind": "book",
+          "weight": 2
+        }
+      ],
+      "firstSpellDie": 4
+    }
+  },
+  {
+    "kind": "site",
+    "id": "core:site/lair-strong",
+    "nameKey": "core/site/lair-strong",
+    "descKey": "core/site/lair-strong/desc",
+    "role": "lair",
+    "count": 25,
+    "spacing": [
+      {
+        "of": "node",
+        "min": 2
+      },
+      {
+        "of": "tower",
+        "min": 2
+      },
+      {
+        "of": "lair",
+        "min": 2
+      }
+    ],
+    "lairTypes": [
+      {
+        "id": "core:lair/mysterious-cave",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "uniform"
+      },
+      {
+        "id": "core:lair/dungeon",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "core:realm/death"
+      },
+      {
+        "id": "core:lair/ancient-temple",
+        "realms": [
+          {
+            "id": "core:realm/death",
+            "weight": 3
+          },
+          {
+            "id": "core:realm/life",
+            "weight": 1
+          }
+        ],
+        "bookRealm": "core:realm/life"
+      },
+      {
+        "id": "core:lair/abandoned-keep",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "core:realm/death"
+      },
+      {
+        "id": "core:lair/monster-lair",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "uniform"
+      },
+      {
+        "id": "core:lair/ancient-ruins",
+        "realms": [
+          {
+            "id": "core:realm/death",
+            "weight": 3
+          },
+          {
+            "id": "core:realm/life",
+            "weight": 1
+          }
+        ],
+        "bookRealm": "core:realm/death"
+      },
+      {
+        "id": "core:lair/fallen-temple",
+        "realms": [
+          {
+            "id": "core:realm/death",
+            "weight": 3
+          },
+          {
+            "id": "core:realm/life",
+            "weight": 1
+          }
+        ],
+        "bookRealm": "core:realm/life"
+      }
+    ],
+    "guardians": {
+      "budget": {
+        "base": 50,
+        "step": 50,
+        "sides": 29
+      },
+      "lunariusBudget": {
+        "base": 100,
+        "step": 100,
+        "sides": 24
+      },
+      "realms": [],
+      "treasure": [
+        {
+          "kind": "gold",
+          "weight": 2
+        },
+        {
+          "kind": "mana",
+          "weight": 2
+        },
+        {
+          "kind": "item",
+          "weight": 5
+        },
+        {
+          "kind": "prisoner",
+          "weight": 1
+        },
+        {
+          "kind": "spell",
+          "weight": 3
+        },
+        {
+          "kind": "book",
+          "weight": 2
+        }
+      ]
+    }
+  },
+  {
+    "kind": "site",
+    "id": "core:site/lair-weak",
+    "nameKey": "core/site/lair-weak",
+    "descKey": "core/site/lair-weak/desc",
+    "role": "lair",
+    "count": 32,
+    "spacing": [
+      {
+        "of": "node",
+        "min": 2
+      },
+      {
+        "of": "tower",
+        "min": 2
+      },
+      {
+        "of": "lair",
+        "min": 2
+      }
+    ],
+    "lairTypes": [
+      {
+        "id": "core:lair/mysterious-cave",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "uniform"
+      },
+      {
+        "id": "core:lair/dungeon",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "core:realm/death"
+      },
+      {
+        "id": "core:lair/ancient-temple",
+        "realms": [
+          {
+            "id": "core:realm/death",
+            "weight": 3
+          },
+          {
+            "id": "core:realm/life",
+            "weight": 1
+          }
+        ],
+        "bookRealm": "core:realm/life"
+      },
+      {
+        "id": "core:lair/abandoned-keep",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "core:realm/death"
+      },
+      {
+        "id": "core:lair/monster-lair",
+        "realms": [
+          {
+            "id": "core:realm/nature",
+            "weight": 4
+          }
+        ],
+        "bookRealm": "uniform"
+      },
+      {
+        "id": "core:lair/ancient-ruins",
+        "realms": [
+          {
+            "id": "core:realm/death",
+            "weight": 3
+          },
+          {
+            "id": "core:realm/life",
+            "weight": 1
+          }
+        ],
+        "bookRealm": "core:realm/death"
+      },
+      {
+        "id": "core:lair/fallen-temple",
+        "realms": [
+          {
+            "id": "core:realm/death",
+            "weight": 3
+          },
+          {
+            "id": "core:realm/life",
+            "weight": 1
+          }
+        ],
+        "bookRealm": "core:realm/life"
+      }
+    ],
+    "guardians": {
+      "budget": {
+        "base": 0,
+        "step": 10,
+        "sides": 10
+      },
+      "lunariusBudget": {
+        "base": 0,
+        "step": 10,
+        "sides": 20
+      },
+      "realms": [],
+      "treasure": [
+        {
+          "kind": "gold",
+          "weight": 2
+        },
+        {
+          "kind": "mana",
+          "weight": 2
+        },
+        {
+          "kind": "item",
+          "weight": 5
+        },
+        {
+          "kind": "prisoner",
+          "weight": 1
+        },
+        {
+          "kind": "spell",
+          "weight": 3
+        },
+        {
+          "kind": "book",
+          "weight": 2
+        }
+      ]
+    }
+  }
+]
