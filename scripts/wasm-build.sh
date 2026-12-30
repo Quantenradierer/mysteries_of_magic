@@ -18,7 +18,11 @@ if [ -z "${MYSTERIES_WASM_FORCE:-}" ] && [ -f "$bin" ] && [ -f "$js" ]; then
     exit 0
   fi
 fi
-export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
+remap="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
+case " ${RUSTFLAGS:-} " in
+  *" $remap "*) ;;
+  *) export RUSTFLAGS="${RUSTFLAGS:-} $remap" ;;
+esac
 cd "$root"
 if [ "$#" -gt 0 ]; then
   exec wasm-pack build crates/mysteries-wasm --target web --profile wasm --out-dir "../../packages/client-web/src/$out" -- "$@"
